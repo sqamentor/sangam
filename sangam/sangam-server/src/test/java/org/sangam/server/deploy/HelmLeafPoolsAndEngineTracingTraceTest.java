@@ -36,6 +36,8 @@ class HelmLeafPoolsAndEngineTracingTraceTest {
                     "securityDenialAudit", "securityDenialAudit", "integer"),
             new Key("SANGAM_COMPLIANCE_DENIAL_AUDIT_POOL_SIZE", "database.pool.leafPools.complianceDenialAudit",
                     "complianceDenialAudit", "complianceDenialAudit", "integer"),
+            new Key("SANGAM_CONFIG_STORE_POOL_SIZE", "database.pool.leafPools.configStore", "configStore", "configStore",
+                    "integer"),
             new Key("SANGAM_TRACING_ENGINE_ENABLED", "otel.engineTracing", "engineTracing", "engineTracing", "boolean"));
 
     private static String read(Path p) throws IOException {
