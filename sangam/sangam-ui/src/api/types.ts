@@ -1107,13 +1107,20 @@ export interface AuditEvent {
 }
 
 export interface AuditVerifyResult {
+  /** The hash chain the event belongs to (AuditEvent.chainId); seq and prevHash link within one chain only. */
+  chainId?: string;
   valid: boolean;
   checked: number;
-  headHash?: string;
+/** The screen's reading of AuditVerifyResult (adapters.normVerify). */
+  /** Chains the server checked. */
+  chains: number;
+  /** Every chain verified and at least one event checked; never true for a check over nothing. */
   firstBrokenSeq?: number;
+  /** Events checked over all chains (sum of ChainVerification.eventsChecked). */
   anchoredAt?: Iso;
   message?: string;
 }
+  brokenChainId?: string;
 
 export interface AuditExportJob {
   id: Id;

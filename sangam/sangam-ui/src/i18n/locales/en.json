@@ -1607,6 +1607,7 @@
     "chainValid": "Hash chain verified",
     "checked": "{{n}} events checked",
     "details": "Details",
+    "chainLinkBroken": "Chain {{chain}}: the loaded events do not link at #{{seq}}. Run the server check.",
     "empty": "No events.",
     "evidencePack": "Evidence pack",
     "export": "Export",
@@ -1620,8 +1621,10 @@
     "linkBroken": "The loaded events do not link at #{{seq}}. Run the server check.",
     "noExports": "No exports.",
     "openTimeline": "Open timeline",
+    "inChain": "in chain {{chain}}",
     "package": "Package",
     "rows": "Rows",
+    "nothingChecked": "Nothing verified: no chain events were found to check",
     "rule": "Rule version",
     "searchTitle": "Audit search",
     "timelineTitle": "Timeline: {{key}}",
@@ -1629,6 +1632,7 @@
     "verify": "Verify hash chain",
     "fmt": {
       "CSV": "CSV",
+    "verifiedAt": "Checked by the server at {{at}}",
       "JSON": "JSON",
       "PDFA": "PDF/A"
     }
@@ -1645,6 +1649,11 @@
     "setHold": "Set legal hold",
     "title": "Documents",
     "versions": "Versions"
+    "scope": "List the documents of",
+    "scopeHint": "Documents are listed for one process instance, case or task. Enter its id.",
+    "scope_caseInstanceId": "Case instance id",
+    "scope_processInstanceId": "Process instance id",
+    "scope_taskId": "Task id",
   },
   "portal": {
     "appealBy": "Appeal by",
