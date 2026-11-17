@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-server",
+  "dbs": "postgres,sqlserver,oracle,mysql",
+  "chunks": "B-engine",
+  "ui": false
+}
