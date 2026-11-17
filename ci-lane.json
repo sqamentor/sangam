@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-engine",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": false
+}
