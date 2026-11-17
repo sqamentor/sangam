@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-packs,sangam-rest",
+  "dbs": "postgres",
+  "chunks": "A-contracts",
+  "ui": false
+}
