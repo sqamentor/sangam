@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-engine,sangam-integration,sangam-security,sangam-channels",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": false
+}
