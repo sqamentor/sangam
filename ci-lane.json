@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-packs,sangam-rest",
+  "dbs": "h2-only",
+  "chunks": "A-contracts",
+  "ui": false
+}
