@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-rest,sangam-server,sangam-onboarding,sangam-ops",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": true
+}
