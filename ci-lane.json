@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-security,sangam-server",
+  "dbs": "h2-only",
+  "chunks": "A-contracts",
+  "ui": false
+}
