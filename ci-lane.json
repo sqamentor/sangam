@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-spring-boot-starter",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": false
+}
