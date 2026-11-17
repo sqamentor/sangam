@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-server",
+  "dbs": "postgres,oracle,sqlserver,mysql",
+  "chunks": "A-contracts,B-engine,B2-e2",
+  "ui": false
+}
