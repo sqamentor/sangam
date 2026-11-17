@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-core,sangam-flowable-ports",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": false
+}
