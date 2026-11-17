@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-server,sangam-host-conformance",
+  "dbs": "",
+  "chunks": "A-contracts",
+  "ui": false
+}
