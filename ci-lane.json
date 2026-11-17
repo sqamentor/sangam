@@ -1,0 +1,6 @@
+{
+  "modules": "sangam-persistence,sangam-rest-core,sangam-rest,sangam-server",
+  "dbs": "",
+  "chunks": "",
+  "ui": true
+}
