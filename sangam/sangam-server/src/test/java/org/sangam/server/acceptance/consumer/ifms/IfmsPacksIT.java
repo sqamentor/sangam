@@ -636,6 +636,7 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
                 "amount", 5_000_000L, "gpfBalance", 40_000_000L, "qualifyingService", new BigDecimal("12.0"), "employeeId", EMPLOYEE,
                 "payee", "A Subscriber", "payeeAccount", "XXXX1001", "ifsc", "SBIN0000001");
         vars.put("reconRetry", "PT2S");
+        vars.put("reconRetry", "PT2S");
         Run r = drive("sangam-ifms-gpf", gpf, vars);
         assertClosed("GPF advance, statement line arrives late", r);
         assertThat(statement.asked.stream().filter(payment::equals).count())
