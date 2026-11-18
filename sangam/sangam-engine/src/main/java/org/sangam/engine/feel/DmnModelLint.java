@@ -62,7 +62,9 @@ public final class DmnModelLint {
     /** Owner D2: DMN elements Sangam does not support; deploy refuses them. */
     static final String[] UNSUPPORTED = {"businessKnowledgeModel", "decisionService", "context", "relation",
         "invocation", "functionDefinition"};
-    private static final Pattern DECIMAL_CALL = Pattern.compile("(?<![\\w.])decimal\\s*\\(");
+    /** DEC-5 and the integrator's floor/ceiling ruling: the FEEL rounding functions, matched outside string literals. */
+    private static final Pattern ROUNDING_CALL = Pattern.compile("(?<![\\w.])(decimal|floor|ceiling)\\s*\\(");
+    private static final Pattern STRING_LITERAL = Pattern.compile("\"(?:[^\"\\\\]|\\\\.)*\"");
 
     private DmnModelLint() {
     }
@@ -101,7 +103,7 @@ public final class DmnModelLint {
             for (int i = 0; i < nl.getLength(); i++) {
                 Node n = nl.item(i);
                 String t = n.getTextContent();
-                if (t != null && (ZONED_DT_EQ.matcher(t).find() || isBareZonedEntry(n, t))) {
+                if (t != null && (ZONED_DT_EQ.matcher(t).find() || isBareZonedEntry(n, t) || computedDateTimeEquality(n, t))) {
                     String owner = n.getParentNode() instanceof Element p ? p.getAttribute("id") : "";
                     out.add(new Finding(true, "SANGAM-DMN-DATETIME-EQ", resource, owner, "date-time = or != against a "
                             + "zoned literal is refused (owner ruling G1): the FEEL engine's = also compares the zone, so "
@@ -125,26 +127,74 @@ public final class DmnModelLint {
                         + "tables and literal expressions"));
             }
         }
-        for (String tag : new String[] {"outputEntry", "defaultOutputEntry", "literalExpression"}) {
+        for (String tag : new String[] {"outputEntry", "defaultOutputEntry", "literalExpression", "inputExpression"}) {
             NodeList nl = doc.getElementsByTagNameNS("*", tag);
             for (int i = 0; i < nl.getLength(); i++) {
                 Element e = (Element) nl.item(i);
-                if (!DECIMAL_CALL.matcher(e.getTextContent()).find()) {
+                java.util.regex.Matcher rm = ROUNDING_CALL.matcher(withoutStrings(e.getTextContent()));
+                if (!rm.find()) {
                     continue;
                 }
                 String subject = moneySubject(e);
                 if (subject != null && isMoney(subject)) {
                     out.add(new Finding(true, "SANGAM-DMN-MONEY-ROUNDING", resource, tag + " " + e.getAttribute("id"),
-                            "'" + subject + "' is money and is rounded with decimal(); DMN never rounds money, the "
-                            + "financial core does (owner DEC-5)"));
+                            "'" + subject + "' is money and is rounded with " + rm.group(1) + "(); DMN never rounds money, "
+                            + "the financial core does (owner DEC-5; floor and ceiling by integrator ruling 2026-11-18)"));
                 }
             }
         }
         return out;
     }
 
+    /** FEEL text with every string literal emptied, so a word inside a string is never read as a call. */
+    static String withoutStrings(String t) {
+        return t == null ? "" : STRING_LITERAL.matcher(t).replaceAll("\"\"");
+    }
+
+    /**
+     * Integrator follow-up to G1: {@code =} or {@code !=} next to a date-time that FEEL computes ({@code date and
+     * time(...)} of anything but one string literal, or {@code now()}), and an input entry that is only such a call.
+     * Its zone is not known at deploy, and the engine's {@code =} compares zones. Not detectable statically: a
+     * date-time produced by arithmetic or a context entry and then compared by name (recorded in ADR-DMN-ENGINE).
+     */
+    static boolean computedDateTimeEquality(Node text, String raw) {
+        String t = withoutStrings(raw);
+        boolean entry = text.getParentNode() instanceof Element p && "inputEntry".equals(p.getLocalName());
+        for (String head : new String[] {"date and time(", "now("}) {
+            int from = 0;
+            int s;
+            while ((s = t.indexOf(head, from)) >= 0) {
+                from = s + head.length();
+                if (s > 0 && (Character.isLetterOrDigit(t.charAt(s - 1)) || t.charAt(s - 1) == '.')) {
+                    continue;
+                }
+                int depth = 1;
+                int c = from;
+                while (c < t.length() && depth > 0) {
+                    char ch = t.charAt(c++);
+                    depth += ch == '(' ? 1 : ch == ')' ? -1 : 0;
+                }
+                String arg = t.substring(from, Math.max(from, c - 1)).trim();
+                if (head.startsWith("date") && arg.equals("\"\"")) {
+                    continue; // one string literal: the zoned-literal rule decides
+                }
+                String before = t.substring(0, s).stripTrailing();
+                String after = t.substring(Math.min(c, t.length())).stripLeading();
+                boolean eqBefore = before.endsWith("=") && !before.endsWith("<=") && !before.endsWith(">=");
+                boolean eqAfter = after.startsWith("=") || after.startsWith("!=");
+                if (eqBefore || eqAfter || (entry && before.isEmpty() && after.isEmpty())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** The output (or literal decision) a value expression produces: its name and label. */
     private static String moneySubject(Element e) {
+        if ("inputExpression".equals(e.getLocalName())) {
+            return subject(e);
+        }
         if ("defaultOutputEntry".equals(e.getLocalName())) {
             return e.getParentNode() instanceof Element o ? subject(o) : null;
         }

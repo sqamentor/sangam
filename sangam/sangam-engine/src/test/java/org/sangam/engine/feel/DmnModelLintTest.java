@@ -108,6 +108,41 @@ class DmnModelLintTest {
         assertTrue(lit.stream().anyMatch(x -> x.error() && "SANGAM-DMN-MONEY-ROUNDING".equals(x.code())), lit.toString());
     }
 
+    /** Integrator ruling on DEC-5 (2026-11-18): floor() and ceiling() on money are rounding, refused like decimal(). */
+    @Test
+    void floorAndCeilingOnMoneyAreRefused() {
+        String rule = "<decision id=\"x\" name=\"x\"><decisionTable id=\"xt\"><input id=\"i\"><inputExpression id=\"ie\" "
+                + "typeRef=\"number\"><text>%s</text></inputExpression></input><output id=\"o\" name=\"%s\" "
+                + "typeRef=\"number\"/><rule id=\"r\"><inputEntry id=\"re\"><text>-</text></inputEntry><outputEntry "
+                + "id=\"ro\"><text>%s</text></outputEntry></rule></decisionTable></decision>";
+        for (String call : new String[] {"floor(basic * 0.1)", "ceiling(basic * 0.1)", "ceiling(min([basic, 5]))"}) {
+            List<DmnModelLint.Finding> f = lint(rule.formatted("basic", "ldAmount", call));
+            assertTrue(f.stream().anyMatch(x -> x.error() && "SANGAM-DMN-MONEY-ROUNDING".equals(x.code())), call + " " + f);
+        }
+        List<DmnModelLint.Finding> in = lint(rule.formatted("floor(contractValue)", "band", "\"a\""));
+        assertTrue(in.stream().anyMatch(x -> x.error() && "SANGAM-DMN-MONEY-ROUNDING".equals(x.code())),
+                "rounding a money input expression: " + in);
+        assertTrue(lint(rule.formatted("basic", "halfYears", "floor(service * 2)")).isEmpty(), "non-money floor is fine");
+        assertTrue(lint(rule.formatted("basic", "note", "\"HBA ceiling (34 x basic pay) to confirm\"")).isEmpty(),
+                "a word inside a string literal is not a call");
+    }
+
+    /** Integrator follow-up to G1: equality on a computed date-time (conversion of a variable, now()) is refused too. */
+    @Test
+    void computedDateTimeEqualityIsRefused() {
+        for (String expr : new String[] {"date and time(s) = d", "d != date and time(s)", "now() = d",
+                "date and time(date(s), time(t)) = d"}) {
+            List<DmnModelLint.Finding> f = lint("<decision id=\"c\" name=\"c\"><literalExpression><text>" + expr
+                    + "</text></literalExpression></decision>");
+            assertTrue(f.stream().anyMatch(x -> x.error() && "SANGAM-DMN-DATETIME-EQ".equals(x.code())), expr + " " + f);
+        }
+        List<DmnModelLint.Finding> bare = lint(table("string", "t", "ok", "string", "date and time(s)"));
+        assertTrue(bare.stream().anyMatch(x -> x.error() && "SANGAM-DMN-DATETIME-EQ".equals(x.code())), bare.toString());
+        assertTrue(lint(table("string", "t", "ok", "string", "&lt; date and time(s)")).isEmpty(), "ordering is fine");
+        assertTrue(lint("<decision id=\"o\" name=\"o\"><literalExpression><text>date and time(s) &lt;= d"
+                + "</text></literalExpression></decision>").isEmpty(), "<= is ordering, not equality");
+    }
+
     /** Owner D2 (2026-11-18): BKM, boxed context, relation, invocation, function and decision services are not supported. */
     @Test
     void unsupportedDmnElementsAreRefused() {
