@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-04T22:29:11.468Z",
+  "generatedAt": "2026-11-18T00:26:09.137Z",
   "inputs": {
     "bpmnPalette": 9,
     "bpmnReplaceMenu": 34,
-    "operatonBpmnParse": true,
-    "operatonCmmnRegistry": true,
-    "operatonHitPolicies": true
+    "operatonBpmnParse": false,
+    "operatonCmmnRegistry": false,
+    "operatonHitPolicies": false
   },
   "rows": [
     {
@@ -539,9 +539,9 @@
       "construct": "DiscretionaryItem",
       "modeller": "SOURCE_EDITOR",
       "engine": "PARSED",
-      "status": "SUPPORTED",
-      "note": "Planning table with manual start.",
-      "source": "Operaton CmmnTransform",
+      "status": "PARTIAL",
+      "note": "Partial: applicable items listed (applicabilityRule + roles), runtime planning not supported.",
+      "source": "sangam-flowable-ports PlanningService (owner ruling C3 = B)",
       "xml": [
         "discretionaryItem"
       ]
