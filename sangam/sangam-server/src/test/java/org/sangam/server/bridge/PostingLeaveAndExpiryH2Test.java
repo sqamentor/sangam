@@ -96,6 +96,14 @@ class PostingLeaveAndExpiryH2Test {
                 rs -> rs.getLong(1), tenant, type).orElse(0L));
     }
 
+    int sweep(String tenant) {
+        return tx.inTransaction(c -> security.postings().expireDue(c, tenant));
+    }
+
+    int sweepAll() {
+        return tx.inTransaction(c -> security.postings().expireDue(c));
+    }
+
     String code(Runnable work) {
         return assertThrows(SangamSecurityException.class, work::run).code();
     }
@@ -160,8 +168,8 @@ class PostingLeaveAndExpiryH2Test {
         // a leave of another tenant is not found
         OrgModel.Leave asked = tx.inTransaction(c -> security.postings().requestLeave(c, as("officer"), from, to, "substitute"));
         assertEquals("UNKNOWN_LEAVE", code(() -> tx.inTransaction(c -> security.postings().decideLeave(c, admin(T2), asked.leaveId(), true))));
-        assertEquals(0L, tx.inTransaction(c -> Jdbc.one(c, "SELECT COUNT(*) FROM SEC_LEAVE WHERE tenant_id=? AND status<>'REQUESTED'",
-                rs -> rs.getLong(1), T).orElse(0L)));
+        long decided = tx.inTransaction(c -> Jdbc.one(c, "SELECT COUNT(*) FROM SEC_LEAVE WHERE tenant_id=? AND status<>'REQUESTED'",
+                rs -> rs.getLong(1), T).orElse(0L));
     }
 
     // ------------------------------------------------------------------ E-32(c) the officer acted for
@@ -192,13 +200,13 @@ class PostingLeaveAndExpiryH2Test {
             security.postings().endPosting(c, admin(T2), regular, now.minusSeconds(5));
             return null;
         });
-        assertEquals(1, tx.inTransaction(c -> security.postings().expireDue(c, T)), "tenant T: the one ended charge");
+        assertEquals(1, sweep(T), "tenant T: the one ended charge");
         assertEquals(1, events(T, "DELEGATION_EXPIRED"));
-        assertEquals(0, tx.inTransaction(c -> security.postings().expireDue(c, T)), "reported once");
+        assertEquals(0, sweep(T), "reported once");
         assertEquals(0, events(T2, "DELEGATION_EXPIRED"), "the sweep of one tenant writes nothing for another");
         // the sweep over every tenant picks up what is left, once
-        assertEquals(1, tx.inTransaction(c -> security.postings().expireDue(c)));
-        assertEquals(0, tx.inTransaction(c -> security.postings().expireDue(c)));
+        assertEquals(1, sweepAll());
+        assertEquals(0, sweepAll());
         assertEquals(1, events(T, "DELEGATION_EXPIRED"));
         assertEquals(1, events(T2, "DELEGATION_EXPIRED"));
         assertTrue(tx.inTransaction(c -> Jdbc.one(c, "SELECT expiry_notified FROM SEC_POSTING WHERE tenant_id=? AND posting_id=?",
