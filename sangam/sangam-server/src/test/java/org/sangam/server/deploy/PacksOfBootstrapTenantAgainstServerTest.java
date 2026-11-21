@@ -269,6 +269,7 @@ class PacksOfBootstrapTenantAgainstServerTest {
         };
         List<String> first;
         List<String> all;
+        List<String> rolesAfterFirstStart;
         try (ConfigurableApplicationContext ctx = host.start(settings)) {
             assertEquals("CREATED", tenantStatus(ctx, TENANT));
             first = installed(ctx, TENANT);
@@ -285,9 +286,21 @@ class PacksOfBootstrapTenantAgainstServerTest {
             assertEquals("TENANT_CREATED", chain.get(0), "the chain of the tenant begins with its creation: " + chain);
             assertTrue(chain.indexOf("TENANT_CREATED") < chain.indexOf("PACKS_DEPLOYED"),
                     "TENANT_CREATED is audited before PACKS_DEPLOYED: " + chain);
+            // register E-33 (f): the tenant the bootstrap creates has the module defaults a tenant created through
+            // the API gets (SecurityKeysWiring.sangamModuleDefaultsOnboarding): every module role template
+            Set<String> templates = new TreeSet<>(ctx.getBean(org.sangam.security.SangamSecurity.class).defaults()
+                    .roleTemplates().keySet());
+            assertFalse(templates.isEmpty(), "the server has module role templates");
+            rolesAfterFirstStart = roles(ctx, TENANT);
+            Set<String> missing = new TreeSet<>(templates);
+            missing.removeAll(rolesAfterFirstStart);
+            fact("fresh database: module role templates of " + TENANT, (templates.size() - missing.size()) + " of "
+                    + templates.size() + " installed; missing " + missing);
+            assertEquals(Set.of(), missing, "every module role template is installed for the tenant the bootstrap created");
         }
         try (ConfigurableApplicationContext ctx = host.start(settings)) {
             assertEquals(first, installed(ctx, TENANT), "a second start deploys nothing: the same deployments");
+            assertEquals(rolesAfterFirstStart, roles(ctx, TENANT), "and leaves the roles of the tenant as they were");
             assertEquals(all, deployments(ctx, TENANT), "packs and the tenant's own tables: the first start, in which "
                     + "the packs were deployed before the tenant existed, had left nothing out");
             List<String> chain = chain(ctx, TENANT);
@@ -557,6 +570,11 @@ class PacksOfBootstrapTenantAgainstServerTest {
     static List<String> chain(ConfigurableApplicationContext ctx, String tenant) throws java.sql.SQLException {
         return query(ctx, "SELECT event_type FROM AUDIT_EVENT WHERE tenant_id=? AND chain_id=? ORDER BY seq", tenant,
                 "sec:" + tenant);
+    }
+
+    /** The role ids of a tenant (SEC_ROLE), sorted. */
+    static List<String> roles(ConfigurableApplicationContext ctx, String tenant) throws java.sql.SQLException {
+        return query(ctx, "SELECT role_id FROM SEC_ROLE WHERE tenant_id=? ORDER BY role_id", tenant);
     }
 
     static String tenantStatus(ConfigurableApplicationContext ctx, String tenant) throws java.sql.SQLException {
