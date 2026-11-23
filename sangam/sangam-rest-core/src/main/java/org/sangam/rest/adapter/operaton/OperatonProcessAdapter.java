@@ -95,13 +95,14 @@ public class OperatonProcessAdapter implements ProcessPort {
         }
         Map<String, Object> vars = org.sangam.rest.support.SlotVariableGuard.callerVariables(r.variables());
         vars.put(OperatonTaskAdapter.INITIATOR, ctx.principalId());
-        // Pack contract (sangam-packs README §4): initiator person and seat for SoD (K5).
-        vars.putIfAbsent("initiator", ctx.principalId());
-        vars.putIfAbsent("initiatorPerson", ctx.principalId());
+        // Pack contract (sangam-packs README §4): initiator person and seat for SoD (K5). Always derived from the
+        // authenticated request, never from the caller's variables (callerVariables refuses those names).
+        vars.put("initiator", ctx.principalId());
+        vars.put("initiatorPerson", ctx.principalId());
         String seat = ctx.actingForSeatId() != null ? ctx.actingForSeatId() : ctx.seatId();
         if (seat != null) {
-            vars.putIfAbsent("initiatorSeat", seat);
-            vars.putIfAbsent("actingSeat", seat);
+            vars.put("initiatorSeat", seat);
+            vars.put("actingSeat", seat);
         }
         vars.put(OperatonTaskAdapter.CASE_VERSION, 1L);
         if (r.packageHash() != null) {

@@ -211,6 +211,8 @@ public class PacksWiring {
             ports = withProductionMode(ports, env);
             // owner option (b) 2026-11-19: demo sandbox tenants (payee + payment simulators for them only)
             installDemoSandbox(env);
+            // F-1018: a SoD exception lifts a conflict only when SEC_SOD_EXCEPTION holds it approved and unexpired
+            org.sangam.packs.port.SodExceptions.install(new org.sangam.server.bridge.PacksSodExceptions(tx));
             PackRuntime.install(ports);
             LOG.info("PackRuntime DSC signature check: {}", dsc != null ? "server DSC flow" : "refuse all (DSC off)");
             LOG.info("PackRuntime DSC slot binding: {}", ports.slotBindings() != org.sangam.packs.port.DocumentSlotBindings.NONE

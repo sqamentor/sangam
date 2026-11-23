@@ -128,6 +128,7 @@ public final class PackRuntime {
     /** Restores the defaults (developer profile, tests). */
     public static void reset() {
         ports = defaults();
+        SodExceptions.reset();
     }
 
     public static Ports ports() {
