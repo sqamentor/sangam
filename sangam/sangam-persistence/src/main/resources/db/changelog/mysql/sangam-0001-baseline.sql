@@ -6412,6 +6412,27 @@ CREATE TABLE PORT_CASE_FILE_ITEM (
 CREATE INDEX PORT_CASE_FILE_ITEM_TENANT ON PORT_CASE_FILE_ITEM (tenant_id, case_inst_id);
 --rollback DROP TABLE PORT_CASE_FILE_ITEM;
 
+--changeset sangam:0051-01-proc_layer_version dbms:mysql,mariadb
+--comment: D-23 three-layer process versions (state template, department and office insert-only overlays)
+CREATE TABLE PROC_LAYER_VERSION (
+  tenant_id VARCHAR(64) NOT NULL,
+  process_key VARCHAR(255) NOT NULL,
+  layer VARCHAR(8) NOT NULL,
+  scope_id VARCHAR(64) NOT NULL,
+  version INT NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  effective_from DATE,
+  definition_json LONGTEXT NOT NULL,
+  content_hash VARCHAR(64) NOT NULL,
+  maker_id VARCHAR(255) NOT NULL,
+  created_at DATETIME(6) NOT NULL,
+  checker_id VARCHAR(255),
+  approved_at DATETIME(6),
+  CONSTRAINT PK_PROC_LAYER_VERSION PRIMARY KEY (tenant_id, process_key, layer, scope_id, version)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+CREATE INDEX PROC_LAYER_VERSION_ACTIVE ON PROC_LAYER_VERSION (tenant_id, process_key, layer, scope_id, status);
+--rollback DROP TABLE PROC_LAYER_VERSION;
+
 --changeset sangam:0016-03-form_draft-alter dbms:mysql,mariadb
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD COLUMN form_version_hash VARCHAR(64);

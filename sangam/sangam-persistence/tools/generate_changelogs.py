@@ -1432,6 +1432,19 @@ TABLES = [
         ("variable_name", "{str}", "NOT NULL"), ("definition_type", "{str}", ""), ("state", "{str64}", "NOT NULL"),
         ("updated_at", "{ts}", "NOT NULL"), ("version_", "{long}", "NOT NULL"),
     ], ["case_inst_id", "item_id"], [("PORT_CASE_FILE_ITEM_TENANT", False, ["tenant_id", "case_inst_id"])]),
+    # IFMS D-23 build step 1 (SD-565, SD-566; GAP-PL-03/05): versions of the three process layers. L0 = state template
+    # (scope_id ''), L1 = department inserts (scope = department), L2 = office inserts (scope = office or DDO code).
+    # Rows are inserted once; only status / effective_from / checker move (DRAFT -> ACTIVE). definition_json holds the
+    # template (L0) or the complete insert set (L1/L2); a case freezes the versions it started on by fingerprint.
+    ("0051-01", "D-23 three-layer process versions (state template, department and office insert-only overlays)",
+     "PROC_LAYER_VERSION", [
+        ("tenant_id", "{str64}", "NOT NULL"), ("process_key", "{str}", "NOT NULL"), ("layer", "{vc8}", "NOT NULL"),
+        ("scope_id", "{str64}", "NOT NULL"), ("version", "{int}", "NOT NULL"), ("status", "{str32}", "NOT NULL"),
+        ("effective_from", "{date}", ""), ("definition_json", "{text}", "NOT NULL"), ("content_hash", "{str64}", "NOT NULL"),
+        ("maker_id", "{str}", "NOT NULL"), ("created_at", "{ts}", "NOT NULL"), ("checker_id", "{str}", ""),
+        ("approved_at", "{ts}", ""),
+    ], ["tenant_id", "process_key", "layer", "scope_id", "version"],
+     [("PROC_LAYER_VERSION_ACTIVE", False, ["tenant_id", "process_key", "layer", "scope_id", "status"])]),
 ]
 
 # Column additions to tables created above, each its own changeset (applied changesets are never edited).

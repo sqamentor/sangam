@@ -6412,6 +6412,27 @@ CREATE TABLE PORT_CASE_FILE_ITEM (
 CREATE INDEX PORT_CASE_FILE_ITEM_TENANT ON PORT_CASE_FILE_ITEM (tenant_id, case_inst_id);
 --rollback DROP TABLE PORT_CASE_FILE_ITEM;
 
+--changeset sangam:0051-01-proc_layer_version dbms:h2
+--comment: D-23 three-layer process versions (state template, department and office insert-only overlays)
+CREATE TABLE PROC_LAYER_VERSION (
+  tenant_id VARCHAR(64) NOT NULL,
+  process_key VARCHAR(255) NOT NULL,
+  layer VARCHAR(8) NOT NULL,
+  scope_id VARCHAR(64) NOT NULL,
+  version INTEGER NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  effective_from DATE,
+  definition_json CHARACTER LARGE OBJECT NOT NULL,
+  content_hash VARCHAR(64) NOT NULL,
+  maker_id VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  checker_id VARCHAR(255),
+  approved_at TIMESTAMP WITH TIME ZONE,
+  CONSTRAINT PK_PROC_LAYER_VERSION PRIMARY KEY (tenant_id, process_key, layer, scope_id, version)
+);
+CREATE INDEX PROC_LAYER_VERSION_ACTIVE ON PROC_LAYER_VERSION (tenant_id, process_key, layer, scope_id, status);
+--rollback DROP TABLE PROC_LAYER_VERSION;
+
 --changeset sangam:0016-03-form_draft-alter dbms:h2
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD COLUMN form_version_hash VARCHAR(64);
