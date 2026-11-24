@@ -13,6 +13,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -149,5 +150,63 @@ class ProvisionalActivationH2Test {
         assertEquals("CONFIRM_BY_INVALID", assertThrows(ConfigException.class,
                 () -> admin.activateProvisional("PX", "2", "activator", List.of(), T0)).code());
         assertEquals(Status.APPROVED, store.get("PX", "2").orElseThrow().status());
+    }
+
+    @Test
+    void theConfirmerDiffersFromMakerApproverAndActivator() { // D7
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(3600));
+        for (String who : List.of("maker", "checker", "activator")) {
+            assertEquals("SOD_VIOLATION", assertThrows(ConfigException.class,
+                    () -> admin.confirmProvisional("PX", "2", who)).code(), who);
+        }
+        admin.confirmProvisional("PX", "2", "second");
+    }
+
+    @Test
+    void aFirstVersionWithNothingToRevertToIsRefusedUpFront() { // D6
+        ProfileDocument first = new ProfileDocument("PY", "government", "1", FROM, null, List.of(), List.of(), Map.of(),
+                "test", Map.of(), List.of(), Map.of("limit", "1"));
+        approve(first);
+        assertEquals("NO_PREVIOUS_VERSION", assertThrows(ConfigException.class,
+                () -> admin.activateProvisional("PY", "1", "activator", List.of(), T0.plusSeconds(60))).code());
+        assertEquals(Status.APPROVED, store.get("PY", "1").orElseThrow().status(), "nothing was activated");
+        assertEquals(List.of(), admin.pendingProvisional());
+    }
+
+    @Test
+    void confirmAndSweepDoNotRace() throws Exception { // D5: exactly one of confirm / revert wins, never both
+        for (int round = 0; round < 20; round++) {
+            db();
+            admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(60));
+            now.set(T0.plusSeconds(59));
+            java.util.concurrent.CyclicBarrier go = new java.util.concurrent.CyclicBarrier(2);
+            Thread sweeper = new Thread(() -> {
+                try {
+                    go.await();
+                } catch (Exception e) {
+                    throw new IllegalStateException(e);
+                }
+                now.set(T0.plusSeconds(61));
+                admin.revertExpiredProvisional();
+            });
+            sweeper.start();
+            go.await();
+            try {
+                admin.confirmProvisional("PX", "2", "second");
+            } catch (ConfigException e) {
+                assertTrue(Set.of("PROVISIONAL_EXPIRED", "NOT_PROVISIONAL").contains(e.code()), e.code()); // sweep won
+            }
+            sweeper.join();
+            admin.revertExpiredProvisional();
+            List<String> outcome = admin.history("PX").stream().filter(r -> r.version().equals("2"))
+                    .map(ConfigAdminService.ChangeRecord::action)
+                    .filter(a -> a.equals(ConfigAdminService.PROVISIONAL_CONFIRMED)
+                            || a.equals(ConfigAdminService.PROVISIONAL_REVERTED)).toList();
+            assertEquals(1, outcome.size(), "round " + round + ": " + outcome);
+            Status st = store.get("PX", "2").orElseThrow().status();
+            assertEquals(outcome.get(0).equals(ConfigAdminService.PROVISIONAL_CONFIRMED) ? Status.ACTIVE : Status.RETIRED,
+                    st, "round " + round);
+            now.set(T0);
+        }
     }
 }

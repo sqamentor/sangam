@@ -228,11 +228,15 @@ public class ConfigController {
         return Lists.ok(admin.pendingProvisional().stream().filter(p -> owned(ctx, p.profileId())).toList());
     }
 
-    /** Runs the revert sweep now (the server also runs it on a timer). */
+    /**
+     * Runs the revert sweep now (the server also runs it on a timer, over every tenant). D1: a tenant caller sweeps
+     * only its own tenant's profiles and sees only those records; only the platform administrator (SL-70) sweeps
+     * across tenants.
+     */
     @PostMapping("/profiles/provisional/sweep")
     public ResponseEntity<List<ConfigAdminService.ChangeRecord>> sweepProvisional(RequestContext ctx) {
         permissions.require(ctx, ConfigPermissions.ADMIN);
-        return Lists.ok(admin.revertExpiredProvisional());
+        return Lists.ok(admin.revertExpiredProvisional(id -> owned(ctx, id)));
     }
 
     @GetMapping("/profiles/history")

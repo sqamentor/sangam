@@ -172,32 +172,59 @@ public final class ConfigAdminService {
         if (confirmBy == null || !confirmBy.isAfter(clock.instant())) {
             throw new ConfigException("CONFIRM_BY_INVALID", "confirmBy must be in the future");
         }
-        List<Finding> f = activate(id, version, actor, scopesToCheck);
-        ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
+        require(id, version, Status.APPROVED);
         String previous = repo.versions(id).stream()
                 .filter(v -> v.status() == Status.ACTIVE && !v.document().version().equals(version))
                 .map(v -> v.document().version()).collect(java.util.stream.Collectors.joining(","));
+        if (previous.isEmpty()) {
+            // D6: a revert would leave the profile with no version in force; refuse up front (use activate instead)
+            throw new ConfigException("NO_PREVIOUS_VERSION", id + " has no earlier active version to revert to; "
+                    + "a first version is activated normally, not provisionally");
+        }
+        List<Finding> f = activate(id, version, actor, scopesToCheck);
+        ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
         record(s.document(), ACTIVATED_PROVISIONAL, actor, CONFIRM_BY + confirmBy + ";previous=" + previous);
         return f;
     }
 
     /** Confirms a pending provisional activation; maker ≠ checker; refused once the confirm-by time has passed. */
     public void confirmProvisional(String id, String version, String checker) {
-        Provisional p = pending(id).stream().filter(x -> x.version().equals(version)).findFirst()
-                .orElseThrow(() -> new ConfigException("NOT_PROVISIONAL", id + "@" + version
-                        + " has no pending provisional activation"));
-        String maker = log.history(id).stream().filter(r -> r.version().equals(version) && r.action().equals("SUBMITTED"))
-                .reduce((a, b) -> b).map(ChangeRecord::actor).orElse(null);
-        if (checker == null || checker.equals(p.activatedBy()) || checker.equals(maker)) {
-            throw new ConfigException("SOD_VIOLATION", "the confirming checker must differ from the maker and the activating actor");
+        boolean expired;
+        Provisional p;
+        synchronized (lockFor(id, version)) { // D5: confirm and sweep of one profile version never interleave
+            p = pending(id).stream().filter(x -> x.version().equals(version)).findFirst()
+                    .orElseThrow(() -> new ConfigException("NOT_PROVISIONAL", id + "@" + version
+                            + " has no pending provisional activation"));
+            // D7: the confirmer differs from the maker, the approver and the activator
+            java.util.Set<String> involved = new java.util.HashSet<>();
+            for (ChangeRecord r : log.history(id)) {
+                if (r.version().equals(version) && r.actor() != null && java.util.Set.of("DRAFT_SAVED", "SUBMITTED",
+                        "APPROVED", "ACTIVATED", ACTIVATED_PROVISIONAL).contains(r.action())) {
+                    involved.add(r.actor());
+                }
+            }
+            if (checker == null || involved.contains(checker)) {
+                throw new ConfigException("SOD_VIOLATION",
+                        "the confirming checker must differ from the maker, the approver and the activating actor");
+            }
+            expired = !clock.instant().isBefore(p.confirmBy());
+            if (!expired) {
+                ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
+                record(s.document(), PROVISIONAL_CONFIRMED, checker, null);
+                return;
+            }
         }
-        if (!clock.instant().isBefore(p.confirmBy())) {
-            revertExpiredProvisional();
-            throw new ConfigException("PROVISIONAL_EXPIRED", id + "@" + version + " was not confirmed by "
-                    + p.confirmBy() + " and has been reverted");
-        }
-        ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
-        record(s.document(), PROVISIONAL_CONFIRMED, checker, null);
+        revertExpiredProvisional(pid -> pid.equals(id));
+        throw new ConfigException("PROVISIONAL_EXPIRED", id + "@" + version + " was not confirmed by "
+                + p.confirmBy() + " and has been reverted");
+    }
+
+    private final java.util.concurrent.ConcurrentHashMap<String, Object> locks =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** One monitor per profile version (in this node; the change register re-check inside it keeps a sweep idempotent). */
+    private Object lockFor(String id, String version) {
+        return locks.computeIfAbsent(id + "@" + version, k -> new Object());
     }
 
     /** Every pending provisional activation (activated, not yet confirmed, reverted or retired). */
@@ -214,18 +241,29 @@ public final class ConfigAdminService {
      * {@link #PROVISIONAL_REVERTED} by {@link #SYSTEM_ACTOR}. Safe to call repeatedly and from several nodes.
      */
     public List<ChangeRecord> revertExpiredProvisional() {
+        return revertExpiredProvisional(id -> true);
+    }
+
+    /**
+     * D1: the same sweep limited to the profiles {@code inScope} accepts (a tenant caller: its own profiles only). The
+     * unrestricted form is for the system timer and the platform administrator.
+     */
+    public List<ChangeRecord> revertExpiredProvisional(java.util.function.Predicate<String> inScope) {
         Instant now = clock.instant();
         List<ChangeRecord> reverted = new ArrayList<>();
         for (Provisional p : pendingProvisional()) {
-            if (now.isBefore(p.confirmBy())) {
+            if (!inScope.test(p.profileId()) || now.isBefore(p.confirmBy())) {
                 continue;
             }
-            ProfileRepository.Stored s = repo.get(p.profileId(), p.version()).orElse(null);
-            if (s == null || s.status() != Status.ACTIVE) {
-                continue;
+            synchronized (lockFor(p.profileId(), p.version())) { // D5: re-check under the lock a confirm also takes
+                boolean stillPending = pending(p.profileId()).stream().anyMatch(x -> x.version().equals(p.version()));
+                ProfileRepository.Stored s = repo.get(p.profileId(), p.version()).orElse(null);
+                if (!stillPending || s == null || s.status() != Status.ACTIVE) {
+                    continue;
+                }
+                repo.setStatus(p.profileId(), p.version(), Status.RETIRED);
+                reverted.add(record(s.document(), PROVISIONAL_REVERTED, SYSTEM_ACTOR, "not confirmed by " + p.confirmBy()));
             }
-            repo.setStatus(p.profileId(), p.version(), Status.RETIRED);
-            reverted.add(record(s.document(), PROVISIONAL_REVERTED, SYSTEM_ACTOR, "not confirmed by " + p.confirmBy()));
         }
         if (!reverted.isEmpty()) {
             resolver.invalidate();
