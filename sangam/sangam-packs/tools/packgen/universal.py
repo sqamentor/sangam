@@ -179,6 +179,10 @@ def up05():
     pk.dmn('up05-checker', 'Checker by amount', 'FIRST', [('Amount', 'amount', 'money')],
            [('competentRole', 'Competent role', 'string')],
            [(['<= 1000000'], [q('DS')], 'checker'), (['-'], [q('JS')], 'senior checker')])
+    # SD-561 A: the pack's own office with the checker seats its routing table names (DS, JS)
+    simple_seeds(pk, 'DUAL-CONTROL', [('U5-MAKER', 'MAKER', 'U5-CHECKER-DS', 'Change maker', 'परिवर्तन निर्माता'),
+                                      ('U5-CHECKER-DS', 'DS', 'U5-CHECKER-JS', 'Checker', 'जाँचकर्ता'),
+                                      ('U5-CHECKER-JS', 'JS', None, 'Senior checker', 'वरिष्ठ जाँचकर्ता')], 'u5')
 
 
 def up06():

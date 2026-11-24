@@ -1,0 +1,86 @@
+{
+  "offices": [
+    {
+      "id": "DUAL-CONTROL",
+      "parent": ""
+    }
+  ],
+  "seats": [
+    {
+      "id": "U5-MAKER",
+      "role": "MAKER",
+      "office": "DUAL-CONTROL",
+      "level": "HEAD_OFFICE",
+      "reportsTo": "U5-CHECKER-DS",
+      "name": {
+        "en": "Change maker",
+        "hi": "परिवर्तन निर्माता"
+      }
+    },
+    {
+      "id": "U5-CHECKER-DS",
+      "role": "DS",
+      "office": "DUAL-CONTROL",
+      "level": "HEAD_OFFICE",
+      "reportsTo": "U5-CHECKER-JS",
+      "name": {
+        "en": "Checker",
+        "hi": "जाँचकर्ता"
+      }
+    },
+    {
+      "id": "U5-CHECKER-JS",
+      "role": "JS",
+      "office": "DUAL-CONTROL",
+      "level": "HEAD_OFFICE",
+      "reportsTo": null,
+      "name": {
+        "en": "Senior checker",
+        "hi": "वरिष्ठ जाँचकर्ता"
+      }
+    }
+  ],
+  "holdings": [
+    {
+      "seat": "U5-MAKER",
+      "person": "u5.u5-maker",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "U5-CHECKER-DS",
+      "person": "u5.u5-checker-ds",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "U5-CHECKER-JS",
+      "person": "u5.u5-checker-js",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    }
+  ],
+  "roles": [
+    {
+      "code": "MAKER",
+      "name": {
+        "en": "Change maker",
+        "hi": "परिवर्तन निर्माता"
+      }
+    },
+    {
+      "code": "DS",
+      "name": {
+        "en": "Checker",
+        "hi": "जाँचकर्ता"
+      }
+    },
+    {
+      "code": "JS",
+      "name": {
+        "en": "Senior checker",
+        "hi": "वरिष्ठ जाँचकर्ता"
+      }
+    }
+  ]
+}

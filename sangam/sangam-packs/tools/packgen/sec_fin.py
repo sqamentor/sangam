@@ -541,7 +541,10 @@ def bank_loan_closure():
     s.flow(pay, m2)
     s.flow(m2, end_ok(p, s, 'lc_end', 'Closed'))
     simple_seeds(pk, 'BRANCH-LC', [('DOCS-CUSTODIAN', 'CUSTODIAN', 'BRANCH-MGR', 'Documents custodian', 'दस्तावेज़ अभिरक्षक'),
-                                   ('BRANCH-MGR', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक')], 'blc')
+                                   ('BRANCH-MGR', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक'),
+                                   # SD-561 A: the compensation release sanction routes by the core competent-authority
+                                   # table (SO for this amount band); the office holds that seat
+                                   ('BRANCH-LC-SO', 'SO', 'BRANCH-MGR', 'Compensation sanctioning officer', 'क्षतिपूर्ति स्वीकृति अधिकारी')], 'blc')
 
 
 def bank_payment():
@@ -803,7 +806,7 @@ def bank_emandate():
         s.flow(w, x)
     lk = s.svc('em_spawn', 'Start the debit as a linked case', C['LINK'],
                {'processKey': 'sangam-sec-bank-emandate-debit', 'linkType': 'debit',
-                'inherit': 'customerId,account,amount,merchantCategory'})
+                'inherit': 'customerId,account,amount,merchantCategory,officeId'})
     s.seq(nx, lk, w)
     mo = s.conn('em_doModify', 'Modify mandate', 'npci.mandate', 'modify', 'submit', 'customerId,amount', 'mandateMod',
                 step='modify')
@@ -815,7 +818,7 @@ def bank_emandate():
                 start={'materialFields': 'customerId,amount'})
     s = c.root
     a1 = s.start('ed_start', 'Debit due', initiator=None)
-    d = s.setv('ed_defaults', 'Configuration', defaults='merchantCategory=GENERAL;afaDone=false;'
+    d = s.setv('ed_defaults', 'Configuration', defaults='merchantCategory=GENERAL;afaDone=false;officeId=MANDATES;'
                'executionConnector=npci.debit;executionStep=debit;verifyApproval=false;reconcileRequired=false;'
                'applicantRef=@customerId')
     r = s.rule('ed_afa', 'AFA needed? (DMN)', 'sec-bank-afa-limit')
@@ -858,7 +861,10 @@ def bank_emandate():
             ([q('MUTUAL_FUND,INSURANCE,CREDIT_CARD').replace(',', '","'), '-'], ['false'], ''),
             (['-', '> 15000'], ['true'], 'Rs 15,000 otherwise'), (['-', '-'], ['false'], '')])
     simple_seeds(pk, 'MANDATES', [('MANDATE-MAKER', 'MAKER', 'MANDATE-CHECKER', 'Mandate maker', 'अधिदेश निर्माता'),
-                                  ('MANDATE-CHECKER', 'CHECKER', None, 'Mandate checker', 'अधिदेश जाँचकर्ता')], 'bem')
+                                  ('MANDATE-CHECKER', 'CHECKER', 'MANDATE-SO', 'Mandate checker', 'अधिदेश जाँचकर्ता'),
+                                  # SD-561 A: the money-out sanction of a debit routes by the core competent-authority
+                                  # table (SO for this amount band); the office holds that seat
+                                  ('MANDATE-SO', 'SO', None, 'Debit sanctioning officer', 'नामे स्वीकृति अधिकारी')], 'bem')
 
 
 def bank_cheque():

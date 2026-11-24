@@ -185,7 +185,7 @@ def port_sangam_sec_bank_emandate_debit(p):
 def port_sangam_sec_bank_emandate(p):
     form(p, 'sec-bank-emandate/register', 'Mandate registration | अधिदेश पंजीकरण', ['payeePartyId*'], labels={'payeePartyId': ('Merchant (verified payee registry id)', 'व्यापारी (सत्यापित पानेवाला पंजी आईडी)', 'string')}, at='customerId')
     form(p, 'sec-bank-emandate/register', 'Mandate registration | अधिदेश पंजीकरण', ['amountType*'], labels={'amountType': ('Amount type (FIXED or MAX)', 'राशि का प्रकार (FIXED या MAX)', 'select')}, at='amount')
-    put(p, None, dict(tag='serviceTask', id='em_spawn', name='Start the debit as a linked case', kind='task', attrs={'operaton:class': 'org.sangam.packs.core.LinkedInstanceDelegate'}, ext=[fields_xml({'processKey': 'sangam-sec-bank-emandate-debit', 'linkType': 'debit', 'inherit': 'customerId,account,amount,merchantCategory,payeePartyId,amountType'})], body=[]))
+    put(p, None, dict(tag='serviceTask', id='em_spawn', name='Start the debit as a linked case', kind='task', attrs={'operaton:class': 'org.sangam.packs.core.LinkedInstanceDelegate'}, ext=[fields_xml({'processKey': 'sangam-sec-bank-emandate-debit', 'linkType': 'debit', 'inherit': 'customerId,account,amount,merchantCategory,payeePartyId,amountType,officeId'})], body=[]))
 
 
 @port('sangam-sec-bank-dea-claim')

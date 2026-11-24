@@ -28,11 +28,15 @@
       "path": "packs/up05-four-eyes/forms/prepare-sanction-note.form.json"
     },
     {
+      "kind": "SEED",
+      "path": "packs/up05-four-eyes/seed.json"
+    },
+    {
       "kind": "OTHER",
       "path": "packs/up05-four-eyes/pack.json"
     }
   ],
-  "seed": null,
+  "seed": "packs/up05-four-eyes/seed.json",
   "connectors": [
     {
       "id": "masterdata.apply",

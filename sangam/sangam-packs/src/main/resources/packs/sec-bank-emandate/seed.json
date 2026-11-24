@@ -22,10 +22,21 @@
       "role": "CHECKER",
       "office": "MANDATES",
       "level": "HEAD_OFFICE",
-      "reportsTo": null,
+      "reportsTo": "MANDATE-SO",
       "name": {
         "en": "Mandate checker",
         "hi": "अधिदेश जाँचकर्ता"
+      }
+    },
+    {
+      "id": "MANDATE-SO",
+      "role": "SO",
+      "office": "MANDATES",
+      "level": "HEAD_OFFICE",
+      "reportsTo": null,
+      "name": {
+        "en": "Debit sanctioning officer",
+        "hi": "नामे स्वीकृति अधिकारी"
       }
     }
   ],
@@ -39,6 +50,12 @@
     {
       "seat": "MANDATE-CHECKER",
       "person": "bem.mandate-checker",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "MANDATE-SO",
+      "person": "bem.mandate-so",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }
@@ -56,6 +73,13 @@
       "name": {
         "en": "Mandate checker",
         "hi": "अधिदेश जाँचकर्ता"
+      }
+    },
+    {
+      "code": "SO",
+      "name": {
+        "en": "Debit sanctioning officer",
+        "hi": "नामे स्वीकृति अधिकारी"
       }
     }
   ]
