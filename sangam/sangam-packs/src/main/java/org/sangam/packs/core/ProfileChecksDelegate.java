@@ -26,19 +26,24 @@ import org.sangam.packs.port.PackRuntime;
  * (or with {@code *}) applies to every process, without {@code point} (or {@code *}) to every point.
  *
  * <p>Fields: {@code path} (profile path, a literal of the model), {@code point} (the point id, a literal),
- * {@code processKey} (default: this process definition's key), {@code variable} (prefix, default {@code extraChecks}).
+ * {@code processKey} (default: this process definition's key), {@code variable} (prefix, default {@code extraChecks}),
+ * {@code max} (the bound the model declares for the check task, {@code sangam.maxCardinality}; default 10).
  * Sets {@code <variable>Roles} (comma list, in profile order), {@code <variable>Ids} and {@code <variable>Count}.
  *
  * <p>Fails closed: a profile read that did not complete is refused ({@code 422 CONFIG_UNAVAILABLE}), never read as "no
  * checks"; an entry without a role is refused ({@code 422 CONFIG_INVALID}). A profile that holds no list at the path
- * answers no checks.
+ * answers no checks. More applicable entries than {@code max} are refused ({@code 422 CHECKS_OVER_LIMIT}), never cut.
  */
 public class ProfileChecksDelegate implements JavaDelegate {
+
+    /** Refusal code when the profile declares more checks at a point than the model's bound. */
+    public static final String OVER_LIMIT = "422 CHECKS_OVER_LIMIT";
 
     private Expression path;
     private Expression point;
     private Expression processKey;
     private Expression variable;
+    private Expression max;
 
     @Override
     public void execute(DelegateExecution ex) {
@@ -69,6 +74,11 @@ public class ProfileChecksDelegate implements JavaDelegate {
             }
             ids.add(String.valueOf(e.get("id")));
             roles.add(role.toString().trim());
+        }
+        int bound = Integer.parseInt(Vars.field(max, ex, "10").trim());
+        if (roles.size() > bound) {
+            throw new ProcessEngineException(OVER_LIMIT + ": " + roles.size() + " checks of " + p + " apply at point " + pt
+                    + ", the model allows at most " + bound + " (sangam.maxCardinality)");
         }
         ex.setVariable(v + "Decision", null); // a decision of an earlier round never stands for this one
         ex.setVariable(v + "Roles", Vars.joinCsv(roles));

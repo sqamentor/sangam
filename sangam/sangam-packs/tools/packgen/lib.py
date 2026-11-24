@@ -261,16 +261,22 @@ class Scope:
         condition returned by profile_checks_returned(id) and a default flow."""
         check_seat_var(id, id + 'Seats')
         res = self.svc(id + 'Resolve', 'Checks at this point (bound profile)', C['CHECKS'],
-                       {'path': path, 'point': point, 'variable': id})
+                       {'path': path, 'point': point, 'variable': id, 'max': str(max_)})
         seats = self.svc(id + 'Seats', 'Seats of the checks', C['SEAT'],
                          {'op': 'ROLES', 'rolesVar': id + 'Roles', 'targetVar': id + 'Seats', 'strict': 'true'})
+        # every check seat must differ from the earlier actors of the case and from each other (by seat and by holder),
+        # with the same filter as the task's SoD listener; any seat dropped is refused up front (min = all of them),
+        # so the case never waits at a check whose completion segregation of duties would refuse
+        distinct = self.svc(id + 'Distinct', 'Check seats (excluding earlier actors)', C['SEAT'],
+                            {'op': 'EXCLUDE_ACTORS', 'seatsVar': id + 'Seats', 'targetVar': id + 'Seats',
+                             'step': id, 'min': '${' + id + 'Count}'})
         task = self.user(id, 'Check | जाँच', "${" + id + "Seats.split(',')[loopCounter]}", form=form,
                          decision=(id + 'Decision', ['concur', 'return']), fields=['remarks*'],
                          mi={'count': '${' + id + 'Count}', 'max': max_, 'seq': True,
                              'complete': "${execution.getVariable('" + id + "Decision') == 'return'}"}, sod=True)
         self.node(task)['may_skip'] = True  # 0 instances when no check applies: never a prepare-task stand-in
         gw = self.xgw(id + 'Gw', 'Returned by a check?')
-        self.seq(res, seats, task, gw)
+        self.seq(res, seats, distinct, task, gw)
         return res, gw
 
     @staticmethod
