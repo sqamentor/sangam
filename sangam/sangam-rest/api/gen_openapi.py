@@ -1407,7 +1407,13 @@ schema("DeployMigrationVersionImpact", "An older version with running cases and 
 schema("DeployMigrationImpact", "Running cases on older versions of the target's key (SD-581).",
        "targetDefinitionId key targetVersion:int runningOnOlderVersions:long olderVersions:list:DeployMigrationVersionImpact")
 schema("DeployMigrationDecision", "A recorded deploy-time migration choice (SD-581).",
-       "targetDefinitionId choice actor reason batches:list:Batch", enums={"choice": ["KEEP", "MIGRATE"]})
+       "targetDefinitionId choice actor reason batches:list:Batch outcome fourEyesRequired:bool failures:list:s",
+       enums={"choice": ["KEEP", "MIGRATE"], "outcome": ["KEPT", "STARTED", "PARTIAL", "FAILED", "REFUSED"]},
+       descs={"outcome": "KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some "
+              "batches started, then one failed to start; FAILED: none started",
+              "fourEyesRequired": "The running cases of all batches of this decision, counted together, are above "
+              "the four-eyes threshold: every batch waits for a second approver",
+              "failures": "Per older version: why its batch did not start"})
 op("get", "/ops/migrations/deploy-impact", "getDeployMigrationImpact", "Ops", "Deploy-time migration impact",
    "Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).",
    ["R48", "GP-20"], params=[q("targetDefinitionId", required=True)], resp=(200, "DeployMigrationImpact"),

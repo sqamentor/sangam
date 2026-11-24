@@ -4091,6 +4091,9 @@ Schema ``DeployMigrationDecision``."""
     actor: str
     reason: str
     batches: list[Batch]
+    outcome: Literal["KEPT", "STARTED", "PARTIAL", "FAILED", "REFUSED"]
+    fourEyesRequired: bool
+    failures: list[str]
 
 
 class DeployMigrationImpact(TypedDict, total=False):

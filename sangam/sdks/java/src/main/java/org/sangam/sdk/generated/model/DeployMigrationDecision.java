@@ -13,6 +13,9 @@ package org.sangam.sdk.generated.model;
  * @param actor wire field {@code actor}
  * @param reason wire field {@code reason}
  * @param batches wire field {@code batches}
+ * @param outcome wire field {@code outcome}. KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some batches started, then one failed to start; FAILED: none started One of: KEPT, STARTED, PARTIAL, FAILED, REFUSED.
+ * @param fourEyesRequired wire field {@code fourEyesRequired}. The running cases of all batches of this decision, counted together, are above the four-eyes threshold: every batch waits for a second approver
+ * @param failures wire field {@code failures}. Per older version: why its batch did not start
  */
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 public record DeployMigrationDecision(
@@ -20,5 +23,8 @@ public record DeployMigrationDecision(
         @com.fasterxml.jackson.annotation.JsonProperty("choice") String choice,
         @com.fasterxml.jackson.annotation.JsonProperty("actor") String actor,
         @com.fasterxml.jackson.annotation.JsonProperty("reason") String reason,
-        @com.fasterxml.jackson.annotation.JsonProperty("batches") java.util.List<Batch> batches) {
+        @com.fasterxml.jackson.annotation.JsonProperty("batches") java.util.List<Batch> batches,
+        @com.fasterxml.jackson.annotation.JsonProperty("outcome") String outcome,
+        @com.fasterxml.jackson.annotation.JsonProperty("fourEyesRequired") Boolean fourEyesRequired,
+        @com.fasterxml.jackson.annotation.JsonProperty("failures") java.util.List<String> failures) {
 }

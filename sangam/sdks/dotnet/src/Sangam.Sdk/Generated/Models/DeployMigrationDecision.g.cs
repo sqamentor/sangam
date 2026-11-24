@@ -26,4 +26,22 @@ public sealed record DeployMigrationDecision
 
     [global::System.Text.Json.Serialization.JsonPropertyName("batches")]
     public global::System.Collections.Generic.List<Batch>? Batches { get; init; }
+
+    /// <summary>
+    /// KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some batches started, then one failed to start; FAILED: none started One of: KEPT, STARTED, PARTIAL, FAILED, REFUSED.
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonPropertyName("outcome")]
+    public string? Outcome { get; init; }
+
+    /// <summary>
+    /// The running cases of all batches of this decision, counted together, are above the four-eyes threshold: every batch waits for a second approver
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonPropertyName("fourEyesRequired")]
+    public bool? FourEyesRequired { get; init; }
+
+    /// <summary>
+    /// Per older version: why its batch did not start
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonPropertyName("failures")]
+    public global::System.Collections.Generic.List<string>? Failures { get; init; }
 }

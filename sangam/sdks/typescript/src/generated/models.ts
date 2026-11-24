@@ -4643,6 +4643,12 @@ export interface DeployMigrationDecision {
   actor?: string;
   reason?: string;
   batches?: Array<Batch>;
+  /** KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some batches started, then one failed to start; FAILED: none started One of: KEPT, STARTED, PARTIAL, FAILED, REFUSED. */
+  outcome?: 'KEPT' | 'STARTED' | 'PARTIAL' | 'FAILED' | 'REFUSED';
+  /** The running cases of all batches of this decision, counted together, are above the four-eyes threshold: every batch waits for a second approver */
+  fourEyesRequired?: boolean;
+  /** Per older version: why its batch did not start */
+  failures?: Array<string>;
 }
 
 /**

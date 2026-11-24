@@ -66283,6 +66283,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Batch'
+        outcome:
+          type: string
+          enum:
+          - KEPT
+          - STARTED
+          - PARTIAL
+          - FAILED
+          - REFUSED
+          description: 'KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some batches started, then one failed
+            to start; FAILED: none started'
+        fourEyesRequired:
+          type: boolean
+          description: 'The running cases of all batches of this decision, counted together, are above the four-eyes threshold: every batch waits
+            for a second approver'
+        failures:
+          type: array
+          items:
+            type: string
+          description: 'Per older version: why its batch did not start'
     DataObjectRecordOperation:
       type: object
       description: A record create on a REST-backed data object (decision 265), run through the operation ledger.

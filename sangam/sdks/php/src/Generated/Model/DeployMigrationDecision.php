@@ -17,6 +17,9 @@ use Sangam\Sdk\Generated\Support;
  * @property-read string|null $actor
  * @property-read string|null $reason
  * @property-read list<Batch>|null $batches
+ * @property-read string|null $outcome KEPT: nothing moved; STARTED: every batch started (each may await approval); PARTIAL: some batches started, then one failed to start; FAILED: none started One of: KEPT, STARTED, PARTIAL, FAILED, REFUSED.
+ * @property-read bool|null $fourEyesRequired The running cases of all batches of this decision, counted together, are above the four-eyes threshold: every batch waits for a second approver
+ * @property-read list<string>|null $failures Per older version: why its batch did not start
  */
 final class DeployMigrationDecision implements \JsonSerializable
 {
@@ -26,6 +29,9 @@ final class DeployMigrationDecision implements \JsonSerializable
      * @param string|null $actor
      * @param string|null $reason
      * @param list<Batch>|null $batches
+     * @param string|null $outcome
+     * @param bool|null $fourEyesRequired
+     * @param list<string>|null $failures
      */
     public function __construct(
         public readonly ?string $targetDefinitionId = null,
@@ -33,6 +39,9 @@ final class DeployMigrationDecision implements \JsonSerializable
         public readonly ?string $actor = null,
         public readonly ?string $reason = null,
         public readonly ?array $batches = null,
+        public readonly ?string $outcome = null,
+        public readonly ?bool $fourEyesRequired = null,
+        public readonly ?array $failures = null,
     ) {
     }
 
@@ -45,6 +54,9 @@ final class DeployMigrationDecision implements \JsonSerializable
             Support::str($data['actor'] ?? null),
             Support::str($data['reason'] ?? null),
             Support::models($data['batches'] ?? null, Batch::class),
+            Support::str($data['outcome'] ?? null),
+            Support::bool($data['fourEyesRequired'] ?? null),
+            Support::arr($data['failures'] ?? null),
         );
     }
 
@@ -65,6 +77,15 @@ final class DeployMigrationDecision implements \JsonSerializable
         }
         if ($this->batches !== null) {
             $out['batches'] = $this->batches;
+        }
+        if ($this->outcome !== null) {
+            $out['outcome'] = $this->outcome;
+        }
+        if ($this->fourEyesRequired !== null) {
+            $out['fourEyesRequired'] = $this->fourEyesRequired;
+        }
+        if ($this->failures !== null) {
+            $out['failures'] = $this->failures;
         }
         return $out === [] ? new \stdClass() : $out;
     }
