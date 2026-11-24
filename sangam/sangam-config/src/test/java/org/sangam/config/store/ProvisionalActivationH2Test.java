@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: Apache-2.0
+package org.sangam.config.store;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.sql.Connection;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+
+import org.h2.jdbcx.JdbcDataSource;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.sangam.config.admin.ConfigAdminService;
+import org.sangam.config.common.ConfigException;
+import org.sangam.config.profile.LayerModel;
+import org.sangam.config.profile.ProfileDocument;
+import org.sangam.config.profile.ProfileRepository.Status;
+import org.sangam.config.profile.ProfileResolver;
+import org.sangam.config.profile.ProfileValidator;
+import org.sangam.core.layer.Dialect;
+
+/**
+ * Slice 2 item 2: provisional activation with automatic revert, on the H2 change register ({@code CFG_CHANGE}). A
+ * provisional version is in force at once; unless a second person confirms it before its confirm-by time, the sweep
+ * retires it and the earlier version is resolved again. A case bound to the provisional version keeps it.
+ */
+class ProvisionalActivationH2Test {
+
+    static final LocalDate FROM = LocalDate.of(2026, 4, 1);
+    static final Instant T0 = LocalDate.of(2026, 11, 5).atStartOfDay().toInstant(ZoneOffset.UTC);
+
+    JdbcConfigStore store;
+    ProfileResolver resolver;
+    ConfigAdminService admin;
+    final AtomicReference<Instant> now = new AtomicReference<>(T0);
+
+    final Clock clock = new Clock() {
+        @Override
+        public ZoneId getZone() {
+            return ZoneOffset.UTC;
+        }
+
+        @Override
+        public Clock withZone(ZoneId zone) {
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return now.get();
+        }
+    };
+
+    static ProfileDocument doc(String version, LocalDate from) {
+        return new ProfileDocument("PX", "government", version, from, null, List.of(), List.of(), Map.of(), "test",
+                Map.of(), List.of(), Map.of("limit", version));
+    }
+
+    @BeforeEach
+    void db() throws Exception {
+        JdbcDataSource ds = new JdbcDataSource();
+        ds.setURL("jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=PostgreSQL;DB_CLOSE_DELAY=-1");
+        try (Connection c = ds.getConnection()) {
+            ConfigSchema.create(c, Dialect.POSTGRESQL);
+        }
+        store = new JdbcConfigStore(ds, Dialect.POSTGRESQL);
+        resolver = new ProfileResolver(store, LayerModel.open());
+        admin = new ConfigAdminService(store, resolver, new ProfileValidator(LayerModel.open()), store, clock);
+        approve(doc("1", FROM));
+        admin.activate("PX", "1", "activator", List.of());
+        approve(doc("2", FROM.plusMonths(1)));
+    }
+
+    void approve(ProfileDocument d) {
+        admin.saveDraft(d, "maker");
+        admin.submit(d.id(), d.version(), "maker");
+        admin.approve(d.id(), d.version(), "checker", store.get(d.id(), d.version()).orElseThrow().hash());
+    }
+
+    Object limitToday() {
+        return resolver.resolve("PX", LocalDate.of(2026, 11, 5)).get("limit");
+    }
+
+    @Test
+    void unconfirmedProvisionalRevertsToThePreviousVersionAndBoundCasesKeepTheirs() {
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(3600));
+        assertEquals("2", limitToday(), "the provisional version is in force at once");
+        String binding = resolver.resolve("PX", LocalDate.of(2026, 11, 5)).binding(); // a case started now
+        assertEquals(1, admin.pendingProvisional().size());
+
+        assertEquals(List.of(), admin.revertExpiredProvisional(), "not yet expired: nothing reverts");
+        now.set(T0.plusSeconds(3600));
+        List<ConfigAdminService.ChangeRecord> reverted = admin.revertExpiredProvisional();
+        assertEquals(1, reverted.size());
+        assertEquals(ConfigAdminService.PROVISIONAL_REVERTED, reverted.get(0).action());
+        assertEquals(ConfigAdminService.SYSTEM_ACTOR, reverted.get(0).actor());
+        assertEquals(Status.RETIRED, store.get("PX", "2").orElseThrow().status());
+        assertEquals("1", limitToday(), "the previous version is in force again");
+        assertEquals(List.of(), admin.pendingProvisional());
+        assertEquals(List.of(), admin.revertExpiredProvisional(), "a second sweep does nothing");
+
+        var bound = resolver.resolveBinding("PX", binding, LocalDate.of(2026, 11, 5));
+        assertEquals("2", bound.get("limit"), "the in-flight case keeps its bound version");
+        assertTrue(bound.findings().stream().noneMatch(ProfileResolver::isBindingError), String.valueOf(bound.findings()));
+
+        List<String> actions = admin.history("PX").stream().filter(r -> r.version().equals("2"))
+                .map(ConfigAdminService.ChangeRecord::action).toList();
+        assertEquals(List.of("DRAFT_SAVED", "SUBMITTED", "APPROVED", "ACTIVATED", "ACTIVATED_PROVISIONAL",
+                "PROVISIONAL_REVERTED"), actions);
+    }
+
+    @Test
+    void confirmedInTimeByASecondPersonStays() {
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(3600));
+        ConfigException same = assertThrows(ConfigException.class, () -> admin.confirmProvisional("PX", "2", "activator"));
+        assertEquals("SOD_VIOLATION", same.code());
+        ConfigException maker = assertThrows(ConfigException.class, () -> admin.confirmProvisional("PX", "2", "maker"));
+        assertEquals("SOD_VIOLATION", maker.code());
+        admin.confirmProvisional("PX", "2", "second");
+        now.set(T0.plusSeconds(7200));
+        assertEquals(List.of(), admin.revertExpiredProvisional());
+        assertEquals(Status.ACTIVE, store.get("PX", "2").orElseThrow().status());
+        assertEquals("2", limitToday());
+        assertEquals("NOT_PROVISIONAL", assertThrows(ConfigException.class,
+                () -> admin.confirmProvisional("PX", "2", "third")).code());
+    }
+
+    @Test
+    void lateConfirmationIsRefusedAndReverts() {
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(60));
+        now.set(T0.plusSeconds(61));
+        assertEquals("PROVISIONAL_EXPIRED", assertThrows(ConfigException.class,
+                () -> admin.confirmProvisional("PX", "2", "second")).code());
+        assertEquals(Status.RETIRED, store.get("PX", "2").orElseThrow().status());
+        assertEquals("1", limitToday());
+    }
+
+    @Test
+    void confirmByMustBeInTheFuture() {
+        assertEquals("CONFIRM_BY_INVALID", assertThrows(ConfigException.class,
+                () -> admin.activateProvisional("PX", "2", "activator", List.of(), T0)).code());
+        assertEquals(Status.APPROVED, store.get("PX", "2").orElseThrow().status());
+    }
+}

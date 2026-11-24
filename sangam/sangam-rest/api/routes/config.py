@@ -81,6 +81,28 @@ op("post", "/config/profiles/version/activate", "activateConfigProfile", "Config
    "Activates an approved version after re-resolving the listed scopes (422 ACTIVATION_REFUSED on errors).", CFR,
    params=[PID, VER], body="ConfigActivateRequest", body_required=False, resp=(200, "ConfigFindingsResult"),
    cmd="config.profile.activate", perm="config.admin")
+schema("ConfigProvisional", "A provisional activation awaiting a second person's confirmation.",
+       "profileId version activatedBy activatedAt:dt confirmBy:dt")
+op("post", "/config/profiles/version/activate-provisional", "activateConfigProfileProvisional", "Config",
+   "Activate a version provisionally",
+   "As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep "
+   "retires it and the earlier version is in force again; running cases keep their bound versions. 422 "
+   "CONFIRM_BY_INVALID when confirmBy is not in the future.",
+   CFR, params=[PID, VER, q("confirmBy", "dt", required=True)], body="ConfigActivateRequest", body_required=False,
+   resp=(200, "ConfigFindingsResult"), cmd="config.profile.activate", perm="config.admin")
+op("post", "/config/profiles/version/confirm-provisional", "confirmConfigProfileProvisional", "Config",
+   "Confirm a provisional activation",
+   "Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after "
+   "confirmBy, which reverts; 422 NOT_PROVISIONAL).",
+   CFR + ["K5"], params=[PID, VER], resp=(204, None), cmd="config.profile.confirm", perm="config.admin")
+op("get", "/config/profiles/provisional", "listConfigProfileProvisional", "Config", "Pending provisional activations",
+   "Provisional activations of the caller's scope awaiting confirmation.", CFR, resp=(200, "array:ConfigProvisional"),
+   perm="config.read", list_=True)
+op("post", "/config/profiles/provisional/sweep", "sweepConfigProfileProvisional", "Config",
+   "Revert expired provisional activations",
+   "Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server "
+   "also runs it on a timer.", CFR, resp=(200, "array:ConfigChangeRecord"), cmd="config.profile.sweep",
+   perm="config.admin")
 op("get", "/config/profiles/history", "getConfigProfileHistory", "Config", "Profile change register",
    "Every save, submission, approval, rejection, activation and import.", CFR, params=[PID],
    resp=(200, "array:ConfigChangeRecord"), perm="config.read", list_=True)

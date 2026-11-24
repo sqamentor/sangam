@@ -193,6 +193,53 @@ public class ConfigWiring {
         return new ConfigAdminService(store, resolver, validator, store, engineClock());
     }
 
+    /**
+     * Slice 2: reverts provisional profile activations not confirmed by their confirm-by time, every
+     * {@code sangam.config.provisional-sweep-seconds} (default 60; 0 turns the timer off, the REST sweep still works).
+     */
+    @Bean
+    public org.springframework.context.SmartLifecycle sangamProvisionalSweep(ConfigAdminService admin, Environment env) {
+        long every = env.getProperty("sangam.config.provisional-sweep-seconds", Long.class, 60L);
+        return new org.springframework.context.SmartLifecycle() {
+            private java.util.concurrent.ScheduledExecutorService timer;
+
+            @Override
+            public synchronized void start() {
+                if (every <= 0 || timer != null) {
+                    return;
+                }
+                timer = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+                    Thread t = new Thread(r, "sangam-provisional-sweep");
+                    t.setDaemon(true);
+                    return t;
+                });
+                timer.scheduleWithFixedDelay(() -> {
+                    try {
+                        int n = admin.revertExpiredProvisional().size();
+                        if (n > 0) {
+                            LOG.info("provisional sweep reverted {} profile version(s)", n);
+                        }
+                    } catch (RuntimeException e) {
+                        LOG.warn("provisional sweep failed: {}", e.toString());
+                    }
+                }, every, every, java.util.concurrent.TimeUnit.SECONDS);
+            }
+
+            @Override
+            public synchronized void stop() {
+                if (timer != null) {
+                    timer.shutdownNow();
+                    timer = null;
+                }
+            }
+
+            @Override
+            public synchronized boolean isRunning() {
+                return timer != null;
+            }
+        };
+    }
+
     @Bean
     public ClassificationRegistry sangamClassificationRegistry(JdbcConfigStore store) {
         return new ClassificationRegistry(store);

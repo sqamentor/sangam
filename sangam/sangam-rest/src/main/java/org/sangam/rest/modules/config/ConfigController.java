@@ -200,6 +200,41 @@ public class ConfigController {
         return Lists.okRef(id + "@" + version, FindingsResult.of(admin.activate(id, version, ctx.principalId(), scopes)));
     }
 
+    /** Slice 2: activate provisionally; reverts automatically unless a second person confirms before confirmBy. */
+    @PostMapping("/profiles/version/activate-provisional")
+    public ResponseEntity<FindingsResult> activateProvisional(RequestContext ctx, @RequestParam String id,
+            @RequestParam String version,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) java.time.OffsetDateTime confirmBy,
+            @RequestBody(required = false) ActivateRequest body) {
+        permissions.require(ctx, ConfigPermissions.ADMIN);
+        requireOwned(ctx, id);
+        List<String> scopes = body == null || body.scopesToCheck() == null ? List.of() : body.scopesToCheck();
+        return Lists.okRef(id + "@" + version, FindingsResult.of(admin.activateProvisional(id, version,
+                ctx.principalId(), scopes, confirmBy.toInstant())));
+    }
+
+    @PostMapping("/profiles/version/confirm-provisional")
+    public ResponseEntity<Void> confirmProvisional(RequestContext ctx, @RequestParam String id,
+                                                   @RequestParam String version) {
+        permissions.require(ctx, ConfigPermissions.ADMIN);
+        requireOwned(ctx, id);
+        admin.confirmProvisional(id, version, ctx.principalId());
+        return ResponseEntity.noContent().header(Lists.RESOURCE_REF, id + "@" + version).build();
+    }
+
+    @GetMapping("/profiles/provisional")
+    public ResponseEntity<List<ConfigAdminService.Provisional>> provisional(RequestContext ctx) {
+        permissions.require(ctx, ConfigPermissions.READ);
+        return Lists.ok(admin.pendingProvisional().stream().filter(p -> owned(ctx, p.profileId())).toList());
+    }
+
+    /** Runs the revert sweep now (the server also runs it on a timer). */
+    @PostMapping("/profiles/provisional/sweep")
+    public ResponseEntity<List<ConfigAdminService.ChangeRecord>> sweepProvisional(RequestContext ctx) {
+        permissions.require(ctx, ConfigPermissions.ADMIN);
+        return Lists.ok(admin.revertExpiredProvisional());
+    }
+
     @GetMapping("/profiles/history")
     public ResponseEntity<List<ConfigAdminService.ChangeRecord>> history(RequestContext ctx, @RequestParam String id) {
         permissions.require(ctx, ConfigPermissions.READ);
@@ -332,6 +367,15 @@ public class ConfigController {
     }
 
     /** Writes only within the caller's own scope, unless platform administrator. */
+    private static boolean owned(RequestContext ctx, String profileOrScopeId) {
+        try {
+            requireOwned(ctx, profileOrScopeId);
+            return true;
+        } catch (ApiProblem e) {
+            return false;
+        }
+    }
+
     private static void requireOwned(RequestContext ctx, String profileOrScopeId) {
         if (ctx.inGroup(org.sangam.rest.support.Permissions.GROUP_ADMIN)) { // platform administrator only (SL-70)
             return;

@@ -144,6 +144,115 @@ public final class ConfigAdminService {
         return all;
     }
 
+    // ---------------------------------------------------------------- provisional activation (slice 2 item 2)
+
+    /** Change-register action: a version was activated provisionally; reason {@code confirmBy=<instant>}. */
+    public static final String ACTIVATED_PROVISIONAL = "ACTIVATED_PROVISIONAL";
+    /** Change-register action: a second person confirmed a provisional activation in time. */
+    public static final String PROVISIONAL_CONFIRMED = "PROVISIONAL_CONFIRMED";
+    /** Change-register action: a provisional activation was not confirmed in time and was withdrawn. */
+    public static final String PROVISIONAL_REVERTED = "PROVISIONAL_REVERTED";
+    /** Actor recorded for the automatic revert. */
+    public static final String SYSTEM_ACTOR = "system";
+    private static final String CONFIRM_BY = "confirmBy=";
+
+    /** A provisional activation awaiting confirmation. */
+    public record Provisional(String profileId, String version, String activatedBy, Instant activatedAt,
+                              Instant confirmBy) {
+    }
+
+    /**
+     * Activates an approved version provisionally (same checks as {@link #activate}): it is in force at once, but unless
+     * a second person ({@link #confirmProvisional}, checker ≠ the activating actor) confirms it before
+     * {@code confirmBy}, {@link #revertExpiredProvisional} retires it and the version that was in force before it is
+     * resolved again. Running cases keep their bound versions either way (bindings name exact versions, SL-119).
+     */
+    public List<Finding> activateProvisional(String id, String version, String actor, List<String> scopesToCheck,
+                                             Instant confirmBy) {
+        if (confirmBy == null || !confirmBy.isAfter(clock.instant())) {
+            throw new ConfigException("CONFIRM_BY_INVALID", "confirmBy must be in the future");
+        }
+        List<Finding> f = activate(id, version, actor, scopesToCheck);
+        ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
+        String previous = repo.versions(id).stream()
+                .filter(v -> v.status() == Status.ACTIVE && !v.document().version().equals(version))
+                .map(v -> v.document().version()).collect(java.util.stream.Collectors.joining(","));
+        record(s.document(), ACTIVATED_PROVISIONAL, actor, CONFIRM_BY + confirmBy + ";previous=" + previous);
+        return f;
+    }
+
+    /** Confirms a pending provisional activation; maker ≠ checker; refused once the confirm-by time has passed. */
+    public void confirmProvisional(String id, String version, String checker) {
+        Provisional p = pending(id).stream().filter(x -> x.version().equals(version)).findFirst()
+                .orElseThrow(() -> new ConfigException("NOT_PROVISIONAL", id + "@" + version
+                        + " has no pending provisional activation"));
+        String maker = log.history(id).stream().filter(r -> r.version().equals(version) && r.action().equals("SUBMITTED"))
+                .reduce((a, b) -> b).map(ChangeRecord::actor).orElse(null);
+        if (checker == null || checker.equals(p.activatedBy()) || checker.equals(maker)) {
+            throw new ConfigException("SOD_VIOLATION", "the confirming checker must differ from the maker and the activating actor");
+        }
+        if (!clock.instant().isBefore(p.confirmBy())) {
+            revertExpiredProvisional();
+            throw new ConfigException("PROVISIONAL_EXPIRED", id + "@" + version + " was not confirmed by "
+                    + p.confirmBy() + " and has been reverted");
+        }
+        ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
+        record(s.document(), PROVISIONAL_CONFIRMED, checker, null);
+    }
+
+    /** Every pending provisional activation (activated, not yet confirmed, reverted or retired). */
+    public List<Provisional> pendingProvisional() {
+        List<Provisional> out = new ArrayList<>();
+        for (String id : repo.ids()) {
+            out.addAll(pending(id));
+        }
+        return out;
+    }
+
+    /**
+     * Retires every pending provisional activation whose confirm-by time has passed, recording
+     * {@link #PROVISIONAL_REVERTED} by {@link #SYSTEM_ACTOR}. Safe to call repeatedly and from several nodes.
+     */
+    public List<ChangeRecord> revertExpiredProvisional() {
+        Instant now = clock.instant();
+        List<ChangeRecord> reverted = new ArrayList<>();
+        for (Provisional p : pendingProvisional()) {
+            if (now.isBefore(p.confirmBy())) {
+                continue;
+            }
+            ProfileRepository.Stored s = repo.get(p.profileId(), p.version()).orElse(null);
+            if (s == null || s.status() != Status.ACTIVE) {
+                continue;
+            }
+            repo.setStatus(p.profileId(), p.version(), Status.RETIRED);
+            reverted.add(record(s.document(), PROVISIONAL_REVERTED, SYSTEM_ACTOR, "not confirmed by " + p.confirmBy()));
+        }
+        if (!reverted.isEmpty()) {
+            resolver.invalidate();
+            changed(reverted);
+        }
+        return reverted;
+    }
+
+    private List<Provisional> pending(String id) {
+        java.util.Map<String, Provisional> open = new java.util.LinkedHashMap<>();
+        for (ChangeRecord r : log.history(id)) {
+            switch (r.action()) {
+                case ACTIVATED_PROVISIONAL -> open.put(r.version(), new Provisional(id, r.version(), r.actor(), r.at(),
+                        confirmBy(r.reason())));
+                case PROVISIONAL_CONFIRMED, PROVISIONAL_REVERTED, "RETIRED" -> open.remove(r.version());
+                default -> { }
+            }
+        }
+        return List.copyOf(open.values());
+    }
+
+    private static Instant confirmBy(String reason) {
+        String v = reason.substring(CONFIRM_BY.length());
+        int end = v.indexOf(';');
+        return Instant.parse(end < 0 ? v : v.substring(0, end));
+    }
+
     public void retire(String id, String version, String actor, String reason) {
         ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
         repo.setStatus(id, version, Status.RETIRED);
