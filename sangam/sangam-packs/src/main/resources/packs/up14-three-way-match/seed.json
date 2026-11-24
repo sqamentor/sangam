@@ -16,12 +16,29 @@
         "en": "Accounts payable clerk",
         "hi": "देय लेखा लिपिक"
       }
+    },
+    {
+      "id": "DS-AP",
+      "role": "DS",
+      "office": "AP",
+      "level": "HEAD_OFFICE",
+      "reportsTo": null,
+      "name": {
+        "en": "Deputy secretary (accounts payable)",
+        "hi": "उप सचिव (देय लेखा)"
+      }
     }
   ],
   "holdings": [
     {
       "seat": "AP-CLERK",
       "person": "u14.ap-clerk",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "DS-AP",
+      "person": "u14.ds-ap",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }
@@ -32,6 +49,13 @@
       "name": {
         "en": "Accounts payable clerk",
         "hi": "देय लेखा लिपिक"
+      }
+    },
+    {
+      "code": "DS",
+      "name": {
+        "en": "Deputy secretary (accounts payable)",
+        "hi": "उप सचिव (देय लेखा)"
       }
     }
   ]

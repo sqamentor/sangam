@@ -711,7 +711,9 @@ def dbt_batch():
                     {'id': 'BANK-DESK', 'role': 'BANKDESK', 'office': 'DIR-WEL',
                      'name': {'en': 'Bank coordination desk', 'hi': 'बैंक समन्वय डेस्क'}},
                     {'id': 'DDO-DBT', 'role': 'DDO', 'office': 'DIR-WEL',
-                     'name': {'en': 'DDO (DBT)', 'hi': 'आहरण एवं संवितरण अधिकारी (डीबीटी)'}}],
+                     'name': {'en': 'DDO (DBT)', 'hi': 'आहरण एवं संवितरण अधिकारी (डीबीटी)'}},
+                    {'id': 'DWO-DBT', 'role': 'DWO', 'office': 'DIR-WEL',
+                     'name': {'en': 'District welfare officer (DBT)', 'hi': 'जिला कल्याण अधिकारी (डीबीटी)'}}],
              holdings=[], roles=[])
     pk.accept('GP-49', 'Partial batch failure resends only the failures', ['GP-09', 'GP-49'],
               'five beneficiaries, two fail with ACCOUNT_CLOSED', 'the bank desk corrects; the cell resends',

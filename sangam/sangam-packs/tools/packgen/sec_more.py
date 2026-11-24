@@ -273,7 +273,7 @@ def cap_corporate_action():
     outcome(s, 'ch_gw', 'executionOutcome', {'DONE': end_ok(c, s, 'ch_end', 'Paid')},
             s.end('ch_endUnpaid', 'Unpaid (to unpaid dividend account)', listeners=[c.item_listener('FAILED', reason_var='opReasonCode')]))
     s.flow(ex, 'ch_gw')
-    simple_seeds(pk, 'ISSUER', [('COMPANY-SECRETARY', 'CS', None, 'Company secretary', 'कंपनी सचिव')], 'cca')
+    simple_seeds(pk, 'ISSUER', [('COMPANY-SECRETARY', 'CS', None, 'Company secretary', 'कंपनी सचिव'), ('SO-ISSUER', 'SO', None, 'Section officer (issuer)', 'अनुभाग अधिकारी (निर्गमकर्ता)')], 'cca')
 
 
 def cap_ipo():

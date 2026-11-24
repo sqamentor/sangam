@@ -604,7 +604,7 @@ def up14():
              ['if invoiceQty = grnQty and grnQty <= poQty and invoicePrice = poPrice then "MATCH" '
               'else if abs(invoiceQty - grnQty) <= 0.02 * poQty and abs(invoicePrice - poPrice) <= 0.01 * poPrice '
               'then "WITHIN_TOLERANCE" else "EXCEPTION"'], '')])
-    simple_seeds(pk, 'AP', [('AP-CLERK', 'AP', None, 'Accounts payable clerk', 'देय लेखा लिपिक')], 'u14')
+    simple_seeds(pk, 'AP', [('AP-CLERK', 'AP', None, 'Accounts payable clerk', 'देय लेखा लिपिक'), ('DS-AP', 'DS', None, 'Deputy secretary (accounts payable)', 'उप सचिव (देय लेखा)')], 'u14')
 
 
 def up15():

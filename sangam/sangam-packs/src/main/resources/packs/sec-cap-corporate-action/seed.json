@@ -16,12 +16,29 @@
         "en": "Company secretary",
         "hi": "कंपनी सचिव"
       }
+    },
+    {
+      "id": "SO-ISSUER",
+      "role": "SO",
+      "office": "ISSUER",
+      "level": "HEAD_OFFICE",
+      "reportsTo": null,
+      "name": {
+        "en": "Section officer (issuer)",
+        "hi": "अनुभाग अधिकारी (निर्गमकर्ता)"
+      }
     }
   ],
   "holdings": [
     {
       "seat": "COMPANY-SECRETARY",
       "person": "cca.company-secretary",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "SO-ISSUER",
+      "person": "cca.so-issuer",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }
@@ -32,6 +49,13 @@
       "name": {
         "en": "Company secretary",
         "hi": "कंपनी सचिव"
+      }
+    },
+    {
+      "code": "SO",
+      "name": {
+        "en": "Section officer (issuer)",
+        "hi": "अनुभाग अधिकारी (निर्गमकर्ता)"
       }
     }
   ]
