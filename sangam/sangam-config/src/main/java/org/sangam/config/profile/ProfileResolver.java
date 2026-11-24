@@ -180,6 +180,7 @@ public final class ProfileResolver {
         Map<String, Object> data = new LinkedHashMap<>();
         Map<String, String> placeholders = new LinkedHashMap<>();
         Map<String, String> lockedBy = new LinkedHashMap<>();
+        Map<String, String> appendOnly = new LinkedHashMap<>();
         List<String> chain = new ArrayList<>();
         int lastRank = -1;
         String lastLayer = null;
@@ -212,10 +213,14 @@ public final class ProfileResolver {
                         + lockOwner(lockedBy, v) + ")", null));
                 remove(overlay, v);
             }
+            appendOnlyGuard(data, overlay, appendOnly, doc, findings);
             Set<String> setPaths = new LinkedHashSet<>();
             Tree.merge(data, overlay, "", setPaths::add);
             for (String p : setPaths) {
                 placeholders.keySet().removeIf(ph -> ph.equals(p) || ph.startsWith(p + ".") || p.startsWith(ph + "."));
+            }
+            for (String p : Tree.strings(doc.data().get(APPEND_ONLY))) {
+                appendOnly.putIfAbsent(p, doc.id());
             }
             if (s.sections() == null) {
                 placeholders.putAll(doc.placeholders());
@@ -284,6 +289,69 @@ public final class ProfileResolver {
         } catch (RuntimeException e) {
             findings.add(Finding.error(FISCAL_INVALID, "locale.fiscal", e.getMessage(), null));
         }
+    }
+
+    /**
+     * Reserved top-level key of a profile document: list of data paths that are append-only for every later document
+     * of the chain. A later document may add entries to the list at such a path but may not remove or change an entry
+     * an earlier document put there; a violation is an ERROR ({@link #APPEND_ONLY_VIOLATION}) and the earlier entries
+     * are kept, with the later document's new entries appended. Declarations accumulate down the chain.
+     */
+    public static final String APPEND_ONLY = "appendOnly";
+    /** Finding code: a document removed or changed an entry of an append-only list set by an earlier document. */
+    public static final String APPEND_ONLY_VIOLATION = "APPEND_ONLY_VIOLATION";
+
+    private static void appendOnlyGuard(Map<String, Object> data, Map<String, Object> overlay,
+                                        Map<String, String> appendOnly, ProfileDocument doc, List<Finding> findings) {
+        if (appendOnly.isEmpty()) {
+            return;
+        }
+        Map<String, Object> trial = Tree.merge(Tree.copyMap(data), Tree.copyMap(overlay), "", p -> { });
+        for (Map.Entry<String, String> e : appendOnly.entrySet()) {
+            String path = e.getKey();
+            if (!(Tree.get(data, path) instanceof List<?> before) || before.isEmpty()) {
+                continue;
+            }
+            Object afterV = Tree.get(trial, path);
+            List<?> after = afterV instanceof List<?> l ? l : List.of();
+            List<Object> kept = new ArrayList<>();
+            List<String> lost = new ArrayList<>();
+            for (Object b : before) {
+                Object match = after.stream().filter(a -> sameEntry(a, b)).findFirst().orElse(null);
+                if (match == null || !match.equals(b)) {
+                    lost.add(entryLabel(b));
+                }
+                kept.add(Tree.copy(b));
+            }
+            if (lost.isEmpty()) {
+                continue;
+            }
+            for (Object a : after) {
+                if (before.stream().noneMatch(b -> sameEntry(a, b))) {
+                    kept.add(Tree.copy(a));
+                }
+            }
+            findings.add(Finding.error(APPEND_ONLY_VIOLATION, path, doc.id() + " may only add to '" + path
+                    + "' (append-only since " + e.getValue() + "); removed or changed: " + lost, null));
+            put(overlay, path, kept);
+        }
+    }
+
+    /** Same entry: equal keys for keyed entries ({@code id}/{@code code}), else equal values. */
+    private static boolean sameEntry(Object a, Object b) {
+        if (a instanceof Map<?, ?> am && b instanceof Map<?, ?> bm && keyOf(am) != null && keyOf(bm) != null) {
+            return keyOf(am).toString().equals(keyOf(bm).toString());
+        }
+        return java.util.Objects.equals(a, b);
+    }
+
+    private static Object keyOf(Map<?, ?> m) {
+        Object k = m.get("id");
+        return k != null ? k : m.get("code");
+    }
+
+    private static String entryLabel(Object o) {
+        return o instanceof Map<?, ?> m && keyOf(m) != null ? keyOf(m).toString() : String.valueOf(o);
     }
 
     private record Step(ProfileDocument doc, List<String> sections) {
