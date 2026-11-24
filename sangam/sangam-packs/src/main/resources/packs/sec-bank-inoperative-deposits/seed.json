@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "OPS-CHECKER",
+      "id": "BDV-OPS-CHECKER",
       "role": "OPSCHECKER",
       "office": "BRANCH-DEA",
       "level": "HEAD_OFFICE",
@@ -20,7 +20,7 @@
   ],
   "holdings": [
     {
-      "seat": "OPS-CHECKER",
+      "seat": "BDV-OPS-CHECKER",
       "person": "bdv.ops-checker",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"

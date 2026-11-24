@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "OPS-CHECKER",
+      "id": "BRK-OPS-CHECKER",
       "role": "OPSCHECKER",
       "office": "BRANCH-RK",
       "level": "HEAD_OFFICE",
@@ -20,7 +20,7 @@
   ],
   "holdings": [
     {
-      "seat": "OPS-CHECKER",
+      "seat": "BRK-OPS-CHECKER",
       "person": "brk.ops-checker",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"

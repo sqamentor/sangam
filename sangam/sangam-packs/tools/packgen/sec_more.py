@@ -48,7 +48,7 @@ def bank_dea():
     c = pk.proc('sangam-sec-bank-dormancy-account', 'Dormancy of one account', '', start={'materialFields': 'key,amount,payeeAccount,currency,purpose'})
     s = c.root
     a = s.start('da_start', 'Account inactive', initiator=None)
-    d = s.setv('da_defaults', 'Configuration', defaults='yearsInactive=2;applicantRef=@key;opsSeat=OPS-CHECKER')
+    d = s.setv('da_defaults', 'Configuration', defaults='yearsInactive=2;applicantRef=@key;opsSeat=BDV-OPS-CHECKER')
     r = s.rule('da_rule', 'Inoperative / unclaimed (DMN)', 'sec-bank-dormancy')
     g = s.xgw('da_gw', 'Action?')
     s.seq(a, d, r, g)
@@ -86,7 +86,7 @@ def bank_dea():
     st = start_form(cl, s, 'dc_start', 'Claim or reactivation request', 'sec-bank-inoperative-deposits/claim',
                     'Reactivation / claim | पुनः सक्रियण / दावा', ['customerId*', 'accountNo*', 'claimantType*', 'documents'])
     d = s.setv('dc_defaults', 'Configuration', defaults='accountNo=@customerId;claimantType=HOLDER;transferredToDea=false;'
-               'opsSeat=OPS-CHECKER;applicantRef=@customerId')
+               'opsSeat=BDV-OPS-CHECKER;applicantRef=@customerId')
     kv = s.user('dc_kyc', 'Verify KYC and entitlement (holder, nominee, legal heir) | केवाईसी एवं पात्रता सत्यापन',
                 '${opsSeat}', form='sec-bank-inoperative-deposits/verify', decision=('claimDecision', ['approve', 'reject']),
                 fields=['transferredToDea', 'documents', 'remarks'], sod=True)
@@ -109,7 +109,7 @@ def bank_dea():
            [('dormancyAction', 'Action', 'string')],
            [(['>= 10'], [q('DEA')], 'DEA Fund Scheme 2014: unclaimed for 10 years'),
             (['>= 2'], [q('INOPERATIVE')], 'inoperative after 2 years'), (['-'], [q('NONE')], '')])
-    simple_seeds(pk, 'BRANCH-DEA', [('OPS-CHECKER', 'OPSCHECKER', None, 'Operations checker', 'संचालन जाँचकर्ता')], 'bdv')
+    simple_seeds(pk, 'BRANCH-DEA', [('BDV-OPS-CHECKER', 'OPSCHECKER', None, 'Operations checker', 'संचालन जाँचकर्ता')], 'bdv')
 
 
 # ============================================================================================ NBFC: DLG cap

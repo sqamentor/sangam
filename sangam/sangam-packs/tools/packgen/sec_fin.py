@@ -173,7 +173,7 @@ def bank_rekyc():
     c = pk.proc('sangam-sec-bank-rekyc-customer', 'Re-KYC of one customer', '', start={'materialFields': 'key'})
     s = c.root
     a1 = s.start('rkc_start', 'Customer due', initiator=None)
-    d = s.setv('rkc_defaults', 'Configuration', defaults='reminderGap=P30D;reviewSeat=OPS-CHECKER;changeInDetails=false;'
+    d = s.setv('rkc_defaults', 'Configuration', defaults='reminderGap=P30D;reviewSeat=BRK-OPS-CHECKER;changeInDetails=false;'
                'applicantRef=@key')
     n1 = s.notify('rkc_intimate', 'Advance intimation', 'rekyc-due', 'sms,email,inapp', 'applicantRef')
     w1 = s.egw('rkc_wait1', 'Response or reminder')
@@ -217,7 +217,7 @@ def bank_rekyc():
                 'restrict', step='restrict')
     s.flow(dg, rs, None, 'restrict', default=True)
     s.flow(rs, s.end('rkc_endRestricted', 'Restricted pending KYC', listeners=[c.item_listener('RESTRICTED')]))
-    simple_seeds(pk, 'BRANCH-RK', [('OPS-CHECKER', 'OPSCHECKER', None, 'Operations checker', 'संचालन जाँचकर्ता')], 'brk')
+    simple_seeds(pk, 'BRANCH-RK', [('BRK-OPS-CHECKER', 'OPSCHECKER', None, 'Operations checker', 'संचालन जाँचकर्ता')], 'brk')
 
 
 def bank_loan_origination():
