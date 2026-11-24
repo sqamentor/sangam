@@ -161,6 +161,7 @@ public final class ModelCodeAllowList {
             "org.sangam.packs.core.PackStartListener",
             "org.sangam.packs.core.PayeeResolutionDelegate",
             "org.sangam.packs.core.PowerLimitGuardListener",
+            "org.sangam.packs.core.ProfileChecksDelegate", // slice 1: profile checks named by the pack, rules as data
             "org.sangam.packs.core.ProfileValueDelegate",
             "org.sangam.packs.core.RecommendationLevelDelegate",
             "org.sangam.packs.core.SeatResolutionDelegate",
