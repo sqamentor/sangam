@@ -71,4 +71,14 @@ class FailClosedScopeTest {
         assertTrue(unresolved(p));
         assertTrue(p.findings().stream().anyMatch(f -> f.message().contains("T1.UNKNOWN")), String.valueOf(p.findings()));
     }
+
+    @Test
+    void anExistingLowerLevelSettingFalseDoesNotSwitchItOff() {
+        InMemoryProfileRepository repo = new InMemoryProfileRepository();
+        repo.save(doc("T1", Map.of("resolution", Map.of("failClosed", true), "x", "root")), ProfileRepository.Status.ACTIVE);
+        repo.save(doc("T1.KNOWN", Map.of("resolution", Map.of("failClosed", false), "x", "leaf")),
+                ProfileRepository.Status.ACTIVE);
+        ResolvedProfile p = new ProfileResolver(repo, LayerModel.open()).resolve("T1.KNOWN.UNKNOWN", D);
+        assertTrue(unresolved(p), "a lower level's false must not switch the check off: " + p.findings());
+    }
 }

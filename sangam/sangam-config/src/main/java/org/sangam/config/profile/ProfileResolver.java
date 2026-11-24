@@ -176,7 +176,7 @@ public final class ProfileResolver {
                     + " on " + asOf, null));
         }
         ResolvedProfile r = compose(scope, office, asOf, steps, findings);
-        if (any && !unresolved.isEmpty() && Boolean.parseBoolean(String.valueOf(Tree.get(r.data(), FAIL_CLOSED)))) {
+        if (any && !unresolved.isEmpty() && failClosed(steps)) {
             List<Finding> f = new ArrayList<>(r.findings());
             f.add(Finding.error(SCOPE_UNRESOLVED, scope.id(), "scope level(s) " + unresolved + " have no active profile on "
                     + asOf + " and " + FAIL_CLOSED + " is set: the higher layer is not used in their place", null));
@@ -192,6 +192,20 @@ public final class ProfileResolver {
      * instead of silently using the higher layers only. Office overlays stay optional. A tenant opts in by data.
      */
     public static final String FAIL_CLOSED = "resolution.failClosed";
+    /**
+     * {@link #FAIL_CLOSED} is one-way: true in any whole document of the chain (the tenant root, or any level above
+     * the missing one) switches the check on, and a later level's {@code false} never switches it off again. Reading
+     * the merged value instead let an existing lower level opt its subtree out (independent review of slice 2).
+     */
+    private static boolean failClosed(List<Step> steps) {
+        for (Step s : steps) {
+            if (s.sections() == null && Boolean.parseBoolean(String.valueOf(Tree.get(s.doc().data(), FAIL_CLOSED)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Finding code: a scope level could not be resolved under {@link #FAIL_CLOSED}. */
     public static final String SCOPE_UNRESOLVED = "SCOPE_UNRESOLVED";
 
