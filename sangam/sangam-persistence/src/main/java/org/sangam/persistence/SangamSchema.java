@@ -184,7 +184,7 @@ public final class SangamSchema {
             // native CMMN case external tasks (PATCHES.md P-5; 0048-01), sangam-flowable-ports CaseExternalTaskService
             "PORT_CASE_EXT_TASK", "PORT_CASE_MIGRATION", "PORT_CASE_FILE_ITEM",
             // IFMS D-23 build step 1: three-layer process versions (LayeredProcessService, JdbcOverlayStore)
-            "PROC_LAYER_VERSION");
+            "PROC_LAYER_VERSION", "PROC_SEAT_BINDING");
 
     /**
      * Changesets that alter a table created earlier (generator {@code ALTERS}): FORM_DRAFT.form_version_hash,

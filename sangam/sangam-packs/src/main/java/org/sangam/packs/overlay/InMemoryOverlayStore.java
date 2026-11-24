@@ -44,6 +44,25 @@ public final class InMemoryOverlayStore implements OverlayStore {
         rows.put(k, v.activated(checkerId, approvedAt, effectiveFrom));
     }
 
+    private final Map<String, LayerModel.SeatBinding> bindings = new java.util.LinkedHashMap<>();
+
+    @Override
+    public synchronized void putBinding(String tenantId, LayerModel.SeatBinding b, String boundBy, Instant boundAt) {
+        bindings.put(String.join("\u0000", tenantId, b.processKey(), b.officeId(), b.stepId(), b.seatId()), b);
+    }
+
+    @Override
+    public synchronized List<LayerModel.SeatBinding> bindings(String tenantId, String processKey, String officeId) {
+        String prefix = String.join("\u0000", tenantId, processKey, officeId) + "\u0000";
+        List<LayerModel.SeatBinding> out = new ArrayList<>();
+        for (Map.Entry<String, LayerModel.SeatBinding> e : bindings.entrySet()) {
+            if (e.getKey().startsWith(prefix)) {
+                out.add(e.getValue());
+            }
+        }
+        return out;
+    }
+
     @Override
     public Optional<LayerVersion> find(String tenantId, String processKey, Layer layer, String scopeId, int version) {
         return Optional.ofNullable(rows.get(key(tenantId, processKey, layer, scopeId, version)));

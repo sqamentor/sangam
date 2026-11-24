@@ -1445,6 +1445,14 @@ TABLES = [
         ("approved_at", "{ts}", ""),
     ], ["tenant_id", "process_key", "layer", "scope_id", "version"],
      [("PROC_LAYER_VERSION_ACTIVE", False, ["tenant_id", "process_key", "layer", "scope_id", "status"])]),
+    # IFMS D-23 Q5 (SD-572): which seat works a step of a process in an office, set by the configuring owner (HO, or
+    # DDO for own bill processes, SD-567) and read at task creation, so a rebinding or transfer routes the next task.
+    # active is 0/1; one active Approver seat per (process, office) is enforced by LayeredProcessService (SD-574).
+    ("0051-02", "D-23 seat binding of process steps per office (read at task creation)", "PROC_SEAT_BINDING", [
+        ("tenant_id", "{str64}", "NOT NULL"), ("process_key", "{str}", "NOT NULL"), ("office_id", "{str64}", "NOT NULL"),
+        ("step_id", "{str64}", "NOT NULL"), ("seat_id", "{str64}", "NOT NULL"), ("active", "{small}", "NOT NULL"),
+        ("bound_by", "{str}", "NOT NULL"), ("bound_at", "{ts}", "NOT NULL"),
+    ], ["tenant_id", "process_key", "office_id", "step_id", "seat_id"], []),
 ]
 
 # Column additions to tables created above, each its own changeset (applied changesets are never edited).

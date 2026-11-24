@@ -42,4 +42,10 @@ public interface OverlayStore {
     }
 
     List<LayerVersion> all(String tenantId, String processKey, Layer layer, String scopeId);
+
+    /** Creates or updates the binding of (process, office, step, seat); audited with who and when. */
+    void putBinding(String tenantId, LayerModel.SeatBinding b, String boundBy, Instant boundAt);
+
+    /** All bindings (active or not) of a process in an office, read at the moment of the call. */
+    List<LayerModel.SeatBinding> bindings(String tenantId, String processKey, String officeId);
 }

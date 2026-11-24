@@ -101,6 +101,7 @@ public final class LayerModel {
             steps = List.copyOf(steps);
             insertionPoints = insertionPoints == null ? List.of() : List.copyOf(insertionPoints);
             Set<String> ids = new HashSet<>();
+            int approvers = 0;
             for (ProcessStep s : steps) {
                 if (s.layer() != Layer.L0) {
                     throw new OverlayRefusal(OverlayRefusal.INVALID, "template step " + s.id() + " is not an L0 step");
@@ -108,8 +109,15 @@ public final class LayerModel {
                 if (!ids.add(s.id())) {
                     throw new OverlayRefusal(OverlayRefusal.INVALID, "duplicate template step " + s.id());
                 }
+                if (s.kind() == StepKind.APPROVER) {
+                    approvers++;
+                }
             }
-            // TODO(D-23 Q3, SD-571 on hold): single-Approver refusal (G7) once the owner re-confirms Q3.
+            // G7 / SD-574 (D-23 Q3): exactly one Approver step per process
+            if (approvers != 1) {
+                throw new OverlayRefusal(OverlayRefusal.SINGLE_HOLDER_ROLE,
+                        "a state template has exactly one APPROVER step, found " + approvers);
+            }
             Set<String> points = new HashSet<>();
             for (InsertionPoint p : insertionPoints) {
                 if (!ids.contains(p.afterStepId())) {
@@ -134,7 +142,8 @@ public final class LayerModel {
      * them out of {@code inserts}.
      */
     public record OverlayChange(String processKey, Layer layer, String scopeId, List<InsertedStep> inserts,
-                                List<String> removeStepIds, List<String> disableStepIds) {
+                                List<String> removeStepIds, List<String> disableStepIds,
+                                List<InsertionPoint> insertionPoints) {
         public OverlayChange {
             Objects.requireNonNull(processKey, "processKey");
             Objects.requireNonNull(layer, "layer");
@@ -142,6 +151,13 @@ public final class LayerModel {
             inserts = inserts == null ? List.of() : List.copyOf(inserts);
             removeStepIds = removeStepIds == null ? List.of() : List.copyOf(removeStepIds);
             disableStepIds = disableStepIds == null ? List.of() : List.copyOf(disableStepIds);
+            insertionPoints = insertionPoints == null ? List.of() : List.copyOf(insertionPoints);
+        }
+
+        /** Without insertion-point declarations (an overlay may never carry any, SD-573). */
+        public OverlayChange(String processKey, Layer layer, String scopeId, List<InsertedStep> inserts,
+                             List<String> removeStepIds, List<String> disableStepIds) {
+            this(processKey, layer, scopeId, inserts, removeStepIds, disableStepIds, List.of());
         }
 
         public static OverlayChange inserts(String processKey, Layer layer, String scopeId, InsertedStep... steps) {
@@ -184,6 +200,25 @@ public final class LayerModel {
         }
     }
 
-    // TODO(D-23 Q5/Q6, SD-571 on hold): SeatBinding (who sits on an inserted step per office), read at task creation,
-    // and the per-office STEP_UNSTAFFED block (G9) are not built until the owner re-confirms Q5 and Q6.
+    /**
+     * Who sits on a step in an office (PROC_SEAT_BINDING), assigned by the configuring owner (HO, or DDO for own bill
+     * processes). Read at task creation, not at case start (SD-572, D-23 Q5): a rebinding or a transfer of the seat's
+     * holder routes the next task to the current seat and holder.
+     */
+    public record SeatBinding(String processKey, String officeId, String stepId, String seatId, boolean active) {
+        public SeatBinding {
+            Objects.requireNonNull(processKey, "processKey");
+            Objects.requireNonNull(officeId, "officeId");
+            Objects.requireNonNull(stepId, "stepId");
+            Objects.requireNonNull(seatId, "seatId");
+        }
+    }
+
+    /** Alert to the HO and HOD desks that an inserted step has no staffed seat in an office (SD-576, D-23 Q6, G9). */
+    public record UnstaffedAlert(String tenantId, String processKey, String departmentId, String officeId,
+                                 String stepId, List<ActorKind> notify) {
+        public UnstaffedAlert {
+            notify = List.copyOf(notify);
+        }
+    }
 }

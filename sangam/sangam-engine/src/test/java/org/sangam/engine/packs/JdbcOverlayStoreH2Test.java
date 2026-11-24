@@ -20,6 +20,7 @@ import org.sangam.packs.overlay.LayerModel.InsertionPoint;
 import org.sangam.packs.overlay.LayerModel.Layer;
 import org.sangam.packs.overlay.LayerModel.OverlayChange;
 import org.sangam.packs.overlay.LayerModel.ProcessStep;
+import org.sangam.packs.overlay.LayerModel.SeatBinding;
 import org.sangam.packs.overlay.LayerModel.StateTemplate;
 import org.sangam.packs.overlay.LayerModel.StepKind;
 import org.sangam.packs.overlay.LayeredProcessService;
@@ -37,6 +38,8 @@ class JdbcOverlayStoreH2Test {
     static final String P = "bill.wam";
     static final Clock CLOCK = Clock.fixed(Instant.parse("2026-11-24T05:00:00Z"), ZoneOffset.UTC);
     static final LocalDate TODAY = LocalDate.of(2026, 11, 24);
+
+    static final ConfigActor DDO = new ConfigActor("ddo-1", ActorKind.DDO, "OFF-1");
 
     private static List<OverlayStore> stores(String name) {
         JdbcDataSource ds = new JdbcDataSource();
@@ -69,16 +72,26 @@ class JdbcOverlayStoreH2Test {
             int v1 = svc.propose(T, hod, OverlayChange.inserts(P, Layer.L1, "PWD",
                     InsertedStep.check("dept-qc", "after-check", "QC")), null).version();
             svc.activate(T, ad, P, Layer.L1, "PWD", v1, TODAY);
+            svc.bindSeat(T, DDO, "PWD", new SeatBinding(P, "OFF-1", "dept-qc", "S-QC-1", true));
             String frozen = svc.resolveAtStart(T, P, "PWD", "OFF-1").fingerprint();
             int v2 = svc.propose(T, hod, OverlayChange.inserts(P, Layer.L1, "PWD",
                     InsertedStep.check("dept-qc", "after-check", "QC"),
                     InsertedStep.check("dept-audit", "after-check", "AUD")), null).version();
             svc.activate(T, ad, P, Layer.L1, "PWD", v2, TODAY);
+            assertEquals(OverlayRefusal.STEP_UNSTAFFED, assertThrows(OverlayRefusal.class,
+                    () -> svc.resolveAtStart(T, P, "PWD", "OFF-1")).code(), w + ": dept-audit not staffed yet");
+            svc.bindSeat(T, DDO, "PWD", new SeatBinding(P, "OFF-1", "dept-audit", "S-AUD-1", true));
             assertEquals(List.of("maker", "checker", "dept-qc", "dept-audit", "approve"),
                     ids(svc.resolveAtStart(T, P, "PWD", "OFF-1")), w);
             assertEquals(List.of("maker", "checker", "dept-qc", "approve"), ids(svc.resolveFrozen(T, P, frozen)), w);
             assertEquals(OverlayRefusal.INVALID, assertThrows(OverlayRefusal.class,
                     () -> s.activate(T, P, Layer.L1, "PWD", v2, "x", Instant.now(), TODAY)).code(), w + ": once only");
+            // seat binding read at task creation (SD-572): a rebinding moves the next task of the running case
+            assertEquals("S-QC-1", svc.seatForTask(T, P, frozen, "PWD", "OFF-1", "dept-qc").seatId(), w);
+            svc.bindSeat(T, DDO, "PWD", new SeatBinding(P, "OFF-1", "dept-qc", "S-QC-1", false));
+            svc.bindSeat(T, DDO, "PWD", new SeatBinding(P, "OFF-1", "dept-qc", "S-QC-2", true));
+            assertEquals("S-QC-2", svc.seatForTask(T, P, frozen, "PWD", "OFF-1", "dept-qc").seatId(), w);
+            assertEquals(2, s.bindings(T, P, "OFF-1").stream().filter(b -> b.active()).count(), w);
         }
     }
 

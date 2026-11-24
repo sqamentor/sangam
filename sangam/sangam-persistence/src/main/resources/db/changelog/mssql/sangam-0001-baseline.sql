@@ -6433,6 +6433,21 @@ CREATE TABLE PROC_LAYER_VERSION (
 CREATE INDEX PROC_LAYER_VERSION_ACTIVE ON PROC_LAYER_VERSION (tenant_id, process_key, layer, scope_id, status);
 --rollback DROP TABLE PROC_LAYER_VERSION;
 
+--changeset sangam:0051-02-proc_seat_binding dbms:mssql
+--comment: D-23 seat binding of process steps per office (read at task creation)
+CREATE TABLE PROC_SEAT_BINDING (
+  tenant_id NVARCHAR(64) NOT NULL,
+  process_key NVARCHAR(255) NOT NULL,
+  office_id NVARCHAR(64) NOT NULL,
+  step_id NVARCHAR(64) NOT NULL,
+  seat_id NVARCHAR(64) NOT NULL,
+  active SMALLINT NOT NULL,
+  bound_by NVARCHAR(255) NOT NULL,
+  bound_at DATETIMEOFFSET NOT NULL,
+  CONSTRAINT PK_PROC_SEAT_BINDING PRIMARY KEY NONCLUSTERED (tenant_id, process_key, office_id, step_id, seat_id)
+);
+--rollback DROP TABLE PROC_SEAT_BINDING;
+
 --changeset sangam:0016-03-form_draft-alter dbms:mssql
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD form_version_hash NVARCHAR(64);

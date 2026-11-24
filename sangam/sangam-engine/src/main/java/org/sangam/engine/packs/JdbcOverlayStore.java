@@ -19,6 +19,7 @@ import org.sangam.core.layer.Jdbc;
 import org.sangam.packs.overlay.LayerModel.InsertedStep;
 import org.sangam.packs.overlay.LayerModel.Layer;
 import org.sangam.packs.overlay.LayerModel.LayerVersion;
+import org.sangam.packs.overlay.LayerModel.SeatBinding;
 import org.sangam.packs.overlay.LayerModel.StateTemplate;
 import org.sangam.packs.overlay.LayerModel.Status;
 import org.sangam.packs.overlay.OverlayRefusal;
@@ -90,6 +91,29 @@ public final class JdbcOverlayStore implements OverlayStore {
         return jdbc.run(c -> Jdbc.query(c, "SELECT " + COLS + " FROM PROC_LAYER_VERSION WHERE tenant_id = ? AND "
                 + "process_key = ? AND layer = ? AND scope_id = ? ORDER BY version", JdbcOverlayStore::row, tenantId,
                 processKey, layer.name(), scope(scopeId)));
+    }
+
+    @Override
+    public void putBinding(String tenantId, SeatBinding b, String boundBy, Instant boundAt) {
+        jdbc.run(c -> {
+            int n = Jdbc.update(c, "UPDATE PROC_SEAT_BINDING SET active = ?, bound_by = ?, bound_at = ? WHERE tenant_id = ? "
+                            + "AND process_key = ? AND office_id = ? AND step_id = ? AND seat_id = ?", b.active() ? 1 : 0,
+                    boundBy, boundAt, tenantId, b.processKey(), b.officeId(), b.stepId(), b.seatId());
+            if (n == 0) {
+                Jdbc.update(c, "INSERT INTO PROC_SEAT_BINDING (tenant_id, process_key, office_id, step_id, seat_id, active, "
+                                + "bound_by, bound_at) VALUES (?,?,?,?,?,?,?,?)", tenantId, b.processKey(), b.officeId(),
+                        b.stepId(), b.seatId(), b.active() ? 1 : 0, boundBy, boundAt);
+            }
+            return null;
+        });
+    }
+
+    @Override
+    public List<SeatBinding> bindings(String tenantId, String processKey, String officeId) {
+        return jdbc.run(c -> Jdbc.query(c, "SELECT step_id, seat_id, active FROM PROC_SEAT_BINDING WHERE tenant_id = ? "
+                        + "AND process_key = ? AND office_id = ? ORDER BY step_id, bound_at, seat_id",
+                rs -> new SeatBinding(processKey, officeId, rs.getString(1), rs.getString(2), rs.getInt(3) == 1),
+                tenantId, processKey, officeId));
     }
 
     /** Oracle stores '' as NULL; the key column is NOT NULL, so the L0 scope is stored as "-". */

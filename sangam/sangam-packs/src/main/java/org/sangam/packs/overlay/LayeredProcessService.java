@@ -14,6 +14,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Consumer;
 
 import org.sangam.packs.overlay.LayerModel.ActorKind;
 import org.sangam.packs.overlay.LayerModel.ConfigActor;
@@ -26,7 +27,10 @@ import org.sangam.packs.overlay.LayerModel.OverlayChange;
 import org.sangam.packs.overlay.LayerModel.ProcessStep;
 import org.sangam.packs.overlay.LayerModel.StateTemplate;
 import org.sangam.packs.overlay.LayerModel.Status;
+import org.sangam.packs.overlay.LayerModel.SeatBinding;
 import org.sangam.packs.overlay.LayerModel.StepKind;
+import org.sangam.packs.overlay.LayerModel.UnstaffedAlert;
+import org.sangam.packs.port.SeatDirectory;
 
 /**
  * Server-side service of the three-layer process model (D-23 sections 1.2-1.5; GAP-PL-03, GAP-PL-05): stores layer
@@ -38,15 +42,19 @@ import org.sangam.packs.overlay.LayerModel.StepKind;
  * forward/return/hold only (G2, G4); maker != checker and the layer's approver (D-23 section 1.4); no back-dated
  * effective date; in-flight cases keep the version they started on.
  *
- * <p>Held while SD-571 is re-asked (owner, via coordinator, 2026-11-24) - TODO, not built:
+ * <p>Owner decisions on D-23 Q1-Q6 (2026-11-24):
  * <ul>
- *   <li>Q1: who may declare insertion points (state cell only). Today an insert must name an insertion point of the
- *       L0 template because composition needs a place; who may add points is not enforced beyond L0 ownership.</li>
- *   <li>Q2: L2 removing/disabling an L1 step. Until answered such a request is refused as {@code 422 VALIDATION_FAILED
- *       (pending owner decision Q2)}: fail closed, but not yet the final G3 rule.</li>
- *   <li>Q3: single-Approver refusal (G7); Q5: seat binding read at task creation; Q6: per-office STEP_UNSTAFFED (G9).</li>
- *   <li>G5/G6 process ownership and jurisdiction (SD-567) are the next slice (GAP-PL-04).</li>
+ *   <li>Q1, SD-573: insertion points are declared only with the L0 template by the state IFMS cell; an L1/L2 change
+ *       that declares or changes one is refused ({@code 422 INSERT_POINT_NOT_ALLOWED}).</li>
+ *   <li>Q2, SD-572: L2 removing or disabling an L1 step is refused ({@code 409 LOWER_LAYER_LOCKED}), as for L0.</li>
+ *   <li>Q3, SD-574: one Approver per process (template) and one active Approver seat per office
+ *       ({@code 422 SINGLE_HOLDER_ROLE}); several Receivers are allowed with a warning.</li>
+ *   <li>Q5, SD-572: seat binding is read at task creation ({@link #seatForTask}): the current binding and the seat's
+ *       current holder get the task.</li>
+ *   <li>Q6, SD-576: an inserted step without a staffed seat in an office refuses new cases of that office only
+ *       ({@code 422 STEP_UNSTAFFED}) and raises an {@link UnstaffedAlert} for the HO and HOD; other offices proceed.</li>
  * </ul>
+ * Seat binding checks owner and jurisdiction (G5/G6, SD-567): HO of the office, or the DDO for bill processes.
  */
 public final class LayeredProcessService {
 
@@ -55,10 +63,33 @@ public final class LayeredProcessService {
 
     private final OverlayStore store;
     private final Clock clock;
+    private final SeatDirectory seats;
+    private final Consumer<UnstaffedAlert> alerts;
 
     public LayeredProcessService(OverlayStore store, Clock clock) {
+        this(store, clock, null, a -> { });
+    }
+
+    /**
+     * @param seats  seat directory for office and holder checks (null: an active binding alone counts as staffed)
+     * @param alerts sink of the HO/HOD alerts of SD-576 (the server routes them to inbox and notifications)
+     */
+    public LayeredProcessService(OverlayStore store, Clock clock, SeatDirectory seats, Consumer<UnstaffedAlert> alerts) {
         this.store = Objects.requireNonNull(store, "store");
         this.clock = Objects.requireNonNull(clock, "clock");
+        this.seats = seats;
+        this.alerts = Objects.requireNonNull(alerts, "alerts");
+    }
+
+    /** Result of a seat binding: stored, with warnings (several Receivers, SD-574). */
+    public record BindResult(List<String> warnings) {
+        public BindResult {
+            warnings = List.copyOf(warnings);
+        }
+    }
+
+    /** The seat and its holder a task of a step goes to, read at task creation (SD-572). */
+    public record TaskSeat(String seatId, String holderPersonId) {
     }
 
     /** The effective process of one case and its fingerprint (versions of L0/L1/L2 + content hash). */
@@ -159,6 +190,11 @@ public final class LayeredProcessService {
         for (InsertedStep s : l1) {
             l1Ids.add(s.id());
         }
+        if (!change.insertionPoints().isEmpty()) {
+            // G1 / SD-573: insertion points are declared only with the L0 template by the state IFMS cell
+            throw new OverlayRefusal(OverlayRefusal.INSERT_POINT_NOT_ALLOWED, change.layer() + " cannot declare or "
+                    + "change insertion points; they come only with the state template");
+        }
         List<String> touched = new ArrayList<>(change.removeStepIds());
         touched.addAll(change.disableStepIds());
         for (String id : touched) {
@@ -168,9 +204,9 @@ public final class LayeredProcessService {
                         + "disable state step " + id);
             }
             if (change.layer() == Layer.L2 && l1Ids.contains(id)) {
-                // TODO(D-23 Q2, SD-571 on hold): final rule is 409 LOWER_LAYER_LOCKED; until confirmed, fail closed
-                throw new OverlayRefusal(OverlayRefusal.INVALID, "L2 cannot remove or disable department step " + id
-                        + " (pending owner decision Q2)");
+                // G3 / SD-572 (D-23 Q2): the HO cannot remove or disable an HOD step
+                throw new OverlayRefusal(OverlayRefusal.LOWER_LAYER_LOCKED, "L2 cannot remove or disable department "
+                        + "step " + id);
             }
             throw new OverlayRefusal(OverlayRefusal.INVALID, "unknown step " + id + "; an own-layer step is dropped by "
                     + "leaving it out of the inserts");
@@ -187,8 +223,7 @@ public final class LayeredProcessService {
                 throw new OverlayRefusal(OverlayRefusal.OUTCOME_NOT_ALLOWED, "inserted step " + s.id() + " may only "
                         + "forward, return or hold, not " + s.outcomes());
             }
-            // G1 structural part: an insert needs a place declared in L0.
-            // TODO(D-23 Q1, SD-571 on hold): who may declare insertion points (state cell only) is not yet enforced.
+            // G1: an insert needs a place the state template declares (SD-573)
             if (!t.hasInsertionPoint(s.insertionPointId())) {
                 throw new OverlayRefusal(OverlayRefusal.INSERT_POINT_NOT_ALLOWED, "the state template declares no "
                         + "insertion point " + s.insertionPointId());
@@ -213,8 +248,110 @@ public final class LayeredProcessService {
                 : store.inForce(tenantId, processKey, Layer.L1, departmentId, today);
         Optional<LayerVersion> l2 = officeId == null ? Optional.empty()
                 : store.inForce(tenantId, processKey, Layer.L2, officeId, today);
-        // TODO(D-23 Q6, SD-571 on hold): per-office STEP_UNSTAFFED check (G9) of inserted steps goes here.
-        return compose(processKey, l0, l1.orElse(null), l2.orElse(null));
+        EffectiveProcess p = compose(processKey, l0, l1.orElse(null), l2.orElse(null));
+        if (officeId != null) {
+            // G9 / SD-576 (D-23 Q6): every inserted step needs a staffed seat in this office; blocks this office only
+            for (ProcessStep s : p.steps()) {
+                if (s.layer() != Layer.L0 && staffedSeat(tenantId, processKey, officeId, s.id(), today).isEmpty()) {
+                    alerts.accept(new UnstaffedAlert(tenantId, processKey, departmentId, officeId, s.id(),
+                            List.of(ActorKind.HO, ActorKind.HOD)));
+                    throw new OverlayRefusal(OverlayRefusal.STEP_UNSTAFFED, "inserted step " + s.id() + " has no "
+                            + "staffed seat in office " + officeId + "; new cases of this office wait until it is staffed");
+                }
+            }
+        }
+        return p;
+    }
+
+    // ------------------------------------------------------------------------------------------ seat binding
+
+    /**
+     * The configuring owner binds (or unbinds, {@code active=false}) a seat of the own office to a step of the
+     * effective process of that office (G5, G6, SD-567). One active seat on the APPROVER step (G7, SD-574); several
+     * active seats on a RECEIVER step are stored with a warning.
+     */
+    public BindResult bindSeat(String tenantId, ConfigActor owner, String departmentId, SeatBinding b) {
+        LocalDate today = LocalDate.now(clock);
+        StateTemplate t = template(tenantId, b.processKey(), today);
+        ActorKind ownerKind = t.billProcess() ? ActorKind.DDO : ActorKind.HO;
+        if (owner.kind() != ownerKind) {
+            throw new OverlayRefusal(OverlayRefusal.NOT_PROCESS_OWNER, b.processKey() + " is configured by the "
+                    + ownerKind + " (SD-567), not " + owner.kind());
+        }
+        if (!b.officeId().equals(owner.scopeId())) {
+            throw new OverlayRefusal(OverlayRefusal.OUT_OF_JURISDICTION, owner.kind() + " of " + owner.scopeId()
+                    + " cannot bind seats of " + b.officeId());
+        }
+        if (seats != null && !b.officeId().equals(seats.officeOf(tenantId, b.seatId()).orElse(null))) {
+            throw new OverlayRefusal(OverlayRefusal.OUT_OF_JURISDICTION, "seat " + b.seatId() + " is not a seat of "
+                    + b.officeId());
+        }
+        ProcessStep step = unstaffedProcess(tenantId, b.processKey(), departmentId, b.officeId(), today).steps()
+                .stream().filter(s -> s.id().equals(b.stepId())).findFirst().orElseThrow(() ->
+                        new OverlayRefusal(OverlayRefusal.INVALID, "no step " + b.stepId() + " in the process of "
+                                + b.officeId()));
+        List<String> warnings = new ArrayList<>();
+        if (b.active()) {
+            long others = store.bindings(tenantId, b.processKey(), b.officeId()).stream()
+                    .filter(x -> x.active() && x.stepId().equals(b.stepId()) && !x.seatId().equals(b.seatId())).count();
+            if (others > 0 && step.kind() == StepKind.APPROVER) {
+                throw new OverlayRefusal(OverlayRefusal.SINGLE_HOLDER_ROLE, "step " + b.stepId() + " already has an "
+                        + "active Approver seat in " + b.officeId() + " (one Approver per process, SD-574)");
+            }
+            if (others > 0 && step.kind() == StepKind.RECEIVER) {
+                warnings.add("RECEIVER_MULTIPLE: step " + b.stepId() + " now has " + (others + 1)
+                        + " active Receiver seats in " + b.officeId());
+            }
+        }
+        store.putBinding(tenantId, b, owner.personId(), clock.instant());
+        return new BindResult(warnings);
+    }
+
+    /**
+     * Seat and holder for a new task of {@code stepId} of a running case, read now (SD-572, D-23 Q5): the current
+     * active binding of the case's office and the seat's current holder. A step whose seat is no longer staffed is
+     * refused ({@code 422 STEP_UNSTAFFED}) with an alert.
+     */
+    public TaskSeat seatForTask(String tenantId, String processKey, String fingerprint, String departmentId,
+                                String officeId, String stepId) {
+        EffectiveProcess p = resolveFrozen(tenantId, processKey, fingerprint);
+        if (p.steps().stream().noneMatch(s -> s.id().equals(stepId))) {
+            throw new OverlayRefusal(OverlayRefusal.INVALID, "step " + stepId + " is not in the case's process");
+        }
+        LocalDate today = LocalDate.now(clock);
+        return staffedSeat(tenantId, processKey, officeId, stepId, today).orElseThrow(() -> {
+            alerts.accept(new UnstaffedAlert(tenantId, processKey, departmentId, officeId, stepId,
+                    List.of(ActorKind.HO, ActorKind.HOD)));
+            return new OverlayRefusal(OverlayRefusal.STEP_UNSTAFFED, "step " + stepId + " has no staffed seat in "
+                    + officeId);
+        });
+    }
+
+    /** First active binding of the step whose seat has a holder on the day (any active binding without a directory). */
+    private Optional<TaskSeat> staffedSeat(String tenantId, String processKey, String officeId, String stepId,
+                                           LocalDate day) {
+        for (SeatBinding b : store.bindings(tenantId, processKey, officeId)) {
+            if (!b.active() || !b.stepId().equals(stepId)) {
+                continue;
+            }
+            if (seats == null) {
+                return Optional.of(new TaskSeat(b.seatId(), null));
+            }
+            Optional<String> holder = seats.holderOf(tenantId, b.seatId(), day);
+            if (holder.isPresent()) {
+                return Optional.of(new TaskSeat(b.seatId(), holder.get()));
+            }
+        }
+        return Optional.empty();
+    }
+
+    private EffectiveProcess unstaffedProcess(String tenantId, String processKey, String departmentId, String officeId,
+                                              LocalDate day) {
+        LayerVersion l0 = store.inForce(tenantId, processKey, Layer.L0, "", day).orElseThrow(() ->
+                new OverlayRefusal(OverlayRefusal.NO_TEMPLATE, "no active state template for " + processKey));
+        return compose(processKey, l0,
+                departmentId == null ? null : store.inForce(tenantId, processKey, Layer.L1, departmentId, day).orElse(null),
+                store.inForce(tenantId, processKey, Layer.L2, officeId, day).orElse(null));
     }
 
     /**
