@@ -132,6 +132,7 @@ class CallerVariableWritePathsTest {
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/PayeeResolutionDelegate.java", reason(13, "a delegate writing names fixed in its code (the verified payee and the payment payload, SANGAM-PAYEE-VERIFIED)")),
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/PackStartListener.java", reason(14, "a delegate or listener of the engine writing names fixed in its code")),
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/PowerLimitGuardListener.java", reason(1, "a delegate or listener of the engine writing names fixed in its code")),
+            Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/ProfileChecksDelegate.java", reason(4, "a delegate writing names fixed in code or named by the model it runs in (pack data)")),
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/ProfileValueDelegate.java", reason(7, "a delegate writing names fixed in code or named by the model it runs in (pack data)")),
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/RecommendationLevelDelegate.java", reason(16, "a delegate or listener of the engine writing names fixed in its code")),
             Map.entry("../sangam-packs/src/main/java/org/sangam/packs/core/SeatResolutionDelegate.java", reason(10, "a delegate writing names fixed in code or named by the model it runs in (pack data)")),
