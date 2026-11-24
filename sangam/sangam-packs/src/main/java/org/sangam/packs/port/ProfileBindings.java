@@ -3,6 +3,9 @@ package org.sangam.packs.port;
 
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 /**
  * Configuration-profile binding of a case (ADR-D-20, GP-19 semantics): at start every case records the version of the
  * tenant's configuration chain in force ({@code profileVersion}, e.g.
@@ -40,6 +43,8 @@ public final class ProfileBindings {
         }
     };
 
+    private static final Logger LOG = LoggerFactory.getLogger(ProfileBindings.class);
+
     private static volatile Binder binder = GATEWAY;
 
     private ProfileBindings() {
@@ -59,7 +64,10 @@ public final class ProfileBindings {
             return officeId == null || officeId.isBlank() ? binder.bind(tenantId, packId, businessKey)
                     : binder.bind(tenantId, packId, businessKey, officeId);
         } catch (RuntimeException e) {
-            return null; // never fail a case start because configuration is not wired
+            // never fail a case start because configuration is not wired, but never silently either
+            LOG.warn("profile binding failed for case {} (tenant {}, pack {}): {}", businessKey, tenantId, packId,
+                    e.toString());
+            return null;
         }
     }
 
