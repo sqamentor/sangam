@@ -560,4 +560,9 @@ SHIPS['gov.ifms.loans-advances'] = ('1.0.1', '1.0.4')
 SHIPS['gov.ifms.gia-uc'] = ('1.0.1', '1.0.4')
 # SD-579 / SD-580 (feat/config-rules): P1 gets the configurable checks point after scrutiny (packgen profile_checks);
 # 1.0.3 is held, so the new content ships as 1.0.4.
+# Release note (SD-428 second check, D3): the callers of P1 1.0.4, GeM purchase (gm_bill) and works (wk_raBill), pass
+# the checks point too. With no checks configured their behaviour is unchanged; when no profile resolves (the
+# config.profile read fails) they are refused fail-closed with 422 CONFIG_UNAVAILABLE. The checks point also refuses up
+# front a check seat held by an earlier actor or shared by two checks (422 SOD_VIOLATION) and more checks than the
+# model's bound (422 CHECKS_OVER_LIMIT).
 SHIPS['gov.p1.bill-payment'] = ('1.0.1', '1.0.4')
