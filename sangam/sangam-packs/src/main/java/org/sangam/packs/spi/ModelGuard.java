@@ -71,8 +71,84 @@ public final class ModelGuard {
             if (p.isExecutable() && p.getOperatonHistoryTimeToLiveString() == null) {
                 out.add(resourceName + ": process " + p.getId() + " has no historyTimeToLive");
             }
+            out.addAll(singleRole(resourceName, p));
         }
         return out;
+    }
+
+    /** Process property: comma-separated role tags each of which must be held by exactly one user task. */
+    public static final String SINGLE_ROLE = "sangam.singleRole";
+    /** Violation code of {@link #SINGLE_ROLE}. */
+    public static final String SINGLE_ROLE_VIOLATION = "SINGLE_ROLE_VIOLATION";
+    /** User-task property naming the task's role tag(s), comma-separated, besides its {@code candidateGroups}. */
+    public static final String ROLE = "sangam.role";
+
+    /**
+     * Data-declared single-role rule: a process lists in {@link #SINGLE_ROLE} the role tags that may act at only one
+     * user task of the process. A tag matches a user task when it equals one of the task's {@code candidateGroups}
+     * entries or one of its {@link #ROLE} property values. A tag held by no task or by more than one is a violation.
+     */
+    static List<String> singleRole(String resourceName, Process p) {
+        List<String> out = new ArrayList<>();
+        String declared = property(p, SINGLE_ROLE);
+        if (declared == null || declared.isBlank()) {
+            return out;
+        }
+        List<org.operaton.bpm.model.bpmn.instance.UserTask> tasks = new ArrayList<>(
+                p.getChildElementsByType(org.operaton.bpm.model.bpmn.instance.UserTask.class));
+        for (org.operaton.bpm.model.bpmn.instance.SubProcess sp
+                : p.getChildElementsByType(org.operaton.bpm.model.bpmn.instance.SubProcess.class)) {
+            tasks.addAll(sp.getModelInstance().getModelElementsByType(org.operaton.bpm.model.bpmn.instance.UserTask.class)
+                    .stream().filter(t -> isInside(t, sp)).toList());
+        }
+        for (String raw : declared.split(",")) {
+            String tag = raw.trim();
+            if (tag.isEmpty()) {
+                continue;
+            }
+            List<String> holders = new ArrayList<>();
+            for (org.operaton.bpm.model.bpmn.instance.UserTask t : tasks) {
+                if (tokens(t.getOperatonCandidateGroups()).contains(tag) || tokens(property(t, ROLE)).contains(tag)) {
+                    holders.add(t.getId());
+                }
+            }
+            if (holders.size() != 1) {
+                out.add(SINGLE_ROLE_VIOLATION + ": " + resourceName + ": process " + p.getId() + " declares role '" + tag
+                        + "' single, but it is held by " + holders.size() + " user task(s) " + holders);
+            }
+        }
+        return out;
+    }
+
+    private static boolean isInside(ModelElementInstance e, ModelElementInstance container) {
+        for (ModelElementInstance c = e.getParentElement(); c != null; c = c.getParentElement()) {
+            if (c == container) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<String> tokens(String s) {
+        if (s == null || s.isBlank()) {
+            return List.of();
+        }
+        return java.util.Arrays.stream(s.split(",")).map(String::trim).filter(x -> !x.isEmpty()).toList();
+    }
+
+    private static String property(BaseElement b, String name) {
+        ExtensionElements ext = b.getExtensionElements();
+        if (ext == null) {
+            return null;
+        }
+        for (OperatonProperties props : ext.getElementsQuery().filterByType(OperatonProperties.class).list()) {
+            for (OperatonProperty prop : props.getOperatonProperties()) {
+                if (name.equals(prop.getOperatonName())) {
+                    return prop.getOperatonValue();
+                }
+            }
+        }
+        return null;
     }
 
     /** The {@code sangam.maxCardinality} property as written; {@code raw} is null when it has no value. */
