@@ -4218,6 +4218,19 @@ export interface ConfigProfileVersionDocument {
 }
 
 /**
+ * A provisional activation awaiting a second person's confirmation.
+ *
+ * Schema `ConfigProvisional`.
+ */
+export interface ConfigProvisional {
+  profileId?: string;
+  version?: string;
+  activatedBy?: string;
+  activatedAt?: string;
+  confirmBy?: string;
+}
+
+/**
  * Rejection with a reason.
  *
  * Schema `ConfigRejectRequest`.
@@ -4616,6 +4629,46 @@ export interface Delegation {
   revoked?: boolean;
   createdBy?: string;
   createdAt?: string;
+}
+
+/**
+ * A recorded deploy-time migration choice (SD-581).
+ *
+ * Schema `DeployMigrationDecision`.
+ */
+export interface DeployMigrationDecision {
+  targetDefinitionId?: string;
+  /**  One of: KEEP, MIGRATE. */
+  choice?: 'KEEP' | 'MIGRATE';
+  actor?: string;
+  reason?: string;
+  batches?: Array<Batch>;
+}
+
+/**
+ * Running cases on older versions of the target's key (SD-581).
+ *
+ * Schema `DeployMigrationImpact`.
+ */
+export interface DeployMigrationImpact {
+  targetDefinitionId?: string;
+  key?: string;
+  targetVersion?: number;
+  runningOnOlderVersions?: number;
+  olderVersions?: Array<DeployMigrationVersionImpact>;
+}
+
+/**
+ * An older version with running cases and the dry run of migrating them (SD-581).
+ *
+ * Schema `DeployMigrationVersionImpact`.
+ */
+export interface DeployMigrationVersionImpact {
+  definitionId?: string;
+  version?: number;
+  versionTag?: string;
+  runningInstances?: number;
+  dryRun?: MigrationPlan;
 }
 
 /**

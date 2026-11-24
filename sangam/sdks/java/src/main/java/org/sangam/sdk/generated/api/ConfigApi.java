@@ -17,13 +17,14 @@ import org.sangam.sdk.generated.model.ConfigFindingsResult;
 import org.sangam.sdk.generated.model.ConfigMasterCode;
 import org.sangam.sdk.generated.model.ConfigProfileVersion;
 import org.sangam.sdk.generated.model.ConfigProfileVersionDocument;
+import org.sangam.sdk.generated.model.ConfigProvisional;
 import org.sangam.sdk.generated.model.ConfigRejectRequest;
 import org.sangam.sdk.generated.model.ConfigResolvedProfile;
 import org.sangam.sdk.generated.model.ConfigSeedResult;
 import org.sangam.sdk.generated.model.ConfigValidateRequest;
 
 /**
- * Typed operations of {@code Config} (17 operations), generated from
+ * Typed operations of {@code Config} (21 operations), generated from
  * sangam-api.yaml 0.1.0. Errors raise {@link org.sangam.sdk.error.SangamApiException} (RFC 9457),
  * {@link org.sangam.sdk.error.StaleLeaseException} for 409 STALE_LEASE and
  * {@link org.sangam.sdk.error.GoneException} for 410.
@@ -35,6 +36,8 @@ public final class ConfigApi {
     private static final TypeReference<ConfigProfileVersionDocument> R_getConfigProfileVersion = new TypeReference<>() { };
     private static final TypeReference<ConfigFindingsResult> R_saveConfigProfileDraft = new TypeReference<>() { };
     private static final TypeReference<ConfigFindingsResult> R_activateConfigProfile = new TypeReference<>() { };
+    private static final TypeReference<ConfigFindingsResult> R_activateConfigProfileProvisional = new TypeReference<>() { };
+    private static final TypeReference<java.util.List<ConfigChangeRecord>> R_sweepConfigProfileProvisional = new TypeReference<>() { };
     private static final TypeReference<ConfigFindingsResult> R_validateConfigProfile = new TypeReference<>() { };
     private static final TypeReference<ConfigSeedResult> R_seedConfigMasterCodes = new TypeReference<>() { };
     private static final TypeReference<ConfigFindingsResult> R_applyConfigCorrectionSlip = new TypeReference<>() { };
@@ -200,6 +203,77 @@ public final class ConfigApi {
         req.query("version", version);
         req.body(body);
         return call.json(req, options, R_activateConfigProfile);
+    }
+
+    /**
+     * Activate a version provisionally
+     *
+     * <p>As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the future.
+     *
+     * <p>{@code POST /config/profiles/version/activate-provisional} (operationId {@code activateConfigProfileProvisional}); permission {@code config.admin}; result stored atomically with the state change (x-sangam-idempotent).
+     * @param id query parameter {@code id}. profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document)
+     * @param version query parameter {@code version}
+     * @param confirmBy query parameter {@code confirmBy}
+     * @param body request body, or null
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     * @return the 200 response
+     */
+    public ConfigFindingsResult activateConfigProfileProvisional(String id, String version, java.time.Instant confirmBy, ConfigActivateRequest body, RequestOptions options) {
+        ApiRequest req = ApiRequest.post("/config/profiles/version/activate-provisional");
+        req.query("id", id);
+        req.query("version", version);
+        req.query("confirmBy", confirmBy);
+        req.body(body);
+        return call.json(req, options, R_activateConfigProfileProvisional);
+    }
+
+    /**
+     * Confirm a provisional activation
+     *
+     * <p>Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which reverts; 422 NOT_PROVISIONAL).
+     *
+     * <p>{@code POST /config/profiles/version/confirm-provisional} (operationId {@code confirmConfigProfileProvisional}); permission {@code config.admin}; result stored atomically with the state change (x-sangam-idempotent).
+     * @param id query parameter {@code id}. profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document)
+     * @param version query parameter {@code version}
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     */
+    public void confirmConfigProfileProvisional(String id, String version, RequestOptions options) {
+        ApiRequest req = ApiRequest.post("/config/profiles/version/confirm-provisional");
+        req.query("id", id);
+        req.query("version", version);
+        call.none(req, options);
+    }
+
+    /**
+     * Pending provisional activations
+     *
+     * <p>Provisional activations of the caller's scope awaiting confirmation.
+     *
+     * <p>{@code GET /config/profiles/provisional} (operationId {@code listConfigProfileProvisional}); permission {@code config.read}.
+     * @param page query parameter {@code page}, or null. 0-based page index
+     * @param size query parameter {@code size}, or null. Page size
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     * @return the 200 response with the A-16 count headers
+     */
+    public org.sangam.sdk.model.Page<ConfigProvisional> listConfigProfileProvisional(Long page, Long size, RequestOptions options) {
+        ApiRequest req = ApiRequest.get("/config/profiles/provisional");
+        req.query("page", page);
+        req.query("size", size);
+        return call.page(req, options, ConfigProvisional.class, page, size);
+    }
+
+    /**
+     * Revert expired provisional activations
+     *
+     * <p>Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it on a timer.
+     *
+     * <p>{@code POST /config/profiles/provisional/sweep} (operationId {@code sweepConfigProfileProvisional}); permission {@code config.admin}; result stored atomically with the state change (x-sangam-idempotent).
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     * @return the 200 response
+     */
+    public java.util.List<ConfigChangeRecord> sweepConfigProfileProvisional(RequestOptions options) {
+        ApiRequest req = ApiRequest.post("/config/profiles/provisional/sweep");
+        return call.json(req, options, R_sweepConfigProfileProvisional);
     }
 
     /**

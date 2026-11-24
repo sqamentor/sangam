@@ -13,7 +13,7 @@ use Sangam\Sdk\Http\ApiRequest;
 use Sangam\Sdk\Http\HttpTransport;
 use Sangam\Sdk\Model\Page;
 
-/** Typed operations of Config (17 operations). */
+/** Typed operations of Config (21 operations). */
 final class ConfigApi
 {
     public function __construct(private readonly Calls $calls)
@@ -176,6 +176,78 @@ final class ConfigApi
             $req->body($body);
         }
         return $this->calls->model($req, $options, Model\ConfigFindingsResult::class);
+    }
+
+    /**
+     * Activate a version provisionally
+     *
+     * As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the future.
+     *
+     * POST /config/profiles/version/activate-provisional (operationId activateConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+     * @param string $id query id
+     * @param string $version query version
+     * @param string $confirmBy query confirmBy
+     * @return Model\ConfigFindingsResult|null
+     */
+    public function activateConfigProfileProvisional(string $id, string $version, string $confirmBy, Model\ConfigActivateRequest|array|null $body = null, ?RequestOptions $options = null): ?Model\ConfigFindingsResult
+    {
+        $req = ApiRequest::post('/config/profiles/version/activate-provisional');
+        $req->query('id', $id);
+        $req->query('version', $version);
+        $req->query('confirmBy', $confirmBy);
+        if ($body !== null) {
+            $req->body($body);
+        }
+        return $this->calls->model($req, $options, Model\ConfigFindingsResult::class);
+    }
+
+    /**
+     * Confirm a provisional activation
+     *
+     * Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which reverts; 422 NOT_PROVISIONAL).
+     *
+     * POST /config/profiles/version/confirm-provisional (operationId confirmConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+     * @param string $id query id
+     * @param string $version query version
+     */
+    public function confirmConfigProfileProvisional(string $id, string $version, ?RequestOptions $options = null): void
+    {
+        $req = ApiRequest::post('/config/profiles/version/confirm-provisional');
+        $req->query('id', $id);
+        $req->query('version', $version);
+        $this->calls->none($req, $options);
+    }
+
+    /**
+     * Pending provisional activations
+     *
+     * Provisional activations of the caller's scope awaiting confirmation.
+     *
+     * GET /config/profiles/provisional (operationId listConfigProfileProvisional); permission config.read.
+     * @param int|null $page query page
+     * @param int|null $size query size
+     * @return Page<Model\ConfigProvisional>
+     */
+    public function listConfigProfileProvisional(?int $page = null, ?int $size = null, ?RequestOptions $options = null): Page
+    {
+        $req = ApiRequest::get('/config/profiles/provisional');
+        $req->query('page', $page);
+        $req->query('size', $size);
+        return $this->calls->page($req, $options, Model\ConfigProvisional::class, $page, $size);
+    }
+
+    /**
+     * Revert expired provisional activations
+     *
+     * Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it on a timer.
+     *
+     * POST /config/profiles/provisional/sweep (operationId sweepConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+     * @return list<Model\ConfigChangeRecord>
+     */
+    public function sweepConfigProfileProvisional(?RequestOptions $options = null): array
+    {
+        $req = ApiRequest::post('/config/profiles/provisional/sweep');
+        return $this->calls->models($req, $options, Model\ConfigChangeRecord::class);
     }
 
     /**

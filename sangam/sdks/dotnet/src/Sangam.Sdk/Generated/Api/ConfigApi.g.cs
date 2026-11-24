@@ -7,7 +7,7 @@ using global::Sangam.Sdk.Http;
 using M = global::Sangam.Sdk.Generated.Models;
 
 /// <summary>
-/// Typed operations of Config (17 operations).
+/// Typed operations of Config (21 operations).
 /// </summary>
 public sealed class ConfigApi
 {
@@ -123,6 +123,58 @@ public sealed class ConfigApi
         req.WithQuery("version", GeneratedCalls.Q(version));
         if (body is not null) req.WithBody(body);
         return await _calls.JsonAsync<M.ConfigFindingsResult?>(req, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Activate a version provisionally
+    /// As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the future.
+    /// POST /config/profiles/version/activate-provisional (operationId activateConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<M.ConfigFindingsResult?> ActivateConfigProfileProvisionalAsync(string id, string version, global::System.DateTimeOffset confirmBy, M.ConfigActivateRequest? body = null, RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Post($"/config/profiles/version/activate-provisional");
+        req.WithQuery("id", GeneratedCalls.Q(id));
+        req.WithQuery("version", GeneratedCalls.Q(version));
+        req.WithQuery("confirmBy", GeneratedCalls.Q(confirmBy));
+        if (body is not null) req.WithBody(body);
+        return await _calls.JsonAsync<M.ConfigFindingsResult?>(req, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Confirm a provisional activation
+    /// Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which reverts; 422 NOT_PROVISIONAL).
+    /// POST /config/profiles/version/confirm-provisional (operationId confirmConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task ConfirmConfigProfileProvisionalAsync(string id, string version, RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Post($"/config/profiles/version/confirm-provisional");
+        req.WithQuery("id", GeneratedCalls.Q(id));
+        req.WithQuery("version", GeneratedCalls.Q(version));
+        await _calls.NoneAsync(req, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Pending provisional activations
+    /// Provisional activations of the caller's scope awaiting confirmation.
+    /// GET /config/profiles/provisional (operationId listConfigProfileProvisional); permission config.read.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<global::Sangam.Sdk.Models.Page<M.ConfigProvisional>> ListConfigProfileProvisionalAsync(long? page = null, long? size = null, RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Get($"/config/profiles/provisional");
+        req.WithQuery("page", GeneratedCalls.Q(page));
+        req.WithQuery("size", GeneratedCalls.Q(size));
+        return await _calls.PageAsync<M.ConfigProvisional>(req, options, page, size, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Revert expired provisional activations
+    /// Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it on a timer.
+    /// POST /config/profiles/provisional/sweep (operationId sweepConfigProfileProvisional); permission config.admin; result stored atomically with the state change.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<global::System.Collections.Generic.List<M.ConfigChangeRecord>?> SweepConfigProfileProvisionalAsync(RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Post($"/config/profiles/provisional/sweep");
+        return await _calls.JsonAsync<global::System.Collections.Generic.List<M.ConfigChangeRecord>?>(req, options, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>

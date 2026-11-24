@@ -2893,6 +2893,16 @@ paths:
                   type: string
                 duplicateFiltering:
                   type: boolean
+                migrationChoice:
+                  type: string
+                  enum:
+                  - KEEP
+                  - MIGRATE
+                  description: 'SD-581: KEEP (default) or MIGRATE the running cases of older versions of each deployed process (MIGRATE needs
+                    batch.admin; batches follow the four-eyes policy)'
+                migrationReason:
+                  type: string
+                  description: required with migrationChoice
                 files:
                   type: array
                   items:
@@ -7432,6 +7442,103 @@ paths:
           $ref: '#/components/responses/Conflict'
         '422':
           $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /ops/migrations/deploy-impact:
+    get:
+      operationId: getDeployMigrationImpact
+      tags:
+      - Ops
+      summary: Deploy-time migration impact
+      description: Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+      parameters:
+      - name: targetDefinitionId
+        in: query
+        schema:
+          type: string
+        required: true
+      x-sangam-permission: batch.admin
+      x-sangam-requirements:
+      - R48
+      - GP-20
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeployMigrationImpact'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /ops/migrations/deploy-choice:
+    post:
+      operationId: decideDeployMigration
+      tags:
+      - Ops
+      summary: Record a deploy-time migration choice
+      description: 'KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per
+        older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE
+        (SD-581).'
+      x-sangam-command-type: ops.migration.choice
+      x-sangam-idempotent: true
+      parameters:
+      - name: targetDefinitionId
+        in: query
+        schema:
+          type: string
+        required: true
+      - name: choice
+        in: query
+        schema:
+          type: string
+          enum:
+          - KEEP
+          - MIGRATE
+      - name: reason
+        in: query
+        schema:
+          type: string
+        required: true
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: batch.admin
+      x-sangam-requirements:
+      - R48
+      - R64
+      - R41
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeployMigrationDecision'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
         '421':
@@ -29668,6 +29775,216 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ConfigFindingsResult'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /config/profiles/version/activate-provisional:
+    post:
+      operationId: activateConfigProfileProvisional
+      tags:
+      - Config
+      summary: Activate a version provisionally
+      description: As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it
+        and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the
+        future.
+      x-sangam-command-type: config.profile.activate
+      x-sangam-idempotent: true
+      parameters:
+      - name: id
+        in: query
+        schema:
+          type: string
+        description: profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document)
+        required: true
+      - name: version
+        in: query
+        schema:
+          type: string
+        required: true
+      - name: confirmBy
+        in: query
+        schema:
+          type: string
+          format: date-time
+        required: true
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: config.admin
+      x-sangam-requirements:
+      - ADR-D-20
+      - R43
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfigActivateRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConfigFindingsResult'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /config/profiles/version/confirm-provisional:
+    post:
+      operationId: confirmConfigProfileProvisional
+      tags:
+      - Config
+      summary: Confirm a provisional activation
+      description: Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which
+        reverts; 422 NOT_PROVISIONAL).
+      x-sangam-command-type: config.profile.confirm
+      x-sangam-idempotent: true
+      parameters:
+      - name: id
+        in: query
+        schema:
+          type: string
+        description: profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document)
+        required: true
+      - name: version
+        in: query
+        schema:
+          type: string
+        required: true
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: config.admin
+      x-sangam-requirements:
+      - ADR-D-20
+      - R43
+      - K5
+      responses:
+        '204':
+          description: Success
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /config/profiles/provisional:
+    get:
+      operationId: listConfigProfileProvisional
+      tags:
+      - Config
+      summary: Pending provisional activations
+      description: Provisional activations of the caller's scope awaiting confirmation.
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      x-sangam-permission: config.read
+      x-sangam-requirements:
+      - ADR-D-20
+      - R43
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConfigProvisional'
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+            X-Total-Count-Capped:
+              $ref: '#/components/headers/X-Total-Count-Capped'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /config/profiles/provisional/sweep:
+    post:
+      operationId: sweepConfigProfileProvisional
+      tags:
+      - Config
+      summary: Revert expired provisional activations
+      description: Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it
+        on a timer.
+      x-sangam-command-type: config.profile.sweep
+      x-sangam-idempotent: true
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: config.admin
+      x-sangam-requirements:
+      - ADR-D-20
+      - R43
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConfigChangeRecord'
           headers:
             Idempotent-Replayed:
               $ref: '#/components/headers/Idempotent-Replayed'
@@ -65913,6 +66230,59 @@ components:
       - status
       - requestedBy
       - requestedAt
+    DeployMigrationVersionImpact:
+      type: object
+      description: An older version with running cases and the dry run of migrating them (SD-581).
+      properties:
+        definitionId:
+          type: string
+        version:
+          type: integer
+          format: int32
+        versionTag:
+          type: string
+        runningInstances:
+          type: integer
+          format: int64
+        dryRun:
+          $ref: '#/components/schemas/MigrationPlan'
+    DeployMigrationImpact:
+      type: object
+      description: Running cases on older versions of the target's key (SD-581).
+      properties:
+        targetDefinitionId:
+          type: string
+        key:
+          type: string
+        targetVersion:
+          type: integer
+          format: int32
+        runningOnOlderVersions:
+          type: integer
+          format: int64
+        olderVersions:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeployMigrationVersionImpact'
+    DeployMigrationDecision:
+      type: object
+      description: A recorded deploy-time migration choice (SD-581).
+      properties:
+        targetDefinitionId:
+          type: string
+        choice:
+          type: string
+          enum:
+          - KEEP
+          - MIGRATE
+        actor:
+          type: string
+        reason:
+          type: string
+        batches:
+          type: array
+          items:
+            $ref: '#/components/schemas/Batch'
     DataObjectRecordOperation:
       type: object
       description: A record create on a REST-backed data object (decision 265), run through the operation ledger.
@@ -70327,6 +70697,22 @@ components:
           format: date
       required:
       - code
+    ConfigProvisional:
+      type: object
+      description: A provisional activation awaiting a second person's confirmation.
+      properties:
+        profileId:
+          type: string
+        version:
+          type: string
+        activatedBy:
+          type: string
+        activatedAt:
+          type: string
+          format: date-time
+        confirmBy:
+          type: string
+          format: date-time
     HealthHookResult:
       type: object
       description: 'Outcome of a notification: inbox messages written and missed events.'

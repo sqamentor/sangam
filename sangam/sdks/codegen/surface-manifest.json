@@ -1,8 +1,8 @@
 {
  "contractVersion": "0.1.0",
- "paths": 997,
- "operations": 1186,
- "schemas": 902,
+ "paths": 1003,
+ "operations": 1192,
+ "schemas": 906,
  "tags": [
   "AI",
   "Admin",
@@ -212,8 +212,8 @@
    "class": "ConfigApi",
    "tag": "Config",
    "pathPrefix": "",
-   "operations": 17,
-   "maxLines": 380
+   "operations": 21,
+   "maxLines": 454
   },
   {
    "class": "DebugApi",
@@ -380,8 +380,8 @@
    "class": "OpsApi",
    "tag": "Ops",
    "pathPrefix": "",
-   "operations": 18,
-   "maxLines": 354
+   "operations": 20,
+   "maxLines": 394
   },
   {
    "class": "OpsBatchesApi",
@@ -941,6 +941,7 @@
   "ConfigMasterCode",
   "ConfigProfileVersion",
   "ConfigProfileVersionDocument",
+  "ConfigProvisional",
   "ConfigRejectRequest",
   "ConfigResolvedProfile",
   "ConfigSeedResult",
@@ -968,6 +969,9 @@
   "DecisionEvaluateResult",
   "DelegateTaskRequest",
   "Delegation",
+  "DeployMigrationDecision",
+  "DeployMigrationImpact",
+  "DeployMigrationVersionImpact",
   "DeployedDefinition",
   "Deployment",
   "Deviation",
@@ -3234,6 +3238,30 @@
    "python": "ops.execute_migration",
    "dotnet": "OpsApi#ExecuteMigrationAsync",
    "php": "OpsApi#executeMigration"
+  },
+  {
+   "operationId": "getDeployMigrationImpact",
+   "method": "GET",
+   "path": "/ops/migrations/deploy-impact",
+   "tag": "Ops",
+   "apiClass": "OpsApi",
+   "java": "OpsApi#getDeployMigrationImpact",
+   "typescript": "ops.getDeployMigrationImpact",
+   "python": "ops.get_deploy_migration_impact",
+   "dotnet": "OpsApi#GetDeployMigrationImpactAsync",
+   "php": "OpsApi#getDeployMigrationImpact"
+  },
+  {
+   "operationId": "decideDeployMigration",
+   "method": "POST",
+   "path": "/ops/migrations/deploy-choice",
+   "tag": "Ops",
+   "apiClass": "OpsApi",
+   "java": "OpsApi#decideDeployMigration",
+   "typescript": "ops.decideDeployMigration",
+   "python": "ops.decide_deploy_migration",
+   "dotnet": "OpsApi#DecideDeployMigrationAsync",
+   "php": "OpsApi#decideDeployMigration"
   },
   {
    "operationId": "restartProcessInstances",
@@ -8658,6 +8686,54 @@
    "python": "config.activate_config_profile",
    "dotnet": "ConfigApi#ActivateConfigProfileAsync",
    "php": "ConfigApi#activateConfigProfile"
+  },
+  {
+   "operationId": "activateConfigProfileProvisional",
+   "method": "POST",
+   "path": "/config/profiles/version/activate-provisional",
+   "tag": "Config",
+   "apiClass": "ConfigApi",
+   "java": "ConfigApi#activateConfigProfileProvisional",
+   "typescript": "config.activateConfigProfileProvisional",
+   "python": "config.activate_config_profile_provisional",
+   "dotnet": "ConfigApi#ActivateConfigProfileProvisionalAsync",
+   "php": "ConfigApi#activateConfigProfileProvisional"
+  },
+  {
+   "operationId": "confirmConfigProfileProvisional",
+   "method": "POST",
+   "path": "/config/profiles/version/confirm-provisional",
+   "tag": "Config",
+   "apiClass": "ConfigApi",
+   "java": "ConfigApi#confirmConfigProfileProvisional",
+   "typescript": "config.confirmConfigProfileProvisional",
+   "python": "config.confirm_config_profile_provisional",
+   "dotnet": "ConfigApi#ConfirmConfigProfileProvisionalAsync",
+   "php": "ConfigApi#confirmConfigProfileProvisional"
+  },
+  {
+   "operationId": "listConfigProfileProvisional",
+   "method": "GET",
+   "path": "/config/profiles/provisional",
+   "tag": "Config",
+   "apiClass": "ConfigApi",
+   "java": "ConfigApi#listConfigProfileProvisional",
+   "typescript": "config.listConfigProfileProvisional",
+   "python": "config.list_config_profile_provisional",
+   "dotnet": "ConfigApi#ListConfigProfileProvisionalAsync",
+   "php": "ConfigApi#listConfigProfileProvisional"
+  },
+  {
+   "operationId": "sweepConfigProfileProvisional",
+   "method": "POST",
+   "path": "/config/profiles/provisional/sweep",
+   "tag": "Config",
+   "apiClass": "ConfigApi",
+   "java": "ConfigApi#sweepConfigProfileProvisional",
+   "typescript": "config.sweepConfigProfileProvisional",
+   "python": "config.sweep_config_profile_provisional",
+   "dotnet": "ConfigApi#SweepConfigProfileProvisionalAsync",
+   "php": "ConfigApi#sweepConfigProfileProvisional"
   },
   {
    "operationId": "getConfigProfileHistory",

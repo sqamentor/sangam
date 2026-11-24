@@ -4419,7 +4419,7 @@ export class ComplianceApi {
   }
 }
 
-/** Typed operations of `Config` (17 operations). */
+/** Typed operations of `Config` (21 operations). */
 export class ConfigApi {
   constructor(private readonly calls: GeneratedCalls) {}
 
@@ -4521,6 +4521,55 @@ export class ConfigApi {
     const req: ApiRequest = { method: 'POST', path: `/config/profiles/version/activate`, query: { id: params?.id, version: params?.version } };
     if (body !== undefined) req.body = body;
     return this.calls.json<M.ConfigFindingsResult>(req, options);
+  }
+
+  /**
+   * Activate a version provisionally
+   *
+   * As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the future.
+   *
+   * `POST /config/profiles/version/activate-provisional` (operationId `activateConfigProfileProvisional`); permission `config.admin`; result stored atomically with the state change.
+   */
+  async activateConfigProfileProvisional(body: M.ConfigActivateRequest | undefined, params: { id: string /* profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document) */; version: string; confirmBy: string }, options?: RequestOptions): Promise<M.ConfigFindingsResult> {
+    const req: ApiRequest = { method: 'POST', path: `/config/profiles/version/activate-provisional`, query: { id: params?.id, version: params?.version, confirmBy: params?.confirmBy } };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.ConfigFindingsResult>(req, options);
+  }
+
+  /**
+   * Confirm a provisional activation
+   *
+   * Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which reverts; 422 NOT_PROVISIONAL).
+   *
+   * `POST /config/profiles/version/confirm-provisional` (operationId `confirmConfigProfileProvisional`); permission `config.admin`; result stored atomically with the state change.
+   */
+  async confirmConfigProfileProvisional(params: { id: string /* profile id (a scope id such as RJ.PWD, an office overlay RJ.PWD/DIV-1, or a shared document) */; version: string }, options?: RequestOptions): Promise<void> {
+    const req: ApiRequest = { method: 'POST', path: `/config/profiles/version/confirm-provisional`, query: { id: params?.id, version: params?.version } };
+    await this.calls.none(req, options);
+  }
+
+  /**
+   * Pending provisional activations
+   *
+   * Provisional activations of the caller's scope awaiting confirmation.
+   *
+   * `GET /config/profiles/provisional` (operationId `listConfigProfileProvisional`); permission `config.read`.
+   */
+  async listConfigProfileProvisional(params?: { page?: number /* 0-based page index */; size?: number /* Page size */ }, options?: RequestOptions): Promise<Page<M.ConfigProvisional>> {
+    const req: ApiRequest = { method: 'GET', path: `/config/profiles/provisional`, query: { page: params?.page, size: params?.size } };
+    return this.calls.page<M.ConfigProvisional>(req, options, params?.page, params?.size);
+  }
+
+  /**
+   * Revert expired provisional activations
+   *
+   * Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it on a timer.
+   *
+   * `POST /config/profiles/provisional/sweep` (operationId `sweepConfigProfileProvisional`); permission `config.admin`; result stored atomically with the state change.
+   */
+  async sweepConfigProfileProvisional(options?: RequestOptions): Promise<Array<M.ConfigChangeRecord>> {
+    const req: ApiRequest = { method: 'POST', path: `/config/profiles/provisional/sweep` };
+    return this.calls.json<Array<M.ConfigChangeRecord>>(req, options);
   }
 
   /**
@@ -7762,7 +7811,7 @@ export class OnboardingApi {
   }
 }
 
-/** Typed operations of `Ops` (18 operations). */
+/** Typed operations of `Ops` (20 operations). */
 export class OpsApi {
   constructor(private readonly calls: GeneratedCalls) {}
 
@@ -7840,6 +7889,30 @@ export class OpsApi {
     const req: ApiRequest = { method: 'POST', path: `/ops/migrations/execute` };
     if (body !== undefined) req.body = body;
     return this.calls.json<M.Batch>(req, options);
+  }
+
+  /**
+   * Deploy-time migration impact
+   *
+   * Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+   *
+   * `GET /ops/migrations/deploy-impact` (operationId `getDeployMigrationImpact`); permission `batch.admin`.
+   */
+  async getDeployMigrationImpact(params: { targetDefinitionId: string }, options?: RequestOptions): Promise<M.DeployMigrationImpact> {
+    const req: ApiRequest = { method: 'GET', path: `/ops/migrations/deploy-impact`, query: { targetDefinitionId: params?.targetDefinitionId } };
+    return this.calls.json<M.DeployMigrationImpact>(req, options);
+  }
+
+  /**
+   * Record a deploy-time migration choice
+   *
+   * KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE (SD-581).
+   *
+   * `POST /ops/migrations/deploy-choice` (operationId `decideDeployMigration`); permission `batch.admin`; result stored atomically with the state change.
+   */
+  async decideDeployMigration(params: { targetDefinitionId: string; choice?: 'KEEP' | 'MIGRATE'; reason: string }, options?: RequestOptions): Promise<M.DeployMigrationDecision> {
+    const req: ApiRequest = { method: 'POST', path: `/ops/migrations/deploy-choice`, query: { targetDefinitionId: params?.targetDefinitionId, choice: params?.choice, reason: params?.reason } };
+    return this.calls.json<M.DeployMigrationDecision>(req, options);
   }
 
   /**
@@ -15338,7 +15411,7 @@ export class WorkspaceApi {
   }
 }
 
-/** The generated typed surface of sangam-api.yaml 0.1.0: 1186 operations on 997 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
+/** The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
 export class SangamApis {
   readonly ai: AIApi;
   readonly admin: AdminApi;

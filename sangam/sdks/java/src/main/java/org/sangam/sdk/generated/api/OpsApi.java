@@ -8,6 +8,8 @@ import org.sangam.sdk.http.ApiRequest;
 import org.sangam.sdk.http.HttpTransport;
 import org.sangam.sdk.generated.model.Batch;
 import org.sangam.sdk.generated.model.CleanupStatus;
+import org.sangam.sdk.generated.model.DeployMigrationDecision;
+import org.sangam.sdk.generated.model.DeployMigrationImpact;
 import org.sangam.sdk.generated.model.InboxEntry;
 import org.sangam.sdk.generated.model.MigrationExecuteRequest;
 import org.sangam.sdk.generated.model.MigrationPlan;
@@ -24,7 +26,7 @@ import org.sangam.sdk.generated.model.TtlRequest;
 import org.sangam.sdk.generated.model.WorkerInfo;
 
 /**
- * Typed operations of {@code Ops} (18 operations), generated from
+ * Typed operations of {@code Ops} (20 operations), generated from
  * sangam-api.yaml 0.1.0. Errors raise {@link org.sangam.sdk.error.SangamApiException} (RFC 9457),
  * {@link org.sangam.sdk.error.StaleLeaseException} for 409 STALE_LEASE and
  * {@link org.sangam.sdk.error.GoneException} for 410.
@@ -37,6 +39,8 @@ public final class OpsApi {
     private static final TypeReference<OutboxDelivery> R_skipOutboxDelivery = new TypeReference<>() { };
     private static final TypeReference<MigrationPlan> R_planMigration = new TypeReference<>() { };
     private static final TypeReference<Batch> R_executeMigration = new TypeReference<>() { };
+    private static final TypeReference<DeployMigrationImpact> R_getDeployMigrationImpact = new TypeReference<>() { };
+    private static final TypeReference<DeployMigrationDecision> R_decideDeployMigration = new TypeReference<>() { };
     private static final TypeReference<Batch> R_restartProcessInstances = new TypeReference<>() { };
     private static final TypeReference<CleanupStatus> R_getCleanupStatus = new TypeReference<>() { };
     private static final TypeReference<CleanupStatus> R_triggerCleanup = new TypeReference<>() { };
@@ -153,6 +157,42 @@ public final class OpsApi {
         ApiRequest req = ApiRequest.post("/ops/migrations/execute");
         req.body(body);
         return call.json(req, options, R_executeMigration);
+    }
+
+    /**
+     * Deploy-time migration impact
+     *
+     * <p>Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+     *
+     * <p>{@code GET /ops/migrations/deploy-impact} (operationId {@code getDeployMigrationImpact}); permission {@code batch.admin}.
+     * @param targetDefinitionId query parameter {@code targetDefinitionId}
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     * @return the 200 response
+     */
+    public DeployMigrationImpact getDeployMigrationImpact(String targetDefinitionId, RequestOptions options) {
+        ApiRequest req = ApiRequest.get("/ops/migrations/deploy-impact");
+        req.query("targetDefinitionId", targetDefinitionId);
+        return call.json(req, options, R_getDeployMigrationImpact);
+    }
+
+    /**
+     * Record a deploy-time migration choice
+     *
+     * <p>KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE (SD-581).
+     *
+     * <p>{@code POST /ops/migrations/deploy-choice} (operationId {@code decideDeployMigration}); permission {@code batch.admin}; result stored atomically with the state change (x-sangam-idempotent).
+     * @param targetDefinitionId query parameter {@code targetDefinitionId}
+     * @param reason query parameter {@code reason}
+     * @param choice query parameter {@code choice}, or null.  One of: KEEP, MIGRATE.
+     * @param options per-call Idempotency-Key, seat headers, timeout and extra headers, or null
+     * @return the 200 response
+     */
+    public DeployMigrationDecision decideDeployMigration(String targetDefinitionId, String reason, String choice, RequestOptions options) {
+        ApiRequest req = ApiRequest.post("/ops/migrations/deploy-choice");
+        req.query("targetDefinitionId", targetDefinitionId);
+        req.query("reason", reason);
+        req.query("choice", choice);
+        return call.json(req, options, R_decideDeployMigration);
     }
 
     /**

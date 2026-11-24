@@ -7,7 +7,7 @@ using global::Sangam.Sdk.Http;
 using M = global::Sangam.Sdk.Generated.Models;
 
 /// <summary>
-/// Typed operations of Ops (18 operations).
+/// Typed operations of Ops (20 operations).
 /// </summary>
 public sealed class OpsApi
 {
@@ -87,6 +87,32 @@ public sealed class OpsApi
         var req = ApiRequest.Post($"/ops/migrations/execute");
         if (body is not null) req.WithBody(body);
         return await _calls.JsonAsync<M.Batch?>(req, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Deploy-time migration impact
+    /// Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+    /// GET /ops/migrations/deploy-impact (operationId getDeployMigrationImpact); permission batch.admin.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<M.DeployMigrationImpact?> GetDeployMigrationImpactAsync(string targetDefinitionId, RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Get($"/ops/migrations/deploy-impact");
+        req.WithQuery("targetDefinitionId", GeneratedCalls.Q(targetDefinitionId));
+        return await _calls.JsonAsync<M.DeployMigrationImpact?>(req, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Record a deploy-time migration choice
+    /// KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE (SD-581).
+    /// POST /ops/migrations/deploy-choice (operationId decideDeployMigration); permission batch.admin; result stored atomically with the state change.
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<M.DeployMigrationDecision?> DecideDeployMigrationAsync(string targetDefinitionId, string reason, string? choice = null, RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var req = ApiRequest.Post($"/ops/migrations/deploy-choice");
+        req.WithQuery("targetDefinitionId", GeneratedCalls.Q(targetDefinitionId));
+        req.WithQuery("choice", GeneratedCalls.Q(choice));
+        req.WithQuery("reason", GeneratedCalls.Q(reason));
+        return await _calls.JsonAsync<M.DeployMigrationDecision?>(req, options, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>

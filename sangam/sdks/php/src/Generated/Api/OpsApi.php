@@ -13,7 +13,7 @@ use Sangam\Sdk\Http\ApiRequest;
 use Sangam\Sdk\Http\HttpTransport;
 use Sangam\Sdk\Model\Page;
 
-/** Typed operations of Ops (18 operations). */
+/** Typed operations of Ops (20 operations). */
 final class OpsApi
 {
     public function __construct(private readonly Calls $calls)
@@ -126,6 +126,42 @@ final class OpsApi
             $req->body($body);
         }
         return $this->calls->model($req, $options, Model\Batch::class);
+    }
+
+    /**
+     * Deploy-time migration impact
+     *
+     * Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+     *
+     * GET /ops/migrations/deploy-impact (operationId getDeployMigrationImpact); permission batch.admin.
+     * @param string $targetDefinitionId query targetDefinitionId
+     * @return Model\DeployMigrationImpact|null
+     */
+    public function getDeployMigrationImpact(string $targetDefinitionId, ?RequestOptions $options = null): ?Model\DeployMigrationImpact
+    {
+        $req = ApiRequest::get('/ops/migrations/deploy-impact');
+        $req->query('targetDefinitionId', $targetDefinitionId);
+        return $this->calls->model($req, $options, Model\DeployMigrationImpact::class);
+    }
+
+    /**
+     * Record a deploy-time migration choice
+     *
+     * KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE (SD-581).
+     *
+     * POST /ops/migrations/deploy-choice (operationId decideDeployMigration); permission batch.admin; result stored atomically with the state change.
+     * @param string $targetDefinitionId query targetDefinitionId
+     * @param string $reason query reason
+     * @param string|null $choice query choice
+     * @return Model\DeployMigrationDecision|null
+     */
+    public function decideDeployMigration(string $targetDefinitionId, string $reason, ?string $choice = null, ?RequestOptions $options = null): ?Model\DeployMigrationDecision
+    {
+        $req = ApiRequest::post('/ops/migrations/deploy-choice');
+        $req->query('targetDefinitionId', $targetDefinitionId);
+        $req->query('choice', $choice);
+        $req->query('reason', $reason);
+        return $this->calls->model($req, $options, Model\DeployMigrationDecision::class);
     }
 
     /**

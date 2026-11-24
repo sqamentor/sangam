@@ -90,7 +90,7 @@ import org.sangam.sdk.generated.api.WorkApi;
 import org.sangam.sdk.generated.api.WorkspaceApi;
 
 /**
- * The generated typed surface of sangam-api.yaml 0.1.0: 1186 operations on 997 paths,
+ * The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths,
  * one accessor per API class (a tag, or a sub-path of a large tag: M-098 class-size gate). Obtain it with {@code SangamClient.api()}; it shares the client's transport
  * (auth, retries, Idempotency-Key, seat headers). The hand-written groups and the worker runtime are unchanged.
  */
@@ -310,7 +310,7 @@ public final class SangamApis {
     public ChannelsApi channels() { return channels; }
     /** {@code Compliance}: 39 operations. */
     public ComplianceApi compliance() { return compliance; }
-    /** {@code Config}: 17 operations. */
+    /** {@code Config}: 21 operations. */
     public ConfigApi config() { return config; }
     /** {@code Debug}: 4 operations. */
     public DebugApi debug() { return debug; }
@@ -358,7 +358,7 @@ public final class SangamApis {
     public ModellerApi modeller() { return modeller; }
     /** {@code Onboarding}: 17 operations. */
     public OnboardingApi onboarding() { return onboarding; }
-    /** {@code Ops}: 18 operations. */
+    /** {@code Ops}: 20 operations. */
     public OpsApi ops() { return ops; }
     /** {@code Ops /batches}: 6 operations. */
     public OpsBatchesApi opsBatches() { return opsBatches; }

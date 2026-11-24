@@ -3818,7 +3818,7 @@ class ComplianceApi:
         return cast("M.ComplianceJurisdiction", self._c.json(req, options))
 
 class ConfigApi:
-    """``Config`` (17 operations)."""
+    """``Config`` (21 operations)."""
 
     def __init__(self, calls: _Calls) -> None:
         self._c = calls
@@ -3906,6 +3906,47 @@ class ConfigApi:
         req = ApiRequest("POST", f"/config/profiles/version/activate", query={"id": id, "version": version})
         req.body = body
         return cast("M.ConfigFindingsResult", self._c.json(req, options))
+
+    def activate_config_profile_provisional(self, body: Optional[M.ConfigActivateRequest] = None, *, id: str, version: str, confirm_by: str, options: Optional[RequestOptions] = None) -> M.ConfigFindingsResult:
+        """Activate a version provisionally
+
+        As activate, but unless a second person (not the maker, not the activator) confirms before confirmBy, the sweep retires it and the earlier version is in force again; running cases keep their bound versions. 422 CONFIRM_BY_INVALID when confirmBy is not in the future.
+
+        ``POST /config/profiles/version/activate-provisional`` (operationId ``activateConfigProfileProvisional``); permission ``config.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/config/profiles/version/activate-provisional", query={"id": id, "version": version, "confirmBy": confirm_by})
+        req.body = body
+        return cast("M.ConfigFindingsResult", self._c.json(req, options))
+
+    def confirm_config_profile_provisional(self, *, id: str, version: str, options: Optional[RequestOptions] = None) -> None:
+        """Confirm a provisional activation
+
+        Second-person confirmation (422 SOD_VIOLATION for the maker or the activator; 422 PROVISIONAL_EXPIRED after confirmBy, which reverts; 422 NOT_PROVISIONAL).
+
+        ``POST /config/profiles/version/confirm-provisional`` (operationId ``confirmConfigProfileProvisional``); permission ``config.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/config/profiles/version/confirm-provisional", query={"id": id, "version": version})
+        self._c.none(req, options)
+
+    def list_config_profile_provisional(self, *, page: Optional[int] = None, size: Optional[int] = None, options: Optional[RequestOptions] = None) -> Page[M.ConfigProvisional]:
+        """Pending provisional activations
+
+        Provisional activations of the caller's scope awaiting confirmation.
+
+        ``GET /config/profiles/provisional`` (operationId ``listConfigProfileProvisional``); permission ``config.read``.
+        """
+        req = ApiRequest("GET", f"/config/profiles/provisional", query={"page": page, "size": size})
+        return cast("Page[M.ConfigProvisional]", self._c.page(req, options, page, size))
+
+    def sweep_config_profile_provisional(self, *, options: Optional[RequestOptions] = None) -> list[M.ConfigChangeRecord]:
+        """Revert expired provisional activations
+
+        Retires every provisional activation past its confirmBy (recorded PROVISIONAL_REVERTED by system); the server also runs it on a timer.
+
+        ``POST /config/profiles/provisional/sweep`` (operationId ``sweepConfigProfileProvisional``); permission ``config.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/config/profiles/provisional/sweep")
+        return cast("list[M.ConfigChangeRecord]", self._c.json(req, options))
 
     def get_config_profile_history(self, *, id: str, page: Optional[int] = None, size: Optional[int] = None, options: Optional[RequestOptions] = None) -> Page[M.ConfigChangeRecord]:
         """Profile change register
@@ -6669,7 +6710,7 @@ class OnboardingApi:
         return cast("M.OnboardingRun", self._c.json(req, options))
 
 class OpsApi:
-    """``Ops`` (18 operations)."""
+    """``Ops`` (20 operations)."""
 
     def __init__(self, calls: _Calls) -> None:
         self._c = calls
@@ -6737,6 +6778,26 @@ class OpsApi:
         req = ApiRequest("POST", f"/ops/migrations/execute")
         req.body = body
         return cast("M.Batch", self._c.json(req, options))
+
+    def get_deploy_migration_impact(self, *, target_definition_id: str, options: Optional[RequestOptions] = None) -> M.DeployMigrationImpact:
+        """Deploy-time migration impact
+
+        Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).
+
+        ``GET /ops/migrations/deploy-impact`` (operationId ``getDeployMigrationImpact``); permission ``batch.admin``.
+        """
+        req = ApiRequest("GET", f"/ops/migrations/deploy-impact", query={"targetDefinitionId": target_definition_id})
+        return cast("M.DeployMigrationImpact", self._c.json(req, options))
+
+    def decide_deploy_migration(self, *, target_definition_id: str, reason: str, choice: Optional[Literal["KEEP", "MIGRATE"]] = None, options: Optional[RequestOptions] = None) -> M.DeployMigrationDecision:
+        """Record a deploy-time migration choice
+
+        KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). Audited as DEPLOY_MIGRATION_CHOICE (SD-581).
+
+        ``POST /ops/migrations/deploy-choice`` (operationId ``decideDeployMigration``); permission ``batch.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/ops/migrations/deploy-choice", query={"targetDefinitionId": target_definition_id, "choice": choice, "reason": reason})
+        return cast("M.DeployMigrationDecision", self._c.json(req, options))
 
     def restart_process_instances(self, body: M.RestartRequest, *, options: Optional[RequestOptions] = None) -> M.Batch:
         """Restart instances
@@ -13103,7 +13164,7 @@ class WorkspaceApi:
 
 
 class SangamApis:
-    """The generated typed surface of sangam-api.yaml 0.1.0: 1186 operations on 997 paths."""
+    """The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths."""
 
     def __init__(self, http: HttpTransport) -> None:
         calls = _Calls(http)
