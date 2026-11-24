@@ -87,6 +87,7 @@ public class PackStartListener implements ExecutionListener {
             return;
         }
         assignStarterOffice(ex, tenant);
+        freezeLayeredProcess(ex, tenant, id);
         ex.setVariable("lastActorPerson", Vars.str(ex, Vars.INITIATOR_PERSON));
         ex.setVariable("lastActorSeat", Vars.str(ex, Vars.INITIATOR_SEAT));
         ex.setVariable(Vars.CASE_VERSION, 1);
@@ -138,6 +139,30 @@ public class PackStartListener implements ExecutionListener {
         ex.setVariable("officeId", starterOffice);
         Vars.audit(ex, "CASE_OFFICE_ASSIGNED", Vars.map("officeId", starterOffice, "seat", seat,
                 "basis", "starter seat"));
+    }
+
+    /**
+     * D-23 section 1.5 (GAP-PL-05): resolves L0 + L1 + L2 of the pack's process for the case's department and office and
+     * freezes the fingerprint on the case ({@code processFingerprint}); the case runs on it to the end. No installed
+     * service, or no state template for the process, leaves the case as before. Any other refusal stops the start.
+     */
+    static void freezeLayeredProcess(DelegateExecution ex, String tenant, String processKey) {
+        org.sangam.packs.overlay.LayeredProcessService svc = org.sangam.packs.overlay.LayeredProcesses.service();
+        if (svc == null || ex.getVariable(org.sangam.packs.overlay.LayeredProcessService.FINGERPRINT_VARIABLE) != null) {
+            return;
+        }
+        org.sangam.packs.overlay.LayeredProcessService.EffectiveProcess p;
+        try {
+            p = svc.resolveAtStart(tenant, processKey, Vars.str(ex, "departmentId"), Vars.str(ex, "officeId"));
+        } catch (org.sangam.packs.overlay.OverlayRefusal r) {
+            if (org.sangam.packs.overlay.OverlayRefusal.NO_TEMPLATE.equals(r.code())) {
+                return;
+            }
+            throw new ProcessEngineException(r.getMessage(), r);
+        }
+        ex.setVariable(org.sangam.packs.overlay.LayeredProcessService.FINGERPRINT_VARIABLE, p.fingerprint());
+        Vars.audit(ex, "PROCESS_RESOLVED", Vars.map("processFingerprint", p.fingerprint(),
+                "steps", p.steps().size()));
     }
 
     /** IFT-6: started by a call activity of another process instance with the same business key (the same case). */
