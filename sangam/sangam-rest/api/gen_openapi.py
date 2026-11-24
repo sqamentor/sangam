@@ -1116,6 +1116,8 @@ op("post", "/deployments", "createDeployment", "Deployments", "Deploy resources"
    "Raw engine deployment (development); governed releases use /packages (R43). Validation per R44/FC-46.", ["R43", "R44", "FC-46", "R41"],
    body={"required": True, "content": {"multipart/form-data": {"schema": {"type": "object", "required": ["files"], "properties": {
        "name": {"type": "string"}, "source": {"type": "string"}, "duplicateFiltering": {"type": "boolean"},
+       "migrationChoice": {"type": "string", "enum": ["KEEP", "MIGRATE"], "description": "SD-581: KEEP (default) or MIGRATE the running cases of older versions of each deployed process (MIGRATE needs batch.admin; batches follow the four-eyes policy)"},
+       "migrationReason": {"type": "string", "description": "required with migrationChoice"},
        "files": {"type": "array", "items": {"type": "string", "contentMediaType": "application/octet-stream"}}}}}}},
    resp=(201, "Deployment"), cmd="deployment.create", perm="deployment.write", created=True)
 op("get", "/deployments", "listDeployments", "Deployments", "List deployments", "Deployments of the tenant.", [], list_=True,
@@ -1400,6 +1402,23 @@ op("post", "/ops/migrations/plan", "planMigration", "Ops", "Plan and validate a 
    errors=("BadRequest", "Unauthorized", "Forbidden", "NotFound", "Unprocessable"))
 op("post", "/ops/migrations/execute", "executeMigration", "Ops", "Execute a migration", "Runs the migration as a batch.",
    ["R48", "R64", "FC-18", "R41"], body="MigrationExecuteRequest", resp=(202, "Batch"), cmd="ops.migration.execute", perm="batch.admin")
+schema("DeployMigrationVersionImpact", "An older version with running cases and the dry run of migrating them (SD-581).",
+       "definitionId version:int versionTag runningInstances:long dryRun:MigrationPlan")
+schema("DeployMigrationImpact", "Running cases on older versions of the target's key (SD-581).",
+       "targetDefinitionId key targetVersion:int runningOnOlderVersions:long olderVersions:list:DeployMigrationVersionImpact")
+schema("DeployMigrationDecision", "A recorded deploy-time migration choice (SD-581).",
+       "targetDefinitionId choice actor reason batches:list:Batch", enums={"choice": ["KEEP", "MIGRATE"]})
+op("get", "/ops/migrations/deploy-impact", "getDeployMigrationImpact", "Ops", "Deploy-time migration impact",
+   "Running cases per older version of the target definition's key, each with a dry run of the migration plan (SD-581).",
+   ["R48", "GP-20"], params=[q("targetDefinitionId", required=True)], resp=(200, "DeployMigrationImpact"),
+   perm="batch.admin", errors=GET_E)
+op("post", "/ops/migrations/deploy-choice", "decideDeployMigration", "Ops", "Record a deploy-time migration choice",
+   "KEEP (default): nothing moves; new cases use the new version, running cases keep theirs. MIGRATE: one migration "
+   "batch per older version (four-eyes above the threshold); all dry runs must be valid (422 MIGRATION_PLAN_INVALID). "
+   "Audited as DEPLOY_MIGRATION_CHOICE (SD-581).",
+   ["R48", "R64", "R41"], params=[q("targetDefinitionId", required=True), q("choice", enum=["KEEP", "MIGRATE"]),
+   q("reason", required=True)], resp=(200, "DeployMigrationDecision"), cmd="ops.migration.choice", perm="batch.admin",
+   errors=("BadRequest", "Unauthorized", "Forbidden", "NotFound", "Unprocessable"))
 op("post", "/ops/restarts", "restartProcessInstances", "Ops", "Restart instances", "Restarts completed/cancelled instances from chosen activities (R63, PF-05).",
    ["R63", "PF-05", "R41"], body="RestartRequest", resp=(202, "Batch"), cmd="ops.restart", perm="batch.admin")
 op("get", "/ops/cleanup", "getCleanupStatus", "Ops", "History cleanup status", "Cleanup job state and removable counts (R29, PF-10).",

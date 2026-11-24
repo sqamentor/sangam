@@ -37,20 +37,60 @@ public class DeploymentController {
     private final PackagePort packages;
     private final PermissionPort permissions;
 
-    public DeploymentController(DeploymentPort deployments, PackagePort packages, PermissionPort permissions) {
+    private final org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.ProcessPort> processes;
+    private final org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.OpsPort> ops;
+    private final org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.AuditPort> audit;
+
+    public DeploymentController(DeploymentPort deployments, PackagePort packages, PermissionPort permissions,
+                                org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.ProcessPort> processes,
+                                org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.OpsPort> ops,
+                                org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.AuditPort> audit) {
         this.deployments = deployments;
         this.packages = packages;
         this.permissions = permissions;
+        this.processes = processes;
+        this.ops = ops;
+        this.audit = audit;
+    }
+
+    /**
+     * SD-581: applies a deploy-time migration choice to every process definition the deployment created. MIGRATE needs
+     * the batch permission (the batches follow the existing four-eyes policy); KEEP is recorded only.
+     */
+    private void applyMigrationChoice(RequestContext ctx, DeploymentPort.Deployment d, String choice, String reason) {
+        org.sangam.rest.support.DeployMigrationChoice.Choice c = org.sangam.rest.support.DeployMigrationChoice.choice(choice);
+        org.sangam.rest.port.ProcessPort p = processes.getIfAvailable();
+        org.sangam.rest.port.OpsPort o = ops.getIfAvailable();
+        org.sangam.rest.port.AuditPort a = audit.getIfAvailable();
+        if (p == null || o == null || a == null) {
+            throw ApiProblem.unprocessable("NOT_AVAILABLE", "process, ops and audit ports are required");
+        }
+        org.sangam.rest.support.DeployMigrationChoice glue = new org.sangam.rest.support.DeployMigrationChoice(p, o, a);
+        for (DeploymentPort.DeployedDefinition def : d.definitions()) {
+            if ("bpmn".equals(def.kind())) {
+                glue.decide(ctx, def.id(), c, reason);
+            }
+        }
     }
 
     @PostMapping(value = "/deployments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<DeploymentPort.Deployment> deploy(RequestContext ctx,
             @RequestParam(required = false) String name, @RequestParam(required = false) String source,
             @RequestParam(required = false, defaultValue = "false") boolean duplicateFiltering,
+            @RequestParam(required = false) String migrationChoice,
+            @RequestParam(required = false) String migrationReason,
             @RequestPart("files") List<MultipartFile> files) throws IOException {
         permissions.require(ctx, Permissions.DEPLOYMENT_WRITE);
         if (files == null || files.isEmpty()) {
             throw ApiProblem.badRequest("VALIDATION_FAILED", "at least one file is required");
+        }
+        if (migrationChoice != null && !migrationChoice.isBlank()) {
+            // 400 / 403 before deploying, so a refused choice deploys nothing
+            if (org.sangam.rest.support.DeployMigrationChoice.choice(migrationChoice)
+                    == org.sangam.rest.support.DeployMigrationChoice.Choice.MIGRATE) {
+                permissions.require(ctx, Permissions.BATCH_ADMIN);
+            }
+            ProcessController.requireReason(migrationReason);
         }
         Map<String, byte[]> resources = new LinkedHashMap<>();
         for (MultipartFile f : files) {
@@ -59,6 +99,9 @@ public class DeploymentController {
         }
         DeploymentPort.Deployment d = deployments.deploy(ctx, new DeploymentPort.DeployRequest(
                 name != null ? name : "deployment", source != null ? source : "sangam-rest", duplicateFiltering, resources));
+        if (migrationChoice != null && !migrationChoice.isBlank()) {
+            applyMigrationChoice(ctx, d, migrationChoice, migrationReason);
+        }
         return Lists.created("/api/v1/deployments/" + d.id(), d.id(), d);
     }
 

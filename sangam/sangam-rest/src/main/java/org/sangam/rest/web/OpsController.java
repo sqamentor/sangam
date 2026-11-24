@@ -27,10 +27,44 @@ public class OpsController {
 
     private final OpsPort ops;
     private final PermissionPort permissions;
+    private final org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.ProcessPort> processes;
+    private final org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.AuditPort> audit;
 
-    public OpsController(OpsPort ops, PermissionPort permissions) {
+    public OpsController(OpsPort ops, PermissionPort permissions,
+                         org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.ProcessPort> processes,
+                         org.springframework.beans.factory.ObjectProvider<org.sangam.rest.port.AuditPort> audit) {
         this.ops = ops;
         this.permissions = permissions;
+        this.processes = processes;
+        this.audit = audit;
+    }
+
+    private org.sangam.rest.support.DeployMigrationChoice deployChoice() {
+        org.sangam.rest.port.ProcessPort p = processes.getIfAvailable();
+        org.sangam.rest.port.AuditPort a = audit.getIfAvailable();
+        if (p == null || a == null) {
+            throw ApiProblem.unprocessable("NOT_AVAILABLE", "process and audit ports are required");
+        }
+        return new org.sangam.rest.support.DeployMigrationChoice(p, ops, a);
+    }
+
+    /** SD-581: running cases per older version of the target's key, each with a migration dry run. */
+    @GetMapping("/migrations/deploy-impact")
+    public org.sangam.rest.support.DeployMigrationChoice.Impact deployImpact(RequestContext ctx,
+            @RequestParam String targetDefinitionId) {
+        permissions.require(ctx, Permissions.BATCH_ADMIN);
+        return deployChoice().impact(ctx, targetDefinitionId);
+    }
+
+    /** SD-581: KEEP (default; nothing moves) or MIGRATE (one migration batch per older version, batch four-eyes). */
+    @PostMapping("/migrations/deploy-choice")
+    public ResponseEntity<org.sangam.rest.support.DeployMigrationChoice.Decision> deployChoice(RequestContext ctx,
+            @RequestParam String targetDefinitionId, @RequestParam(required = false) String choice,
+            @RequestParam(required = false) String reason) {
+        permissions.require(ctx, Permissions.BATCH_ADMIN);
+        ProcessController.requireReason(reason);
+        return Lists.okRef(targetDefinitionId, deployChoice().decide(ctx, targetDefinitionId,
+                org.sangam.rest.support.DeployMigrationChoice.choice(choice), reason));
     }
 
     @GetMapping("/incidents")
