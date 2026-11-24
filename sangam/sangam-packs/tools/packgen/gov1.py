@@ -90,7 +90,12 @@ def p1():
     rejected = rejection(p, s, 'p1_rj')
     lapsed = reject_with(p, s, 'p1_rjLapsed', 'CLARIFICATION_LAPSED')
     rec = core(s, 'p1_recommend', 'Recommendation levels (core)', 'recommendation')
-    outcome(s, 'p1_scrGw', 'scrutinyOutcome', {'ACCEPTED': rec, 'LAPSED': lapsed}, rejected)
+    # SD-579 pilot: further checks after scrutiny are data of the case's bound profile (workflow.extraChecks, point
+    # after-scrutiny); none configured passes straight to recommendation
+    chk, chk_gw = s.profile_checks('p1_extraCheck', 'after-scrutiny', 'p1-bill-payment/extra-check')
+    s.flow(chk_gw, rev, s.profile_checks_returned('p1_extraCheck'), 'returned by a check')
+    s.flow(chk_gw, rec, None, 'checks passed', default=True)
+    outcome(s, 'p1_scrGw', 'scrutinyOutcome', {'ACCEPTED': chk, 'LAPSED': lapsed}, rejected)
     s.flow(scr, 'p1_scrGw')
     san = core(s, 'p1_sanction', 'Approver by amount band (core)', 'sanction')
     outcome(s, 'p1_recGw', 'recOutcome',

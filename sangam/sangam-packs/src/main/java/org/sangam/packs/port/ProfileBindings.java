@@ -17,31 +17,63 @@ public final class ProfileBindings {
     @FunctionalInterface
     public interface Binder {
         String bind(String tenantId, String packId, String businessKey);
+
+        /**
+         * The binding for a case of office {@code officeId} (the chain then ends with that office's overlay, so an
+         * office rule binds the case like every other layer). The default ignores the office.
+         */
+        default String bind(String tenantId, String packId, String businessKey, String officeId) {
+            return bind(tenantId, packId, businessKey);
+        }
     }
 
-    private static volatile Binder binder = ProfileBindings::viaGateway;
+    /** The default binder: the {@code config.profile} connector, asked with the case office. */
+    private static final Binder GATEWAY = new Binder() {
+        @Override
+        public String bind(String tenantId, String packId, String businessKey) {
+            return viaGateway(tenantId, packId, businessKey, null);
+        }
+
+        @Override
+        public String bind(String tenantId, String packId, String businessKey, String officeId) {
+            return viaGateway(tenantId, packId, businessKey, officeId);
+        }
+    };
+
+    private static volatile Binder binder = GATEWAY;
 
     private ProfileBindings() {
     }
 
     public static void install(Binder b) {
-        binder = b == null ? ProfileBindings::viaGateway : b;
+        binder = b == null ? GATEWAY : b;
     }
 
     public static String bind(String tenantId, String packId, String businessKey) {
+        return bind(tenantId, packId, businessKey, null);
+    }
+
+    /** The binding of a case of {@code officeId} (null or blank: the tenant chain without an office overlay). */
+    public static String bind(String tenantId, String packId, String businessKey, String officeId) {
         try {
-            return binder.bind(tenantId, packId, businessKey);
+            return officeId == null || officeId.isBlank() ? binder.bind(tenantId, packId, businessKey)
+                    : binder.bind(tenantId, packId, businessKey, officeId);
         } catch (RuntimeException e) {
             return null; // never fail a case start because configuration is not wired
         }
     }
 
-    private static String viaGateway(String tenantId, String packId, String businessKey) {
+    private static String viaGateway(String tenantId, String packId, String businessKey, String officeId) {
         if (tenantId == null) {
             return null;
         }
+        Map<String, Object> in = new java.util.LinkedHashMap<>();
+        in.put("packId", packId == null ? "" : packId);
+        if (officeId != null && !officeId.isBlank()) {
+            in.put("office", officeId);
+        }
         ConnectorResult r = PackRuntime.gateway().query(new ConnectorRequest(tenantId, "config.profile", "profile.binding",
-                null, businessKey, null, Map.of("packId", packId == null ? "" : packId), null));
+                null, businessKey, null, in, null));
         if (r == null || r.status() != OperationStatus.COMPLETED) {
             return null;
         }

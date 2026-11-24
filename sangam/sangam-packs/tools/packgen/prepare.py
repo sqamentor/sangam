@@ -115,8 +115,8 @@ def unpreceded(scope):
             if u in seen:
                 continue
             seen.add(u)
-            if nodes.get(u, {}).get('tag') == 'userTask':
-                continue  # a user task of the caller precedes what follows it
+            if nodes.get(u, {}).get('tag') == 'userTask' and not nodes[u].get('may_skip'):
+                continue  # a user task of the caller precedes what follows it (one that may run 0 times does not)
             todo.extend(by_src.get(u, []))
         # a boundary event of an activity reached without a user task is an entry too (a user task host is a user task)
         more = [b['id'] for b in scope.boundaries if b['host'] in seen and b['id'] not in seen

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Example layered rules (data, not code; SD-579): the state layer declares the checks list append-only, so a lower
+# layer may add a check but never drop or change one a higher layer put there (APPEND_ONLY_VIOLATION).
+profile:
+  id: CFGT-STATE
+  layer: state
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Example state rules}
+  source: config-rules e2e test
+appendOnly: [workflow.extraChecks]
+workflow:
+  extraChecks: []

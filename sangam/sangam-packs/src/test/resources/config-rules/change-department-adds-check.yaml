@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# A later department version with a second department check; cases already running keep version 1.
+profile:
+  id: CFGT
+  layer: department
+  version: '2'
+  effectiveFrom: '2000-01-01'
+  extends: [CFGT-STATE]
+  name: {en: Example department}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: dept-check, role: CHK-DEPT, processKey: sangam-p1-bill-payment, point: after-scrutiny}
+  - {id: dept-check-2, role: CHK-DEPT2, processKey: sangam-p1-bill-payment, point: after-scrutiny}

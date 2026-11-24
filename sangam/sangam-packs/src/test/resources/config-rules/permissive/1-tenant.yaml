@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# A permissive tenant: no further checks anywhere; the same deployed model passes straight through.
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Permissive tenant}
+  source: config-rules e2e test

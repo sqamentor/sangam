@@ -58,6 +58,8 @@ public class SeatResolutionDelegate implements JavaDelegate {
     private Expression step;
     private Expression steps;
     private Expression min;
+    /** {@code true}: ignore the case variable {@code fallbackSeat}; only the {@code fallbackSeat} field may stand in. */
+    private Expression strict;
 
     @Override
     public void execute(DelegateExecution ex) {
@@ -65,7 +67,9 @@ public class SeatResolutionDelegate implements JavaDelegate {
         String tenant = Vars.tenant(ex);
         String office = Vars.str(ex, "officeId");
         String target = Vars.field(targetVar, ex, "resolvedSeat");
-        String fallback = Vars.field(fallbackSeat, ex, Vars.str(ex, "fallbackSeat"));
+        // strict: only the model's own fallbackSeat field counts, never the case variable (an unstaffed role refuses)
+        String fallback = Vars.fieldBool(strict, ex, false) ? Vars.field(fallbackSeat, ex)
+                : Vars.field(fallbackSeat, ex, Vars.str(ex, "fallbackSeat"));
         switch (Vars.field(op, ex, "ROLE")) {
             case "ROLE" -> {
                 String r = Vars.field(role, ex);

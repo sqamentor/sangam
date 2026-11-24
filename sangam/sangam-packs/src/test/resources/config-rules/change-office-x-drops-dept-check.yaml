@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# A change request of office X that tries to drop the department's check: refused at activation (append-only list).
+profile:
+  id: CFGT/OFF-X
+  layer: office
+  version: '2'
+  effectiveFrom: '2000-01-01'
+  name: {en: Office X}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: dept-check, remove: true}
+  - {id: office-check, role: CHK-OFFICE, processKey: sangam-p1-bill-payment, point: after-scrutiny}

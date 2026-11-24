@@ -77,7 +77,10 @@ public final class ConfigCaseBindingPlugin extends AbstractProcessEnginePlugin {
         }
         ResolvedProfile p;
         try {
-            p = resolver.resolve(tenant, businessClock.today(tenant));
+            // the case office's overlay is part of the chain the case binds (the pack start listener asks the same)
+            Object office = e.getVariable("officeId");
+            p = resolver.resolve(tenant, office == null || office.toString().isBlank() ? null : office.toString(),
+                    businessClock.today(tenant));
         } catch (RuntimeException ex) {
             LOG.debug("no configuration profile for tenant {}: {}", tenant, ex.getMessage());
             return;

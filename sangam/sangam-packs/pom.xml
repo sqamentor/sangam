@@ -26,6 +26,14 @@
       <version>${project.version}</version>
       <scope>test</scope>
     </dependency>
+    <!-- ConfigRulesEngineTest (SD-579): the real sangam-config resolver and connector behind config.profile. Test only:
+         the pack runtime reads configuration through its connector port, never through sangam-config. -->
+    <dependency>
+      <groupId>io.github.sqamentor</groupId>
+      <artifactId>sangam-config</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
     <!-- Delegates, listeners and the pack deployer use the Operaton public API only (ADR-D-16). -->
     <dependency>
       <groupId>org.operaton.bpm</groupId>

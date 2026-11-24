@@ -27,6 +27,7 @@ C = dict(
     MERIT='org.sangam.packs.gov.MeritListDelegate', WAIT='org.sangam.packs.gov.WaitlistDelegate',
     MATCH='org.sangam.packs.gov.ReconciliationMatchDelegate', HEAR='org.sangam.packs.gov.HearingScheduleDelegate',
     EVWIN='org.sangam.packs.universal.EventWindowDelegate',
+    CHECKS=P + 'ProfileChecksDelegate',
 )
 # UI-DEMO-7: the service-task fields that name a process the task starts from code (BatchDelegate FAN_OUT starts one
 # child per item, LinkedInstanceDelegate starts a linked instance); see Proc.spawns
@@ -249,6 +250,32 @@ class Scope:
                          joint=True)
         self.flow(res, task)
         return res, task
+
+    def profile_checks(self, id, point, form, path='workflow.extraChecks', max_=10):
+        """Reusable pattern "checks at a declared point": which checks run here, for which role, is data of the case's
+        bound configuration profile (list at `path`, entries {id, role, processKey?, point?}), never of the model.
+        ProfileChecksDelegate reads the entries for this process and `point`; SeatResolutionDelegate op ROLES (strict: no
+        pack fallback seat, an unstaffed role refuses the case with 422 SEAT_UNRESOLVED) gives one seat per role; one
+        sequential multi-instance user task per seat with segregation of duties; the first 'return' ends the round.
+        An empty list passes straight through. Returns (entry, exit); the exit is a gateway: flow out of it with the
+        condition returned by profile_checks_returned(id) and a default flow."""
+        check_seat_var(id, id + 'Seats')
+        res = self.svc(id + 'Resolve', 'Checks at this point (bound profile)', C['CHECKS'],
+                       {'path': path, 'point': point, 'variable': id})
+        seats = self.svc(id + 'Seats', 'Seats of the checks', C['SEAT'],
+                         {'op': 'ROLES', 'rolesVar': id + 'Roles', 'targetVar': id + 'Seats', 'strict': 'true'})
+        task = self.user(id, 'Check | जाँच', "${" + id + "Seats.split(',')[loopCounter]}", form=form,
+                         decision=(id + 'Decision', ['concur', 'return']), fields=['remarks*'],
+                         mi={'count': '${' + id + 'Count}', 'max': max_, 'seq': True,
+                             'complete': "${execution.getVariable('" + id + "Decision') == 'return'}"}, sod=True)
+        self.node(task)['may_skip'] = True  # 0 instances when no check applies: never a prepare-task stand-in
+        gw = self.xgw(id + 'Gw', 'Returned by a check?')
+        self.seq(res, seats, task, gw)
+        return res, gw
+
+    @staticmethod
+    def profile_checks_returned(id):
+        return "execution.getVariable('" + id + "Decision') == 'return'"
 
     def call(self, id, name, called, async_=False, ins=None, outs_all=True, mi=None, bk=None, all_in=True,
              outs=None):

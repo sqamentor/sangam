@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Office overlay: this office adds its own check after the department's.
+profile:
+  id: CFGT/OFF-X
+  layer: office
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Office X}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: office-check, role: CHK-OFFICE, processKey: sangam-p1-bill-payment, point: after-scrutiny}

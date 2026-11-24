@@ -64,14 +64,6 @@ public class PackStartListener implements ExecutionListener {
             // business data for forms and reports, copied from the engine tenant; never read as the tenant
             ex.setVariable(Vars.TENANT_VARIABLE, tenant);
         }
-        if (ex.getVariable("profileVersion") == null) {
-            // configuration chain in force at start (ADR-D-20); kept for the life of the case (GP-19 semantics)
-            String binding = org.sangam.packs.port.ProfileBindings.bind(Vars.tenant(ex), id, ex.getProcessBusinessKey());
-            if (binding != null) {
-                ex.setVariable("profileVersion", binding);
-                Vars.audit(ex, "PROFILE_BOUND", Vars.map("profileVersion", binding));
-            }
-        }
         String mf = Vars.field(materialFields, ex);
         if (mf != null && ex.getVariable(Vars.MATERIAL_FIELDS) == null) {
             ex.setVariable(Vars.MATERIAL_FIELDS, mf);
@@ -84,9 +76,11 @@ public class PackStartListener implements ExecutionListener {
             ex.setVariable(Vars.INITIATOR_SEAT, Vars.str(ex, "actingSeat", "citizen"));
         }
         if (joinsCase) {
+            bindProfile(ex, id);
             return;
         }
         assignStarterOffice(ex, tenant);
+        bindProfile(ex, id);
         ex.setVariable("lastActorPerson", Vars.str(ex, Vars.INITIATOR_PERSON));
         ex.setVariable("lastActorSeat", Vars.str(ex, Vars.INITIATOR_SEAT));
         ex.setVariable(Vars.CASE_VERSION, 1);
@@ -138,6 +132,23 @@ public class PackStartListener implements ExecutionListener {
         ex.setVariable("officeId", starterOffice);
         Vars.audit(ex, "CASE_OFFICE_ASSIGNED", Vars.map("officeId", starterOffice, "seat", seat,
                 "basis", "starter seat"));
+    }
+
+    /**
+     * The configuration chain in force at start (ADR-D-20), kept for the life of the case (GP-19 semantics). Bound after
+     * the case office is known, with that office, so the chain ends with the office's overlay when the tenant has one:
+     * every configured layer, the office included, binds the case at its start.
+     */
+    static void bindProfile(DelegateExecution ex, String packId) {
+        if (ex.getVariable("profileVersion") != null) {
+            return;
+        }
+        String binding = org.sangam.packs.port.ProfileBindings.bind(Vars.tenant(ex), packId, ex.getProcessBusinessKey(),
+                Vars.str(ex, "officeId"));
+        if (binding != null) {
+            ex.setVariable("profileVersion", binding);
+            Vars.audit(ex, "PROFILE_BOUND", Vars.map("profileVersion", binding));
+        }
     }
 
     /** IFT-6: started by a call activity of another process instance with the same business key (the same case). */

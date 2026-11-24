@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Office overlay of a second office with the same office check; no seat of CHK-OFFICE serves this office.
+profile:
+  id: CFGT/OFF-Y
+  layer: office
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Office Y}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: office-check, role: CHK-OFFICE, processKey: sangam-p1-bill-payment, point: after-scrutiny}

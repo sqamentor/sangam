@@ -558,3 +558,6 @@ SHIPS['gov.ifms.bill'] = ('1.0.1', '1.0.5')
 SHIPS['gov.ifms.gpf'] = ('1.0.1', '1.0.5')
 SHIPS['gov.ifms.loans-advances'] = ('1.0.1', '1.0.4')
 SHIPS['gov.ifms.gia-uc'] = ('1.0.1', '1.0.4')
+# SD-579 / SD-580 (feat/config-rules): P1 gets the configurable checks point after scrutiny (packgen profile_checks);
+# 1.0.3 is held, so the new content ships as 1.0.4.
+SHIPS['gov.p1.bill-payment'] = ('1.0.1', '1.0.4')
