@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Two checks that resolve to the same seat: one seat never counts as two checks.
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Same seat twice}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: first-check, role: CHK-DEPT, point: after-scrutiny}
+  - {id: second-check, role: CHK-DEPT, point: after-scrutiny}

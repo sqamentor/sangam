@@ -98,6 +98,7 @@ class ConfigRulesEngineTest {
         seat(seats, "CHKD-1", "CHK-DEPT", "OFF-ROOT", "chk.dept");      // serves both offices (nearest ancestor)
         seat(seats, "CHKD-2", "CHK-DEPT2", "OFF-ROOT", "chk.dept2");
         seat(seats, "CHKO-X", "CHK-OFFICE", "OFF-X", "chk.office.x");   // office Y has no seat of this role
+        seat(seats, "CHKS-X", "CHK-SELF", "OFF-X", "init.x");           // held by the initiator of office X's bills
     }
 
     @AfterAll
@@ -151,7 +152,13 @@ class ConfigRulesEngineTest {
         }
     }
 
+    /** True: every {@code config.profile} query fails (the configuration service is down). */
+    static volatile boolean configDown;
+
     static ConnectorResult route(ConnectorRequest r) {
+        if ("config.profile".equals(r.connector()) && configDown) {
+            return ConnectorResult.failed("UNAVAILABLE", "configuration service down (test)");
+        }
         if (!"config.profile".equals(r.connector()) || config == null) {
             return sim.query(r);
         }
@@ -310,5 +317,72 @@ class ConfigRulesEngineTest {
         assertEquals(0, var("CR-P1", "p1_extraCheckCount"));
         String next = openTask("CR-P1");
         assertTrue(next != null && !next.equals("p1_extraCheck"), "moved on to " + next);
+    }
+
+    // ---- refusals: fail closed, never a stuck check --------------------------------------------------------------
+
+    /** Runs the bill; returns the refusal message and asserts that no check task was created. */
+    static String refusedAtChecks(String bk) {
+        RuntimeException e = assertThrows(RuntimeException.class, () -> runToRecommendation(bk));
+        assertFalse("p1_extraCheck".equals(openTask(bk)), "no check task after a refusal");
+        assertEquals(0L, engine.getTaskService().createTaskQuery().processInstanceBusinessKeyLike(bk + "%")
+                .taskDefinitionKey("p1_extraCheck").count());
+        return String.valueOf(e.getMessage());
+    }
+
+    @Test
+    void configurationUnavailableRefusesTheCaseFailClosed() {
+        configure("layered", "1-state.yaml", "2-department.yaml", "3-office-x.yaml", "3-office-y.yaml");
+        configDown = true;
+        try {
+            start("CR-D1", "OFF-X", "CLRK-X", "init.x");
+            String m = refusedAtChecks("CR-D1");
+            assertTrue(m.contains("CONFIG_UNAVAILABLE"), m);
+        } finally {
+            configDown = false;
+        }
+    }
+
+    @Test
+    void checkSeatHeldByAnEarlierActorIsRefusedUpFront() {
+        configure("sod", "1-self.yaml");
+        start("CR-D2A", "OFF-X", "CLRK-X", "init.x");
+        String m = refusedAtChecks("CR-D2A");
+        assertTrue(m.contains("SOD_VIOLATION"), m);
+    }
+
+    @Test
+    void twoChecksOnTheSameSeatAreRefusedUpFront() {
+        configure("sod", "1-twice.yaml");
+        start("CR-D2B", "OFF-X", "CLRK-X", "init.x");
+        String m = refusedAtChecks("CR-D2B");
+        assertTrue(m.contains("SOD_VIOLATION"), m);
+    }
+
+    @Test
+    void moreChecksThanTheModelBoundAreRefused() {
+        configure("overlimit", "1-eleven.yaml");
+        start("CR-D5", "OFF-X", "CLRK-X", "init.x");
+        String m = refusedAtChecks("CR-D5");
+        assertTrue(m.contains("CHECKS_OVER_LIMIT"), m);
+    }
+
+    @Test
+    void aReturnedCheckSendsTheBillToRevise() {
+        configure("layered", "1-state.yaml", "2-department.yaml", "3-office-x.yaml", "3-office-y.yaml");
+        start("CR-D7", "OFF-X", "CLRK-X", "init.x");
+        List<String> checkSeats = new ArrayList<>();
+        driver.run("CR-D7", t -> {
+            if ("p1_extraCheck".equals(t.getTaskDefinitionKey())) {
+                String seat = seatOf(t);
+                checkSeats.add(seat);
+                return Answer.of(PackRuntime.seats().holderOf(TENANT, seat, LocalDate.now()).orElseThrow(), seat,
+                        "p1_extraCheckDecision", "return", "remarks", "documents missing");
+            }
+            return "sc_scrutiny".equals(t.getTaskDefinitionKey()) ? answer(t, new ArrayList<>()) : null;
+        }, 30);
+        assertEquals(List.of("CHKD-1"), checkSeats, "the first return ends the round; the second check never opens");
+        assertEquals("return", var("CR-D7", "p1_extraCheckDecision"));
+        assertEquals("p1_revise", openTask("CR-D7"));
     }
 }

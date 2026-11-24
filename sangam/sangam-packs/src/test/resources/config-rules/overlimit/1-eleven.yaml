@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+# Eleven checks at one point: more than the model's bound (sangam.maxCardinality 10).
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Over the bound}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: check-1, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-2, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-3, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-4, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-5, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-6, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-7, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-8, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-9, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-10, role: CHK-DEPT, point: after-scrutiny}
+  - {id: check-11, role: CHK-DEPT, point: after-scrutiny}

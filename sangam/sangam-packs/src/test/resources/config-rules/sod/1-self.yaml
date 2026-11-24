@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# A check whose only seat is held by the case's initiator: refused up front (SoD), never a stuck task.
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Self check}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: self-check, role: CHK-SELF, point: after-scrutiny}
