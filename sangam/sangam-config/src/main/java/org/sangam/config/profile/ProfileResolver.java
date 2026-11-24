@@ -161,19 +161,39 @@ public final class ProfileResolver {
             ids.add(scope.officeId(office));
         }
         boolean any = false;
+        List<String> unresolved = new ArrayList<>();
         for (String id : ids) {
             Optional<ProfileDocument> d = repo.find(id, asOf);
             if (d.isPresent()) {
                 any = true;
                 expand(d.get(), asOf, steps, seen, new LinkedHashSet<>(), findings);
+            } else if (scope.prefixes().contains(id)) {
+                unresolved.add(id);
             }
         }
         if (!any) {
             findings.add(Finding.error("PROFILE_NOT_FOUND", scope.id(), "no active profile for scope " + scope
                     + " on " + asOf, null));
         }
-        return compose(scope, office, asOf, steps, findings);
+        ResolvedProfile r = compose(scope, office, asOf, steps, findings);
+        if (any && !unresolved.isEmpty() && Boolean.parseBoolean(String.valueOf(Tree.get(r.data(), FAIL_CLOSED)))) {
+            List<Finding> f = new ArrayList<>(r.findings());
+            f.add(Finding.error(SCOPE_UNRESOLVED, scope.id(), "scope level(s) " + unresolved + " have no active profile on "
+                    + asOf + " and " + FAIL_CLOSED + " is set: the higher layer is not used in their place", null));
+            r = new ResolvedProfile(r.scope(), r.office(), r.asOf(), r.data(), r.chain(), r.binding(), r.placeholders(),
+                    List.copyOf(f));
+        }
+        return r;
     }
+
+    /**
+     * Data path (boolean): when true in the resolved chain, a scope level of the requested scope that has no active
+     * profile (an unknown or unconfigured lower-layer code) makes the resolution an ERROR ({@link #SCOPE_UNRESOLVED})
+     * instead of silently using the higher layers only. Office overlays stay optional. A tenant opts in by data.
+     */
+    public static final String FAIL_CLOSED = "resolution.failClosed";
+    /** Finding code: a scope level could not be resolved under {@link #FAIL_CLOSED}. */
+    public static final String SCOPE_UNRESOLVED = "SCOPE_UNRESOLVED";
 
     /** Merges the chain's steps in order (layer order, locked paths, placeholders, required paths) and binds it. */
     private ResolvedProfile compose(ScopeRef scope, String office, LocalDate asOf, List<Step> steps, List<Finding> findings) {
