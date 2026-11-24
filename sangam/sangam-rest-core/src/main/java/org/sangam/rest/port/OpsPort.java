@@ -158,6 +158,26 @@ public interface OpsPort {
 
     Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request);
 
+    /**
+     * Whether a batch of {@code type} with {@code items} items needs a second person's approval under the
+     * installation's four-eyes policy. Fails closed: a port that does not know its policy answers true.
+     */
+    default boolean fourEyesRequired(RequestContext ctx, String type, long items) {
+        return true;
+    }
+
+    /**
+     * {@link #executeMigration(RequestContext, MigrationExecuteRequest)} with four-eyes forced when
+     * {@code requireFourEyes} (one decision of several batches is counted as a whole against the threshold). A port
+     * that cannot force it refuses rather than start the batch unapproved.
+     */
+    default Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request, boolean requireFourEyes) {
+        if (requireFourEyes) {
+            throw ApiProblem.unprocessable("NOT_AVAILABLE", "this ops port cannot require four-eyes approval");
+        }
+        return executeMigration(ctx, request);
+    }
+
     Batch restart(RequestContext ctx, RestartRequest request);
 
     CleanupStatus cleanupStatus(RequestContext ctx);

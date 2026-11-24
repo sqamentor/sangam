@@ -109,6 +109,12 @@ public class ProductBatchService {
     }
 
     public String create(String tenant, String type, List<String> items, Map<String, Object> config, String user, String reason) {
+        return create(tenant, type, items, config, user, reason, false);
+    }
+
+    /** As {@link #create(String, String, List, Map, String, String)}; {@code forceFourEyes} needs approval regardless of size. */
+    public String create(String tenant, String type, List<String> items, Map<String, Object> config, String user,
+                         String reason, boolean forceFourEyes) {
         if (!handlers.containsKey(type)) {
             throw new IllegalArgumentException("no batch handler for type " + type);
         }
@@ -118,7 +124,7 @@ public class ProductBatchService {
         // SL-43: the tenant's maxBatchSize quota (TENANT_QUOTA_EXCEEDED, audited)
         org.sangam.core.quota.TenantQuotas.current().checkSize(tenant, org.sangam.core.quota.QuotaLimit.BATCH_SIZE,
                 items.size());
-        boolean four = fourEyes.required(tenant, type, items.size());
+        boolean four = forceFourEyes || fourEyes.required(tenant, type, items.size());
         String id = UUID.randomUUID().toString();
         tx.inTransaction(c -> {
             Jdbc.update(c, "INSERT INTO PORT_BATCH(id, tenant_id, batch_type, state, total_items, done_items, failed_items, config, reason,"

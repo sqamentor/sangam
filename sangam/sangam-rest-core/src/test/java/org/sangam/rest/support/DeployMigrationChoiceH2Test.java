@@ -61,6 +61,8 @@ class DeployMigrationChoiceH2Test {
     ProcessEngine engine;
     final List<Audited> audited = new ArrayList<>();
     final List<String> executed = new ArrayList<>();
+    final Set<String> invalidSources = new java.util.HashSet<>(); // dry run says invalid for these sources
+    final Set<String> failingSources = new java.util.HashSet<>(); // batch start fails for these sources
     DeployMigrationChoice glue;
 
     @BeforeEach
@@ -112,6 +114,10 @@ class DeployMigrationChoiceH2Test {
                         OpsPort.MigrationPlanRequest r = (OpsPort.MigrationPlanRequest) a[1];
                         long n = engine.getRuntimeService().createProcessInstanceQuery()
                                 .processDefinitionId(r.sourceDefinitionId()).count();
+                        if (invalidSources.contains(r.sourceDefinitionId())) {
+                            yield new OpsPort.MigrationPlan(r.sourceDefinitionId(), r.targetDefinitionId(), List.of(),
+                                    false, List.of("activity a has no counterpart"), n);
+                        }
                         try {
                             engine.getRuntimeService().createMigrationPlan(r.sourceDefinitionId(), r.targetDefinitionId())
                                     .mapEqualActivities().build();
@@ -124,6 +130,9 @@ class DeployMigrationChoiceH2Test {
                     }
                     case "executeMigration" -> {
                         OpsPort.MigrationExecuteRequest r = (OpsPort.MigrationExecuteRequest) a[1];
+                        if (failingSources.contains(r.plan().sourceDefinitionId())) {
+                            throw ApiProblem.unprocessable("BATCH_TOO_LARGE", "planted start failure");
+                        }
                         var plan = engine.getRuntimeService().createMigrationPlan(r.plan().sourceDefinitionId(),
                                 r.plan().targetDefinitionId()).mapEqualActivities().build();
                         var q = engine.getRuntimeService().createProcessInstanceQuery()
@@ -135,6 +144,7 @@ class DeployMigrationChoiceH2Test {
                         yield new OpsPort.Batch(id, "MIGRATE", "COMPLETED", n, n, 0, ((RequestContext) a[0]).principalId(),
                                 null, r.reason(), Instant.now(), Instant.now(), null, Map.of(), false);
                     }
+                    case "fourEyesRequired" -> false;
                     default -> throw new UnsupportedOperationException(m.getName());
                 });
     }
@@ -232,5 +242,50 @@ class DeployMigrationChoiceH2Test {
                 () -> glue.decide(CTX, v1, DeployMigrationChoice.Choice.KEEP, " ")).code());
         assertEquals("VALIDATION_FAILED", assertThrows(ApiProblem.class, () -> DeployMigrationChoice.choice("later")).code());
         assertEquals(List.of(), audited);
+    }
+
+    @Test
+    void anInvalidDryRunStartsNothingAndIsAudited() { // D3: MIGRATION_PLAN_INVALID
+        String v1 = deploy(null);
+        start(2);
+        String v2 = deploy("b");
+        start(1);
+        String v3 = deploy("c");
+        invalidSources.add(v2);
+        ApiProblem e = assertThrows(ApiProblem.class,
+                () -> glue.decide(CTX, v3, DeployMigrationChoice.Choice.MIGRATE, "fix applies to all"));
+        assertEquals("MIGRATION_PLAN_INVALID", e.code());
+        assertEquals(List.of(), executed, "no batch starts when any dry run is invalid");
+        assertEquals(2, runningOn(v1));
+        assertEquals(1, runningOn(v2));
+        assertEquals(1, audited.size(), "the refusal is audited");
+        assertEquals("REFUSED", audited.get(0).payload().get("outcome"));
+    }
+
+    @Test
+    void aBatchThatFailsToStartIsReportedAsPartialAndAudited() { // D2
+        String v1 = deploy(null);
+        start(2);
+        String v2 = deploy("b");
+        start(1);
+        String v3 = deploy("c");
+        failingSources.add(v2);
+        DeployMigrationChoice.Decision d = glue.decide(CTX, v3, DeployMigrationChoice.Choice.MIGRATE, "fix");
+        assertEquals(DeployMigrationChoice.Outcome.PARTIAL, d.outcome());
+        assertEquals(1, d.batches().size());
+        assertEquals(1, d.failures().size());
+        assertTrue(d.failures().get(0).startsWith(v2 + ": BATCH_TOO_LARGE"), d.failures().toString());
+        assertEquals(0, runningOn(v1));
+        assertEquals(1, runningOn(v2), "the failed version's cases did not move");
+        assertEquals(1, audited.size());
+        assertEquals("PARTIAL", audited.get(0).payload().get("outcome"));
+        assertEquals(d.batches().stream().map(OpsPort.Batch::id).toList(), audited.get(0).payload().get("batchIds"));
+        assertEquals(d.failures(), audited.get(0).payload().get("failures"));
+
+        failingSources.add(v1);
+        start(0);
+        DeployMigrationChoice.Decision none = glue.decide(CTX, v3, DeployMigrationChoice.Choice.MIGRATE, "again");
+        assertEquals(DeployMigrationChoice.Outcome.FAILED, none.outcome());
+        assertEquals("FAILED", audited.get(1).payload().get("outcome"));
     }
 }

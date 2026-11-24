@@ -43,8 +43,16 @@ public final class DeployMigrationChoice {
                          List<VersionImpact> olderVersions) {
     }
 
+    /**
+     * What a choice did. {@code KEPT}: nothing moved. {@code STARTED}: every batch started (each may still wait for a
+     * second person's approval, {@code fourEyesRequired}). {@code PARTIAL}: some batches started, then one failed to
+     * start and the rest were not tried. {@code FAILED}: no batch started. {@code REFUSED}: a dry run was invalid, so
+     * nothing was tried.
+     */
+    public enum Outcome { KEPT, STARTED, PARTIAL, FAILED, REFUSED }
+
     public record Decision(String targetDefinitionId, Choice choice, String actor, String reason,
-                           List<OpsPort.Batch> batches) {
+                           List<OpsPort.Batch> batches, Outcome outcome, boolean fourEyesRequired, List<String> failures) {
     }
 
     private final ProcessPort processes;
@@ -98,6 +106,13 @@ public final class DeployMigrationChoice {
         return new Impact(target.id(), target.key(), target.version(), total, List.copyOf(older));
     }
 
+    /**
+     * Records a choice. For MIGRATE every dry run must be valid before anything starts ({@code MIGRATION_PLAN_INVALID},
+     * audited as REFUSED). The four-eyes threshold counts the running cases of all batches of this one decision
+     * together, so splitting by version never slips under it. Batches start one by one; if one fails to start, the
+     * rest are not tried, and the audit entry (always written) names what started and what failed. A batch start
+     * cannot be rolled back across the port, so a partial start is reported as {@link Outcome#PARTIAL}, never hidden.
+     */
     public Decision decide(RequestContext ctx, String targetDefinitionId, Choice choice, String reason) {
         if (reason == null || reason.isBlank()) {
             throw ApiProblem.badRequest("REASON_REQUIRED", "a migration choice needs a reason");
@@ -105,32 +120,62 @@ public final class DeployMigrationChoice {
         Choice c = choice == null ? Choice.KEEP : choice;
         Impact impact = impact(ctx, targetDefinitionId);
         List<OpsPort.Batch> batches = new ArrayList<>();
+        List<String> failures = new ArrayList<>();
+        Outcome outcome = Outcome.KEPT;
+        boolean fourEyes = false;
         if (c == Choice.MIGRATE) {
             List<String> invalid = new ArrayList<>();
             for (VersionImpact v : impact.olderVersions()) {
-                if (!v.dryRun().valid()) {
-                    invalid.add(v.definitionId() + ": " + String.join("; ", v.dryRun().validationErrors()));
+                if (v.dryRun() == null || !v.dryRun().valid()) {
+                    invalid.add(v.definitionId() + ": " + (v.dryRun() == null ? "no dry run"
+                            : String.join("; ", v.dryRun().validationErrors())));
                 }
             }
             if (!invalid.isEmpty()) {
+                record(ctx, impact, c, reason, Outcome.REFUSED, false, batches, invalid);
                 throw ApiProblem.unprocessable("MIGRATION_PLAN_INVALID", String.join(" | ", invalid))
                         .with("validationErrors", invalid);
             }
+            fourEyes = !impact.olderVersions().isEmpty()
+                    && ops.fourEyesRequired(ctx, "MIGRATE", impact.runningOnOlderVersions());
             for (VersionImpact v : impact.olderVersions()) {
-                batches.add(ops.executeMigration(ctx, new OpsPort.MigrationExecuteRequest(
-                        plan(v.definitionId(), impact.targetDefinitionId()), null, null, false, false, reason)));
+                try {
+                    batches.add(ops.executeMigration(ctx, new OpsPort.MigrationExecuteRequest(
+                            plan(v.definitionId(), impact.targetDefinitionId()), null, null, false, false, reason),
+                            fourEyes));
+                } catch (RuntimeException e) {
+                    String code = e instanceof ApiProblem ap ? ap.code() + ": " : "";
+                    failures.add(v.definitionId() + ": " + code + e.getMessage());
+                    break; // later versions are not tried; what started stays reported below
+                }
             }
+            int tried = batches.size() + failures.size();
+            if (tried < impact.olderVersions().size()) {
+                for (VersionImpact v : impact.olderVersions().subList(tried, impact.olderVersions().size())) {
+                    failures.add(v.definitionId() + ": not tried after an earlier batch failed to start");
+                }
+            }
+            outcome = failures.isEmpty() ? Outcome.STARTED : batches.isEmpty() ? Outcome.FAILED : Outcome.PARTIAL;
         }
+        record(ctx, impact, c, reason, outcome, fourEyes, batches, failures);
+        return new Decision(impact.targetDefinitionId(), c, ctx.principalId(), reason, List.copyOf(batches), outcome,
+                fourEyes, List.copyOf(failures));
+    }
+
+    private void record(RequestContext ctx, Impact impact, Choice c, String reason, Outcome outcome, boolean fourEyes,
+                        List<OpsPort.Batch> batches, List<String> failures) {
         Map<String, Object> p = new LinkedHashMap<>();
         p.put("targetDefinitionId", impact.targetDefinitionId());
         p.put("key", impact.key());
         p.put("choice", c.name());
         p.put("reason", reason);
+        p.put("outcome", outcome.name());
+        p.put("fourEyesRequired", fourEyes);
         p.put("runningOnOlderVersions", impact.runningOnOlderVersions());
         p.put("olderVersions", impact.olderVersions().stream().map(VersionImpact::definitionId).toList());
         p.put("batchIds", batches.stream().map(OpsPort.Batch::id).toList());
+        p.put("failures", List.copyOf(failures));
         audit.record(ctx, "sec:" + ctx.tenantId(), EVENT, p);
-        return new Decision(impact.targetDefinitionId(), c, ctx.principalId(), reason, List.copyOf(batches));
     }
 
     private static OpsPort.MigrationPlanRequest plan(String source, String target) {

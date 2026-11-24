@@ -11,6 +11,7 @@ import org.sangam.rest.port.DeploymentPort;
 import org.sangam.rest.port.PackagePort;
 import org.sangam.rest.port.PermissionPort;
 import org.sangam.rest.port.RequestContext;
+import org.sangam.rest.support.DeployMigrationChoice;
 import org.sangam.rest.support.Permissions;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.MediaType;
@@ -53,24 +54,62 @@ public class DeploymentController {
         this.audit = audit;
     }
 
+    /** Response header: what the deploy-time migration choice did ({@link DeployMigrationChoice.Outcome}). */
+    public static final String MIGRATION_OUTCOME = "X-Sangam-Migration-Outcome";
+    /** Response header: the migration batch ids started, comma-separated. */
+    public static final String MIGRATION_BATCHES = "X-Sangam-Migration-Batches";
+    /** Response header: why a migration did not (fully) start; the deployment itself succeeded. */
+    public static final String MIGRATION_PROBLEM = "X-Sangam-Migration-Problem";
+
     /**
      * SD-581: applies a deploy-time migration choice to every process definition the deployment created. MIGRATE needs
-     * the batch permission (the batches follow the existing four-eyes policy); KEEP is recorded only.
+     * the batch permission (the batches follow the existing four-eyes policy); KEEP is recorded only. The deployment is
+     * live by now, so a migration that fails or only partly starts never turns the answer into a 4xx: the outcome is
+     * reported in the response headers (D2 of the independent review).
      */
-    private void applyMigrationChoice(RequestContext ctx, DeploymentPort.Deployment d, String choice, String reason) {
-        org.sangam.rest.support.DeployMigrationChoice.Choice c = org.sangam.rest.support.DeployMigrationChoice.choice(choice);
+    private org.springframework.http.HttpHeaders applyMigrationChoice(RequestContext ctx, DeploymentPort.Deployment d,
+                                                                      String choice, String reason) {
+        DeployMigrationChoice.Choice c = DeployMigrationChoice.choice(choice);
+        org.springframework.http.HttpHeaders h = new org.springframework.http.HttpHeaders();
         org.sangam.rest.port.ProcessPort p = processes.getIfAvailable();
         org.sangam.rest.port.OpsPort o = ops.getIfAvailable();
         org.sangam.rest.port.AuditPort a = audit.getIfAvailable();
         if (p == null || o == null || a == null) {
-            throw ApiProblem.unprocessable("NOT_AVAILABLE", "process, ops and audit ports are required");
+            h.set(MIGRATION_OUTCOME, DeployMigrationChoice.Outcome.FAILED.name());
+            h.set(MIGRATION_PROBLEM, "NOT_AVAILABLE: process, ops and audit ports are required");
+            return h;
         }
-        org.sangam.rest.support.DeployMigrationChoice glue = new org.sangam.rest.support.DeployMigrationChoice(p, o, a);
+        DeployMigrationChoice glue = new DeployMigrationChoice(p, o, a);
+        java.util.List<String> batches = new java.util.ArrayList<>();
+        java.util.List<String> problems = new java.util.ArrayList<>();
+        java.util.Set<DeployMigrationChoice.Outcome> outcomes = java.util.EnumSet.noneOf(DeployMigrationChoice.Outcome.class);
         for (DeploymentPort.DeployedDefinition def : d.definitions()) {
-            if ("bpmn".equals(def.kind())) {
-                glue.decide(ctx, def.id(), c, reason);
+            if (!"bpmn".equals(def.kind())) {
+                continue;
+            }
+            try {
+                DeployMigrationChoice.Decision r = glue.decide(ctx, def.id(), c, reason);
+                outcomes.add(r.outcome());
+                r.batches().forEach(b -> batches.add(b.id()));
+                problems.addAll(r.failures());
+            } catch (ApiProblem e) {
+                outcomes.add(DeployMigrationChoice.Outcome.FAILED);
+                problems.add(def.id() + ": " + e.code() + ": " + e.detail());
             }
         }
+        DeployMigrationChoice.Outcome overall = c == DeployMigrationChoice.Choice.KEEP && problems.isEmpty()
+                ? DeployMigrationChoice.Outcome.KEPT
+                : problems.isEmpty() ? DeployMigrationChoice.Outcome.STARTED
+                : batches.isEmpty() ? DeployMigrationChoice.Outcome.FAILED : DeployMigrationChoice.Outcome.PARTIAL;
+        h.set(MIGRATION_OUTCOME, overall.name());
+        if (!batches.isEmpty()) {
+            h.set(MIGRATION_BATCHES, String.join(",", batches));
+        }
+        if (!problems.isEmpty()) {
+            // header values: one line, printable ASCII
+            h.set(MIGRATION_PROBLEM, String.join(" | ", problems).replaceAll("[^ -~]", "?"));
+        }
+        return h;
     }
 
     @PostMapping(value = "/deployments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -99,10 +138,14 @@ public class DeploymentController {
         }
         DeploymentPort.Deployment d = deployments.deploy(ctx, new DeploymentPort.DeployRequest(
                 name != null ? name : "deployment", source != null ? source : "sangam-rest", duplicateFiltering, resources));
-        if (migrationChoice != null && !migrationChoice.isBlank()) {
-            applyMigrationChoice(ctx, d, migrationChoice, migrationReason);
+        ResponseEntity<DeploymentPort.Deployment> created = Lists.created("/api/v1/deployments/" + d.id(), d.id(), d);
+        if (migrationChoice == null || migrationChoice.isBlank()) {
+            return created;
         }
-        return Lists.created("/api/v1/deployments/" + d.id(), d.id(), d);
+        org.springframework.http.HttpHeaders h = new org.springframework.http.HttpHeaders();
+        h.putAll(created.getHeaders());
+        h.putAll(applyMigrationChoice(ctx, d, migrationChoice, migrationReason));
+        return ResponseEntity.status(created.getStatusCode()).headers(h).body(d);
     }
 
     @GetMapping("/deployments")

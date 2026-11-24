@@ -554,7 +554,7 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
             throw ApiProblem.badRequest("VARIABLES_REQUIRED", "params.variables is required for SET_VARIABLES");
         }
         List<String> roots = resolveRoots(ctx, type, request.filter());
-        return startBatch(ctx, type, reason, request.filter(), params, roots, engineArg);
+        return startBatch(ctx, type, reason, request.filter(), params, roots, engineArg, false);
     }
 
     /**
@@ -562,13 +562,13 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
      * runner after commit, so the runner never sees an uncommitted batch.
      */
     private Batch startBatch(RequestContext ctx, String type, String reason, BatchFilter filter,
-                             Map<String, Object> params, List<String> roots, Object engineArg) {
+                             Map<String, Object> params, List<String> roots, Object engineArg, boolean forceFourEyes) {
         if (roots.size() > MAX_BATCH_ITEMS) {
             throw ApiProblem.unprocessable("BATCH_TOO_LARGE",
                     "A batch may hold at most " + MAX_BATCH_ITEMS + " items; narrow the filter");
         }
         String id = UUID.randomUUID().toString();
-        boolean fourEyes = roots.size() > props.getBatchFourEyesThreshold();
+        boolean fourEyes = forceFourEyes || roots.size() > props.getBatchFourEyesThreshold();
         String keyBase = ctx.idempotencyKey() != null ? ctx.idempotencyKey() : id;
         String state = roots.isEmpty() ? "COMPLETED" : fourEyes ? "AWAITING_APPROVAL" : "RUNNING";
         BatchRow b = tx.withConnection(c -> {
@@ -1123,6 +1123,16 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
 
     @Override
     public Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request) {
+        return executeMigration(ctx, request, false);
+    }
+
+    @Override
+    public boolean fourEyesRequired(RequestContext ctx, String type, long items) {
+        return items > props.getBatchFourEyesThreshold();
+    }
+
+    @Override
+    public Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request, boolean requireFourEyes) {
         if (request == null || request.plan() == null) {
             throw ApiProblem.badRequest("PLAN_REQUIRED", "plan is required");
         }
@@ -1140,7 +1150,7 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
         if (request.plan().formMappings() != null) {
             params.put("formMappings", request.plan().formMappings());
         }
-        return startBatch(ctx, "MIGRATE", reason, scoped, params, roots, plan);
+        return startBatch(ctx, "MIGRATE", reason, scoped, params, roots, plan, requireFourEyes);
     }
 
     @Override
@@ -1161,7 +1171,7 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
         params.put("startBeforeActivityIds", request.startBeforeActivityIds());
         params.put("initialVariables", request.initialVariables());
         params.put("skipCustomListeners", request.skipCustomListeners());
-        return startBatch(ctx, "RESTART", reason, filter, params, roots, null);
+        return startBatch(ctx, "RESTART", reason, filter, params, roots, null, false);
     }
 
     private org.operaton.bpm.engine.migration.MigrationPlan buildPlan(RequestContext ctx, MigrationPlanRequest request) {

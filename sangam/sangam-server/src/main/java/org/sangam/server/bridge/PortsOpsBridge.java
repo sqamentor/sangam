@@ -175,6 +175,16 @@ public final class PortsOpsBridge implements OpsPort, AutoCloseable {
 
     @Override
     public Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request) {
+        return executeMigration(ctx, request, false);
+    }
+
+    @Override
+    public boolean fourEyesRequired(RequestContext ctx, String type, long items) {
+        return batches.fourEyesRequired(ctx.tenantId(), TYPE_PREFIX + type(type), (int) Math.min(Integer.MAX_VALUE, items));
+    }
+
+    @Override
+    public Batch executeMigration(RequestContext ctx, MigrationExecuteRequest request, boolean requireFourEyes) {
         if (request.plan() == null) {
             throw ApiProblem.badRequest("VALIDATION_FAILED", "plan is required");
         }
@@ -196,7 +206,7 @@ public final class PortsOpsBridge implements OpsPort, AutoCloseable {
         if (roots.isEmpty()) {
             throw ApiProblem.unprocessable("BATCH_EMPTY", "No instance of the source definition matches");
         }
-        return create(ctx, "MIGRATE", roots, f, params, request.reason());
+        return create(ctx, "MIGRATE", roots, f, params, request.reason(), requireFourEyes);
     }
 
     @Override
@@ -220,6 +230,11 @@ public final class PortsOpsBridge implements OpsPort, AutoCloseable {
 
     private Batch create(RequestContext ctx, String type, List<String> roots, BatchFilter filter,
                          Map<String, Object> params, String reason) {
+        return create(ctx, type, roots, filter, params, reason, false);
+    }
+
+    private Batch create(RequestContext ctx, String type, List<String> roots, BatchFilter filter,
+                         Map<String, Object> params, String reason, boolean forceFourEyes) {
         if (reason == null || reason.isBlank()) {
             throw ApiProblem.badRequest("REASON_REQUIRED", "A batch needs a reason (R42, R63)");
         }
@@ -228,7 +243,7 @@ public final class PortsOpsBridge implements OpsPort, AutoCloseable {
         config.put("params", params == null ? Map.of() : TypedVariables.toJson(params));
         config.put("itemKeyBase", ctx.idempotencyKey());
         String id = PortsErrors.call(() -> batches.create(ctx.tenantId(), TYPE_PREFIX + type, roots, config,
-                ctx.principalId(), reason));
+                ctx.principalId(), reason, forceFourEyes));
         ProductBatchService.Batch b = PortsErrors.call(() -> batches.batch(id)).orElseThrow();
         Map<String, Object> p = new LinkedHashMap<>();
         p.put("batch_id", id);
