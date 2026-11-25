@@ -150,6 +150,11 @@ public final class ConfigAdminService {
     public static final String ACTIVATED_PROVISIONAL = "ACTIVATED_PROVISIONAL";
     /** Change-register action: a second person confirmed a provisional activation in time. */
     public static final String PROVISIONAL_CONFIRMED = "PROVISIONAL_CONFIRMED";
+    /**
+     * Change-register action: compensates a {@link #PROVISIONAL_CONFIRMED} whose compare-and-set lost to a concurrent
+     * revert; reason {@code lost=PROVISIONAL_CONFIRMED;by=<checker>;...}. The version is not in force.
+     */
+    public static final String PROVISIONAL_CONFIRM_LOST = "PROVISIONAL_CONFIRM_LOST";
     /** Change-register action: a provisional activation was not confirmed in time and was withdrawn. */
     public static final String PROVISIONAL_REVERTED = "PROVISIONAL_REVERTED";
     /** Actor recorded for the automatic revert. */
@@ -218,6 +223,10 @@ public final class ConfigAdminService {
                 if (rev != null && repo.setStatusIf(id, version, rev, Status.ACTIVE)) {
                     return;
                 }
+                // review 3 (MEDIUM): the confirm above did not take effect; a compensating record names it, so the
+                // latest event for this version is never a confirmation of a version that was reverted
+                record(s.document(), PROVISIONAL_CONFIRM_LOST, checker, "lost=" + PROVISIONAL_CONFIRMED
+                        + ";by=" + checker + ";cause=concurrent revert");
                 throw new ConfigException("PROVISIONAL_EXPIRED", id + "@" + version
                         + " was reverted by a concurrent sweep before the confirmation took effect");
             }

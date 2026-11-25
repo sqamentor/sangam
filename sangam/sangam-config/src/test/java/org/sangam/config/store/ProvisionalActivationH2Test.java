@@ -250,6 +250,56 @@ class ProvisionalActivationH2Test {
         assertEquals(List.of(), nodeA.revertExpiredProvisional(), "the confirmation now closes it for every node");
     }
 
+    /**
+     * Review 3 (MEDIUM): the confirm on node B reads the revision, then node A's sweep runs to the end (it still sees
+     * the version pending, wins the compare-and-set and records the revert), then node B records its confirmation and
+     * loses the compare-and-set. The register must end with a compensating record, so the latest event for the version
+     * is never PROVISIONAL_CONFIRMED for a version that was reverted.
+     */
+    @Test
+    void aConfirmThatLosesToASweepOnAnotherNodeIsCompensatedInTheRegister() {
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(60));
+        ConfigAdminService nodeA = new ConfigAdminService(store, resolver, new ProfileValidator(LayerModel.open()), store,
+                Clock.fixed(T0.plusSeconds(61), ZoneOffset.UTC));
+        java.util.concurrent.atomic.AtomicBoolean once = new java.util.concurrent.atomic.AtomicBoolean();
+        org.sangam.config.profile.ProfileRepository interleaving = new org.sangam.config.profile.ProfileRepository() {
+            @Override public void save(ProfileDocument doc, Status st) { store.save(doc, st); }
+            @Override public void setStatus(String id, String v, Status st) { store.setStatus(id, v, st); }
+            @Override public java.util.Optional<Stored> get(String id, String v) { return store.get(id, v); }
+            @Override public List<Stored> versions(String id) { return store.versions(id); }
+            @Override public List<String> ids() { return store.ids(); }
+            @Override public java.util.Optional<Revision> revision(String id, String v) {
+                java.util.Optional<Revision> r = store.revision(id, v);
+                if (once.compareAndSet(false, true)) {
+                    assertEquals(1, nodeA.revertExpiredProvisional().size(), "node A's sweep wins in between");
+                }
+                return r;
+            }
+            @Override public boolean setStatusIf(String id, String v, Revision expected, Status st) {
+                return store.setStatusIf(id, v, expected, st);
+            }
+        };
+        ConfigAdminService nodeB = new ConfigAdminService(interleaving, resolver, new ProfileValidator(LayerModel.open()),
+                store, Clock.fixed(T0.plusSeconds(59), ZoneOffset.UTC));
+
+        assertEquals("PROVISIONAL_EXPIRED", assertThrows(ConfigException.class,
+                () -> nodeB.confirmProvisional("PX", "2", "second")).code());
+        assertTrue(once.get());
+        assertEquals(Status.RETIRED, store.get("PX", "2").orElseThrow().status());
+        assertEquals("1", limitToday());
+
+        List<ConfigAdminService.ChangeRecord> v2 = admin.history("PX").stream().filter(r -> r.version().equals("2"))
+                .toList();
+        ConfigAdminService.ChangeRecord latest = v2.get(v2.size() - 1);
+        assertEquals(ConfigAdminService.PROVISIONAL_CONFIRM_LOST, latest.action(), "latest event shows the true outcome");
+        assertEquals("second", latest.actor());
+        assertTrue(latest.reason().startsWith("lost=" + ConfigAdminService.PROVISIONAL_CONFIRMED), latest.reason());
+        List<String> actions = v2.stream().map(ConfigAdminService.ChangeRecord::action).toList();
+        assertEquals(List.of(ConfigAdminService.PROVISIONAL_REVERTED, ConfigAdminService.PROVISIONAL_CONFIRMED,
+                ConfigAdminService.PROVISIONAL_CONFIRM_LOST), actions.subList(actions.size() - 3, actions.size()));
+        assertEquals(List.of(), admin.pendingProvisional());
+    }
+
     @Test
     void theStoreCompareAndSetFailsOnAStaleRevisionEvenWithTheSameStatus() {
         var rev = store.revision("PX", "1").orElseThrow();
