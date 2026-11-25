@@ -77,7 +77,7 @@ export function Badge({ value, tone }: { value: string; tone?: 'ok' | 'warn' | '
   const { t } = useTranslation();
   // One colour per state on every screen (status.ts, UX-SPEC 6.5).
   const auto = tone ?? toneOf(value);
-  return <span className={`badge badge-${auto}`}>{t(`enum.${value}`, { defaultValue: value })}</span>;
+  return <span className={`badge badge-${auto} ux4g-tag ux4g-tag-s`}>{t(`enum.${value}`, { defaultValue: value })}</span>;
 }
 
 // ------------------------------------------------------------------ states
@@ -436,7 +436,7 @@ export function DataTable<T>({
   };
   return (
     <div className="table-wrap" role="region" aria-label={caption} tabIndex={0}>
-      <table>
+      <table className="ux4g-table ux4g-table-s">
         <caption className={captionHidden ? 'sr-only' : undefined}>{caption}</caption>
         <thead>
           <tr>

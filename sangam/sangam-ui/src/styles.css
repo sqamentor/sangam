@@ -1312,3 +1312,65 @@ dialog::backdrop {
   display: flex;
   opacity: 1;
 }
+
+/* ---------------- SD-621 slice 4: full UX4G kit on My Tasks, Case detail and the bill case (generic, no business terms) */
+/* status chips and badges are UX4G tags; colours stay on the Sangam tone tokens, which alias the UX4G status tokens */
+.badge.ux4g-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+/* dense grid with a sticky header: the wrap scrolls so the header stays in view on long lists */
+.table-wrap {
+  max-height: min(70vh, 40rem);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+table.ux4g-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+}
+table.ux4g-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+  font-weight: 600;
+}
+table.ux4g-table th,
+table.ux4g-table td {
+  padding: 0.35rem 0.6rem;
+}
+table.ux4g-table tbody tr:hover td {
+  background: var(--ux4g-bg-primary-subtle, var(--bg));
+}
+.num,
+.kv dd.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* the bulk action bar on My Tasks stays reachable while the list scrolls (the decision bar already does) */
+.toolbar.bulk {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  box-shadow: 0 -2px 6px rgb(0 0 0 / 0.06);
+}
+/* KPI stat cards on the dashboards */
+.stats .stat {
+  border-radius: var(--ux4g-radius-lg, var(--radius));
+  box-shadow: var(--ux4g-shadow-l1, none);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 575.98px) {
+  .table-wrap {
+    max-height: none;
+  }
+  .decision-bar button,
+  .toolbar.bulk button {
+    flex: 1 1 auto;
+  }
+}

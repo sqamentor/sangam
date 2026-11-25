@@ -18,11 +18,11 @@ export function StatusChip(props: Props) {
     raw = props.value;
     status = statusOf(raw ?? '');
   }
-  if (!status) return <span className="badge badge-neutral">{t(`enum.${raw}`, { defaultValue: raw })}</span>;
+  if (!status) return <span className="badge badge-neutral ux4g-tag ux4g-tag-s">{t(`enum.${raw}`, { defaultValue: raw })}</span>;
   const { tone, icon } = STATUS[status];
   const n = 'checked' in props ? props.checked : undefined;
   return (
-    <span className={`badge badge-${tone} status-chip`} data-status={status}>
+    <span className={`badge badge-${tone} status-chip ux4g-tag ux4g-tag-s`} data-status={status}>
       <span aria-hidden="true" className="status-icon">
         {icon}
       </span>{' '}
