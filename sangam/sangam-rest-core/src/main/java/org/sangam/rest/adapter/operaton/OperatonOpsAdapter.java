@@ -25,10 +25,7 @@ import org.operaton.bpm.engine.RuntimeService;
 import org.operaton.bpm.engine.history.HistoricProcessInstance;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
-import org.operaton.bpm.engine.migration.MigrationInstructionValidationReport;
-import org.operaton.bpm.engine.migration.MigrationPlanBuilder;
 import org.operaton.bpm.engine.migration.MigrationPlanExecutionBuilder;
-import org.operaton.bpm.engine.migration.MigrationPlanValidationException;
 import org.operaton.bpm.engine.repository.ProcessDefinition;
 import org.operaton.bpm.engine.runtime.IncidentQuery;
 import org.operaton.bpm.engine.runtime.JobQuery;
@@ -1111,12 +1108,12 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
         checkDefinition(ctx, request.targetDefinitionId());
         long affected = countInstances(ctx, request.sourceDefinitionId());
         try {
-            org.operaton.bpm.engine.migration.MigrationPlan plan = buildPlanUnchecked(request);
-            return new MigrationPlan(request.sourceDefinitionId(), request.targetDefinitionId(), instructions(plan),
+            org.operaton.bpm.engine.migration.MigrationPlan plan = OperatonMigrationPlans.build(runtimeService, request);
+            return new MigrationPlan(request.sourceDefinitionId(), request.targetDefinitionId(), OperatonMigrationPlans.instructions(plan),
                     true, List.of(), affected);
-        } catch (InvalidPlan e) {
+        } catch (OperatonMigrationPlans.InvalidPlan e) {
             return new MigrationPlan(request.sourceDefinitionId(), request.targetDefinitionId(),
-                    request.instructions() == null ? List.of() : request.instructions(), false, failures(e.report),
+                    request.instructions() == null ? List.of() : request.instructions(), false, OperatonMigrationPlans.failures(e.report),
                     affected);
         }
     }
@@ -1179,57 +1176,10 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
         checkDefinition(ctx, request.sourceDefinitionId());
         checkDefinition(ctx, request.targetDefinitionId());
         try {
-            return buildPlanUnchecked(request);
-        } catch (InvalidPlan e) {
+            return OperatonMigrationPlans.build(runtimeService, request);
+        } catch (OperatonMigrationPlans.InvalidPlan e) {
             throw ApiProblem.unprocessable("MIGRATION_PLAN_INVALID", e.getMessage())
-                    .with("validationErrors", failures(e.report));
-        }
-    }
-
-    /**
-     * FLOWABLE-INTO-OPERATON FC-18: Operaton migration instructions are 1:1; a 1:N or N:1 instruction is expanded into its pairs, which the
-     * engine validates (a source activity may map to one target only, so a real 1:N split is rejected with a clear
-     * validation error).
-     */
-    private org.operaton.bpm.engine.migration.MigrationPlan buildPlanUnchecked(MigrationPlanRequest request) {
-        return OperatonSupport.call(() -> {
-            MigrationPlanBuilder b = runtimeService.createMigrationPlan(request.sourceDefinitionId(),
-                    request.targetDefinitionId());
-            if (request.mapEqualActivities()) {
-                b = b.mapEqualActivities();
-            }
-            if (request.instructions() != null) {
-                for (MigrationInstruction ins : request.instructions()) {
-                    if (empty(ins.sourceActivityIds()) || empty(ins.targetActivityIds())) {
-                        throw ApiProblem.badRequest("INVALID_INSTRUCTION",
-                                "every instruction needs sourceActivityIds and targetActivityIds");
-                    }
-                    for (String s : ins.sourceActivityIds()) {
-                        for (String t : ins.targetActivityIds()) {
-                            var ib = b.mapActivities(s, t);
-                            b = ins.updateEventTrigger() ? ib.updateEventTrigger() : ib;
-                        }
-                    }
-                }
-            }
-            if (request.variables() != null && !request.variables().isEmpty()) {
-                b = b.setVariables(SlotVariableGuard.callerVariables(request.variables()));
-            }
-            try {
-                return b.build();
-            } catch (MigrationPlanValidationException e) {
-                throw new InvalidPlan(e);   // an ApiProblem passes OperatonSupport.call unchanged
-            }
-        });
-    }
-
-    /** Carries the engine's validation report out of {@link OperatonSupport#call}. */
-    private static final class InvalidPlan extends ApiProblem {
-        final transient MigrationPlanValidationException report;
-
-        InvalidPlan(MigrationPlanValidationException e) {
-            super(422, "MIGRATION_PLAN_INVALID", e.getMessage());
-            this.report = e;
+                    .with("validationErrors", OperatonMigrationPlans.failures(e.report));
         }
     }
 
@@ -1237,29 +1187,6 @@ public class OperatonOpsAdapter implements OpsPort, AutoCloseable {
         if (request == null || request.sourceDefinitionId() == null || request.targetDefinitionId() == null) {
             throw ApiProblem.badRequest("DEFINITIONS_REQUIRED", "sourceDefinitionId and targetDefinitionId are required");
         }
-    }
-
-    private static List<String> failures(MigrationPlanValidationException e) {
-        List<String> out = new ArrayList<>();
-        if (e.getValidationReport() != null) {
-            for (MigrationInstructionValidationReport r : e.getValidationReport().getInstructionReports()) {
-                var mi = r.getMigrationInstruction();
-                for (String failure : r.getFailures()) {
-                    out.add(mi.getSourceActivityId() + " -> " + mi.getTargetActivityId() + ": " + failure);
-                }
-            }
-        }
-        if (out.isEmpty()) {
-            out.add(e.getMessage());
-        }
-        return out;
-    }
-
-    private static List<MigrationInstruction> instructions(org.operaton.bpm.engine.migration.MigrationPlan plan) {
-        return plan.getInstructions().stream()
-                .map(i -> new MigrationInstruction(List.of(i.getSourceActivityId()), List.of(i.getTargetActivityId()),
-                        i.isUpdateEventTrigger()))
-                .toList();
     }
 
     @SuppressWarnings("unchecked")
