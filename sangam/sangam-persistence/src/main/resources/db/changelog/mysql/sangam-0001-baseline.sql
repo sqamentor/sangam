@@ -6461,6 +6461,29 @@ CREATE INDEX GRANT_ASSIGNMENT_SUBJECT ON GRANT_ASSIGNMENT (tenant_id, subject_ty
 CREATE INDEX GRANT_ASSIGNMENT_ROLE ON GRANT_ASSIGNMENT (tenant_id, role_key);
 --rollback DROP TABLE GRANT_ASSIGNMENT;
 
+--changeset sangam:0053-01-sec_kek_rewrap dbms:mysql,mariadb
+--comment: SD-600 key-encryption-key re-wrap requests (maker-checker, resumable)
+CREATE TABLE SEC_KEK_REWRAP (
+  request_id VARCHAR(64) NOT NULL,
+  target_kek_id VARCHAR(64) NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  reason VARCHAR(1000) NOT NULL,
+  requested_by VARCHAR(255) NOT NULL,
+  requested_at DATETIME(6) NOT NULL,
+  decided_by VARCHAR(255),
+  decided_at DATETIME(6),
+  decision_reason VARCHAR(1000),
+  tenants_done INT NOT NULL,
+  keys_rewrapped BIGINT NOT NULL,
+  keys_verified BIGINT NOT NULL,
+  last_error VARCHAR(1000),
+  updated_at DATETIME(6) NOT NULL,
+  finished_at DATETIME(6),
+  CONSTRAINT PK_SEC_KEK_REWRAP PRIMARY KEY (request_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+CREATE INDEX SEC_KEK_REWRAP_STATUS ON SEC_KEK_REWRAP (status, target_kek_id);
+--rollback DROP TABLE SEC_KEK_REWRAP;
+
 --changeset sangam:0016-03-form_draft-alter dbms:mysql,mariadb
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD COLUMN form_version_hash VARCHAR(64);

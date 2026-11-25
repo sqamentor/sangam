@@ -42,6 +42,7 @@ export { FormsApi } from './api.js';
 export { GeoApi } from './api.js';
 export { HealthHooksApi } from './api.js';
 export { HistoryApi } from './api.js';
+export { KekRewrapApi } from './api.js';
 export { LedgerApi } from './api.js';
 export { LinksApi } from './api.js';
 export { LowCodeApi } from './api.js';

@@ -38,6 +38,11 @@ public final class AesGcmFieldEncryptor implements FieldEncryptor {
         this.keys = keys;
     }
 
+    /** The tenant key store (SD-600: the KEK re-wrap job works on it). */
+    public TenantKeyStore keys() {
+        return keys;
+    }
+
     @Override
     public String encrypt(String tenantId, String context, String plaintext) {
         requireTenant(tenantId);

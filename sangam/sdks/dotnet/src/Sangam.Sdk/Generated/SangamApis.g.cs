@@ -6,7 +6,7 @@ namespace Sangam.Sdk.Generated;
 using global::Sangam.Sdk.Http;
 using M = global::Sangam.Sdk.Generated.Models;
 /// <summary>
-/// The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths, one property per API class (a tag, or a sub-path of a large tag). Use SangamClient.Api.
+/// The generated typed surface of sangam-api.yaml 0.1.0: 1203 operations on 1013 paths, one property per API class (a tag, or a sub-path of a large tag). Use SangamClient.Api.
 /// </summary>
 public sealed class SangamApis
 {
@@ -53,6 +53,7 @@ public sealed class SangamApis
         Geo = new GeoApi(calls);
         HealthHooks = new HealthHooksApi(calls);
         History = new HistoryApi(calls);
+        KekRewrap = new KekRewrapApi(calls);
         Ledger = new LedgerApi(calls);
         Links = new LinksApi(calls);
         LowCode = new LowCodeApi(calls);
@@ -140,6 +141,7 @@ public sealed class SangamApis
     public GeoApi Geo { get; }
     public HealthHooksApi HealthHooks { get; }
     public HistoryApi History { get; }
+    public KekRewrapApi KekRewrap { get; }
     public LedgerApi Ledger { get; }
     public LinksApi Links { get; }
     public LowCodeApi LowCode { get; }

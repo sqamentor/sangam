@@ -44,6 +44,7 @@ import org.sangam.sdk.generated.api.FormsApi;
 import org.sangam.sdk.generated.api.GeoApi;
 import org.sangam.sdk.generated.api.HealthHooksApi;
 import org.sangam.sdk.generated.api.HistoryApi;
+import org.sangam.sdk.generated.api.KekRewrapApi;
 import org.sangam.sdk.generated.api.LedgerApi;
 import org.sangam.sdk.generated.api.LinksApi;
 import org.sangam.sdk.generated.api.LowCodeApi;
@@ -91,7 +92,7 @@ import org.sangam.sdk.generated.api.WorkApi;
 import org.sangam.sdk.generated.api.WorkspaceApi;
 
 /**
- * The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths,
+ * The generated typed surface of sangam-api.yaml 0.1.0: 1203 operations on 1013 paths,
  * one accessor per API class (a tag, or a sub-path of a large tag: M-098 class-size gate). Obtain it with {@code SangamClient.api()}; it shares the client's transport
  * (auth, retries, Idempotency-Key, seat headers). The hand-written groups and the worker runtime are unchanged.
  */
@@ -137,6 +138,7 @@ public final class SangamApis {
     private final GeoApi geo;
     private final HealthHooksApi healthHooks;
     private final HistoryApi history;
+    private final KekRewrapApi kekRewrap;
     private final LedgerApi ledger;
     private final LinksApi links;
     private final LowCodeApi lowCode;
@@ -224,6 +226,7 @@ public final class SangamApis {
         this.geo = new GeoApi(http);
         this.healthHooks = new HealthHooksApi(http);
         this.history = new HistoryApi(http);
+        this.kekRewrap = new KekRewrapApi(http);
         this.ledger = new LedgerApi(http);
         this.links = new LinksApi(http);
         this.lowCode = new LowCodeApi(http);
@@ -351,6 +354,8 @@ public final class SangamApis {
     public HealthHooksApi healthHooks() { return healthHooks; }
     /** {@code History}: 10 operations. */
     public HistoryApi history() { return history; }
+    /** {@code KekRewrap}: 5 operations. */
+    public KekRewrapApi kekRewrap() { return kekRewrap; }
     /** {@code Ledger}: 9 operations. */
     public LedgerApi ledger() { return ledger; }
     /** {@code Links}: 3 operations. */

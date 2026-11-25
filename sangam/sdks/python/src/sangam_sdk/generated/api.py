@@ -5806,6 +5806,64 @@ class HistoryApi:
         req.body = body
         return cast("M.HistoryInstanceMigrationResult", self._c.json(req, options))
 
+class KekRewrapApi:
+    """``KekRewrap`` (5 operations)."""
+
+    def __init__(self, calls: _Calls) -> None:
+        self._c = calls
+
+    def request_kek_rewrap(self, body: M.KekRewrapRequest, *, options: Optional[RequestOptions] = None) -> M.KekRewrap:
+        """Request a KEK re-wrap
+
+        SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. A PENDING request to re-wrap every live tenant data key under the active KEK. One open request at a time: 409 KEK_REWRAP_OPEN. 422 SOD_VIOLATION for a system identity. Audited KEK_REWRAP_REQUESTED.
+
+        ``POST /admin/kek-rewraps`` (operationId ``requestKekRewrap``); permission ``platform.kek.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/kek-rewraps")
+        req.body = body
+        return cast("M.KekRewrap", self._c.json(req, options))
+
+    def get_kek_rewrap(self, id: str, *, options: Optional[RequestOptions] = None) -> M.KekRewrap:
+        """A KEK re-wrap request
+
+        SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned.
+
+        ``GET /admin/kek-rewraps/{id}`` (operationId ``getKekRewrap``); permission ``platform.kek.admin``.
+        """
+        req = ApiRequest("GET", f"/admin/kek-rewraps/{seg(str(id))}")
+        return cast("M.KekRewrap", self._c.json(req, options))
+
+    def decide_kek_rewrap(self, id: str, body: M.KekRewrapDecision, *, options: Optional[RequestOptions] = None) -> M.KekRewrap:
+        """Approve or reject a KEK re-wrap
+
+        SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. By a platform administrator other than the requester (SOD_VIOLATION otherwise). APPROVE runs the re-wrap: one transaction per tenant, every new wrapping verified before it is written, then every live key read back and unwrapped under the target KEK; COMPLETED, or FAILED with 500 KEK_REWRAP_FAILED (resumable). 409 KEK_REWRAP_NOT_PENDING; 409 KEK_CHANGED when the active KEK is no longer the target (the request becomes SUPERSEDED). Audited KEK_REWRAP_APPROVED / KEK_REWRAP_REJECTED, then KEK_REWRAP_COMPLETED or KEK_REWRAP_FAILED.
+
+        ``POST /admin/kek-rewraps/{id}/decisions`` (operationId ``decideKekRewrap``); permission ``platform.kek.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/kek-rewraps/{seg(str(id))}/decisions")
+        req.body = body
+        return cast("M.KekRewrap", self._c.json(req, options))
+
+    def resume_kek_rewrap(self, id: str, *, options: Optional[RequestOptions] = None) -> M.KekRewrap:
+        """Resume a KEK re-wrap
+
+        SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. Runs a FAILED or APPROVED request again (or a RUNNING one without progress for 15 minutes); keys already under the target are skipped. 409 KEK_REWRAP_NOT_RESUMABLE, KEK_REWRAP_RUNNING or KEK_CHANGED.
+
+        ``POST /admin/kek-rewraps/{id}/resume`` (operationId ``resumeKekRewrap``); permission ``platform.kek.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/kek-rewraps/{seg(str(id))}/resume")
+        return cast("M.KekRewrap", self._c.json(req, options))
+
+    def get_kek_retirement(self, kek_id: str, *, options: Optional[RequestOptions] = None) -> M.KekRetirement:
+        """May a KEK be retired
+
+        SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. Read-only. Retire a KEK (remove it from sangam.security.kek.*) only when retirable is true.
+
+        ``GET /admin/kek-rewraps/retirement/{kekId}`` (operationId ``getKekRetirement``); permission ``platform.kek.admin``.
+        """
+        req = ApiRequest("GET", f"/admin/kek-rewraps/retirement/{seg(str(kek_id))}")
+        return cast("M.KekRetirement", self._c.json(req, options))
+
 class LedgerApi:
     """``Ledger`` (9 operations)."""
 
@@ -13234,7 +13292,7 @@ class WorkspaceApi:
 
 
 class SangamApis:
-    """The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths."""
+    """The generated typed surface of sangam-api.yaml 0.1.0: 1203 operations on 1013 paths."""
 
     def __init__(self, http: HttpTransport) -> None:
         calls = _Calls(http)
@@ -13278,6 +13336,7 @@ class SangamApis:
         self.geo = GeoApi(calls)
         self.health_hooks = HealthHooksApi(calls)
         self.history = HistoryApi(calls)
+        self.kek_rewrap = KekRewrapApi(calls)
         self.ledger = LedgerApi(calls)
         self.links = LinksApi(calls)
         self.low_code = LowCodeApi(calls)

@@ -33,7 +33,7 @@ public final class RoleGrantRules {
 
     /** Platform-only permissions: never grantable by a tenant record. */
     static final Set<String> PLATFORM_ONLY = Set.of(Permissions.ADMIN_EXECUTOR, Permissions.TENANT_MIGRATION_ADMIN,
-            Permissions.CATALOGUE_PUBLISH, Permissions.CATALOGUE_REVIEW);
+            Permissions.CATALOGUE_PUBLISH, Permissions.CATALOGUE_REVIEW, Permissions.KEK_ADMIN);
 
     /** Grants of these need a decision by a second person before they confer anything. */
     public static final Set<String> HIGH_RISK = Set.of(Permissions.PACKAGE_DEPLOY, Permissions.DEPLOYMENT_WRITE,

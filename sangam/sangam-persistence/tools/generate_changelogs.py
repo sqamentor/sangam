@@ -1451,6 +1451,17 @@ TABLES = [
         ("updated_at", "{ts}", "NOT NULL"),
     ], ["tenant_id", "assignment_id"], [("GRANT_ASSIGNMENT_SUBJECT", False, ["tenant_id", "subject_type", "subject_id"]),
                                         ("GRANT_ASSIGNMENT_ROLE", False, ["tenant_id", "role_key"])]),
+    # SD-600 (owner 2026-11-25): platform-wide re-wrap of every tenant data key under the active key-encryption key
+    # (sangam-security KekRewrapService, /admin/kek-rewraps). One row per request: PENDING until a second platform
+    # administrator decides; APPROVED, then COMPLETED or FAILED (a FAILED run is resumed); REJECTED. No key material.
+    ("0053-01", "SD-600 key-encryption-key re-wrap requests (maker-checker, resumable)", "SEC_KEK_REWRAP", [
+        ("request_id", "{str64}", "NOT NULL"), ("target_kek_id", "{str64}", "NOT NULL"), ("status", "{str32}", "NOT NULL"),
+        ("reason", "{str1k}", "NOT NULL"), ("requested_by", "{str}", "NOT NULL"), ("requested_at", "{ts}", "NOT NULL"),
+        ("decided_by", "{str}", ""), ("decided_at", "{ts}", ""), ("decision_reason", "{str1k}", ""),
+        ("tenants_done", "{int}", "NOT NULL"), ("keys_rewrapped", "{long}", "NOT NULL"),
+        ("keys_verified", "{long}", "NOT NULL"), ("last_error", "{str1k}", ""), ("updated_at", "{ts}", "NOT NULL"),
+        ("finished_at", "{ts}", ""),
+    ], ["request_id"], [("SEC_KEK_REWRAP_STATUS", False, ["status", "target_kek_id"])]),
 ]
 
 # Column additions to tables created above, each its own changeset (applied changesets are never edited).

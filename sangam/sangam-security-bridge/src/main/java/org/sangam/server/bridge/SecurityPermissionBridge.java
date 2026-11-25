@@ -91,7 +91,9 @@ public final class SecurityPermissionBridge implements PermissionPort {
             // platform deployer or administrator submits, only the administrator approves or rejects
             Permissions.CATALOGUE_PUBLISH,
             Set.of(Permissions.GROUP_ADMIN, GROUP_PLATFORM_DEPLOYER),
-            Permissions.CATALOGUE_REVIEW, Set.of(Permissions.GROUP_ADMIN));
+            Permissions.CATALOGUE_REVIEW, Set.of(Permissions.GROUP_ADMIN),
+            // SD-600: the key-encryption-key re-wrap spans every tenant; platform administrator only
+            Permissions.KEK_ADMIN, Set.of(Permissions.GROUP_ADMIN));
 
     /** Command type prefix of the decision 146 partition resize. */
     private static final String EXECUTOR_COMMANDS = "executor.partitions.";

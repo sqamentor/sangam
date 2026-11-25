@@ -47,6 +47,7 @@ use Sangam\Sdk\Generated\Api\FormsApi;
 use Sangam\Sdk\Generated\Api\GeoApi;
 use Sangam\Sdk\Generated\Api\HealthHooksApi;
 use Sangam\Sdk\Generated\Api\HistoryApi;
+use Sangam\Sdk\Generated\Api\KekRewrapApi;
 use Sangam\Sdk\Generated\Api\LedgerApi;
 use Sangam\Sdk\Generated\Api\LinksApi;
 use Sangam\Sdk\Generated\Api\LowCodeApi;
@@ -94,7 +95,7 @@ use Sangam\Sdk\Generated\Api\WorkApi;
 use Sangam\Sdk\Generated\Api\WorkspaceApi;
 
 /**
- * The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths,
+ * The generated typed surface of sangam-api.yaml 0.1.0: 1203 operations on 1013 paths,
  * one property per API class (a tag, or a sub-path of a large tag). Use SangamClient::api().
  */
 final class SangamApis
@@ -139,6 +140,7 @@ final class SangamApis
     public readonly GeoApi $geo;
     public readonly HealthHooksApi $healthHooks;
     public readonly HistoryApi $history;
+    public readonly KekRewrapApi $kekRewrap;
     public readonly LedgerApi $ledger;
     public readonly LinksApi $links;
     public readonly LowCodeApi $lowCode;
@@ -228,6 +230,7 @@ final class SangamApis
         $this->geo = new GeoApi($calls);
         $this->healthHooks = new HealthHooksApi($calls);
         $this->history = new HistoryApi($calls);
+        $this->kekRewrap = new KekRewrapApi($calls);
         $this->ledger = new LedgerApi($calls);
         $this->links = new LinksApi($calls);
         $this->lowCode = new LowCodeApi($calls);

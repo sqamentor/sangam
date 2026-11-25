@@ -160,6 +160,11 @@ public final class Permissions {
     public static final String CATALOGUE_PUBLISH = "platform.catalogue.publish";
     /** Decision 380: platform-only, approve or reject a submitted entry (CatalogueHostController.REVIEW). */
     public static final String CATALOGUE_REVIEW = "platform.catalogue.review";
+    /**
+     * SD-600: platform-only, request, decide, resume and read the re-wrap of every tenant data key under the active
+     * key-encryption key ({@code /admin/kek-rewraps}); platform administrator only; a second one decides.
+     */
+    public static final String KEK_ADMIN = "platform.kek.admin";
     /** The cell service role of the cell tenant-admin routes (CellTenantAdminController.ROLE). */
     public static final String CELL_ADMIN_ROLE = "CELL_ADMIN";
     /** The OpenAPI contract on the class path (CommandCatalog.CONTRACT_RESOURCE; ReplayRules reads it). */

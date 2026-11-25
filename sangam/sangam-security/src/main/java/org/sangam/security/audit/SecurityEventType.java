@@ -28,5 +28,7 @@ public enum SecurityEventType {
     BREAK_GLASS_REQUESTED, BREAK_GLASS_APPROVED, BREAK_GLASS_REJECTED, BREAK_GLASS_ISSUED, BREAK_GLASS_USED,
     BREAK_GLASS_REVIEWED,
     // field re-encryption after a key rotation (M-085; security chain, one per source and target key)
-    FIELD_REENCRYPTION_COMPLETED
+    FIELD_REENCRYPTION_COMPLETED,
+    // SD-600: re-wrap of every tenant data key under the active key-encryption key (security chain of the shared scope)
+    KEK_REWRAP_REQUESTED, KEK_REWRAP_APPROVED, KEK_REWRAP_REJECTED, KEK_REWRAP_COMPLETED, KEK_REWRAP_FAILED
 }

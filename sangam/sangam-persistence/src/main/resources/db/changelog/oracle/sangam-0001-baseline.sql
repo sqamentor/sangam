@@ -6461,6 +6461,29 @@ CREATE INDEX GRANT_ASSIGNMENT_SUBJECT ON GRANT_ASSIGNMENT (tenant_id, subject_ty
 CREATE INDEX GRANT_ASSIGNMENT_ROLE ON GRANT_ASSIGNMENT (tenant_id, role_key);
 --rollback DROP TABLE GRANT_ASSIGNMENT;
 
+--changeset sangam:0053-01-sec_kek_rewrap dbms:oracle
+--comment: SD-600 key-encryption-key re-wrap requests (maker-checker, resumable)
+CREATE TABLE SEC_KEK_REWRAP (
+  request_id VARCHAR2(64 CHAR) NOT NULL,
+  target_kek_id VARCHAR2(64 CHAR) NOT NULL,
+  status VARCHAR2(32 CHAR) NOT NULL,
+  reason VARCHAR2(1000 CHAR) NOT NULL,
+  requested_by VARCHAR2(255 CHAR) NOT NULL,
+  requested_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  decided_by VARCHAR2(255 CHAR),
+  decided_at TIMESTAMP WITH TIME ZONE,
+  decision_reason VARCHAR2(1000 CHAR),
+  tenants_done NUMBER(10) NOT NULL,
+  keys_rewrapped NUMBER(19) NOT NULL,
+  keys_verified NUMBER(19) NOT NULL,
+  last_error VARCHAR2(1000 CHAR),
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  finished_at TIMESTAMP WITH TIME ZONE,
+  CONSTRAINT PK_SEC_KEK_REWRAP PRIMARY KEY (request_id)
+);
+CREATE INDEX SEC_KEK_REWRAP_STATUS ON SEC_KEK_REWRAP (status, target_kek_id);
+--rollback DROP TABLE SEC_KEK_REWRAP;
+
 --changeset sangam:0016-03-form_draft-alter dbms:oracle
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD (form_version_hash VARCHAR2(64 CHAR));

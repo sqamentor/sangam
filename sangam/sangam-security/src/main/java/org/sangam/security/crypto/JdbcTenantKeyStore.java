@@ -142,18 +142,73 @@ public final class JdbcTenantKeyStore implements TenantKeyStore {
                 rs -> new KeyInfo(rs.getString(1), tenantId, rs.getInt(2), rs.getString(3), rs.getString(4)), tenantId));
     }
 
-    /** Re-wraps every live key of a tenant with the current KEK (after a KEK rotation). Returns the number re-wrapped. */
+    /**
+     * Re-wraps every live key of a tenant with the current KEK (after a KEK rotation), in one transaction. Each new
+     * wrapping is unwrapped again under the current KEK and compared before it is written; any difference, or a key
+     * whose KEK is not configured, throws and rolls the whole tenant back (fail closed). Returns the number re-wrapped;
+     * keys already under the current KEK are skipped, so a second call after a failure continues where it stopped.
+     */
     public int rewrapAll(String tenantId) {
         return tx.inTransaction(c -> {
             int n = 0;
             for (String[] row : Jdbc.query(c, "SELECT key_id, kek_id FROM SEC_TENANT_KEY WHERE tenant_id=? AND status <> 'DESTROYED'",
                     rs -> new String[]{rs.getString(1), rs.getString(2)}, tenantId)) {
-                if (row[1].equals(kek.currentId())) {
+                if (kek.currentId().equals(row[1])) {
                     continue;
                 }
                 SecretKey k = load(c, tenantId, row[0]).orElseThrow();
-                Jdbc.update(c, "UPDATE SEC_TENANT_KEY SET wrapped_key=?, kek_id=? WHERE tenant_id=? AND key_id=?",
-                        wrap(k, row[0]), kek.currentId(), tenantId, row[0]);
+                String wrapped = wrap(k, row[0]);
+                if (!java.security.MessageDigest.isEqual(unwrap(kek.current(), wrapped, row[0]).getEncoded(), k.getEncoded())) {
+                    throw new IllegalStateException("re-wrapped key " + row[0] + " does not verify under KEK " + kek.currentId());
+                }
+                int u = Jdbc.update(c, "UPDATE SEC_TENANT_KEY SET wrapped_key=?, kek_id=? WHERE tenant_id=? AND key_id=?"
+                        + " AND kek_id=?", wrapped, kek.currentId(), tenantId, row[0], row[1]);
+                if (u != 1) {
+                    throw new IllegalStateException("key " + row[0] + " changed while it was re-wrapped");
+                }
+                n++;
+            }
+            return n;
+        });
+    }
+
+    /** SD-600: the id of the KEK new data keys are wrapped with. */
+    public String currentKekId() {
+        return kek.currentId();
+    }
+
+    /** SD-600: whether a KEK of this id is configured (its key is never returned). */
+    public boolean kekConfigured(String kekId) {
+        return kekId != null && kek.byId(kekId).isPresent();
+    }
+
+    /** SD-600: the tenants holding a live (not destroyed) data key wrapped under a KEK other than {@code kekId}. */
+    public List<String> tenantsNotUnder(String kekId) {
+        return tx.read(c -> Jdbc.query(c, "SELECT DISTINCT tenant_id FROM SEC_TENANT_KEY WHERE status <> 'DESTROYED'"
+                + " AND kek_id <> ? ORDER BY tenant_id", rs -> rs.getString(1), kekId));
+    }
+
+    /** SD-600: the number of live data keys wrapped under {@code kekId}. */
+    public long countUnder(String kekId) {
+        return tx.read(c -> Jdbc.one(c, "SELECT COUNT(*) FROM SEC_TENANT_KEY WHERE status <> 'DESTROYED' AND kek_id=?",
+                rs -> rs.getLong(1), kekId).orElse(0L));
+    }
+
+    /**
+     * SD-600: verifies every live data key of every tenant: each must be wrapped under {@code kekId} and unwrap under
+     * it (read from the table, never from the cache). Returns the number verified; throws on the first key that is
+     * under another KEK or does not unwrap, naming only the key id.
+     */
+    public long verifyAllUnder(String kekId) {
+        SecretKey wrapKey = kek.byId(kekId).orElseThrow(() -> new IllegalStateException("KEK " + kekId + " is not configured"));
+        return tx.read(c -> {
+            long n = 0;
+            for (String[] row : Jdbc.query(c, "SELECT key_id, kek_id, wrapped_key FROM SEC_TENANT_KEY WHERE status <> 'DESTROYED'"
+                    + " ORDER BY tenant_id, version", rs -> new String[]{rs.getString(1), rs.getString(2), rs.getString(3)})) {
+                if (!kekId.equals(row[1])) {
+                    throw new IllegalStateException("key " + row[0] + " is wrapped under another KEK than " + kekId);
+                }
+                unwrap(wrapKey, row[2], row[0]);
                 n++;
             }
             return n;

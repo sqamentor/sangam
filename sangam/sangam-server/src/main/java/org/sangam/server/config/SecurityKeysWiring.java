@@ -13,7 +13,11 @@ import org.sangam.core.security.FieldEncryptor;
 import org.sangam.core.security.SecurityIdentity;
 import org.sangam.rest.port.AdminPort;
 import org.sangam.security.SangamSecurity;
+import org.sangam.security.crypto.AesGcmFieldEncryptor;
+import org.sangam.security.crypto.JdbcTenantKeyStore;
+import org.sangam.security.crypto.KekRewrapService;
 import org.sangam.security.crypto.MasterKeyProvider;
+import org.sangam.server.bridge.KekRewrapBridge;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -34,6 +38,10 @@ import org.springframework.core.env.Environment;
  *       the {@code h2}/{@code dev} profiles. With {@code sangam.security.production=true} and no key, start-up fails;
  *       on other profiles without a key no encryptor is bound and a warning is logged. sangam-rest binds the
  *       encryptor to form drafts and the sensitive REST_DOCUMENT kinds automatically.</li>
+ *   <li>SD-600: {@link org.sangam.rest.port.KekRewrapPort} ({@code /api/v1/admin/kek-rewraps}) over
+ *       {@link KekRewrapService}, when the encryptor is the tenant-key encryptor: the maker-checker re-wrap of every
+ *       tenant data key under the active KEK and the retirement check of an old KEK. Key custody and attestation of a
+ *       new KEK are unchanged ({@link KeyEnvironmentSeparation}; runbook in sangam-security/README.md).</li>
  *   <li>Tenant onboarding: after {@code AdminPort.createTenant}, {@code security.defaults().install(c, admin, true)}
  *       installs the module role templates and the person-conditioned self-service grants for the new tenant (the
  *       explicit endpoint is {@code POST /api/v1/admin/security/module-defaults}).</li>
@@ -61,6 +69,23 @@ public class SecurityKeysWiring {
             kek = developmentKey();
         }
         return security.newFieldEncryptor(keyStoreTransactions(sangamSecurityAuditPool, dataSource), kek, production);
+    }
+
+    /**
+     * SD-600: the KEK re-wrap behind {@code /api/v1/admin/kek-rewraps}. Bound only when the field encryptor is the
+     * tenant-key encryptor on the JDBC key store; otherwise the routes answer 501 (no port). It runs on the same key-store
+     * transactions as the encryptor.
+     */
+    @Bean
+    public org.sangam.rest.port.KekRewrapPort sangamKekRewrapPort(SangamSecurity security,
+            ObjectProvider<FieldEncryptor> encryptor, DataSource dataSource,
+            SecurityAuditPoolWiring.SecurityAuditPool sangamSecurityAuditPool) {
+        if (encryptor.getIfAvailable() instanceof AesGcmFieldEncryptor aes && aes.keys() instanceof JdbcTenantKeyStore store) {
+            return new KekRewrapBridge(new KekRewrapService(keyStoreTransactions(sangamSecurityAuditPool, dataSource),
+                    security.dialect(), store, security.audit()));
+        }
+        LOG.info("SD-600 KEK re-wrap not available: the field encryptor is not the tenant-key encryptor");
+        return null;
     }
 
     /**

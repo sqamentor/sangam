@@ -386,4 +386,29 @@ class KeyEnvironmentSeparationTest {
         // without the bootstrap, production still needs a list or an attestation
         assertTrue(new Env("production").refused(true).contains(KeyEnvironmentSeparation.ATTESTATION));
     }
+
+    /**
+     * SD-600 KEK rotation runbook: a second KEK (k2) beside the attested k1 is refused until the custodian attests it
+     * with its purpose; then the server starts with k2 active; once k1 is retired (removed from the configuration) the
+     * same attestation still serves. No step bypasses the attestation.
+     */
+    @Test
+    void sd600ANewKeyEncryptionKeyStartsOnlyOnceTheCustodianAttestsIt() throws Exception {
+        Env prod = new Env("production");
+        List<KeyAttestation.Key> before = keysOf(prod);
+        prod.env.setProperty("sangam.security.kek.keys.k2", random(32));
+        prod.env.setProperty("sangam.security.kek.current-id", "k2");
+        attested(prod, "production", before, CUSTODIAN.getPrivate());
+        String m = prod.refused(true);
+        assertTrue(m.startsWith(KeyAttestation.INVALID) && m.contains("sangam.security.kek.keys.k2"), m);
+        assertFalse(m.contains("sangam.security.kek.keys.k1 "), "k1 stays attested: " + m);
+
+        List<KeyAttestation.Key> both = keysOf(prod);   // the custodian checks k2's fingerprint and purpose, signs
+        assertEquals(before.size() + 1, both.size());
+        attested(prod, "production", both, CUSTODIAN.getPrivate());
+        assertEquals(both.size(), prod.check(true).attested());
+
+        prod.env.setProperty("sangam.security.kek.keys.k1", "");   // k1 retired after the re-wrap
+        assertEquals(both.size() - 1, prod.check(true).attested());
+    }
 }

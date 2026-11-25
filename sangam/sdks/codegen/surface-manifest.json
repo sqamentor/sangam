@@ -1,8 +1,8 @@
 {
  "contractVersion": "0.1.0",
- "paths": 1008,
- "operations": 1198,
- "schemas": 911,
+ "paths": 1013,
+ "operations": 1203,
+ "schemas": 915,
  "tags": [
   "AI",
   "Admin",
@@ -32,6 +32,7 @@
   "Geo",
   "HealthHooks",
   "History",
+  "KekRewrap",
   "Ledger",
   "Links",
   "LowCode",
@@ -340,6 +341,13 @@
    "pathPrefix": "",
    "operations": 10,
    "maxLines": 406
+  },
+  {
+   "class": "KekRewrapApi",
+   "tag": "KekRewrap",
+   "pathPrefix": "",
+   "operations": 5,
+   "maxLines": 112
   },
   {
    "class": "LedgerApi",
@@ -1119,6 +1127,10 @@
   "JobRetriesRequest",
   "JobSummary",
   "JobSuspensionRequest",
+  "KekRetirement",
+  "KekRewrap",
+  "KekRewrapDecision",
+  "KekRewrapRequest",
   "LeaveRequest",
   "LedgerAccount",
   "LedgerAccountKey",
@@ -10270,6 +10282,66 @@
    "python": "processes.update_process_instance",
    "dotnet": "ProcessesApi#UpdateProcessInstanceAsync",
    "php": "ProcessesApi#updateProcessInstance"
+  },
+  {
+   "operationId": "requestKekRewrap",
+   "method": "POST",
+   "path": "/admin/kek-rewraps",
+   "tag": "KekRewrap",
+   "apiClass": "KekRewrapApi",
+   "java": "KekRewrapApi#requestKekRewrap",
+   "typescript": "kekRewrap.requestKekRewrap",
+   "python": "kek_rewrap.request_kek_rewrap",
+   "dotnet": "KekRewrapApi#RequestKekRewrapAsync",
+   "php": "KekRewrapApi#requestKekRewrap"
+  },
+  {
+   "operationId": "getKekRewrap",
+   "method": "GET",
+   "path": "/admin/kek-rewraps/{id}",
+   "tag": "KekRewrap",
+   "apiClass": "KekRewrapApi",
+   "java": "KekRewrapApi#getKekRewrap",
+   "typescript": "kekRewrap.getKekRewrap",
+   "python": "kek_rewrap.get_kek_rewrap",
+   "dotnet": "KekRewrapApi#GetKekRewrapAsync",
+   "php": "KekRewrapApi#getKekRewrap"
+  },
+  {
+   "operationId": "decideKekRewrap",
+   "method": "POST",
+   "path": "/admin/kek-rewraps/{id}/decisions",
+   "tag": "KekRewrap",
+   "apiClass": "KekRewrapApi",
+   "java": "KekRewrapApi#decideKekRewrap",
+   "typescript": "kekRewrap.decideKekRewrap",
+   "python": "kek_rewrap.decide_kek_rewrap",
+   "dotnet": "KekRewrapApi#DecideKekRewrapAsync",
+   "php": "KekRewrapApi#decideKekRewrap"
+  },
+  {
+   "operationId": "resumeKekRewrap",
+   "method": "POST",
+   "path": "/admin/kek-rewraps/{id}/resume",
+   "tag": "KekRewrap",
+   "apiClass": "KekRewrapApi",
+   "java": "KekRewrapApi#resumeKekRewrap",
+   "typescript": "kekRewrap.resumeKekRewrap",
+   "python": "kek_rewrap.resume_kek_rewrap",
+   "dotnet": "KekRewrapApi#ResumeKekRewrapAsync",
+   "php": "KekRewrapApi#resumeKekRewrap"
+  },
+  {
+   "operationId": "getKekRetirement",
+   "method": "GET",
+   "path": "/admin/kek-rewraps/retirement/{kekId}",
+   "tag": "KekRewrap",
+   "apiClass": "KekRewrapApi",
+   "java": "KekRewrapApi#getKekRetirement",
+   "typescript": "kekRewrap.getKekRetirement",
+   "python": "kek_rewrap.get_kek_retirement",
+   "dotnet": "KekRewrapApi#GetKekRetirementAsync",
+   "php": "KekRewrapApi#getKekRetirement"
   },
   {
    "operationId": "listLedgerAccounts",

@@ -6832,6 +6832,71 @@ export interface JobSuspensionRequest {
 }
 
 /**
+ * SD-600: whether a KEK may be removed from the configuration.
+ *
+ * Schema `KekRetirement`.
+ */
+export interface KekRetirement {
+  kekId: string;
+  activeKekId: string;
+  configured: boolean;
+  keysUnder: number;
+  keysNotUnderActive: number;
+  /** True only when the KEK is not the active one, no live data key is wrapped under it, and every live data key verifies under the active KEK */
+  retirable: boolean;
+  /** Why it may not be retired yet; absent when retirable */
+  reason?: string;
+}
+
+/**
+ * SD-600: one re-wrap request.
+ *
+ * Schema `KekRewrap`.
+ */
+export interface KekRewrap {
+  id: string;
+  /** The KEK that was active when the request was made; a request is never run under another */
+  targetKekId: string;
+  /** PENDING until a second platform administrator decides; COMPLETED after every live data key was re-wrapped and verified; FAILED keeps the tenants finished so far and is resumed; SUPERSEDED when the active KEK changed before it ran One of: PENDING, APPROVED, RUNNING, COMPLETED, FAILED, REJECTED, SUPERSEDED. */
+  status: 'PENDING' | 'APPROVED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'REJECTED' | 'SUPERSEDED';
+  reason: string;
+  requestedBy: string;
+  requestedAt: string;
+  decidedBy?: string;
+  decidedAt?: string;
+  decisionReason?: string;
+  tenantsDone: number;
+  keysRewrapped: number;
+  keysVerified: number;
+  /** Error class and message of a failed run; names key ids only */
+  lastError?: string;
+  updatedAt: string;
+  finishedAt?: string;
+}
+
+/**
+ * SD-600: the second administrator's decision.
+ *
+ * Schema `KekRewrapDecision`.
+ */
+export interface KekRewrapDecision {
+  /** APPROVE runs the re-wrap at once; REJECT ends the request (reason required) One of: APPROVE, REJECT. */
+  decision: 'APPROVE' | 'REJECT';
+  /** Optional for APPROVE, required for REJECT */
+  reason?: string;
+}
+
+/**
+ * SD-600: a new re-wrap request.
+ *
+ * Schema `KekRewrapRequest`.
+ */
+export interface KekRewrapRequest {
+  /** 1..1000 characters; 422 VALIDATION_FAILED otherwise */
+  reason: string;
+}
+
+/**
  * Leave with a substitute (IX.5 rule 4); creates a LEAVE_SUBSTITUTE assignment pending approval.
  *
  * Schema `LeaveRequest`.

@@ -6747,6 +6747,73 @@ export class HistoryApi {
   }
 }
 
+/** Typed operations of `KekRewrap` (5 operations). */
+export class KekRewrapApi {
+  constructor(private readonly calls: GeneratedCalls) {}
+
+  /**
+   * Request a KEK re-wrap
+   *
+   * SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. A PENDING request to re-wrap every live tenant data key under the active KEK. One open request at a time: 409 KEK_REWRAP_OPEN. 422 SOD_VIOLATION for a system identity. Audited KEK_REWRAP_REQUESTED.
+   *
+   * `POST /admin/kek-rewraps` (operationId `requestKekRewrap`); permission `platform.kek.admin`; result stored atomically with the state change.
+   */
+  async requestKekRewrap(body: M.KekRewrapRequest, options?: RequestOptions): Promise<M.KekRewrap> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/kek-rewraps` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.KekRewrap>(req, options);
+  }
+
+  /**
+   * A KEK re-wrap request
+   *
+   * SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned.
+   *
+   * `GET /admin/kek-rewraps/{id}` (operationId `getKekRewrap`); permission `platform.kek.admin`.
+   */
+  async getKekRewrap(id: string, options?: RequestOptions): Promise<M.KekRewrap> {
+    const req: ApiRequest = { method: 'GET', path: `/admin/kek-rewraps/${seg(String(id))}` };
+    return this.calls.json<M.KekRewrap>(req, options);
+  }
+
+  /**
+   * Approve or reject a KEK re-wrap
+   *
+   * SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. By a platform administrator other than the requester (SOD_VIOLATION otherwise). APPROVE runs the re-wrap: one transaction per tenant, every new wrapping verified before it is written, then every live key read back and unwrapped under the target KEK; COMPLETED, or FAILED with 500 KEK_REWRAP_FAILED (resumable). 409 KEK_REWRAP_NOT_PENDING; 409 KEK_CHANGED when the active KEK is no longer the target (the request becomes SUPERSEDED). Audited KEK_REWRAP_APPROVED / KEK_REWRAP_REJECTED, then KEK_REWRAP_COMPLETED or KEK_REWRAP_FAILED.
+   *
+   * `POST /admin/kek-rewraps/{id}/decisions` (operationId `decideKekRewrap`); permission `platform.kek.admin`; result stored atomically with the state change.
+   */
+  async decideKekRewrap(id: string, body: M.KekRewrapDecision, options?: RequestOptions): Promise<M.KekRewrap> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/kek-rewraps/${seg(String(id))}/decisions` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.KekRewrap>(req, options);
+  }
+
+  /**
+   * Resume a KEK re-wrap
+   *
+   * SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. Runs a FAILED or APPROVED request again (or a RUNNING one without progress for 15 minutes); keys already under the target are skipped. 409 KEK_REWRAP_NOT_RESUMABLE, KEK_REWRAP_RUNNING or KEK_CHANGED.
+   *
+   * `POST /admin/kek-rewraps/{id}/resume` (operationId `resumeKekRewrap`); permission `platform.kek.admin`; result stored atomically with the state change.
+   */
+  async resumeKekRewrap(id: string, options?: RequestOptions): Promise<M.KekRewrap> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/kek-rewraps/${seg(String(id))}/resume` };
+    return this.calls.json<M.KekRewrap>(req, options);
+  }
+
+  /**
+   * May a KEK be retired
+   *
+   * SD-600. Platform-only permission platform.kek.admin (platform administrator on a platform-issuer identity); a tenant administrator never holds it. No key material, wrapped or not, is ever returned. Read-only. Retire a KEK (remove it from sangam.security.kek.*) only when retirable is true.
+   *
+   * `GET /admin/kek-rewraps/retirement/{kekId}` (operationId `getKekRetirement`); permission `platform.kek.admin`.
+   */
+  async getKekRetirement(kekId: string, options?: RequestOptions): Promise<M.KekRetirement> {
+    const req: ApiRequest = { method: 'GET', path: `/admin/kek-rewraps/retirement/${seg(String(kekId))}` };
+    return this.calls.json<M.KekRetirement>(req, options);
+  }
+}
+
 /** Typed operations of `Ledger` (9 operations). */
 export class LedgerApi {
   constructor(private readonly calls: GeneratedCalls) {}
@@ -15492,7 +15559,7 @@ export class WorkspaceApi {
   }
 }
 
-/** The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
+/** The generated typed surface of sangam-api.yaml 0.1.0: 1203 operations on 1013 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
 export class SangamApis {
   readonly ai: AIApi;
   readonly admin: AdminApi;
@@ -15534,6 +15601,7 @@ export class SangamApis {
   readonly geo: GeoApi;
   readonly healthHooks: HealthHooksApi;
   readonly history: HistoryApi;
+  readonly kekRewrap: KekRewrapApi;
   readonly ledger: LedgerApi;
   readonly links: LinksApi;
   readonly lowCode: LowCodeApi;
@@ -15622,6 +15690,7 @@ export class SangamApis {
     this.geo = new GeoApi(calls);
     this.healthHooks = new HealthHooksApi(calls);
     this.history = new HistoryApi(calls);
+    this.kekRewrap = new KekRewrapApi(calls);
     this.ledger = new LedgerApi(calls);
     this.links = new LinksApi(calls);
     this.lowCode = new LowCodeApi(calls);

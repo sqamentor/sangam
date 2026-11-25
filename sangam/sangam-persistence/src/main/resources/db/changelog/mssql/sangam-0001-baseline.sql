@@ -6461,6 +6461,29 @@ CREATE INDEX GRANT_ASSIGNMENT_SUBJECT ON GRANT_ASSIGNMENT (tenant_id, subject_ty
 CREATE INDEX GRANT_ASSIGNMENT_ROLE ON GRANT_ASSIGNMENT (tenant_id, role_key);
 --rollback DROP TABLE GRANT_ASSIGNMENT;
 
+--changeset sangam:0053-01-sec_kek_rewrap dbms:mssql
+--comment: SD-600 key-encryption-key re-wrap requests (maker-checker, resumable)
+CREATE TABLE SEC_KEK_REWRAP (
+  request_id NVARCHAR(64) NOT NULL,
+  target_kek_id NVARCHAR(64) NOT NULL,
+  status NVARCHAR(32) NOT NULL,
+  reason NVARCHAR(1000) NOT NULL,
+  requested_by NVARCHAR(255) NOT NULL,
+  requested_at DATETIMEOFFSET NOT NULL,
+  decided_by NVARCHAR(255),
+  decided_at DATETIMEOFFSET,
+  decision_reason NVARCHAR(1000),
+  tenants_done INT NOT NULL,
+  keys_rewrapped BIGINT NOT NULL,
+  keys_verified BIGINT NOT NULL,
+  last_error NVARCHAR(1000),
+  updated_at DATETIMEOFFSET NOT NULL,
+  finished_at DATETIMEOFFSET,
+  CONSTRAINT PK_SEC_KEK_REWRAP PRIMARY KEY (request_id)
+);
+CREATE INDEX SEC_KEK_REWRAP_STATUS ON SEC_KEK_REWRAP (status, target_kek_id);
+--rollback DROP TABLE SEC_KEK_REWRAP;
+
 --changeset sangam:0016-03-form_draft-alter dbms:mssql
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD form_version_hash NVARCHAR(64);

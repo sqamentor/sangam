@@ -128,6 +128,7 @@ Paths are relative to `src/main/java/org/sangam/security/` unless they start wit
 | `crypto/MasterKeyProvider.java` | KEKs from base64 secrets, a PKCS#12 key store, or an ephemeral development key (refused on production by `SangamSecurity.newFieldEncryptor`); HSM-pluggable |
 | `mask/FieldMaskService.java` | VI.4 rule 4 / K11: `READ_VARIABLE`/`READ_SENSITIVE` field masks, the same for lists and objects; `SENSITIVE_READ` audit. M-086: `maskAll` is set-based (one `PolicyCompiler.allowedIds` query per permission and 32 ids, same predicate as the object check); the seeded JUnit 5 property test `FieldMaskSetEquivalencePropertiesTest` proves it equals the per-row result, audit included |
 | `crypto/FieldReencryptionJob.java`, `crypto/ReencryptionSource.java` | M-085: resumable, tenant-scoped re-encryption to the active key after a rotation. One transaction per batch with the cursor (`SEC_REENCRYPT_PROGRESS`), compare-and-set writes, a dry run, metric callback, `FIELD_REENCRYPTION_COMPLETED`. Scheduled by `sangam-server` `FieldReencryptionWiring` (`sangam.security.reencryption.*`, off by default) |
+| `crypto/KekRewrapService.java` | SD-600: maker-checker re-wrap of every tenant data key under the active key-encryption key (`SEC_KEK_REWRAP`), one transaction per tenant, each new wrapping verified before it is written, every live key read back and unwrapped under the target before COMPLETED; FAILED keeps finished tenants and is resumed; the retirement check of an old KEK. `KEK_REWRAP_*` events. API `/api/v1/admin/kek-rewraps` (platform-only `platform.kek.admin`), see "KEK rotation" below |
 | `breakglass/BreakGlassService.java`, `breakglass/BreakGlassAlarm.java` | M-084 (AJ-05 step 7): break-glass token classes from tenant config (`tokenClasses`, `breakGlass: true`), dual approval (requester and holder excluded), a time-boxed API token shown once, every use audited `BREAK_GLASS_USED` with `alarm=true` plus the alarm callback, and the review task (`review_status` PENDING). Off (404) without a configured class. REST: `sangam-server` `BreakGlassController` |
 | `oidc/ClaimsProfile.java`, `oidc/ClaimsProfileMapper.java` | M-077 (R50, AJ-05 step 3): configurable person link (sub, verified e-mail with allowed domains, or a named person-id claim), IdP roles and groups on or off, multi-factor required or not. Presets `default` and `verified-email`; no country or IdP default in code |
 | `saml/SamlProperties.java`, `saml/SamlAttributeMapper.java` | M-076: settings of the optional SAML SP adapter (off by default) and the assertion-to-identity mapping through the same claims profile (tenant from the registration, AuthnContextClassRef to `acr`) |
@@ -329,3 +330,37 @@ Versions come from the Spring Boot 4.1.2 BOM imported by the parent (no BOM in t
   (owner decision 30); they expire.
 - R82 strategies are not in this module, which provides seat resolution and candidate exclusion only. The strategies
   (ROUND_ROBIN, LEAST_LOADED, SKILLS, PRIORITY) are the pack delegate `AssignmentStrategyDelegate` in sangam-packs.
+
+## KEK rotation (SD-600)
+
+The key-encryption key (KEK) wraps every tenant data key (`SEC_TENANT_KEY.wrapped_key`, AES-256-GCM, AAD = key id).
+Several KEKs may be configured at once (`sangam.security.kek.keys.<id>=<base64>` with `sangam.security.kek.current-id`,
+or PKCS#12 aliases); new data keys are wrapped with the active one, old rows still unwrap with theirs. Rotation:
+
+1. **Custodian creates the new KEK** (say `k2`) in the vault. No one prints or types it; it reaches the server as a
+   secret like `k1`.
+2. **Configure both, attest the new one.** Add `sangam.security.kek.keys.k2` beside `k1`. Where an attestation is in
+   force (`sangam.keys.attestation` + `sangam.keys.custodian-public-key`, owner decisions 387 (4) and 390 (4)), the
+   start is refused (`KEY_ATTESTATION_INVALID`, naming `sangam.security.kek.keys.k2`) until the custodian attests `k2`.
+   The refused start still writes `sangam.keys.fingerprint-export`: one line
+   `<environment> <fingerprint> sangam.security.kek.keys.k2 key-encryption key`. The custodian recomputes the
+   fingerprint from the key in the vault (HMAC-SHA256 under the label `sangam:key-fingerprint:v1`; never a plain digest,
+   never the value), checks it equals the exported line, and signs a new Ed25519 attestation listing every key of the
+   environment with its purpose, `k1` and `k2` included. Nothing in SD-600 relaxes or skips this check
+   (`KeyEnvironmentSeparationTest.sd600ANewKeyEncryptionKeyStartsOnlyOnceTheCustodianAttestsIt`).
+3. **Activate.** Set `sangam.security.kek.current-id=k2` and restart (rolling). New data keys are wrapped under `k2`.
+   Every node must run with `k2` configured before step 4, or a node without it cannot read a re-wrapped key.
+4. **Re-wrap, four eyes.** A platform administrator `POST /api/v1/admin/kek-rewraps {"reason": ...}` (PENDING, target =
+   the active KEK). A second platform administrator `POST /api/v1/admin/kek-rewraps/{id}/decisions
+   {"decision":"APPROVE"}`; the requester and system identities never decide. The run re-wraps tenant by tenant (each
+   tenant whole or not at all), then reads back every live data key and unwraps it under `k2`. It answers COMPLETED
+   with `tenantsDone`, `keysRewrapped`, `keysVerified`, or `500 KEK_REWRAP_FAILED` with the request FAILED, keeping the
+   tenants done; fix the cause and `POST .../{id}/resume`. A request whose target is no longer the active KEK is never
+   run (`KEK_CHANGED`, SUPERSEDED): request anew. Every step is audited (`KEK_REWRAP_REQUESTED`, `_APPROVED`,
+   `_REJECTED`, `_COMPLETED`, `_FAILED`) on the security chain; no key material is stored, returned or audited.
+5. **Retire the old KEK.** `GET /api/v1/admin/kek-rewraps/retirement/k1` must answer `retirable: true` (not the active
+   KEK, no live data key under it, every live key verifies under the active one). Then remove
+   `sangam.security.kek.keys.k1` and restart; the custodian may issue an attestation without `k1`. Keep `k1` in escrow
+   for as long as any database backup taken before the re-wrap is retained: those backups still hold rows wrapped under
+   it. Destroying `k1` in the vault is the custodian's act, after that retention.
+

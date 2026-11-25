@@ -74,6 +74,10 @@ SAFE	/admin/tenants/{id}	id	sangam-security TenantAdminService.java:219 tenantId
 SAFE	/admin/tenants/{id}/activate	id	sangam-security TenantAdminService.java:219 tenantId.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,59}"); JdbcAdminAdapter.java:553, OnboardingService.java:89 same class
 SAFE	/admin/tenants/{id}/suspend	id	sangam-security TenantAdminService.java:219 tenantId.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,59}"); JdbcAdminAdapter.java:553, OnboardingService.java:89 same class
 SAFE	/admin/tenants/{id}/validate	id	sangam-security TenantAdminService.java:219 tenantId.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,59}"); JdbcAdminAdapter.java:553, OnboardingService.java:89 same class
+SAFE	/admin/kek-rewraps/retirement/{kekId}	kekId	KekRewrapController.ID [A-Za-z0-9._-]{1,64}, checked before the port is called; request ids are server UUIDs (KekRewrapService.request) (SD-600)
+SAFE	/admin/kek-rewraps/{id}	id	KekRewrapController.ID [A-Za-z0-9._-]{1,64}, checked before the port is called; request ids are server UUIDs (KekRewrapService.request) (SD-600)
+SAFE	/admin/kek-rewraps/{id}/decisions	id	KekRewrapController.ID [A-Za-z0-9._-]{1,64}, checked before the port is called; request ids are server UUIDs (KekRewrapService.request) (SD-600)
+SAFE	/admin/kek-rewraps/{id}/resume	id	KekRewrapController.ID [A-Za-z0-9._-]{1,64}, checked before the port is called; request ids are server UUIDs (KekRewrapService.request) (SD-600)
 SAFE	/ai/agent-approvals/{approvalId}/approve	approvalId	AgentRuntime.java:339 Hashes.uuidV5; sole insert :341 (lane R8-393mc C4)
 SAFE	/ai/agent-approvals/{approvalId}/reject	approvalId	AgentRuntime.java:339 Hashes.uuidV5; sole insert :341 (lane R8-393mc C4)
 SAFE	/ai/agent-runs/{runId}	runId	AgentRuntime.java:108 UUID.randomUUID or AgentTools.java:64 uuidV5; sole insert AgentRuntime.java:124 (lane R8-393mc C4)

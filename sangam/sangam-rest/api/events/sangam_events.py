@@ -229,7 +229,10 @@ AUDIT_EVENTS = _audit_events()
 # not list; each needs change control (X.5.2) before 0.1.0. Empty since SANGAM.md X.4.0.3 took the 33 SecurityEventType
 # and 4 CaseState names (Wave 2, 2026-11-12), and again since X.4.0.3 took INSTANCE_UPDATED, EXECUTOR_OWNERSHIP_CHANGED
 # and TEST_CLOCK_CHANGED (Wave 3, 2026-11-12); EventContractTest fails when the code writes a name missing from both.
-AUDIT_EVENTS_PENDING = []
+# SD-600 (2026-11-25): the KEK re-wrap events of sangam-security KekRewrapService, pending SANGAM.md X.4.0.3 change
+# control (an owner decision adds them to X.4.0.3; until then they are published here as pending).
+AUDIT_EVENTS_PENDING = [("SecurityEventType", "KEK_REWRAP_REQUESTED KEK_REWRAP_APPROVED KEK_REWRAP_REJECTED "
+                                              "KEK_REWRAP_COMPLETED KEK_REWRAP_FAILED")]
 EVENTS_SCHEMAS["AuditEventName"] = {
     "type": "string",
     "description": "Audit event names (SANGAM.md X.4.0.3, normative per X.5.2 / R42). Audit events are written to the "
