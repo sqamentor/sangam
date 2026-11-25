@@ -99,6 +99,7 @@ class ConfigRulesEngineTest {
         seat(seats, "CHKD-2", "CHK-DEPT2", "OFF-ROOT", "chk.dept2");
         seat(seats, "CHKO-X", "CHK-OFFICE", "OFF-X", "chk.office.x");   // office Y has no seat of this role
         seat(seats, "CHKS-X", "CHK-SELF", "OFF-X", "init.x");           // held by the initiator of office X's bills
+        seat(seats, "QC-X", "QC", "OFF-X", "qc.x");                     // the conditional check (SD-584 step 3)
     }
 
     @AfterAll
@@ -219,12 +220,16 @@ class ConfigRulesEngineTest {
     // ---- driving a bill ----------------------------------------------------------------------------------------
 
     static void start(String bk, String office, String clerkSeat, String clerk) {
+        start(bk, office, clerkSeat, clerk, 1_000_000L);
+    }
+
+    static void start(String bk, String office, String clerkSeat, String clerk, long amountPaise) {
         Map<String, Object> v = new HashMap<>();
         v.put("payee", "Example Payee");
         v.put("account", "50100012345678");
         v.put("ifsc", "SBIN0001234");
         v.put("payeePartyId", "PARTY-EXAMPLE");
-        v.put("amount", 1_000_000L);
+        v.put("amount", amountPaise);
         v.put("invoiceNo", "INV-" + bk);
         v.put("budgetHead", "4059-01-051");
         v.put("sanctionRef", "AA/1");
@@ -365,6 +370,67 @@ class ConfigRulesEngineTest {
         start("CR-D5", "OFF-X", "CLRK-X", "init.x");
         String m = refusedAtChecks("CR-D5");
         assertTrue(m.contains("CHECKS_OVER_LIMIT"), m);
+    }
+
+    // ---- (c) conditional checks (SD-584 step 3): `when` over case variables ---------------------------------------
+
+    @Test
+    void aConditionalCheckAppliesOnlyWhenItsConditionHolds() {
+        configure("conditional", "1-amount.yaml");
+        start("CR-C1", "OFF-X", "CLRK-X", "init.x", 84_000_000L); // Rs 8,40,000 in paise
+        assertEquals(List.of("QC-X"), runToRecommendation("CR-C1"), "above the amount: one check task");
+        assertEquals(1, var("CR-C1", "p1_extraCheckCount"));
+        assertEquals("QC", var("CR-C1", "p1_extraCheckIds"));
+
+        start("CR-C2", "OFF-X", "CLRK-X", "init.x", 40_000_000L); // Rs 4,00,000 in paise
+        assertEquals(List.of(), runToRecommendation("CR-C2"), "below the amount: no check task");
+        assertEquals(0, var("CR-C2", "p1_extraCheckCount"));
+        String next = openTask("CR-C2");
+        assertTrue(next != null && !next.equals("p1_extraCheck"), "moved on to " + next);
+    }
+
+    @Test
+    void aMalformedConditionIsRefusedFailClosed() {
+        configure("conditional", "1-malformed.yaml");
+        start("CR-C3", "OFF-X", "CLRK-X", "init.x", 84_000_000L);
+        String m = refusedAtChecks("CR-C3");
+        assertTrue(m.contains("422 CONDITION_INVALID"), m);
+    }
+
+    @Test
+    void aConditionOnAMissingVariableIsRefusedNotReadAsFalse() {
+        configure("conditional", "1-missing.yaml");
+        start("CR-C4", "OFF-X", "CLRK-X", "init.x", 84_000_000L);
+        String m = refusedAtChecks("CR-C4");
+        assertTrue(m.contains("422 CONDITION_VARIABLE_MISSING") && m.contains("notAVariable"), m);
+    }
+
+    @Test
+    void aConditionalCheckAppendsUnderTheAppendOnlyListAndCannotWeakenAnEarlierCheck() {
+        Config c = configure("layered", "1-state.yaml", "2-department.yaml", "3-office-x.yaml", "3-office-y.yaml");
+        // a condition added to the department's check by the office is a changed entry: refused
+        ConfigException refused = assertThrows(ConfigException.class,
+                () -> change(c, "change-office-x-makes-dept-check-conditional.yaml"));
+        assertEquals("ACTIVATION_REFUSED", refused.code());
+        assertTrue(refused.findings().stream().anyMatch(f -> f.code().equals(ProfileResolver.APPEND_ONLY_VIOLATION)),
+                refused.findings().toString());
+
+        // a new conditional check appended by the office is allowed and applies only above the amount
+        Config c2 = configure("layered", "1-state.yaml", "2-department.yaml", "3-office-x.yaml", "3-office-y.yaml");
+        change(c2, "change-office-x-adds-conditional-check.yaml");
+        start("CR-C6", "OFF-X", "CLRK-X", "init.x", 84_000_000L);
+        assertEquals(List.of("CHKD-1", "CHKO-X", "QC-X"), runToRecommendation("CR-C6"));
+        start("CR-C7", "OFF-X", "CLRK-X", "init.x", 40_000_000L);
+        assertEquals(List.of("CHKD-1", "CHKO-X"), runToRecommendation("CR-C7"));
+    }
+
+    @Test
+    void aConditionalCheckOnASeatHeldByAnEarlierActorIsStillRefusedByExcludeActors() {
+        configure("conditional", "1-amount.yaml");
+        // the initiator of this bill holds the only QC seat of office X: EXCLUDE_ACTORS refuses it up front
+        start("CR-C5", "OFF-X", "CLRK-X", "qc.x", 84_000_000L);
+        String m = refusedAtChecks("CR-C5");
+        assertTrue(m.contains("SOD_VIOLATION"), m);
     }
 
     @Test

@@ -28,4 +28,27 @@ class ProfileChecksDelegateTest {
         assertEquals(List.of(), ids(ProfileChecksDelegate.applicable(null, "proc-1", "p")));
         assertEquals(List.of(), ids(ProfileChecksDelegate.applicable("not a list", "proc-1", "p")));
     }
+
+    /** SD-584 step 3: {@code when} on the strict Sangam FEEL engine and on the lenient stock one: fail-closed on both. */
+    @Test
+    void whenIsEvaluatedOverCaseVariablesAndRefusesFailClosed() {
+        for (org.operaton.bpm.dmn.feel.impl.FeelEngine feel : List.of(org.sangam.feel.SangamFeel.feelEngine(),
+                new org.operaton.bpm.dmn.feel.impl.scala.ScalaFeelEngineFactory().createInstance())) {
+            String which = feel.getClass().getSimpleName();
+            java.util.function.BiFunction<String, org.operaton.bpm.engine.variable.context.VariableContext, Object> ev = feel::evaluateSimpleExpression;
+            Map<String, Object> high = Map.of("amount", 84_000_000L);
+            Map<String, Object> low = Map.of("amount", 40_000_000L);
+            org.junit.jupiter.api.Assertions.assertTrue(ProfileChecksDelegate.holds("amount > 50000000", "QC", "x", high, ev), which);
+            org.junit.jupiter.api.Assertions.assertFalse(ProfileChecksDelegate.holds("amount > 50000000", "QC", "x", low, ev), which);
+            for (Object bad : new Object[] {"amount > (", "amount + 1", "", 5}) {
+                String m = org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class,
+                        () -> ProfileChecksDelegate.holds(bad, "QC", "x", high, ev), which + " " + bad).getMessage();
+                org.junit.jupiter.api.Assertions.assertTrue(m.startsWith(ProfileChecksDelegate.CONDITION_INVALID), which + " " + m);
+            }
+            String m = org.junit.jupiter.api.Assertions.assertThrows(RuntimeException.class,
+                    () -> ProfileChecksDelegate.holds("other > 5", "QC", "x", high, ev), which).getMessage();
+            org.junit.jupiter.api.Assertions.assertTrue(m.startsWith(ProfileChecksDelegate.CONDITION_VARIABLE_MISSING)
+                    && m.contains("other"), which + " " + m);
+        }
+    }
 }

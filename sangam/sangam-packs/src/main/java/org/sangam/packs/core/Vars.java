@@ -445,4 +445,14 @@ public final class Vars {
         m.put(org.sangam.packs.sim.SimulatorConnectorGateway.DIRECTIVE, d.toString());
         return m;
     }
+
+    /**
+     * SD-584 step 3: the FEEL engine of the running process engine's DMN configuration (the host's strict engine),
+     * as a plain evaluator; call inside a delegate (command context).
+     */
+    static java.util.function.BiFunction<String, org.operaton.bpm.engine.variable.context.VariableContext, Object> engineFeel() {
+        org.operaton.bpm.dmn.feel.impl.FeelEngine feel = org.operaton.bpm.engine.impl.context.Context
+                .getProcessEngineConfiguration().getDmnEngineConfiguration().getFeelEngine();
+        return feel::evaluateSimpleExpression;
+    }
 }

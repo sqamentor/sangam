@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# A check only above a case amount (in paise): 50000000 paise = Rs 5,00,000.
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Conditional check}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: QC, role: QC, point: after-scrutiny, when: "amount > 50000000"}

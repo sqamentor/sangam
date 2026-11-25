@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# A change request of office X that adds a condition to the department's check: refused (append-only: a changed entry).
+profile:
+  id: CFGT/OFF-X
+  layer: office
+  version: '2'
+  effectiveFrom: '2000-01-01'
+  name: {en: Office X}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: dept-check, role: CHK-DEPT, processKey: sangam-p1-bill-payment, point: after-scrutiny, when: "amount > 50000000"}
+  - {id: office-check, role: CHK-OFFICE, processKey: sangam-p1-bill-payment, point: after-scrutiny}

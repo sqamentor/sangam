@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# A malformed condition: refused, never read as false.
+profile:
+  id: CFGT
+  layer: department
+  version: '1'
+  effectiveFrom: '2000-01-01'
+  name: {en: Malformed condition}
+  source: config-rules e2e test
+workflow:
+  extraChecks:
+  - {id: QC, role: QC, point: after-scrutiny, when: "amount > ("}
