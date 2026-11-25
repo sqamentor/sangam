@@ -5151,5 +5151,11 @@
     "deleteBody": "The list is removed for everyone in your organisation. Tasks are not changed.",
     "deleteButton": "Delete list",
     "deleted": "List {{name}} deleted"
+  },
+  "theme": {
+    "label": "Colour mode",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   }
 }

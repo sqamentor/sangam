@@ -15,7 +15,7 @@ export function Breadcrumbs({ current }: { current?: string }) {
   const atEntry = pathname === hit.item.to;
   const entry = t(hit.item.label);
   return (
-    <nav aria-label={t('frame.breadcrumb')} className="breadcrumbs">
+    <nav aria-label={t('frame.breadcrumb')} className="breadcrumbs ux4g-breadcrumb ux4g-breadcrumb-divider">
       <ol>
         <li>{t(hit.area.label)}</li>
         <li>{atEntry ? <span aria-current="page">{entry}</span> : <Link to={hit.item.to}>{entry}</Link>}</li>

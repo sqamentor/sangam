@@ -16,6 +16,7 @@ import { useInstalledModules } from './installed';
 import { usePlugins } from '../plugins/host';
 import { GlobalSearch } from './GlobalSearch';
 import { config } from '../config';
+import { THEME_CHOICES, applyTheme, storedTheme, type ThemeChoice } from '../theme';
 
 /**
  * Owner option (b) 2026-11-19: the "Sandbox" badge, shown only when the server says the signed-in tenant is a demo
@@ -47,6 +48,30 @@ export function LanguageSwitch() {
           onClick={() => setLanguage(l.code as Lang)}
         >
           {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** UX4G colour mode (owner decisions SD-605, SD-614): Light, Dark or System, written on <html data-mode>. */
+export function ThemeSwitch() {
+  const { t } = useTranslation();
+  const [choice, setChoice] = useState<ThemeChoice>(storedTheme());
+  return (
+    <div className="ux4g-topbar__group theme-switch" role="group" aria-label={t('theme.label')} data-testid="theme-switch">
+      {THEME_CHOICES.map((c) => (
+        <button
+          key={c}
+          type="button"
+          className="ux4g-topbar__iconbtn"
+          aria-pressed={choice === c}
+          onClick={() => {
+            setChoice(c);
+            applyTheme(c);
+          }}
+        >
+          {t(`theme.${c}`)}
         </button>
       ))}
     </div>
@@ -139,9 +164,14 @@ export function Layout({ children }: { children: ReactNode }) {
 
   return (
     <div className="shell">
-      <a className="skip-link" href="#main">
-        {t('common.skipToContent')}
-      </a>
+      <div className="ux4g-topbar sangam-topbar" data-testid="a11y-bar">
+        <a className="skip-link ux4g-topbar__skip" href="#main">
+          {t('common.skipToContent')}
+        </a>
+        <div className="ux4g-topbar__wrap">
+          <ThemeSwitch />
+        </div>
+      </div>
       <header className="banner" role="banner">
         <button type="button" className="nav-toggle" aria-expanded={navOpen} aria-controls="primary-nav" onClick={() => setNavOpen((v) => !v)}>
           {t('common.menu')}
@@ -221,8 +251,8 @@ export function Layout({ children }: { children: ReactNode }) {
         </main>
       </div>
       <GlobalSearch />
-      <footer className="footer" role="contentinfo">
-        <ul>
+      <footer className="footer ux4g-footer-wrapper" role="contentinfo">
+        <ul className="ux4g-footer-row">
           <li>
             <Link to="/help/accessibility">{t('footer.accessibility')}</Link>
           </li>

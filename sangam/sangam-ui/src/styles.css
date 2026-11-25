@@ -1221,3 +1221,28 @@ dialog::backdrop {
   color: var(--ux4g-text-brand-primary-default);
   border-bottom: 2px solid var(--ux4g-border-color-primary-strong);
 }
+
+/* UX4G slice 1 (owner decisions SD-605, SD-614): Accessibility Bar with the colour-mode switch, Breadcrumb, Footer. */
+.sangam-topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.sangam-topbar .ux4g-topbar__wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.25rem 1rem;
+}
+.theme-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.theme-switch button {
+  min-height: 2rem;
+  padding: 0 0.6rem;
+}
+.theme-switch button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-text);
+}
