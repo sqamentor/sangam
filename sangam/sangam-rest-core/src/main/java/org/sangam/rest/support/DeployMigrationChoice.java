@@ -114,11 +114,34 @@ public final class DeployMigrationChoice {
      * cannot be rolled back across the port, so a partial start is reported as {@link Outcome#PARTIAL}, never hidden.
      */
     public Decision decide(RequestContext ctx, String targetDefinitionId, Choice choice, String reason) {
-        if (reason == null || reason.isBlank()) {
-            throw ApiProblem.badRequest("REASON_REQUIRED", "a migration choice needs a reason");
-        }
+        requireReason(reason);
         Choice c = choice == null ? Choice.KEEP : choice;
         Impact impact = impact(ctx, targetDefinitionId);
+        return decide(ctx, impact, c, reason, c == Choice.MIGRATE && fourEyesFor(ctx, List.of(impact)));
+    }
+
+    /**
+     * D4: one four-eyes decision for several definitions deployed together. The running cases on the older versions
+     * of all {@code impacts} are counted together, so splitting one deployment into definitions (or a definition into
+     * versions) never slips under the threshold.
+     */
+    public boolean fourEyesFor(RequestContext ctx, List<Impact> impacts) {
+        long total = 0;
+        boolean any = false;
+        for (Impact i : impacts) {
+            total += i.runningOnOlderVersions();
+            any |= !i.olderVersions().isEmpty();
+        }
+        return any && ops.fourEyesRequired(ctx, "MIGRATE", total);
+    }
+
+    /**
+     * Records a choice on an impact already computed, with the four-eyes decision given by the caller (see
+     * {@link #fourEyesFor}); otherwise as {@link #decide(RequestContext, String, Choice, String)}.
+     */
+    public Decision decide(RequestContext ctx, Impact impact, Choice choice, String reason, boolean fourEyesDecision) {
+        requireReason(reason);
+        Choice c = choice == null ? Choice.KEEP : choice;
         List<OpsPort.Batch> batches = new ArrayList<>();
         List<String> failures = new ArrayList<>();
         Outcome outcome = Outcome.KEPT;
@@ -136,8 +159,7 @@ public final class DeployMigrationChoice {
                 throw ApiProblem.unprocessable("MIGRATION_PLAN_INVALID", String.join(" | ", invalid))
                         .with("validationErrors", invalid);
             }
-            fourEyes = !impact.olderVersions().isEmpty()
-                    && ops.fourEyesRequired(ctx, "MIGRATE", impact.runningOnOlderVersions());
+            fourEyes = !impact.olderVersions().isEmpty() && fourEyesDecision;
             for (VersionImpact v : impact.olderVersions()) {
                 try {
                     batches.add(ops.executeMigration(ctx, new OpsPort.MigrationExecuteRequest(
@@ -160,6 +182,28 @@ public final class DeployMigrationChoice {
         record(ctx, impact, c, reason, outcome, fourEyes, batches, failures);
         return new Decision(impact.targetDefinitionId(), c, ctx.principalId(), reason, List.copyOf(batches), outcome,
                 fourEyes, List.copyOf(failures));
+    }
+
+    /**
+     * Records, in the same audit chain, a choice that failed before a decision could be made for {@code
+     * targetDefinitionId} (for example the impact could not be read). {@code detail} is the full server-side detail.
+     */
+    public void recordFailure(RequestContext ctx, String targetDefinitionId, Choice choice, String reason, String code,
+                              String detail) {
+        Map<String, Object> p = new LinkedHashMap<>();
+        p.put("targetDefinitionId", targetDefinitionId);
+        p.put("choice", (choice == null ? Choice.KEEP : choice).name());
+        p.put("reason", reason);
+        p.put("outcome", Outcome.FAILED.name());
+        p.put("problemCode", code);
+        p.put("failures", List.of(String.valueOf(detail)));
+        audit.record(ctx, "sec:" + ctx.tenantId(), EVENT, p);
+    }
+
+    private static void requireReason(String reason) {
+        if (reason == null || reason.isBlank()) {
+            throw ApiProblem.badRequest("REASON_REQUIRED", "a migration choice needs a reason");
+        }
     }
 
     private void record(RequestContext ctx, Impact impact, Choice c, String reason, Outcome outcome, boolean fourEyes,

@@ -76,40 +76,95 @@ public class DeploymentController {
         org.sangam.rest.port.AuditPort a = audit.getIfAvailable();
         if (p == null || o == null || a == null) {
             h.set(MIGRATION_OUTCOME, DeployMigrationChoice.Outcome.FAILED.name());
-            h.set(MIGRATION_PROBLEM, "NOT_AVAILABLE: process, ops and audit ports are required");
+            h.set(MIGRATION_PROBLEM, problemHeader("NOT_AVAILABLE", "deploy-time migration is not available on this server"));
             return h;
         }
         DeployMigrationChoice glue = new DeployMigrationChoice(p, o, a);
         java.util.List<String> batches = new java.util.ArrayList<>();
-        java.util.List<String> problems = new java.util.ArrayList<>();
-        java.util.Set<DeployMigrationChoice.Outcome> outcomes = java.util.EnumSet.noneOf(DeployMigrationChoice.Outcome.class);
+        java.util.List<String> codes = new java.util.ArrayList<>();
+        java.util.List<DeployMigrationChoice.Impact> impacts = new java.util.ArrayList<>();
+        int bpmn = 0;
         for (DeploymentPort.DeployedDefinition def : d.definitions()) {
             if (!"bpmn".equals(def.kind())) {
                 continue;
             }
+            bpmn++;
             try {
-                DeployMigrationChoice.Decision r = glue.decide(ctx, def.id(), c, reason);
-                outcomes.add(r.outcome());
-                r.batches().forEach(b -> batches.add(b.id()));
-                problems.addAll(r.failures());
-            } catch (ApiProblem e) {
-                outcomes.add(DeployMigrationChoice.Outcome.FAILED);
-                problems.add(def.id() + ": " + e.code() + ": " + e.detail());
+                impacts.add(glue.impact(ctx, def.id()));
+            } catch (RuntimeException e) { // D3 (second review): any failure here is a migration failure, never a 500
+                codes.add(failed(ctx, glue, def.id(), c, reason, e));
             }
         }
-        DeployMigrationChoice.Outcome overall = c == DeployMigrationChoice.Choice.KEEP && problems.isEmpty()
+        boolean fourEyes = false;
+        if (c == DeployMigrationChoice.Choice.MIGRATE && !impacts.isEmpty()) {
+            try {
+                fourEyes = glue.fourEyesFor(ctx, impacts); // D4: one decision over every definition of this deployment
+            } catch (RuntimeException e) {
+                for (DeployMigrationChoice.Impact i : impacts) {
+                    codes.add(failed(ctx, glue, i.targetDefinitionId(), c, reason, e));
+                }
+                impacts.clear();
+            }
+        }
+        for (DeployMigrationChoice.Impact i : impacts) {
+            try {
+                DeployMigrationChoice.Decision r = glue.decide(ctx, i, c, reason, fourEyes);
+                r.batches().forEach(x -> batches.add(x.id()));
+                if (!r.failures().isEmpty()) {
+                    log.warn("deploy {}: migration of {} {}: {}", d.id(), i.targetDefinitionId(), r.outcome(), r.failures());
+                    codes.add(r.outcome() == DeployMigrationChoice.Outcome.PARTIAL ? "MIGRATION_PARTIAL"
+                            : "MIGRATION_START_FAILED");
+                }
+            } catch (RuntimeException e) {
+                codes.add(failed(ctx, glue, i.targetDefinitionId(), c, reason, e));
+            }
+        }
+        DeployMigrationChoice.Outcome overall = c == DeployMigrationChoice.Choice.KEEP && codes.isEmpty()
                 ? DeployMigrationChoice.Outcome.KEPT
-                : problems.isEmpty() ? DeployMigrationChoice.Outcome.STARTED
+                : codes.isEmpty() ? DeployMigrationChoice.Outcome.STARTED
                 : batches.isEmpty() ? DeployMigrationChoice.Outcome.FAILED : DeployMigrationChoice.Outcome.PARTIAL;
         h.set(MIGRATION_OUTCOME, overall.name());
         if (!batches.isEmpty()) {
             h.set(MIGRATION_BATCHES, String.join(",", batches));
         }
-        if (!problems.isEmpty()) {
-            // header values: one line, printable ASCII
-            h.set(MIGRATION_PROBLEM, String.join(" | ", problems).replaceAll("[^ -~]", "?"));
+        if (!codes.isEmpty()) {
+            h.set(MIGRATION_PROBLEM, problemHeader(codes.get(0), codes.size() + " of " + bpmn
+                    + " definition(s) not fully migrated; detail in the audit chain (" + DeployMigrationChoice.EVENT + ")"));
         }
         return h;
+    }
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DeploymentController.class);
+
+    /** Largest {@link #MIGRATION_PROBLEM} value. */
+    static final int MAX_PROBLEM_HEADER = 200;
+
+    /**
+     * D5 (second review): a failure is logged and audited in full; the caller gets only its stable code. An
+     * {@link ApiProblem} keeps its own code; anything else is {@code MIGRATION_FAILED}.
+     */
+    private static String failed(RequestContext ctx, DeployMigrationChoice glue, String definitionId,
+                                 DeployMigrationChoice.Choice c, String reason, RuntimeException e) {
+        String code = e instanceof ApiProblem ap && ap.code() != null ? ap.code() : "MIGRATION_FAILED";
+        log.warn("deploy-time migration of {} failed: {}", definitionId, code, e);
+        if (!"MIGRATION_PLAN_INVALID".equals(code)) { // an invalid plan is already audited as REFUSED
+            try {
+                glue.recordFailure(ctx, definitionId, c, reason, code, String.valueOf(e));
+            } catch (RuntimeException auditFailure) {
+                log.error("could not audit the failed migration of {}", definitionId, auditFailure);
+            }
+        }
+        return code;
+    }
+
+    /** {@code CODE: text}: the code limited to [A-Z0-9_], the whole value one line of printable ASCII, at most 200. */
+    static String problemHeader(String code, String text) {
+        String c = code == null ? "" : code.toUpperCase(java.util.Locale.ROOT).replaceAll("[^A-Z0-9_]", "");
+        if (c.isEmpty() || c.length() > 64) {
+            c = "MIGRATION_FAILED";
+        }
+        String v = (c + ": " + (text == null ? "" : text)).replaceAll("[^ -~]", "?");
+        return v.length() <= MAX_PROBLEM_HEADER ? v : v.substring(0, MAX_PROBLEM_HEADER);
     }
 
     @PostMapping(value = "/deployments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
