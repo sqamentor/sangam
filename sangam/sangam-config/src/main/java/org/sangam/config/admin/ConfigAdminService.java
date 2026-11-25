@@ -210,8 +210,16 @@ public final class ConfigAdminService {
             expired = !clock.instant().isBefore(p.confirmBy());
             if (!expired) {
                 ProfileRepository.Stored s = require(id, version, Status.ACTIVE);
+                ProfileRepository.Revision rev = repo.revision(id, version).orElse(null);
+                // D5 across nodes: the confirmation is in the register before the compare-and-set, so a sweep that
+                // reads the revision after this point also sees it; a sweep that read the revision before loses its
+                // compare-and-set to this one (the token moves on), or wins it, and then this confirm fails below.
                 record(s.document(), PROVISIONAL_CONFIRMED, checker, null);
-                return;
+                if (rev != null && repo.setStatusIf(id, version, rev, Status.ACTIVE)) {
+                    return;
+                }
+                throw new ConfigException("PROVISIONAL_EXPIRED", id + "@" + version
+                        + " was reverted by a concurrent sweep before the confirmation took effect");
             }
         }
         revertExpiredProvisional(pid -> pid.equals(id));
@@ -222,7 +230,7 @@ public final class ConfigAdminService {
     private final java.util.concurrent.ConcurrentHashMap<String, Object> locks =
             new java.util.concurrent.ConcurrentHashMap<>();
 
-    /** One monitor per profile version (in this node; the change register re-check inside it keeps a sweep idempotent). */
+    /** One monitor per profile version in this node; across nodes the compare-and-set on the revision decides (D5). */
     private Object lockFor(String id, String version) {
         return locks.computeIfAbsent(id + "@" + version, k -> new Object());
     }
@@ -256,12 +264,15 @@ public final class ConfigAdminService {
                 continue;
             }
             synchronized (lockFor(p.profileId(), p.version())) { // D5: re-check under the lock a confirm also takes
+                // D5 across nodes: read the revision first, then the register, then compare-and-set on the revision,
+                // so a confirmation from another node either shows in the register or makes the compare-and-set fail
+                ProfileRepository.Revision rev = repo.revision(p.profileId(), p.version()).orElse(null);
                 boolean stillPending = pending(p.profileId()).stream().anyMatch(x -> x.version().equals(p.version()));
                 ProfileRepository.Stored s = repo.get(p.profileId(), p.version()).orElse(null);
-                if (!stillPending || s == null || s.status() != Status.ACTIVE) {
+                if (!stillPending || s == null || rev == null || rev.status() != Status.ACTIVE
+                        || !repo.setStatusIf(p.profileId(), p.version(), rev, Status.RETIRED)) {
                     continue;
                 }
-                repo.setStatus(p.profileId(), p.version(), Status.RETIRED);
                 reverted.add(record(s.document(), PROVISIONAL_REVERTED, SYSTEM_ACTOR, "not confirmed by " + p.confirmBy()));
             }
         }

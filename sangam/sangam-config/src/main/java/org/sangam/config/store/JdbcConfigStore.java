@@ -92,6 +92,25 @@ public final class JdbcConfigStore implements ProfileRepository, MasterStore, Nu
     }
 
     @Override
+    public Optional<Revision> revision(String id, String version) {
+        return inTx(c -> Jdbc.one(c, "SELECT status, updated_at FROM CFG_PROFILE WHERE profile_id = ? AND version = ?",
+                rs -> new Revision(Status.valueOf(rs.getString(1)), Jdbc.instant(rs, "updated_at")), id, version));
+    }
+
+    /** D5: a conditional update on status and {@code updated_at}; the token always moves on by at least 1 ms. */
+    @Override
+    public boolean setStatusIf(String id, String version, Revision expected, Status next) {
+        if (expected == null || !(expected.token() instanceof Instant seen)) {
+            return false;
+        }
+        Instant now = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        Instant token = now.isAfter(seen) ? now : seen.truncatedTo(java.time.temporal.ChronoUnit.MILLIS).plusMillis(1);
+        return inTx(c -> Jdbc.update(c, "UPDATE CFG_PROFILE SET status = ?, updated_at = ? WHERE profile_id = ? "
+                + "AND version = ? AND status = ? AND updated_at = ?", next.name(), token, id, version,
+                expected.status().name(), seen)) == 1;
+    }
+
+    @Override
     public Optional<Stored> get(String id, String version) {
         return inTx(c -> Jdbc.one(c, "SELECT status, content_hash, document_json FROM CFG_PROFILE WHERE profile_id = ? AND version = ?",
                 rs -> new Stored(ProfileLoader.parse(rs.getString(3)), Status.valueOf(rs.getString(1)), rs.getString(2)),

@@ -209,4 +209,53 @@ class ProvisionalActivationH2Test {
             now.set(T0);
         }
     }
+
+    /**
+     * D5 across nodes: node A sweeps (its clock is past the confirm-by time), node B confirms (its clock is not). Each
+     * node has its own in-process lock, so only the store's compare-and-set can keep them apart. Node B's confirm is
+     * forced in between node A's read of the register and node A's status write: node A must lose.
+     */
+    @Test
+    void aConfirmOnAnotherNodeBetweenTheSweepsReadAndWriteWins() {
+        admin.activateProvisional("PX", "2", "activator", List.of(), T0.plusSeconds(60));
+        ConfigAdminService nodeB = new ConfigAdminService(store, resolver, new ProfileValidator(LayerModel.open()), store,
+                Clock.fixed(T0.plusSeconds(59), ZoneOffset.UTC));
+        java.util.concurrent.atomic.AtomicBoolean once = new java.util.concurrent.atomic.AtomicBoolean();
+        org.sangam.config.profile.ProfileRepository interleaving = new org.sangam.config.profile.ProfileRepository() {
+            @Override public void save(ProfileDocument doc, Status st) { store.save(doc, st); }
+            @Override public void setStatus(String id, String v, Status st) {
+                if (once.compareAndSet(false, true)) {
+                    nodeB.confirmProvisional("PX", "2", "second");
+                }
+                store.setStatus(id, v, st);
+            }
+            @Override public java.util.Optional<Stored> get(String id, String v) { return store.get(id, v); }
+            @Override public List<Stored> versions(String id) { return store.versions(id); }
+            @Override public List<String> ids() { return store.ids(); }
+            @Override public java.util.Optional<Revision> revision(String id, String v) { return store.revision(id, v); }
+            @Override public boolean setStatusIf(String id, String v, Revision expected, Status st) {
+                if (once.compareAndSet(false, true)) {
+                    nodeB.confirmProvisional("PX", "2", "second");
+                }
+                return store.setStatusIf(id, v, expected, st);
+            }
+        };
+        ConfigAdminService nodeA = new ConfigAdminService(interleaving, resolver, new ProfileValidator(LayerModel.open()),
+                store, Clock.fixed(T0.plusSeconds(61), ZoneOffset.UTC));
+
+        assertEquals(List.of(), nodeA.revertExpiredProvisional(), "the sweep lost the compare-and-set");
+        assertTrue(once.get(), "node B confirmed in between");
+        assertEquals(Status.ACTIVE, store.get("PX", "2").orElseThrow().status(), "a confirmed version is never retired");
+        assertEquals("2", limitToday());
+        assertEquals(List.of(), nodeA.revertExpiredProvisional(), "the confirmation now closes it for every node");
+    }
+
+    @Test
+    void theStoreCompareAndSetFailsOnAStaleRevisionEvenWithTheSameStatus() {
+        var rev = store.revision("PX", "1").orElseThrow();
+        assertEquals(Status.ACTIVE, rev.status());
+        assertTrue(store.setStatusIf("PX", "1", rev, Status.ACTIVE), "a fresh revision succeeds");
+        assertEquals(false, store.setStatusIf("PX", "1", rev, Status.RETIRED), "the token moved on");
+        assertEquals(Status.ACTIVE, store.get("PX", "1").orElseThrow().status());
+    }
 }

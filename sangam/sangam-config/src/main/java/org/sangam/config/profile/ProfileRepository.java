@@ -20,6 +20,36 @@ public interface ProfileRepository {
 
     Optional<Stored> get(String id, String version);
 
+    /**
+     * A read of one version's status together with an opaque row token that changes with every write of that version.
+     * Pass it to {@link #setStatusIf} for a compare-and-set.
+     */
+    record Revision(Status status, Object token) {
+    }
+
+    /** The current {@link Revision} of a version; empty when the version does not exist. */
+    default Optional<Revision> revision(String id, String version) {
+        return get(id, version).map(s -> new Revision(s.status(), s));
+    }
+
+    /**
+     * Compare-and-set (D5): writes {@code next} only if the version is still exactly at {@code expected} (same status,
+     * no write since), and always moves the token on, so a write with the same status still fails a concurrent
+     * compare-and-set. Returns false when the version changed in between. A shared store must make this atomic across
+     * nodes (a conditional update); this default is atomic in one JVM only.
+     */
+    default boolean setStatusIf(String id, String version, Revision expected, Status next) {
+        synchronized (this) {
+            Optional<Stored> now = get(id, version);
+            if (expected == null || now.isEmpty() || now.get().status() != expected.status()
+                    || now.get() != expected.token()) {
+                return false;
+            }
+            setStatus(id, version, next);
+            return true;
+        }
+    }
+
     List<Stored> versions(String id);
 
     /** All ids known to the repository. */
