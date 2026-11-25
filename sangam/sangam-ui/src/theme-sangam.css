@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Sangam theme on UX4G 3.4.0 (owner decisions SD-605, SD-614, SD-616). Imported right after vendor/ux4g/3.4.0/ux4g.css (main.tsx).
+   The kit's own primary (purple #4a2bc2, --ux4g-color-primary-600) is kept as decided in SD-616: no primary override.
+   Only pairs that fail WCAG 2.1 AA in the kit (scripts/ux4g-contrast.mjs, 2026-11-26) are adjusted, inside the kit's
+   ux4g-semantics layer so the kit's dark rule keeps working. Generic: no tenant, State or business term. A tenant
+   re-skins by overriding these tokens. */
+@layer ux4g-semantics {
+  :root {
+    /* kit: orange-800 on orange-200 = 4.02:1 (fails); orange-900 gives 5.9:1 on the tag and 8.1:1 on white */
+    --ux4g-text-status-warning: var(--ux4g-color-orange-900);
+    /* kit: neutral-50 on red-600 = 4.38:1 (fails for the count badge and danger buttons); red-700 passes */
+    --ux4g-bg-error-strong: var(--ux4g-color-red-700);
+  }
+  .dark,
+  :root[data-mode='dark'],
+  [data-mode='dark'] {
+    /* kit: 700-level subtle backgrounds give 2.3-3.9:1 with the 300-level text; the 900/950 levels pass */
+    --ux4g-bg-success-subtle: var(--ux4g-color-green-900);
+    --ux4g-bg-error-subtle: var(--ux4g-color-red-900);
+    --ux4g-bg-warning-subtle: var(--ux4g-color-orange-950);
+    --ux4g-bg-info-subtle: var(--ux4g-color-cyan-950);
+  }
+}
+
+:root[data-mode='dark'] {
+  color-scheme: dark;
+}
