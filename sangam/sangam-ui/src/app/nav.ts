@@ -34,13 +34,13 @@ export interface NavArea {
   /** Roles that see the group's entries without their own `access`; empty = every signed-in caller. */
   roles: Role[];
   sections: NavSection[];
-  /** SD-592 (PHED design): the zone heading the group sits under, in ZONES order. */
+  /** SD-592: the zone heading the group sits under, in ZONES order. */
   zone: Zone;
   /** SD-592: stage number shown as "1. " for the Workflow lifecycle groups. */
   stage?: number;
 }
 
-/** SD-592 (PHED design, owner decisions 2026-11-25): zones in menu order; groups are listed in this order. */
+/** SD-592 (owner decisions 2026-11-25): zones in menu order; groups are listed in this order. */
 export const ZONES = ['act', 'watch', 'lifecycle', 'support', 'admin', 'public'] as const;
 export type Zone = (typeof ZONES)[number];
 
