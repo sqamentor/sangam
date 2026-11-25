@@ -232,13 +232,13 @@ h3 {
   border-left: 4px solid transparent;
 }
 .sidenav a:hover {
-  background: var(--info-bg);
+  background: var(--ux4g-bg-primary-subtle, var(--info-bg));
 }
 .sidenav a.active,
 .sidenav a[aria-current='page'] {
   border-left-color: var(--primary);
   font-weight: 600;
-  background: var(--info-bg);
+  background: var(--ux4g-bg-primary-subtle, var(--info-bg));
 }
 main {
   flex: 1;
@@ -262,24 +262,58 @@ main:focus {
   padding: 0;
   flex-wrap: wrap;
 }
-@media (max-width: 860px) {
+/* UX4G slice 3 (owner decision SD-605): mobile-first on the kit breakpoints. Below 992px the menu is a left drawer
+   over a backdrop (Menu button; Esc, the backdrop and a navigation close it); 44px touch targets; no page-wide
+   horizontal scroll down to 320px. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.nav-backdrop {
+  display: none;
+}
+@media (max-width: 991.98px) {
   .nav-toggle {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .sidenav {
     display: none;
-    position: absolute;
+    position: fixed;
     z-index: 50;
-    top: 3.5rem;
+    top: 0;
     bottom: 0;
     left: 0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: min(20rem, 88vw);
+    box-shadow: var(--ux4g-shadow-l3, 0 4px 16px rgba(0, 0, 0, 0.2));
   }
   .sidenav.open {
     display: block;
   }
+  .sidenav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.45);
+  }
   main {
     padding: 1rem;
+  }
+}
+@media (max-width: 575.98px) {
+  main {
+    padding: 0.75rem;
+  }
+  .banner-right {
+    width: 100%;
   }
 }
 
@@ -1239,8 +1273,13 @@ dialog::backdrop {
   gap: 0.25rem;
 }
 .theme-switch button {
+  width: auto;
   min-height: 2rem;
+  margin: 0;
   padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
 }
 .theme-switch button[aria-pressed='true'] {
   background: var(--primary);

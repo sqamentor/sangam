@@ -145,6 +145,18 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', on);
   }, [goto, shortcuts]);
 
+  // UX4G slice 3: Esc closes the menu drawer and returns focus to the Menu button.
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setNavOpen(false);
+      (document.querySelector('.nav-toggle') as HTMLElement | null)?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
+
   useEffect(() => {
     setNavOpen(false);
     if (first.current) {
@@ -201,6 +213,8 @@ export function Layout({ children }: { children: ReactNode }) {
       </header>
       {unsent !== null && <LogoutPrompt count={unsent} busy={syncing} onSync={() => void syncBeforeLogout()} onLogout={() => void logout()} />}
       <div className="body">
+        {/* UX4G slice 3: below 992px the menu is a drawer; the backdrop closes it (Esc too, see the effect above). */}
+        <div className={`nav-backdrop${navOpen ? ' open' : ''}`} aria-hidden="true" onClick={() => setNavOpen(false)} />
         <nav id="primary-nav" className={`sidenav${navOpen ? ' open' : ''}`} aria-label={t('nav.primary')}>
           <ul className="nav-home">
             <li>
