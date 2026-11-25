@@ -784,6 +784,11 @@ components:
       - RIGHTS_OTP_ISSUED
       - RIGHTS_OTP_VERIFIED
       - RIGHTS_OTP_FAILED
+      - KEK_REWRAP_REQUESTED
+      - KEK_REWRAP_APPROVED
+      - KEK_REWRAP_REJECTED
+      - KEK_REWRAP_COMPLETED
+      - KEK_REWRAP_FAILED
       x-sangam-groups:
         Identity:
         - AUTH_LOGIN
@@ -1002,13 +1007,12 @@ components:
         - RIGHTS_OTP_ISSUED
         - RIGHTS_OTP_VERIFIED
         - RIGHTS_OTP_FAILED
-      x-sangam-pending-change-control:
-        SecurityEventType:
         - KEK_REWRAP_REQUESTED
         - KEK_REWRAP_APPROVED
         - KEK_REWRAP_REJECTED
         - KEK_REWRAP_COMPLETED
         - KEK_REWRAP_FAILED
+      x-sangam-pending-change-control: {}
   messages:
     WebhookCaseFileEvent:
       name: CaseFileEvent
