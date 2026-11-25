@@ -6412,6 +6412,45 @@ CREATE TABLE PORT_CASE_FILE_ITEM (
 CREATE INDEX PORT_CASE_FILE_ITEM_TENANT ON PORT_CASE_FILE_ITEM (tenant_id, case_inst_id);
 --rollback DROP TABLE PORT_CASE_FILE_ITEM;
 
+--changeset sangam:0051-01-grant_role dbms:postgresql,cockroachdb
+--comment: SD-593 tenant role grants: roles
+CREATE TABLE GRANT_ROLE (
+  tenant_id VARCHAR(64) NOT NULL,
+  role_key VARCHAR(64) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  permissions_json TEXT NOT NULL,
+  state VARCHAR(32) NOT NULL,
+  requested_by VARCHAR(255) NOT NULL,
+  decided_by VARCHAR(255),
+  row_version INTEGER NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  CONSTRAINT PK_GRANT_ROLE PRIMARY KEY (tenant_id, role_key)
+);
+--rollback DROP TABLE GRANT_ROLE;
+
+--changeset sangam:0051-02-grant_assignment dbms:postgresql,cockroachdb
+--comment: SD-593 tenant role grants: effective-dated assignments
+CREATE TABLE GRANT_ASSIGNMENT (
+  tenant_id VARCHAR(64) NOT NULL,
+  assignment_id VARCHAR(64) NOT NULL,
+  role_key VARCHAR(64) NOT NULL,
+  subject_type VARCHAR(32) NOT NULL,
+  subject_id VARCHAR(255) NOT NULL,
+  valid_from TIMESTAMP WITH TIME ZONE NOT NULL,
+  valid_to TIMESTAMP WITH TIME ZONE,
+  state VARCHAR(32) NOT NULL,
+  requested_by VARCHAR(255) NOT NULL,
+  decided_by VARCHAR(255),
+  reason VARCHAR(255),
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  updated_at TIMESTAMP WITH TIME ZONE NOT NULL,
+  CONSTRAINT PK_GRANT_ASSIGNMENT PRIMARY KEY (tenant_id, assignment_id)
+);
+CREATE INDEX GRANT_ASSIGNMENT_SUBJECT ON GRANT_ASSIGNMENT (tenant_id, subject_type, subject_id);
+CREATE INDEX GRANT_ASSIGNMENT_ROLE ON GRANT_ASSIGNMENT (tenant_id, role_key);
+--rollback DROP TABLE GRANT_ASSIGNMENT;
+
 --changeset sangam:0016-03-form_draft-alter dbms:postgresql,cockroachdb
 --comment: R47 form version is the hash triple (X.2.5.1): drafts keep it next to the legacy int
 ALTER TABLE FORM_DRAFT ADD COLUMN form_version_hash VARCHAR(64);

@@ -6,7 +6,7 @@ namespace Sangam.Sdk.Generated;
 using global::Sangam.Sdk.Http;
 using M = global::Sangam.Sdk.Generated.Models;
 /// <summary>
-/// The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths, one property per API class (a tag, or a sub-path of a large tag). Use SangamClient.Api.
+/// The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths, one property per API class (a tag, or a sub-path of a large tag). Use SangamClient.Api.
 /// </summary>
 public sealed class SangamApis
 {
@@ -20,6 +20,7 @@ public sealed class SangamApis
         AdminOrgUnits = new AdminOrgUnitsApi(calls);
         AdminPolicies = new AdminPoliciesApi(calls);
         AdminPowerTables = new AdminPowerTablesApi(calls);
+        AdminRoleGrants = new AdminRoleGrantsApi(calls);
         AdminSecurity = new AdminSecurityApi(calls);
         AdminTenants = new AdminTenantsApi(calls);
         Analytics = new AnalyticsApi(calls);
@@ -106,6 +107,7 @@ public sealed class SangamApis
     public AdminOrgUnitsApi AdminOrgUnits { get; }
     public AdminPoliciesApi AdminPolicies { get; }
     public AdminPowerTablesApi AdminPowerTables { get; }
+    public AdminRoleGrantsApi AdminRoleGrants { get; }
     public AdminSecurityApi AdminSecurity { get; }
     public AdminTenantsApi AdminTenants { get; }
     public AnalyticsApi Analytics { get; }

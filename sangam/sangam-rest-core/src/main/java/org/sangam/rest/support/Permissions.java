@@ -113,6 +113,12 @@ public final class Permissions {
      * by the same groups as {@link #TEAM_READ}.
      */
     public static final String TEAM_WRITE = "team.write";
+    /**
+     * SD-593: keep the tenant's role grants (/admin/role-grants): roles as sets of catalogue permissions and their
+     * effective-dated assignments to principals or groups. High-risk ({@code RoleGrantRules#HIGH_RISK}); held by
+     * {@link #GROUP_TENANT_ADMIN}.
+     */
+    public static final String ROLE_GRANT_ADMIN = "rolegrant.admin";
 
     /** Data protection officer / grievance officer: all compliance permissions plus audit read. */
     public static final String GROUP_DPO = "sangam-dpo";
@@ -204,7 +210,9 @@ public final class Permissions {
                     // decision 305: the tenant's DLT registration (entity, headers, templates, URL prefixes)
                     DLT_REGISTRATION_READ, DLT_REGISTRATION_WRITE,
                     // decision 404: the organisation admin sees and keeps the team workload and shared task lists
-                    TEAM_READ, TEAM_WRITE))),
+                    TEAM_READ, TEAM_WRITE,
+                    // SD-593: the tenant's role grants (maker-checker for high-risk grants)
+                    ROLE_GRANT_ADMIN))),
             Map.entry(GROUP_DPO, Set.of(COMPLIANCE_READ, COMPLIANCE_MODIFY, COMPLIANCE_ADMIN, AUDIT_READ, AUDIT_EXPORT,
                     HISTORY_READ, DOCUMENT_READ, DOCUMENT_LEGAL_HOLD)),
             Map.entry(GROUP_MODEL_AUTHOR, Set.of(PACKAGE_READ, PACKAGE_AUTHOR, DEPLOYMENT_READ, FORM_READ, DEBUG_USE,

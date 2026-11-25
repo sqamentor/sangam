@@ -1,0 +1,25 @@
+{
+  "_comment": "SD-593/SD-595 example tenant role grants (data, never Java). Load with PUT /api/v1/admin/role-grants/roles/{key} for each role, then POST /api/v1/admin/role-grants/assignments; switch on with sangam.role-grants.enabled[<tenant>]=true. Roles follow the IFMS 3.0 portal role set (IFMS R-IFMS_Rajasthan_Context_Verification_v0.1: AD, HOD, BCO, HOO, DDO, TO, treasury Accountant (Payment) maker and ATO checker). The 'equivalentToGroup' roles reproduce the demo Keycloak realm roles exactly, so those realm roles can be removed once the grants are approved (SD-595 removal path; RoleGrantSeedTest proves the equivalence).",
+  "roles": [
+    {"key": "ifms.ad", "name": "Administrative Department (AD)",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft", "decision.evaluate", "history.read", "analytics.read"]},
+    {"key": "ifms.hod", "name": "Head of Department (HOD)",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft", "decision.evaluate", "history.read", "analytics.read", "team.read"]},
+    {"key": "ifms.bco", "name": "Budget Controlling Officer (BCO)",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft", "decision.evaluate", "analytics.read"]},
+    {"key": "ifms.hoo", "name": "Head of Office (HOO)",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft", "decision.evaluate", "team.read"]},
+    {"key": "ifms.ddo", "name": "Drawing and Disbursing Officer (DDO)",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "process.cancel", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft", "decision.evaluate"]},
+    {"key": "ifms.to", "name": "Treasury Officer (TO)",
+     "permissions": ["task.read", "task.write", "process.read", "case.read", "case.write", "document.read", "document.write", "form.read", "decision.evaluate", "history.read"]},
+    {"key": "ifms.accountant-payment", "name": "Treasury Accountant (Payment), maker",
+     "permissions": ["task.read", "task.write", "process.read", "case.read", "case.write", "document.read", "document.write", "form.read", "form.draft"]},
+    {"key": "ifms.ato", "name": "Assistant Treasury Officer (ATO), checker",
+     "permissions": ["task.read", "task.write", "process.read", "case.read", "case.write", "document.read", "form.read", "decision.evaluate"]},
+    {"key": "demo.sangam-user", "name": "Equivalent of realm role sangam-user", "equivalentToGroup": "sangam-user",
+     "permissions": ["task.read", "task.write", "process.read", "process.start", "process.write", "process.cancel", "case.read", "case.write", "decision.evaluate", "message.send", "document.read", "document.write", "form.read", "form.draft", "package.read", "deployment.read", "lowcode.read", "lowcode.record.write", "config.read", "ledger.read", "billing.read", "registry.read", "resources.read", "geo.read", "programme.read", "channels.read", "field.capture", "ai.use", "search.use"]},
+    {"key": "demo.sangam-model-deployer", "name": "Equivalent of realm role sangam-model-deployer (high-risk: maker-checker)", "equivalentToGroup": "sangam-model-deployer",
+     "permissions": ["package.read", "package.deploy", "package.operate", "deployment.read", "deployment.write"]}
+  ]
+}

@@ -1,8 +1,8 @@
 {
  "contractVersion": "0.1.0",
- "paths": 1003,
- "operations": 1192,
- "schemas": 906,
+ "paths": 1008,
+ "operations": 1198,
+ "schemas": 911,
  "tags": [
   "AI",
   "Admin",
@@ -109,6 +109,13 @@
    "pathPrefix": "power-tables",
    "operations": 8,
    "maxLines": 169
+  },
+  {
+   "class": "AdminRoleGrantsApi",
+   "tag": "Admin",
+   "pathPrefix": "role-grants",
+   "operations": 6,
+   "maxLines": 137
   },
   {
    "class": "AdminSecurityApi",
@@ -1452,6 +1459,11 @@
   "ReturnTarget",
   "ReturnTaskRequest",
   "RoleDefinition",
+  "RoleGrantAssignment",
+  "RoleGrantAssignmentRequest",
+  "RoleGrantDecision",
+  "RoleGrantRole",
+  "RoleGrantRoleRequest",
   "RoleRule",
   "RosterOnCallRequest",
   "RosterRestPortAssignRequest",
@@ -15490,6 +15502,78 @@
    "python": "rosters.rosters_roster_cancel_swap",
    "dotnet": "RostersApi#RostersRosterCancelSwapAsync",
    "php": "RostersApi#rostersRosterCancelSwap"
+  },
+  {
+   "operationId": "listRoleGrantRoles",
+   "method": "GET",
+   "path": "/admin/role-grants/roles",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#listRoleGrantRoles",
+   "typescript": "adminRoleGrants.listRoleGrantRoles",
+   "python": "admin_role_grants.list_role_grant_roles",
+   "dotnet": "AdminRoleGrantsApi#ListRoleGrantRolesAsync",
+   "php": "AdminRoleGrantsApi#listRoleGrantRoles"
+  },
+  {
+   "operationId": "saveRoleGrantRole",
+   "method": "PUT",
+   "path": "/admin/role-grants/roles/{key}",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#saveRoleGrantRole",
+   "typescript": "adminRoleGrants.saveRoleGrantRole",
+   "python": "admin_role_grants.save_role_grant_role",
+   "dotnet": "AdminRoleGrantsApi#SaveRoleGrantRoleAsync",
+   "php": "AdminRoleGrantsApi#saveRoleGrantRole"
+  },
+  {
+   "operationId": "decideRoleGrantRole",
+   "method": "POST",
+   "path": "/admin/role-grants/roles/{key}/decisions",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#decideRoleGrantRole",
+   "typescript": "adminRoleGrants.decideRoleGrantRole",
+   "python": "admin_role_grants.decide_role_grant_role",
+   "dotnet": "AdminRoleGrantsApi#DecideRoleGrantRoleAsync",
+   "php": "AdminRoleGrantsApi#decideRoleGrantRole"
+  },
+  {
+   "operationId": "listRoleGrantAssignments",
+   "method": "GET",
+   "path": "/admin/role-grants/assignments",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#listRoleGrantAssignments",
+   "typescript": "adminRoleGrants.listRoleGrantAssignments",
+   "python": "admin_role_grants.list_role_grant_assignments",
+   "dotnet": "AdminRoleGrantsApi#ListRoleGrantAssignmentsAsync",
+   "php": "AdminRoleGrantsApi#listRoleGrantAssignments"
+  },
+  {
+   "operationId": "createRoleGrantAssignment",
+   "method": "POST",
+   "path": "/admin/role-grants/assignments",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#createRoleGrantAssignment",
+   "typescript": "adminRoleGrants.createRoleGrantAssignment",
+   "python": "admin_role_grants.create_role_grant_assignment",
+   "dotnet": "AdminRoleGrantsApi#CreateRoleGrantAssignmentAsync",
+   "php": "AdminRoleGrantsApi#createRoleGrantAssignment"
+  },
+  {
+   "operationId": "decideRoleGrantAssignment",
+   "method": "POST",
+   "path": "/admin/role-grants/assignments/{id}/decisions",
+   "tag": "Admin",
+   "apiClass": "AdminRoleGrantsApi",
+   "java": "AdminRoleGrantsApi#decideRoleGrantAssignment",
+   "typescript": "adminRoleGrants.decideRoleGrantAssignment",
+   "python": "admin_role_grants.decide_role_grant_assignment",
+   "dotnet": "AdminRoleGrantsApi#DecideRoleGrantAssignmentAsync",
+   "php": "AdminRoleGrantsApi#decideRoleGrantAssignment"
   },
   {
    "operationId": "scimServiceProviderConfig",

@@ -11,6 +11,7 @@ import org.sangam.sdk.generated.api.AdminGroupsApi;
 import org.sangam.sdk.generated.api.AdminOrgUnitsApi;
 import org.sangam.sdk.generated.api.AdminPoliciesApi;
 import org.sangam.sdk.generated.api.AdminPowerTablesApi;
+import org.sangam.sdk.generated.api.AdminRoleGrantsApi;
 import org.sangam.sdk.generated.api.AdminSecurityApi;
 import org.sangam.sdk.generated.api.AdminTenantsApi;
 import org.sangam.sdk.generated.api.AnalyticsApi;
@@ -90,7 +91,7 @@ import org.sangam.sdk.generated.api.WorkApi;
 import org.sangam.sdk.generated.api.WorkspaceApi;
 
 /**
- * The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths,
+ * The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths,
  * one accessor per API class (a tag, or a sub-path of a large tag: M-098 class-size gate). Obtain it with {@code SangamClient.api()}; it shares the client's transport
  * (auth, retries, Idempotency-Key, seat headers). The hand-written groups and the worker runtime are unchanged.
  */
@@ -103,6 +104,7 @@ public final class SangamApis {
     private final AdminOrgUnitsApi adminOrgUnits;
     private final AdminPoliciesApi adminPolicies;
     private final AdminPowerTablesApi adminPowerTables;
+    private final AdminRoleGrantsApi adminRoleGrants;
     private final AdminSecurityApi adminSecurity;
     private final AdminTenantsApi adminTenants;
     private final AnalyticsApi analytics;
@@ -189,6 +191,7 @@ public final class SangamApis {
         this.adminOrgUnits = new AdminOrgUnitsApi(http);
         this.adminPolicies = new AdminPoliciesApi(http);
         this.adminPowerTables = new AdminPowerTablesApi(http);
+        this.adminRoleGrants = new AdminRoleGrantsApi(http);
         this.adminSecurity = new AdminSecurityApi(http);
         this.adminTenants = new AdminTenantsApi(http);
         this.analytics = new AnalyticsApi(http);
@@ -282,6 +285,8 @@ public final class SangamApis {
     public AdminPoliciesApi adminPolicies() { return adminPolicies; }
     /** {@code Admin /power-tables}: 8 operations. */
     public AdminPowerTablesApi adminPowerTables() { return adminPowerTables; }
+    /** {@code Admin /role-grants}: 6 operations. */
+    public AdminRoleGrantsApi adminRoleGrants() { return adminRoleGrants; }
     /** {@code Admin /security}: 6 operations. */
     public AdminSecurityApi adminSecurity() { return adminSecurity; }
     /** {@code Admin /tenants}: 7 operations. */

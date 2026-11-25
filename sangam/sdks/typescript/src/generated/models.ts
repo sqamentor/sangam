@@ -11779,6 +11779,86 @@ export interface RoleDefinition {
 }
 
 /**
+ * SD-593: one effective-dated assignment of a role.
+ *
+ * Schema `RoleGrantAssignment`.
+ */
+export interface RoleGrantAssignment {
+  id: string;
+  roleKey: string;
+  /**  One of: PRINCIPAL, GROUP. */
+  subjectType: 'PRINCIPAL' | 'GROUP';
+  subjectId: string;
+  validFrom: string;
+  /** Exclusive end; null for open-ended */
+  validTo?: string;
+  /**  One of: PENDING, ACTIVE, REJECTED, REVOKED. */
+  state: 'PENDING' | 'ACTIVE' | 'REJECTED' | 'REVOKED';
+  requestedBy: string;
+  decidedBy?: string;
+  reason?: string;
+  updatedAt?: string;
+}
+
+/**
+ * SD-593: a new assignment.
+ *
+ * Schema `RoleGrantAssignmentRequest`.
+ */
+export interface RoleGrantAssignmentRequest {
+  /** An ACTIVE or PENDING role of the tenant */
+  roleKey: string;
+  /**  One of: PRINCIPAL, GROUP. */
+  subjectType: 'PRINCIPAL' | 'GROUP';
+  subjectId: string;
+  validFrom: string;
+  /** Optional; after validFrom */
+  validTo?: string;
+  reason?: string;
+}
+
+/**
+ * SD-593: a decision on a role or an assignment.
+ *
+ * Schema `RoleGrantDecision`.
+ */
+export interface RoleGrantDecision {
+  /** APPROVE and REJECT only on PENDING, by a person other than the requester (and, for an assignment to a principal, other than that principal; 422 SEGREGATION_OF_DUTIES); REVOKE on PENDING or ACTIVE, at once One of: APPROVE, REJECT, REVOKE. */
+  decision: 'APPROVE' | 'REJECT' | 'REVOKE';
+  reason?: string;
+}
+
+/**
+ * SD-593: one role of the caller's tenant.
+ *
+ * Schema `RoleGrantRole`.
+ */
+export interface RoleGrantRole {
+  key: string;
+  name: string;
+  permissions: Array<string>;
+  /** Only ACTIVE confers anything One of: PENDING, ACTIVE, REJECTED, REVOKED. */
+  state: 'PENDING' | 'ACTIVE' | 'REJECTED' | 'REVOKED';
+  requestedBy: string;
+  /** Approver, rejecter or revoker; null otherwise */
+  decidedBy?: string;
+  version: number;
+  updatedAt?: string;
+}
+
+/**
+ * SD-593: create or replace a role (a replaced role is decided anew).
+ *
+ * Schema `RoleGrantRoleRequest`.
+ */
+export interface RoleGrantRoleRequest {
+  /** Optional display name, at most 255 characters; defaults to the key */
+  name?: string;
+  /** One or more catalogue permissions; 422 ROLE_GRANT_INVALID names any other */
+  permissions: Array<string>;
+}
+
+/**
  * One rule of a role (decision 368): security permissions on a resource type and id; resourceId omitted or * = every id, deny omitted = allow.
  *
  * Schema `RoleRule`.

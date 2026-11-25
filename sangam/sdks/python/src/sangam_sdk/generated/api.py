@@ -1261,6 +1261,76 @@ class AdminPowerTablesApi:
         req.body = body
         return cast("M.PowerTable", self._c.json(req, options))
 
+class AdminRoleGrantsApi:
+    """``Admin /role-grants`` (6 operations)."""
+
+    def __init__(self, calls: _Calls) -> None:
+        self._c = calls
+
+    def list_role_grant_roles(self, *, page: Optional[int] = None, size: Optional[int] = None, options: Optional[RequestOptions] = None) -> Page[M.RoleGrantRole]:
+        """Roles of my tenant
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. Ordered by key.
+
+        ``GET /admin/role-grants/roles`` (operationId ``listRoleGrantRoles``); permission ``rolegrant.admin``.
+        """
+        req = ApiRequest("GET", f"/admin/role-grants/roles", query={"page": page, "size": size})
+        return cast("Page[M.RoleGrantRole]", self._c.page(req, options, page, size))
+
+    def save_role_grant_role(self, key: str, body: M.RoleGrantRoleRequest, *, options: Optional[RequestOptions] = None) -> M.RoleGrantRole:
+        """Create or replace a role
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. ACTIVE at once unless it carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID.
+
+        ``PUT /admin/role-grants/roles/{key}`` (operationId ``saveRoleGrantRole``); permission ``rolegrant.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("PUT", f"/admin/role-grants/roles/{seg(str(key))}")
+        req.body = body
+        return cast("M.RoleGrantRole", self._c.json(req, options))
+
+    def decide_role_grant_role(self, key: str, body: M.RoleGrantDecision, *, options: Optional[RequestOptions] = None) -> M.RoleGrantRole:
+        """Approve, reject or revoke a role
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.
+
+        ``POST /admin/role-grants/roles/{key}/decisions`` (operationId ``decideRoleGrantRole``); permission ``rolegrant.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/role-grants/roles/{seg(str(key))}/decisions")
+        req.body = body
+        return cast("M.RoleGrantRole", self._c.json(req, options))
+
+    def list_role_grant_assignments(self, *, page: Optional[int] = None, size: Optional[int] = None, options: Optional[RequestOptions] = None) -> Page[M.RoleGrantAssignment]:
+        """Role assignments of my tenant
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. Ordered by role, subject and id.
+
+        ``GET /admin/role-grants/assignments`` (operationId ``listRoleGrantAssignments``); permission ``rolegrant.admin``.
+        """
+        req = ApiRequest("GET", f"/admin/role-grants/assignments", query={"page": page, "size": size})
+        return cast("Page[M.RoleGrantAssignment]", self._c.page(req, options, page, size))
+
+    def create_role_grant_assignment(self, body: M.RoleGrantAssignmentRequest, *, options: Optional[RequestOptions] = None) -> M.RoleGrantAssignment:
+        """Assign a role
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. ACTIVE at once unless the role carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID (unknown or closed role, validTo not after validFrom).
+
+        ``POST /admin/role-grants/assignments`` (operationId ``createRoleGrantAssignment``); permission ``rolegrant.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/role-grants/assignments")
+        req.body = body
+        return cast("M.RoleGrantAssignment", self._c.json(req, options))
+
+    def decide_role_grant_assignment(self, id: str, body: M.RoleGrantDecision, *, options: Optional[RequestOptions] = None) -> M.RoleGrantAssignment:
+        """Approve, reject or revoke an assignment
+
+        SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.
+
+        ``POST /admin/role-grants/assignments/{id}/decisions`` (operationId ``decideRoleGrantAssignment``); permission ``rolegrant.admin``; result stored atomically with the state change.
+        """
+        req = ApiRequest("POST", f"/admin/role-grants/assignments/{seg(str(id))}/decisions")
+        req.body = body
+        return cast("M.RoleGrantAssignment", self._c.json(req, options))
+
 class AdminSecurityApi:
     """``Admin /security`` (6 operations)."""
 
@@ -13164,7 +13234,7 @@ class WorkspaceApi:
 
 
 class SangamApis:
-    """The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths."""
+    """The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths."""
 
     def __init__(self, http: HttpTransport) -> None:
         calls = _Calls(http)
@@ -13175,6 +13245,7 @@ class SangamApis:
         self.admin_org_units = AdminOrgUnitsApi(calls)
         self.admin_policies = AdminPoliciesApi(calls)
         self.admin_power_tables = AdminPowerTablesApi(calls)
+        self.admin_role_grants = AdminRoleGrantsApi(calls)
         self.admin_security = AdminSecurityApi(calls)
         self.admin_tenants = AdminTenantsApi(calls)
         self.analytics = AnalyticsApi(calls)

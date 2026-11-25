@@ -50,6 +50,9 @@ SAFE	/admin/power-tables/{id}/reject	id	JdbcPowerTableAdapter.java:112 id = key@
 SAFE	/admin/power-tables/{id}/submit	id	JdbcPowerTableAdapter.java:112 id = key@version; key checked [A-Za-z0-9._-]{1,64} (:279): no / or :
 SAFE	/admin/retention-classes/{id}	id	JdbcRegistryAdapter.java:81 String id = JdbcSupport.newId() (uuidV7); id is a SERVER_FIELD (:35)
 SAFE	/admin/retention-classes/{id}/{action}	id	JdbcRegistryAdapter.java:81 String id = JdbcSupport.newId() (uuidV7); id is a SERVER_FIELD (:35)
+SAFE	/admin/role-grants/assignments/{id}/decisions	id	server-generated UUID: JdbcRoleGrantAdapter createAssignment UUID.randomUUID (SD-593)
+SAFE	/admin/role-grants/roles/{key}	key	RoleGrantService.KEY [A-Za-z0-9._-]{1,64}, checked before any statement (SD-593)
+SAFE	/admin/role-grants/roles/{key}/decisions	key	keys only stored through RoleGrantService.KEY [A-Za-z0-9._-]{1,64}; any other value is 404 (SD-593)
 SAFE	/admin/routing-strategies/{id}	id	JdbcRegistryAdapter.java:81 String id = JdbcSupport.newId() (uuidV7); id is a SERVER_FIELD (:35)
 SAFE	/admin/routing-strategies/{id}/{action}	id	JdbcRegistryAdapter.java:81 String id = JdbcSupport.newId() (uuidV7); id is a SERVER_FIELD (:35)
 SAFE	/admin/security/break-glass/grants/{grantId}/approve	grantId	sangam-security BreakGlassService.java:188 String id = Sql.newId()

@@ -256,9 +256,12 @@ public class SecurityWiring {
      */
     @Bean
     public PermissionPort sangamSecurityPermissionPort(SangamSecurity security, TxSupport tx,
-            ObjectProvider<org.sangam.ops.bulk.BulkIngest> bulkIngest) {
-        return new SecurityPermissionBridge(security, tx, new GroupPermissionAdapter(),
-                bulkJobPermissions(bulkIngest::getIfAvailable));
+            ObjectProvider<org.sangam.ops.bulk.BulkIngest> bulkIngest,
+            ObjectProvider<org.sangam.rest.port.RoleGrantPort> roleGrants, org.springframework.core.env.Environment env) {
+        // SD-593: the tenant's role grants are added (a union) where the tenant's switch is on; off by default
+        return org.sangam.rest.config.RoleGrantSettings.withRoleGrants(new SecurityPermissionBridge(security, tx,
+                new GroupPermissionAdapter(), bulkJobPermissions(bulkIngest::getIfAvailable)),
+                roleGrants.getIfAvailable(), env);
     }
 
     /**

@@ -1432,6 +1432,24 @@ TABLES = [
         ("variable_name", "{str}", "NOT NULL"), ("definition_type", "{str}", ""), ("state", "{str64}", "NOT NULL"),
         ("updated_at", "{ts}", "NOT NULL"), ("version_", "{long}", "NOT NULL"),
     ], ["case_inst_id", "item_id"], [("PORT_CASE_FILE_ITEM_TENANT", False, ["tenant_id", "case_inst_id"])]),
+    # SD-593 (owner 2026-11-25): tenant role grants as data (sangam-rest JdbcRoleGrantAdapter, /admin/role-grants).
+    # A role is a JSON array of catalogue permissions; only state ACTIVE confers anything (PENDING waits for a second
+    # person's approval). Every statement carries tenant_id.
+    ("0051-01", "SD-593 tenant role grants: roles", "GRANT_ROLE", [
+        ("tenant_id", "{str64}", "NOT NULL"), ("role_key", "{str64}", "NOT NULL"), ("name", "{str}", "NOT NULL"),
+        ("permissions_json", "{text}", "NOT NULL"), ("state", "{str32}", "NOT NULL"), ("requested_by", "{str}", "NOT NULL"),
+        ("decided_by", "{str}", ""), ("row_version", "{int}", "NOT NULL"), ("created_at", "{ts}", "NOT NULL"),
+        ("updated_at", "{ts}", "NOT NULL"),
+    ], ["tenant_id", "role_key"], []),
+    # SD-593: a role given to a principal or a group for [valid_from, valid_to) (valid_to NULL: open-ended).
+    ("0051-02", "SD-593 tenant role grants: effective-dated assignments", "GRANT_ASSIGNMENT", [
+        ("tenant_id", "{str64}", "NOT NULL"), ("assignment_id", "{str64}", "NOT NULL"), ("role_key", "{str64}", "NOT NULL"),
+        ("subject_type", "{str32}", "NOT NULL"), ("subject_id", "{str}", "NOT NULL"), ("valid_from", "{ts}", "NOT NULL"),
+        ("valid_to", "{ts}", ""), ("state", "{str32}", "NOT NULL"), ("requested_by", "{str}", "NOT NULL"),
+        ("decided_by", "{str}", ""), ("reason", "{str}", ""), ("created_at", "{ts}", "NOT NULL"),
+        ("updated_at", "{ts}", "NOT NULL"),
+    ], ["tenant_id", "assignment_id"], [("GRANT_ASSIGNMENT_SUBJECT", False, ["tenant_id", "subject_type", "subject_id"]),
+                                        ("GRANT_ASSIGNMENT_ROLE", False, ["tenant_id", "role_key"])]),
 ]
 
 # Column additions to tables created above, each its own changeset (applied changesets are never edited).

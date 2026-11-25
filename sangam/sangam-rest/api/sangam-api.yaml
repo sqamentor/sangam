@@ -59096,6 +59096,327 @@ paths:
           $ref: '#/components/responses/ServiceUnavailable'
         '421':
           $ref: '#/components/responses/MisdirectedRequest'
+  /admin/role-grants/roles:
+    get:
+      operationId: listRoleGrantRoles
+      tags:
+      - Admin
+      summary: Roles of my tenant
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. Ordered by key.'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleGrantRole'
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+            X-Total-Count-Capped:
+              $ref: '#/components/headers/X-Total-Count-Capped'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /admin/role-grants/roles/{key}:
+    put:
+      operationId: saveRoleGrantRole
+      tags:
+      - Admin
+      summary: Create or replace a role
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. ACTIVE at once unless it carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID.'
+      x-sangam-command-type: role-grant.role.save
+      x-sangam-idempotent: true
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Role key, 1..64 of [A-Za-z0-9._-]
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      - R41
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleGrantRoleRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleGrantRole'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /admin/role-grants/roles/{key}/decisions:
+    post:
+      operationId: decideRoleGrantRole
+      tags:
+      - Admin
+      summary: Approve, reject or revoke a role
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.'
+      x-sangam-command-type: role-grant.role.decide
+      x-sangam-idempotent: true
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Role key, 1..64 of [A-Za-z0-9._-]
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      - R41
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleGrantDecision'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleGrantRole'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /admin/role-grants/assignments:
+    get:
+      operationId: listRoleGrantAssignments
+      tags:
+      - Admin
+      summary: Role assignments of my tenant
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. Ordered by role, subject and id.'
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/size'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoleGrantAssignment'
+          headers:
+            X-Total-Count:
+              $ref: '#/components/headers/X-Total-Count'
+            X-Total-Count-Capped:
+              $ref: '#/components/headers/X-Total-Count-Capped'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+    post:
+      operationId: createRoleGrantAssignment
+      tags:
+      - Admin
+      summary: Assign a role
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. ACTIVE at once unless the role carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID
+        (unknown or closed role, validTo not after validFrom).'
+      x-sangam-command-type: role-grant.assignment.create
+      x-sangam-idempotent: true
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      - R41
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleGrantAssignmentRequest'
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleGrantAssignment'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+            Location:
+              $ref: '#/components/headers/Location'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /admin/role-grants/assignments/{id}/decisions:
+    post:
+      operationId: decideRoleGrantAssignment
+      tags:
+      - Admin
+      summary: Approve, reject or revoke an assignment
+      description: 'SD-593: the caller''s tenant''s role grants. A role is a set of catalogue permissions (those a tenant persona group carries;
+        never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom,
+        validTo). They add permissions (a union with the token''s groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is
+        true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy,
+        deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change
+        is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.'
+      x-sangam-command-type: role-grant.assignment.decide
+      x-sangam-idempotent: true
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/SeatHeader'
+      - $ref: '#/components/parameters/ActingForSeat'
+      x-sangam-permission: rolegrant.admin
+      x-sangam-requirements:
+      - SD-593
+      - VI.4
+      - R41
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleGrantDecision'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleGrantAssignment'
+          headers:
+            Idempotent-Replayed:
+              $ref: '#/components/headers/Idempotent-Replayed'
+            Idempotency-Key-Expires:
+              $ref: '#/components/headers/Idempotency-Key-Expires'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
   /scim/v2/ServiceProviderConfig:
     get:
       operationId: scimServiceProviderConfig
@@ -75488,6 +75809,148 @@ components:
           type: string
       additionalProperties: true
       x-sangam-record: sangam-resources/src/main/java/org/sangam/resources/rest/RosterRestPort.java
+    RoleGrantRole:
+      type: object
+      description: 'SD-593: one role of the caller''s tenant.'
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        state:
+          type: string
+          enum:
+          - PENDING
+          - ACTIVE
+          - REJECTED
+          - REVOKED
+          description: Only ACTIVE confers anything
+        requestedBy:
+          type: string
+        decidedBy:
+          type: string
+          description: Approver, rejecter or revoker; null otherwise
+        version:
+          type: integer
+          format: int32
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - key
+      - name
+      - permissions
+      - state
+      - requestedBy
+      - version
+    RoleGrantRoleRequest:
+      type: object
+      description: 'SD-593: create or replace a role (a replaced role is decided anew).'
+      properties:
+        name:
+          type: string
+          description: Optional display name, at most 255 characters; defaults to the key
+        permissions:
+          type: array
+          items:
+            type: string
+          description: One or more catalogue permissions; 422 ROLE_GRANT_INVALID names any other
+      required:
+      - permissions
+    RoleGrantAssignment:
+      type: object
+      description: 'SD-593: one effective-dated assignment of a role.'
+      properties:
+        id:
+          type: string
+        roleKey:
+          type: string
+        subjectType:
+          type: string
+          enum:
+          - PRINCIPAL
+          - GROUP
+        subjectId:
+          type: string
+        validFrom:
+          type: string
+          format: date-time
+        validTo:
+          type: string
+          format: date-time
+          description: Exclusive end; null for open-ended
+        state:
+          type: string
+          enum:
+          - PENDING
+          - ACTIVE
+          - REJECTED
+          - REVOKED
+        requestedBy:
+          type: string
+        decidedBy:
+          type: string
+        reason:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+      - id
+      - roleKey
+      - subjectType
+      - subjectId
+      - validFrom
+      - state
+      - requestedBy
+    RoleGrantAssignmentRequest:
+      type: object
+      description: 'SD-593: a new assignment.'
+      properties:
+        roleKey:
+          type: string
+          description: An ACTIVE or PENDING role of the tenant
+        subjectType:
+          type: string
+          enum:
+          - PRINCIPAL
+          - GROUP
+        subjectId:
+          type: string
+        validFrom:
+          type: string
+          format: date-time
+        validTo:
+          type: string
+          format: date-time
+          description: Optional; after validFrom
+        reason:
+          type: string
+      required:
+      - roleKey
+      - subjectType
+      - subjectId
+      - validFrom
+    RoleGrantDecision:
+      type: object
+      description: 'SD-593: a decision on a role or an assignment.'
+      properties:
+        decision:
+          type: string
+          enum:
+          - APPROVE
+          - REJECT
+          - REVOKE
+          description: APPROVE and REJECT only on PENDING, by a person other than the requester (and, for an assignment to a principal, other
+            than that principal; 422 SEGREGATION_OF_DUTIES); REVOKE on PENDING or ACTIVE, at once
+        reason:
+          type: string
+      required:
+      - decision
     ScimMeta:
       type: object
       description: SCIM resource metadata (RFC 7643 section 3.1).

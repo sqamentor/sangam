@@ -182,7 +182,9 @@ public final class SangamSchema {
             // shared saved task lists of a tenant (owner decision 404; 0047-01), sangam-rest JdbcTaskFilterAdapter
             "TEAM_TASK_FILTER",
             // native CMMN case external tasks (PATCHES.md P-5; 0048-01), sangam-flowable-ports CaseExternalTaskService
-            "PORT_CASE_EXT_TASK", "PORT_CASE_MIGRATION", "PORT_CASE_FILE_ITEM");
+            "PORT_CASE_EXT_TASK", "PORT_CASE_MIGRATION", "PORT_CASE_FILE_ITEM",
+            // tenant role grants (SD-593; 0051-01..02), sangam-rest JdbcRoleGrantAdapter
+            "GRANT_ROLE", "GRANT_ASSIGNMENT");
 
     /**
      * Changesets that alter a table created earlier (generator {@code ALTERS}): FORM_DRAFT.form_version_hash,

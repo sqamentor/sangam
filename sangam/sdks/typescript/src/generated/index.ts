@@ -9,6 +9,7 @@ export { AdminGroupsApi } from './api.js';
 export { AdminOrgUnitsApi } from './api.js';
 export { AdminPoliciesApi } from './api.js';
 export { AdminPowerTablesApi } from './api.js';
+export { AdminRoleGrantsApi } from './api.js';
 export { AdminSecurityApi } from './api.js';
 export { AdminTenantsApi } from './api.js';
 export { AnalyticsApi } from './api.js';

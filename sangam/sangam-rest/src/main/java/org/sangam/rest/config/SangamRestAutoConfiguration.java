@@ -140,6 +140,13 @@ public class SangamRestAutoConfiguration {
      */
     @Bean
     @ConditionalOnMissingBean
+    public PermissionPort sangamRoleGrantPermissionPort(org.springframework.core.env.Environment env,
+            ObjectProvider<org.sangam.rest.port.RoleGrantPort> roleGrants) {
+        // SD-593: plus the tenant's role grants where its switch is on (off by default)
+        return RoleGrantSettings.withRoleGrants(sangamPermissionPort(env), roleGrants.getIfAvailable(), env);
+    }
+
+    /** The group-only fallback itself (no role grants); refuses outside development as above. */
     public PermissionPort sangamPermissionPort(org.springframework.core.env.Environment env) {
         requireDevelopmentWithoutSecurity(env, "the REST permission model falls back to group permissions only"
                 + " (GroupPermissionAdapter: no object policies, no deny rules, no seats)");
@@ -442,6 +449,20 @@ public class SangamRestAutoConfiguration {
     @ConditionalOnMissingBean
     public org.sangam.rest.port.TaskFilterPort sangamTaskFilterPort(TxSupport tx) {
         return new org.sangam.rest.adapter.jdbc.JdbcTaskFilterAdapter(tx);
+    }
+
+    /** SD-593: the tenant's role grants (GRANT_ROLE, GRANT_ASSIGNMENT, /admin/role-grants). */
+    @Bean
+    @ConditionalOnMissingBean
+    public org.sangam.rest.port.RoleGrantPort sangamRoleGrantPort(TxSupport tx) {
+        return new org.sangam.rest.adapter.jdbc.JdbcRoleGrantAdapter(tx);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public org.sangam.rest.support.RoleGrantService sangamRoleGrantService(org.sangam.rest.port.RoleGrantPort grants,
+            PermissionPort permissions, AuditPort audit, TxSupport tx) {
+        return new org.sangam.rest.support.RoleGrantService(grants, permissions, audit, tx);
     }
 
     @Bean

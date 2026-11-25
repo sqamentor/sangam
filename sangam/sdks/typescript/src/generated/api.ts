@@ -1409,6 +1409,87 @@ export class AdminPowerTablesApi {
   }
 }
 
+/** Typed operations of `Admin /role-grants` (6 operations). */
+export class AdminRoleGrantsApi {
+  constructor(private readonly calls: GeneratedCalls) {}
+
+  /**
+   * Roles of my tenant
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. Ordered by key.
+   *
+   * `GET /admin/role-grants/roles` (operationId `listRoleGrantRoles`); permission `rolegrant.admin`.
+   */
+  async listRoleGrantRoles(params?: { page?: number /* 0-based page index */; size?: number /* Page size */ }, options?: RequestOptions): Promise<Page<M.RoleGrantRole>> {
+    const req: ApiRequest = { method: 'GET', path: `/admin/role-grants/roles`, query: { page: params?.page, size: params?.size } };
+    return this.calls.page<M.RoleGrantRole>(req, options, params?.page, params?.size);
+  }
+
+  /**
+   * Create or replace a role
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. ACTIVE at once unless it carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID.
+   *
+   * `PUT /admin/role-grants/roles/{key}` (operationId `saveRoleGrantRole`); permission `rolegrant.admin`; result stored atomically with the state change.
+   */
+  async saveRoleGrantRole(key: string, body: M.RoleGrantRoleRequest, options?: RequestOptions): Promise<M.RoleGrantRole> {
+    const req: ApiRequest = { method: 'PUT', path: `/admin/role-grants/roles/${seg(String(key))}` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.RoleGrantRole>(req, options);
+  }
+
+  /**
+   * Approve, reject or revoke a role
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.
+   *
+   * `POST /admin/role-grants/roles/{key}/decisions` (operationId `decideRoleGrantRole`); permission `rolegrant.admin`; result stored atomically with the state change.
+   */
+  async decideRoleGrantRole(key: string, body: M.RoleGrantDecision, options?: RequestOptions): Promise<M.RoleGrantRole> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/role-grants/roles/${seg(String(key))}/decisions` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.RoleGrantRole>(req, options);
+  }
+
+  /**
+   * Role assignments of my tenant
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. Ordered by role, subject and id.
+   *
+   * `GET /admin/role-grants/assignments` (operationId `listRoleGrantAssignments`); permission `rolegrant.admin`.
+   */
+  async listRoleGrantAssignments(params?: { page?: number /* 0-based page index */; size?: number /* Page size */ }, options?: RequestOptions): Promise<Page<M.RoleGrantAssignment>> {
+    const req: ApiRequest = { method: 'GET', path: `/admin/role-grants/assignments`, query: { page: params?.page, size: params?.size } };
+    return this.calls.page<M.RoleGrantAssignment>(req, options, params?.page, params?.size);
+  }
+
+  /**
+   * Assign a role
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. ACTIVE at once unless the role carries a high-risk permission (then PENDING). 400 VALIDATION_FAILED; 422 ROLE_GRANT_INVALID (unknown or closed role, validTo not after validFrom).
+   *
+   * `POST /admin/role-grants/assignments` (operationId `createRoleGrantAssignment`); permission `rolegrant.admin`; result stored atomically with the state change.
+   */
+  async createRoleGrantAssignment(body: M.RoleGrantAssignmentRequest, options?: RequestOptions): Promise<M.RoleGrantAssignment> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/role-grants/assignments` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.RoleGrantAssignment>(req, options);
+  }
+
+  /**
+   * Approve, reject or revoke an assignment
+   *
+   * SD-593: the caller's tenant's role grants. A role is a set of catalogue permissions (those a tenant persona group carries; never a platform-only permission); an assignment gives a role to a PRINCIPAL or a GROUP (token group or Sangam group membership) for [validFrom, validTo). They add permissions (a union with the token's groups) only while the tenant setting sangam.role-grants.enabled[<tenant>] is true (off by default); authentication, tenant and seats are unchanged. A role or assignment carrying a high-risk permission (package.deploy, deployment.write, rolegrant.admin, batch.admin, policy.admin, tenant.admin) is PENDING until a second person approves it. Every change is audited on sec:<tenant>. 404 NOT_FOUND; 409 INVALID_TRANSITION; 422 SEGREGATION_OF_DUTIES.
+   *
+   * `POST /admin/role-grants/assignments/{id}/decisions` (operationId `decideRoleGrantAssignment`); permission `rolegrant.admin`; result stored atomically with the state change.
+   */
+  async decideRoleGrantAssignment(id: string, body: M.RoleGrantDecision, options?: RequestOptions): Promise<M.RoleGrantAssignment> {
+    const req: ApiRequest = { method: 'POST', path: `/admin/role-grants/assignments/${seg(String(id))}/decisions` };
+    if (body !== undefined) req.body = body;
+    return this.calls.json<M.RoleGrantAssignment>(req, options);
+  }
+}
+
 /** Typed operations of `Admin /security` (6 operations). */
 export class AdminSecurityApi {
   constructor(private readonly calls: GeneratedCalls) {}
@@ -15411,7 +15492,7 @@ export class WorkspaceApi {
   }
 }
 
-/** The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
+/** The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths, one member per API class (a tag, or a sub-path of a large tag). Use `client.api`. */
 export class SangamApis {
   readonly ai: AIApi;
   readonly admin: AdminApi;
@@ -15420,6 +15501,7 @@ export class SangamApis {
   readonly adminOrgUnits: AdminOrgUnitsApi;
   readonly adminPolicies: AdminPoliciesApi;
   readonly adminPowerTables: AdminPowerTablesApi;
+  readonly adminRoleGrants: AdminRoleGrantsApi;
   readonly adminSecurity: AdminSecurityApi;
   readonly adminTenants: AdminTenantsApi;
   readonly analytics: AnalyticsApi;
@@ -15507,6 +15589,7 @@ export class SangamApis {
     this.adminOrgUnits = new AdminOrgUnitsApi(calls);
     this.adminPolicies = new AdminPoliciesApi(calls);
     this.adminPowerTables = new AdminPowerTablesApi(calls);
+    this.adminRoleGrants = new AdminRoleGrantsApi(calls);
     this.adminSecurity = new AdminSecurityApi(calls);
     this.adminTenants = new AdminTenantsApi(calls);
     this.analytics = new AnalyticsApi(calls);

@@ -14,6 +14,7 @@ use Sangam\Sdk\Generated\Api\AdminGroupsApi;
 use Sangam\Sdk\Generated\Api\AdminOrgUnitsApi;
 use Sangam\Sdk\Generated\Api\AdminPoliciesApi;
 use Sangam\Sdk\Generated\Api\AdminPowerTablesApi;
+use Sangam\Sdk\Generated\Api\AdminRoleGrantsApi;
 use Sangam\Sdk\Generated\Api\AdminSecurityApi;
 use Sangam\Sdk\Generated\Api\AdminTenantsApi;
 use Sangam\Sdk\Generated\Api\AnalyticsApi;
@@ -93,7 +94,7 @@ use Sangam\Sdk\Generated\Api\WorkApi;
 use Sangam\Sdk\Generated\Api\WorkspaceApi;
 
 /**
- * The generated typed surface of sangam-api.yaml 0.1.0: 1192 operations on 1003 paths,
+ * The generated typed surface of sangam-api.yaml 0.1.0: 1198 operations on 1008 paths,
  * one property per API class (a tag, or a sub-path of a large tag). Use SangamClient::api().
  */
 final class SangamApis
@@ -105,6 +106,7 @@ final class SangamApis
     public readonly AdminOrgUnitsApi $adminOrgUnits;
     public readonly AdminPoliciesApi $adminPolicies;
     public readonly AdminPowerTablesApi $adminPowerTables;
+    public readonly AdminRoleGrantsApi $adminRoleGrants;
     public readonly AdminSecurityApi $adminSecurity;
     public readonly AdminTenantsApi $adminTenants;
     public readonly AnalyticsApi $analytics;
@@ -193,6 +195,7 @@ final class SangamApis
         $this->adminOrgUnits = new AdminOrgUnitsApi($calls);
         $this->adminPolicies = new AdminPoliciesApi($calls);
         $this->adminPowerTables = new AdminPowerTablesApi($calls);
+        $this->adminRoleGrants = new AdminRoleGrantsApi($calls);
         $this->adminSecurity = new AdminSecurityApi($calls);
         $this->adminTenants = new AdminTenantsApi($calls);
         $this->analytics = new AnalyticsApi($calls);
