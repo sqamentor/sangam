@@ -1200,3 +1200,24 @@ dialog::backdrop {
   min-height: 24px;
   margin: 0.25rem 0;
 }
+
+/* SD-592 (PHED design, owner decision 2026-11-25 Q2): UX4G token NAMES mapped onto Sangam's own palette; the UX4G
+   stylesheet itself is not used. Zone headings of the PHED menu model (Act now, Monitor, Workflow lifecycle, ...). */
+:root {
+  --ux4g-bg-neutral: var(--bg, #f6f7f9);
+  --ux4g-text-neutral-primary: var(--fg, #1b1f24);
+  --ux4g-text-neutral-secondary: var(--muted, #4b5563);
+  --ux4g-text-brand-primary-default: var(--primary, #0b4f8a);
+  --ux4g-border-color-primary-strong: var(--primary, #0b4f8a);
+  --ux4g-radius-sm: var(--radius, 6px);
+}
+.nav-zone {
+  margin: 1rem 0 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ux4g-text-brand-primary-default);
+  border-bottom: 2px solid var(--ux4g-border-color-primary-strong);
+}

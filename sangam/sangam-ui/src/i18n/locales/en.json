@@ -4731,7 +4731,21 @@
         "help": "Check that a signed document is genuine."
       }
     },
-    "home": "Home"
+    "home": "Home",
+    "zone": {
+      "act": "Act now",
+      "watch": "Monitor",
+      "lifecycle": "Workflow lifecycle",
+      "support": "Support",
+      "admin": "Administration",
+      "public": "Public"
+    },
+    "deploy": {
+      "title": "Deploy"
+    },
+    "department": {
+      "title": "Department tools"
+    }
   },
   "glossary": {
     "intro": "Plain meanings of the words used in Sangam. The technical term, where there is one, is in brackets.",

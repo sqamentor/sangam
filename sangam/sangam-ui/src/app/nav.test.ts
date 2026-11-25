@@ -20,8 +20,8 @@ const menuOf = (roles: Role[], perms: string[] = []) => visibleNav(me(roles, per
 const routesOf = (roles: Role[]) => visibleNav(me(roles)).flatMap((a) => a.sections.flatMap((s) => s.items.map((i) => i.to)));
 
 describe('menu structure (decision 397)', () => {
-  it('has the seven job groups and Help, in order', () => {
-    expect(NAV.map((a) => a.id)).toEqual(['work', 'services', 'find', 'design', 'monitor', 'setup', 'reports', 'help']);
+  it('has the groups in PHED zone order (SD-592: Deploy and Department tools in the Workflow lifecycle)', () => {
+    expect(NAV.map((a) => a.id)).toEqual(['work', 'monitor', 'reports', 'design', 'deploy', 'department', 'find', 'help', 'setup', 'services']);
   });
 
   it('every group, section and entry has an English label, and every entry a one-line description', () => {
@@ -69,10 +69,10 @@ describe('menu structure (decision 397)', () => {
 
 describe('persona menus', () => {
   it('a citizen sees only Services and Help', () => {
-    expect(menuOf(['CITIZEN'])).toEqual(['services', 'help']);
+    expect(menuOf(['CITIZEN'])).toEqual(['help', 'services']);
   });
   it('a task user sees My work, Track and find and Help; not the audit trail (Q6), not platform screens', () => {
-    expect(menuOf(['TASK_USER'])).toEqual(['work', 'find', 'help']);
+    expect(menuOf(['TASK_USER'])).toEqual(['work', 'department', 'find', 'help']);
     const r = routesOf(['TASK_USER']);
     expect(r).toEqual(expect.arrayContaining(['/tasks', '/start', '/cases', '/my/delegations', '/documents', '/m/ledger']));
     for (const no of ['/audit', '/audit/exports', '/tasks/filters', '/team']) expect(r).not.toContain(no);
@@ -90,11 +90,11 @@ describe('persona menus', () => {
     expect(visibleNav(me([], ['*'])).flatMap((a) => a.sections.flatMap((s) => s.items.map((i) => i.to)))).toContain('/team');
   });
   it('an operator sees Monitor and fix, Reports and audit, but not engine screens and not Design (U12a)', () => {
-    expect(menuOf(['OPERATOR'])).toEqual(['work', 'find', 'monitor', 'reports', 'help']);
+    expect(menuOf(['OPERATOR'])).toEqual(['work', 'monitor', 'reports', 'deploy', 'department', 'find', 'help']);
     expect(routesOf(['OPERATOR'])).not.toContain('/ops/engine');
   });
   it('a designer sees Design with Test run, and Deployments from Monitor and fix (U12c)', () => {
-    expect(menuOf(['MODELLER'])).toEqual(['design', 'monitor', 'help']);
+    expect(menuOf(['MODELLER'])).toEqual(['design', 'deploy', 'help']);
     expect(routesOf(['MODELLER']).filter((r) => r.startsWith('/ops'))).toEqual(['/ops/deployments']);
     expect(routesOf(['MODELLER'])).toContain('/design/test');
   });

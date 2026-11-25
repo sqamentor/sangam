@@ -164,19 +164,19 @@ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
 
 | Group | Roles (GET /me) | Menu groups | Entries |
 |---|---|---|---|
-| sangam-user | TASK_USER | work, find, help | 25 |
+| sangam-user | TASK_USER | work, department, find, help | 25 |
 | sangam-supervisor | - | work, help | 7 |
-| sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
-| sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+| sangam-operator | OPERATOR, ANALYST | work, monitor, reports, deploy, department, find, help | 46 |
+| sangam-auditor | AUDITOR, ANALYST | monitor, reports, find, help | 19 |
 | sangam-dpo | - | reports, help | 6 |
-| sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
-| sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
-| sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
-| sangam-model-author | MODELLER | design, monitor, help | 14 |
-| sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
-| sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+| sangam-tenant-admin | ADMIN, ANALYST | work, monitor, reports, department, help, setup | 45 |
+| sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, monitor, reports, design, deploy, department, find, help, setup | 76 |
+| sangam-engine-admin | PLATFORM_OPERATOR | monitor, deploy, help | 23 |
+| sangam-model-author | MODELLER | design, deploy, help | 14 |
+| sangam-model-reviewer | REVIEWER | design, deploy, help | 14 |
+| sangam-model-approver | REVIEWER | design, deploy, help | 14 |
 | sangam-model-deployer | - | help | 5 |
 | sangam-integration | INTEGRATION | help | 5 |
 | sangam-worker | - | help | 5 |
 | sangam-system | - | help | 5 |
-| sangam-citizen | CITIZEN | services, help | 10 |
+| sangam-citizen | CITIZEN | help, services | 10 |

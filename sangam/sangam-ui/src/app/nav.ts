@@ -34,7 +34,15 @@ export interface NavArea {
   /** Roles that see the group's entries without their own `access`; empty = every signed-in caller. */
   roles: Role[];
   sections: NavSection[];
+  /** SD-592 (PHED design): the zone heading the group sits under, in ZONES order. */
+  zone: Zone;
+  /** SD-592: stage number shown as "1. " for the Workflow lifecycle groups. */
+  stage?: number;
 }
+
+/** SD-592 (PHED design, owner decisions 2026-11-25): zones in menu order; groups are listed in this order. */
+export const ZONES = ['act', 'watch', 'lifecycle', 'support', 'admin', 'public'] as const;
+export type Zone = (typeof ZONES)[number];
 
 const OPS: Role[] = ['OPERATOR', 'PLATFORM_OPERATOR'];
 const MODEL: Role[] = ['MODELLER', 'REVIEWER'];
@@ -92,6 +100,7 @@ const find = (entry: string, to: string) => mod('find', entry, to, { only: [...F
 export const NAV: NavArea[] = [
   {
     id: 'work',
+    zone: 'act',
     label: 'menu.work.title',
     roles: ['TASK_USER'],
     sections: [
@@ -109,78 +118,11 @@ export const NAV: NavArea[] = [
           mod('work', 'signature', '/my/dsc-certificates'),
         ],
       },
-      {
-        label: sec('work', 'department'),
-        items: [
-          dept('ledger', '/m/ledger'),
-          dept('billing', '/m/billing'),
-          dept('programmes', '/m/programmes'),
-          dept('resources', '/m/resources'),
-          dept('queues', '/m/queues'),
-          dept('rosters', '/m/rosters'),
-          dept('geo', '/m/geo'),
-          dept('fieldSetup', '/m/field'),
-          dept('ai', '/m/ai'),
-        ],
-      },
-    ],
-  },
-  {
-    id: 'services',
-    label: 'menu.services.title',
-    roles: ['CITIZEN'],
-    sections: [
-      {
-        items: [
-          e('services', 'find', '/portal'),
-          e('services', 'applications', '/portal/applications'),
-          e('services', 'complaints', '/portal/grievances'),
-          e('services', 'notices', '/portal/notices'),
-          e('services', 'consent', '/portal/consents'),
-        ],
-      },
-    ],
-  },
-  {
-    id: 'find',
-    label: 'menu.find.title',
-    // The guard of /documents (App.tsx AUDIT).
-    roles: FIND,
-    sections: [
-      {
-        items: [
-          find('caseFiles', '/m/case-files'),
-          find('committees', '/m/committees'),
-          find('references', '/m/references'),
-          find('registers', '/m/registry'),
-          e('find', 'documents', '/documents'),
-        ],
-      },
-    ],
-  },
-  {
-    id: 'design',
-    label: 'menu.design.title',
-    roles: MODEL,
-    sections: [
-      {
-        items: [
-          e('design', 'projects', '/modeller'),
-          e('design', 'review', '/modeller/review'),
-          e('design', 'recordTypes', '/modeller/data-objects'),
-          e('design', 'screens', '/modeller/pages'),
-          // U12a: the route admits operators too (App.tsx), but Design is the designers' group (and the platform administrator's link).
-          e('design', 'testRun', '/design/test', { access: { roles: [...MODEL, ...OPS], perms: [] }, only: [...MODEL, ...PLATFORM] }),
-        ],
-      },
-      {
-        label: sec('design', 'more'),
-        items: [e('design', 'assess', '/modeller/assess'), e('design', 'compatibility', '/modeller/compatibility'), e('design', 'tools', '/modeller/tools')],
-      },
     ],
   },
   {
     id: 'monitor',
+    zone: 'watch',
     label: 'menu.monitor.title',
     roles: OPS,
     sections: [
@@ -211,8 +153,6 @@ export const NAV: NavArea[] = [
       {
         label: sec('monitor', 'maintenance'),
         items: [
-          // U12c: the route admits designers too (deployment.read); they see this one entry of the group.
-          e('monitor', 'deployments', '/ops/deployments', { access: { roles: [...OPS, ...MODEL], perms: [] } }),
           e('monitor', 'cleanup', '/ops/cleanup'),
           e('monitor', 'tools', '/ops/tools'),
           e('monitor', 'engine', '/ops/engine', { only: ['PLATFORM_OPERATOR'] }),
@@ -225,7 +165,120 @@ export const NAV: NavArea[] = [
     ],
   },
   {
+    id: 'reports',
+    zone: 'watch',
+    label: 'menu.reports.title',
+    roles: ['ANALYST', 'OPERATOR', 'AUDITOR'],
+    sections: [
+      {
+        items: [
+          e('reports', 'overview', '/analytics', { only: ANALYST }),
+          e('reports', 'reports', '/analytics/reports', { only: ANALYST }),
+          e('reports', 'alerts', '/analytics/alerts', { only: ANALYST }),
+          e('reports', 'mining', '/analytics/mining', { only: ANALYST }),
+          e('reports', 'aiUsage', '/analytics/agents', { only: ANALYST }),
+          // Decision 397 Q6: task users read a request's history inside the request; the route guard is unchanged.
+          e('reports', 'audit', '/audit', { only: ['AUDITOR', 'OPERATOR'] }),
+          e('reports', 'exports', '/audit/exports', { only: ['AUDITOR', 'OPERATOR'] }),
+          mod('reports', 'dataProtection', '/m/compliance'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'design',
+    zone: 'lifecycle', stage: 1,
+    label: 'menu.design.title',
+    roles: MODEL,
+    sections: [
+      {
+        items: [
+          e('design', 'projects', '/modeller'),
+          e('design', 'review', '/modeller/review'),
+          e('design', 'recordTypes', '/modeller/data-objects'),
+          e('design', 'screens', '/modeller/pages'),
+          // U12a: the route admits operators too (App.tsx), but Design is the designers' group (and the platform administrator's link).
+          e('design', 'testRun', '/design/test', { access: { roles: [...MODEL, ...OPS], perms: [] }, only: [...MODEL, ...PLATFORM] }),
+        ],
+      },
+      {
+        label: sec('design', 'more'),
+        items: [e('design', 'assess', '/modeller/assess'), e('design', 'compatibility', '/modeller/compatibility'), e('design', 'tools', '/modeller/tools')],
+      },
+    ],
+  },
+  {
+    // SD-592 decision 6: Deployments moved from Monitor into the Workflow lifecycle (stage 2). U12c unchanged: the route
+    // admits designers too (deployment.read), and operators keep the entry.
+    id: 'deploy',
+    zone: 'lifecycle',
+    stage: 2,
+    label: 'menu.deploy.title',
+    roles: [...OPS, ...MODEL],
+    sections: [{ items: [e('monitor', 'deployments', '/ops/deployments', { access: { roles: [...OPS, ...MODEL], perms: [] } })] }],
+  },
+  {
+    // SD-592 decision 6: Department tools moved from My work into the Workflow lifecycle (stage 3); same entries and rules.
+    id: 'department',
+    zone: 'lifecycle',
+    stage: 3,
+    label: 'menu.department.title',
+    roles: DEPARTMENT,
+    sections: [
+      {
+        label: sec('work', 'department'),
+        items: [
+          dept('ledger', '/m/ledger'),
+          dept('billing', '/m/billing'),
+          dept('programmes', '/m/programmes'),
+          dept('resources', '/m/resources'),
+          dept('queues', '/m/queues'),
+          dept('rosters', '/m/rosters'),
+          dept('geo', '/m/geo'),
+          dept('fieldSetup', '/m/field'),
+          dept('ai', '/m/ai'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'find',
+    zone: 'support',
+    label: 'menu.find.title',
+    // The guard of /documents (App.tsx AUDIT).
+    roles: FIND,
+    sections: [
+      {
+        items: [
+          find('caseFiles', '/m/case-files'),
+          find('committees', '/m/committees'),
+          find('references', '/m/references'),
+          find('registers', '/m/registry'),
+          e('find', 'documents', '/documents'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'help',
+    zone: 'support',
+    label: 'menu.help.title',
+    roles: [],
+    sections: [
+      {
+        items: [
+          e('help', 'glossary', '/help/glossary'),
+          e('help', 'shortcuts', '/help/shortcuts'),
+          e('help', 'verify', '/verify'),
+          e('help', 'accessibility', '/help/accessibility'),
+          e('help', 'about', '/help/about'),
+        ],
+      },
+    ],
+  },
+  {
     id: 'setup',
+    zone: 'admin',
     label: 'menu.setup.title',
     roles: ['ADMIN', 'PLATFORM_ADMIN'],
     sections: [
@@ -282,37 +335,18 @@ export const NAV: NavArea[] = [
     ],
   },
   {
-    id: 'reports',
-    label: 'menu.reports.title',
-    roles: ['ANALYST', 'OPERATOR', 'AUDITOR'],
+    id: 'services',
+    zone: 'public',
+    label: 'menu.services.title',
+    roles: ['CITIZEN'],
     sections: [
       {
         items: [
-          e('reports', 'overview', '/analytics', { only: ANALYST }),
-          e('reports', 'reports', '/analytics/reports', { only: ANALYST }),
-          e('reports', 'alerts', '/analytics/alerts', { only: ANALYST }),
-          e('reports', 'mining', '/analytics/mining', { only: ANALYST }),
-          e('reports', 'aiUsage', '/analytics/agents', { only: ANALYST }),
-          // Decision 397 Q6: task users read a request's history inside the request; the route guard is unchanged.
-          e('reports', 'audit', '/audit', { only: ['AUDITOR', 'OPERATOR'] }),
-          e('reports', 'exports', '/audit/exports', { only: ['AUDITOR', 'OPERATOR'] }),
-          mod('reports', 'dataProtection', '/m/compliance'),
-        ],
-      },
-    ],
-  },
-  {
-    id: 'help',
-    label: 'menu.help.title',
-    roles: [],
-    sections: [
-      {
-        items: [
-          e('help', 'glossary', '/help/glossary'),
-          e('help', 'shortcuts', '/help/shortcuts'),
-          e('help', 'verify', '/verify'),
-          e('help', 'accessibility', '/help/accessibility'),
-          e('help', 'about', '/help/about'),
+          e('services', 'find', '/portal'),
+          e('services', 'applications', '/portal/applications'),
+          e('services', 'complaints', '/portal/grievances'),
+          e('services', 'notices', '/portal/notices'),
+          e('services', 'consent', '/portal/consents'),
         ],
       },
     ],

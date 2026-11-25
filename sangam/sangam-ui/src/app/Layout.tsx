@@ -179,9 +179,14 @@ export function Layout({ children }: { children: ReactNode }) {
               </NavLink>
             </li>
           </ul>
-          {areas.map((a) => (
-            <div key={a.id} className={`nav-area nav-area-${a.id}`}>
-              <h2 className="nav-heading">{t(a.label)}</h2>
+          {areas.map((a, k) => (
+            <div key={a.id} className={`nav-area nav-area-${a.id} nav-zone-${a.zone}`}>
+              {/* SD-592 (PHED design): a zone heading where the zone changes; lifecycle groups carry their stage number. */}
+              {(k === 0 || areas[k - 1].zone !== a.zone) && <p className="nav-zone" data-testid={`nav-zone-${a.zone}`}>{t(`menu.zone.${a.zone}`)}</p>}
+              <h2 className="nav-heading">
+                {a.stage ? `${a.stage}. ` : ''}
+                {t(a.label)}
+              </h2>
               {a.sections.map((s, n) => (
                 <div key={s.label ?? n} className="nav-section">
                   {s.label && <h3 className="nav-subheading">{t(s.label)}</h3>}
