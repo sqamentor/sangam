@@ -46,6 +46,7 @@ class DeploymentMigrationHeadersTest {
     final List<Boolean> forced = new ArrayList<>();
     final List<Map<String, Object>> audited = new ArrayList<>();
     String explodeOn; // definition id whose impact read throws a raw RuntimeException
+    boolean auditDown; // every audit write throws
 
     static ProcessPort.ProcessDefinition def(String id, String key, int version, long running) {
         return new ProcessPort.ProcessDefinition(id, key, key, version, "dep", "t1", null, false, key + ".bpmn", true,
@@ -105,6 +106,9 @@ class DeploymentMigrationHeadersTest {
             }
         }, "planMigration", "fourEyesRequired", "executeMigration");
         AuditPort audit = proxy(AuditPort.class, x -> {
+            if (auditDown) {
+                throw new IllegalStateException("audit store down");
+            }
             audited.add((Map<String, Object>) ((Object[]) x[1])[3]);
             return "ev";
         }, "record");
@@ -149,6 +153,18 @@ class DeploymentMigrationHeadersTest {
                 .findFirst().orElseThrow(() -> new AssertionError("failure not audited: " + audited));
         assertEquals("b:2", failure.get("targetDefinitionId"));
         assertTrue(String.valueOf(failure.get("failures")).contains("secret"), "full detail stays in the audit chain");
+    }
+
+    @Test
+    void anAuditFailureAfterBatchesStartedStillReturnsTheirIds() throws Exception { // review 3, LOW-M
+        auditDown = true;
+        ResponseEntity<DeploymentPort.Deployment> r = deploy("MIGRATE");
+        assertEquals(201, r.getStatusCode().value());
+        assertEquals("batch-1,batch-2", r.getHeaders().getFirst(DeploymentController.MIGRATION_BATCHES));
+        assertEquals("PARTIAL", r.getHeaders().getFirst(DeploymentController.MIGRATION_OUTCOME));
+        String problem = r.getHeaders().getFirst(DeploymentController.MIGRATION_PROBLEM);
+        assertNotNull(problem);
+        assertTrue(problem.startsWith("MIGRATION_AUDIT_FAILED: "), problem);
     }
 
     @Test

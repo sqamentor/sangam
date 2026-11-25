@@ -288,4 +288,26 @@ class DeployMigrationChoiceH2Test {
         assertEquals(DeployMigrationChoice.Outcome.FAILED, none.outcome());
         assertEquals("FAILED", audited.get(1).payload().get("outcome"));
     }
+
+    @Test
+    void anAuditFailureAfterBatchesStartedKeepsTheirIdsAndReportsPartial() { // review 3, LOW-M
+        String v1 = deploy(null);
+        start(2);
+        String v2 = deploy("b");
+        AuditPort broken = (AuditPort) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] {AuditPort.class},
+                (p, m, a) -> {
+                    throw new IllegalStateException("audit store down");
+                });
+        DeployMigrationChoice g = new DeployMigrationChoice(processPort(), opsPort(), broken);
+        DeployMigrationChoice.Decision d = g.decide(CTX, v2, DeployMigrationChoice.Choice.MIGRATE, "fix");
+        assertEquals(1, d.batches().size(), "the started batch is never dropped");
+        assertEquals(List.of(v1), executed);
+        assertEquals(0, runningOn(v1));
+        assertTrue(d.auditFailed());
+        assertEquals(DeployMigrationChoice.Outcome.PARTIAL, d.outcome());
+        assertTrue(d.failures().stream().anyMatch(f -> f.startsWith(DeployMigrationChoice.AUDIT_FAILED)), d.failures().toString());
+
+        // nothing started: the audit failure still propagates as before
+        assertThrows(IllegalStateException.class, () -> g.decide(CTX, v2, DeployMigrationChoice.Choice.KEEP, "keep"));
+    }
 }

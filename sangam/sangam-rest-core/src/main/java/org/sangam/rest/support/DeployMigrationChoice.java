@@ -52,8 +52,12 @@ public final class DeployMigrationChoice {
     public enum Outcome { KEPT, STARTED, PARTIAL, FAILED, REFUSED }
 
     public record Decision(String targetDefinitionId, Choice choice, String actor, String reason,
-                           List<OpsPort.Batch> batches, Outcome outcome, boolean fourEyesRequired, List<String> failures) {
+                           List<OpsPort.Batch> batches, Outcome outcome, boolean fourEyesRequired, List<String> failures,
+                           boolean auditFailed) {
     }
+
+    /** Prefix of the failure entry added when the audit entry could not be written after batches had started. */
+    public static final String AUDIT_FAILED = "AUDIT_FAILED";
 
     private final ProcessPort processes;
     private final OpsPort ops;
@@ -179,9 +183,20 @@ public final class DeployMigrationChoice {
             }
             outcome = failures.isEmpty() ? Outcome.STARTED : batches.isEmpty() ? Outcome.FAILED : Outcome.PARTIAL;
         }
-        record(ctx, impact, c, reason, outcome, fourEyes, batches, failures);
+        boolean auditFailed = false;
+        try {
+            record(ctx, impact, c, reason, outcome, fourEyes, batches, failures);
+        } catch (RuntimeException e) {
+            if (batches.isEmpty()) {
+                throw e; // nothing started: the caller reports the failure as before
+            }
+            // batches have started and cannot be taken back across the port: never drop their ids; PARTIAL + audit error
+            auditFailed = true;
+            failures.add(AUDIT_FAILED + ": " + e.getClass().getSimpleName());
+            outcome = Outcome.PARTIAL;
+        }
         return new Decision(impact.targetDefinitionId(), c, ctx.principalId(), reason, List.copyOf(batches), outcome,
-                fourEyes, List.copyOf(failures));
+                fourEyes, List.copyOf(failures), auditFailed);
     }
 
     /**

@@ -112,8 +112,13 @@ public class DeploymentController {
                 r.batches().forEach(x -> batches.add(x.id()));
                 if (!r.failures().isEmpty()) {
                     log.warn("deploy {}: migration of {} {}: {}", d.id(), i.targetDefinitionId(), r.outcome(), r.failures());
-                    codes.add(r.outcome() == DeployMigrationChoice.Outcome.PARTIAL ? "MIGRATION_PARTIAL"
+                    codes.add(r.auditFailed() ? "MIGRATION_AUDIT_FAILED"
+                            : r.outcome() == DeployMigrationChoice.Outcome.PARTIAL ? "MIGRATION_PARTIAL"
                             : "MIGRATION_START_FAILED");
+                    if (r.auditFailed()) {
+                        log.error("deploy {}: migration of {} started batches {} but its audit entry was not written",
+                                d.id(), i.targetDefinitionId(), r.batches().stream().map(x -> x.id()).toList());
+                    }
                 }
             } catch (RuntimeException e) {
                 codes.add(failed(ctx, glue, i.targetDefinitionId(), c, reason, e));
