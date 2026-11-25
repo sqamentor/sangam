@@ -1246,3 +1246,30 @@ dialog::backdrop {
   background: var(--primary);
   color: var(--primary-text);
 }
+
+/* UX4G slice 2 (owner decision SD-605): group icons (Material Icons Outlined from the kit; names are nav.ts data,
+   aria-hidden; the text heading is always shown) and UX4G tooltips carrying each entry's one-line description. */
+.nav-icon {
+  font-family: 'UX4G Material Icons Outlined', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15rem !important;
+  line-height: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.25rem;
+  font-feature-settings: 'liga';
+  overflow: hidden;
+}
+.nav-tip {
+  display: block;
+}
+.nav-tip .ux4g-tooltip {
+  z-index: 20;
+  max-width: 18rem;
+}
+.nav-tip:focus-within .ux4g-tooltip {
+  display: flex;
+  opacity: 1;
+}

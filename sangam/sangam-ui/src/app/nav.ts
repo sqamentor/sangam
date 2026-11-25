@@ -38,6 +38,8 @@ export interface NavArea {
   zone: Zone;
   /** SD-592: stage number shown as "1. " for the Workflow lifecycle groups. */
   stage?: number;
+  /** UX4G (SD-605): Material Icons ligature shown before the group heading; data, display only. */
+  icon: string;
 }
 
 /** SD-592 (owner decisions 2026-11-25): zones in menu order; groups are listed in this order. */
@@ -100,6 +102,7 @@ const find = (entry: string, to: string) => mod('find', entry, to, { only: [...F
 export const NAV: NavArea[] = [
   {
     id: 'work',
+    icon: 'inbox',
     zone: 'act',
     label: 'menu.work.title',
     roles: ['TASK_USER'],
@@ -122,6 +125,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'monitor',
+    icon: 'insights',
     zone: 'watch',
     label: 'menu.monitor.title',
     roles: OPS,
@@ -166,6 +170,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'reports',
+    icon: 'bar_chart',
     zone: 'watch',
     label: 'menu.reports.title',
     roles: ['ANALYST', 'OPERATOR', 'AUDITOR'],
@@ -187,6 +192,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'design',
+    icon: 'account_tree',
     zone: 'lifecycle', stage: 1,
     label: 'menu.design.title',
     roles: MODEL,
@@ -211,6 +217,7 @@ export const NAV: NavArea[] = [
     // SD-592 decision 6: Deployments moved from Monitor into the Workflow lifecycle (stage 2). U12c unchanged: the route
     // admits designers too (deployment.read), and operators keep the entry.
     id: 'deploy',
+    icon: 'rocket_launch',
     zone: 'lifecycle',
     stage: 2,
     label: 'menu.deploy.title',
@@ -220,6 +227,7 @@ export const NAV: NavArea[] = [
   {
     // SD-592 decision 6: Department tools moved from My work into the Workflow lifecycle (stage 3); same entries and rules.
     id: 'department',
+    icon: 'extension',
     zone: 'lifecycle',
     stage: 3,
     label: 'menu.department.title',
@@ -243,6 +251,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'find',
+    icon: 'search',
     zone: 'support',
     label: 'menu.find.title',
     // The guard of /documents (App.tsx AUDIT).
@@ -261,6 +270,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'help',
+    icon: 'help',
     zone: 'support',
     label: 'menu.help.title',
     roles: [],
@@ -278,6 +288,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'setup',
+    icon: 'settings',
     zone: 'admin',
     label: 'menu.setup.title',
     roles: ['ADMIN', 'PLATFORM_ADMIN'],
@@ -336,6 +347,7 @@ export const NAV: NavArea[] = [
   },
   {
     id: 'services',
+    icon: 'hub',
     zone: 'public',
     label: 'menu.services.title',
     roles: ['CITIZEN'],

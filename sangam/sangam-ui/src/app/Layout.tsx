@@ -214,6 +214,9 @@ export function Layout({ children }: { children: ReactNode }) {
               {/* SD-592 (PHED design): a zone heading where the zone changes; lifecycle groups carry their stage number. */}
               {(k === 0 || areas[k - 1].zone !== a.zone) && <p className="nav-zone" data-testid={`nav-zone-${a.zone}`}>{t(`menu.zone.${a.zone}`)}</p>}
               <h2 className="nav-heading">
+                <i className="ux4g-icon-outlined nav-icon" aria-hidden="true">
+                  {a.icon}
+                </i>
                 {a.stage ? `${a.stage}. ` : ''}
                 {t(a.label)}
               </h2>
@@ -222,10 +225,15 @@ export function Layout({ children }: { children: ReactNode }) {
                   {s.label && <h3 className="nav-subheading">{t(s.label)}</h3>}
                   <ul>
                     {s.items.map((i) => (
-                      <li key={i.to}>
-                        <NavLink to={i.to} end={navEnd(i.to)} title={t(i.description)}>
+                      <li key={i.to} className="ux4g-tooltip-wrapper nav-tip">
+                        {/* UX4G Tooltip: the entry's one-line description, also its accessible description;
+                            opens on hover and on keyboard focus (styles.css .nav-tip). */}
+                        <NavLink to={i.to} end={navEnd(i.to)} aria-describedby={`tip-${a.id}-${i.label}`}>
                           {t(i.label)}
                         </NavLink>
+                        <span className="ux4g-tooltip ux4g-tooltip-bottom-left ux4g-tooltip-xs" role="tooltip" id={`tip-${a.id}-${i.label}`}>
+                          {t(i.description)}
+                        </span>
                       </li>
                     ))}
                   </ul>
