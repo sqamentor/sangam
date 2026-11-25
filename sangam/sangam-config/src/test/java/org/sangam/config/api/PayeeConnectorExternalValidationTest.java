@@ -72,7 +72,7 @@ class PayeeConnectorExternalValidationTest {
     @Test
     void onAMissingOrBlankIdIsRefused() {
         CountingDirectory dir = new CountingDirectory();
-        PayeeConnector c = new PayeeConnector(dir, settings(Map.of(PayeeConnector.EXTERNAL_ENABLED, "true")));
+        PayeeConnector c = new PayeeConnector(dir, settings(Map.of(PayeeConnector.EXTERNAL_ENABLED, "true"))); // literal
         for (Object id : new Object[]{null, "", "   "}) {
             ConnectorResult r = c.invoke(call("T1", "payee.resolve", bill(id)));
             assertEquals(PayeeConnector.NOT_REGISTERED,
@@ -107,7 +107,7 @@ class PayeeConnectorExternalValidationTest {
 
     @Test
     void offOrAbsentOrOtherTenantKeepsTheRegistryPath() {
-        for (Object off : new Object[]{null, false, "false", "yes", 1}) {
+        for (Object off : new Object[]{null, false, "false", "yes", 1, "TRUE", " true ", "True"}) {
             CountingDirectory dir = new CountingDirectory();
             Map<String, Object> v = new HashMap<>();
             v.put(PayeeConnector.EXTERNAL_ENABLED, off);
@@ -130,7 +130,34 @@ class PayeeConnectorExternalValidationTest {
         ConnectorResult r = new PayeeConnector(dir, (t, p) -> {
             throw new IllegalStateException("profile store down");
         }).invoke(call("T1", "payee.resolve", bill("P-1")));
-        assertEquals("PAYEE_SETTINGS_ERROR", assertInstanceOf(ConnectorResult.BusinessFailure.class, r).code());
+        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, r);
+        assertEquals("PAYEE_SETTINGS_ERROR", f.code());
+        assertEquals(PayeeConnector.SETTINGS_ERROR_MESSAGE, f.message(), "a fixed message, never the exception text");
+        assertTrue(!f.message().contains("profile store down"));
         assertTrue(dir.calls.get() == 0);
+    }
+
+    @Test
+    void aBankFieldAsTheIdInputIsRefused() {
+        for (String bad : new String[]{"payeeAccount", "accountNo", "account", "ifsc", "payeeIfsc", "bankAccount",
+                "BankCode", "ACCOUNT_NUMBER"}) {
+            CountingDirectory dir = new CountingDirectory();
+            ConnectorResult r = new PayeeConnector(dir, settings(Map.of(PayeeConnector.EXTERNAL_ENABLED, true,
+                    PayeeConnector.EXTERNAL_ID_INPUT, bad))).invoke(call("T1", "payee.resolve", bill("P-1")));
+            ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, r, bad);
+            assertEquals(PayeeConnector.SETTINGS_ERROR, f.code(), bad);
+            assertEquals(0, dir.calls.get());
+        }
+        assertTrue(!PayeeConnector.bankField("partyId") && !PayeeConnector.bankField("vendorCode")
+                && !PayeeConnector.bankField("payeeId"));
+    }
+
+    @Test
+    void anUnknownOperationIsRefusedWhenOn() {
+        CountingDirectory dir = new CountingDirectory();
+        ConnectorResult r = new PayeeConnector(dir, settings(Map.of(PayeeConnector.EXTERNAL_ENABLED, true)))
+                .invoke(call("T1", "payee.delete", bill("P-1")));
+        assertEquals(PayeeConnector.EXTERNAL_ONLY, assertInstanceOf(ConnectorResult.BusinessFailure.class, r).code());
+        assertEquals(0, dir.calls.get());
     }
 }

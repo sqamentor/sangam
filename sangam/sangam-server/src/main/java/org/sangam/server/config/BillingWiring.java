@@ -295,6 +295,17 @@ public class BillingWiring {
         if (resolver == null || clock == null) {
             return null;
         }
-        return (tenant, path) -> resolver.resolve(tenant, clock.today(tenant)).get(path);
+        // strict where it matters: a value read from a profile chain with error findings is refused (the connector
+        // answers PAYEE_SETTINGS_ERROR), so a broken profile can never switch the setting on. A tenant whose chain has
+        // errors but sets nothing here, or has no profile at all, keeps the party registry path exactly as before.
+        return (tenant, path) -> {
+            var p = resolver.resolve(tenant, clock.today(tenant));
+            Object v = p.get(path);
+            if (v != null && p.hasErrors()) {
+                resolver.resolveStrict(tenant, null, clock.today(tenant));  // throws PROFILE_INVALID
+                throw new IllegalStateException("PROFILE_INVALID");
+            }
+            return v;
+        };
     }
 }

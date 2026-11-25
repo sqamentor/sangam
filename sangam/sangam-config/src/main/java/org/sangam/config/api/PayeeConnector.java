@@ -38,6 +38,18 @@ public final class PayeeConnector implements SangamConnector {
     public static final String EXTERNAL_MULTIPLE_INPUT = "party.externalValidation.multipleInput";
     /** The refusal of {@code payee.register} while parties are kept by the external system. */
     public static final String EXTERNAL_ONLY = "PAYEE_EXTERNALLY_MANAGED";
+    /** The tenant's payee settings cannot be read, are invalid, or name a bank field as the id input. */
+    public static final String SETTINGS_ERROR = "PAYEE_SETTINGS_ERROR";
+    /** Fixed text: never the underlying exception's message. */
+    static final String SETTINGS_ERROR_MESSAGE = "the tenant's payee validation settings cannot be used;"
+            + " check the profile setting " + EXTERNAL_ID_INPUT + " and the profile's findings";
+
+    /** Whether an input name is a bank-type field (an account, a routing code or anything bank*), never a party id. */
+    static boolean bankField(String name) {
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        return n.contains("account") || n.contains("ifsc") || n.startsWith("bank");
+    }
+
     /** The party status answered for an externally validated id. */
     public static final String EXTERNAL_STATUS = "EXTERNALLY_VALIDATED";
 
@@ -73,7 +85,7 @@ public final class PayeeConnector implements SangamConnector {
             }
         } catch (RuntimeException e) {
             // the tenant's settings cannot be read: no answer at all, never a guess either way (fail-closed)
-            return ConnectorResult.BusinessFailure.of("PAYEE_SETTINGS_ERROR", e.getMessage());
+            return ConnectorResult.BusinessFailure.of(SETTINGS_ERROR, SETTINGS_ERROR_MESSAGE);
         }
         try {
             PayeeDirectory.Resolution res = "payee.register".equals(r.operation())
@@ -107,7 +119,7 @@ public final class PayeeConnector implements SangamConnector {
             return false;
         }
         Object v = settings.get(tenant, EXTERNAL_ENABLED);
-        return Boolean.TRUE.equals(v) || "true".equalsIgnoreCase(String.valueOf(v).trim());
+        return Boolean.TRUE.equals(v) || "true".equals(v); // only the literal true; "TRUE", " true " stay off
     }
 
     private String setting(String tenant, String path, String def) {
@@ -121,6 +133,10 @@ public final class PayeeConnector implements SangamConnector {
                     + " validated by the external system of record, not here");
         }
         String idInput = setting(r.tenantId(), EXTERNAL_ID_INPUT, "partyId");
+        if (bankField(idInput)) {
+            // the id input must name a party id, never a bank field: refused, nothing read (fail-closed)
+            return ConnectorResult.BusinessFailure.of(SETTINGS_ERROR, SETTINGS_ERROR_MESSAGE);
+        }
         Object id = r.input().get(idInput);
         if (id == null || id.toString().isBlank()) {
             return ConnectorResult.BusinessFailure.of(NOT_REGISTERED, "the case carries no " + idInput

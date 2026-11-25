@@ -4,6 +4,7 @@ package org.sangam.server.config;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -70,6 +71,22 @@ class PayeeExternalValidationWiringTest {
         ConnectorResult noProfile = resolve(c, "NONE.T", Map.of("partyId", "IFMS-P-1"));
         assertEquals("PTY-REG", assertInstanceOf(ConnectorResult.Success.class, noProfile).output().get("partyId"),
                 "a tenant without a profile keeps the registry path: " + noProfile);
+    }
+
+    @Test
+    void aProfileWithErrorFindingsCannotSwitchItOn() {
+        ProfileDocument broken = new ProfileDocument("BAD.T", "government", "1", LocalDate.of(2026, 4, 1), null,
+                List.of("NO.SUCH.PARENT"), List.of(), Map.of(), "test", Map.of(), List.of(),
+                Map.of("party", Map.of("externalValidation", Map.of("enabled", true))));
+        ProfileResolver resolver = new ProfileResolver(InMemoryProfileRepository.active(List.of(broken)),
+                LayerModel.open());
+        assertTrue(resolver.resolve("BAD.T", DAY).hasErrors(), "the planted profile really has error findings");
+        BusinessClock clock = BusinessClock.utc(java.time.Clock.fixed(DAY.atStartOfDay().toInstant(
+                java.time.ZoneOffset.UTC), java.time.ZoneOffset.UTC));
+        PayeeConnector c = new PayeeConnector(REGISTRY, BillingWiring.payeeSettings(resolver, clock));
+        ConnectorResult r = resolve(c, "BAD.T", Map.of("partyId", "IFMS-P-1"));
+        assertEquals(PayeeConnector.SETTINGS_ERROR,
+                assertInstanceOf(ConnectorResult.BusinessFailure.class, r, String.valueOf(r)).code());
     }
 
     @Test
