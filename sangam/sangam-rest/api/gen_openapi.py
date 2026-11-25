@@ -1120,6 +1120,20 @@ op("post", "/deployments", "createDeployment", "Deployments", "Deploy resources"
        "migrationReason": {"type": "string", "description": "required with migrationChoice"},
        "files": {"type": "array", "items": {"type": "string", "contentMediaType": "application/octet-stream"}}}}}}},
    resp=(201, "Deployment"), cmd="deployment.create", perm="deployment.write", created=True)
+# SD-581 / second review of slice 2: the deploy-time migration choice is reported in response headers (the
+# deployment is live by then, so a migration problem never turns the 201 into an error)
+PATHS["/deployments"]["post"]["responses"]["201"]["headers"].update({
+    "X-Sangam-Migration-Outcome": {"description": "Only with migrationChoice: KEPT, STARTED (every batch started; each "
+                                                  "may wait for a second approver), PARTIAL or FAILED",
+                                   "schema": {"type": "string", "enum": ["KEPT", "STARTED", "PARTIAL", "FAILED"]}},
+    "X-Sangam-Migration-Batches": {"description": "Only with migrationChoice MIGRATE: the migration batch ids started, "
+                                                  "comma-separated", "schema": {"type": "string"}},
+    "X-Sangam-Migration-Problem": {"description": "Only when a migration did not fully start: a stable problem code, "
+                                                  "': ' and a short text (one line of printable ASCII, at most 200 "
+                                                  "characters). The full detail is in the audit chain "
+                                                  "(DEPLOY_MIGRATION_CHOICE), never in this header",
+                                   "schema": {"type": "string", "maxLength": 200, "pattern": "^[A-Z0-9_]{1,64}: [\\x20-\\x7E]*$"}},
+})
 op("get", "/deployments", "listDeployments", "Deployments", "List deployments", "Deployments of the tenant.", [], list_=True,
    params=[q("name")], resp=(200, "array:Deployment"), perm="deployment.read", errors=STD_R)
 op("get", "/deployments/{id}", "getDeployment", "Deployments", "Get a deployment", "Deployment with its definitions.", [], params=[ID],

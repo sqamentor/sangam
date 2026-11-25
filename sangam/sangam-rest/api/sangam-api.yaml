@@ -2922,6 +2922,26 @@ paths:
               $ref: '#/components/headers/Idempotency-Key-Expires'
             Location:
               $ref: '#/components/headers/Location'
+            X-Sangam-Migration-Outcome:
+              description: 'Only with migrationChoice: KEPT, STARTED (every batch started; each may wait for a second approver), PARTIAL or FAILED'
+              schema:
+                type: string
+                enum:
+                - KEPT
+                - STARTED
+                - PARTIAL
+                - FAILED
+            X-Sangam-Migration-Batches:
+              description: 'Only with migrationChoice MIGRATE: the migration batch ids started, comma-separated'
+              schema:
+                type: string
+            X-Sangam-Migration-Problem:
+              description: 'Only when a migration did not fully start: a stable problem code, '': '' and a short text (one line of printable ASCII,
+                at most 200 characters). The full detail is in the audit chain (DEPLOY_MIGRATION_CHOICE), never in this header'
+              schema:
+                type: string
+                maxLength: 200
+                pattern: '^[A-Z0-9_]{1,64}: [\x20-\x7E]*$'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
