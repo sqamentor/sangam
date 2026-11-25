@@ -4,6 +4,7 @@
 -- add a new changeset file for any change to an applied table.
 
 --changeset sangam:0001-01-sangam_lease dbms:h2
+--validCheckSum: 9:0af8c8d7a29830b6c9d415736e11e6ed
 --comment: VI.3 worker lease and fencing token per engine work item
 CREATE TABLE SANGAM_LEASE (
   work_id VARCHAR(64) NOT NULL,
@@ -102,6 +103,7 @@ CREATE INDEX RECONCILIATION_OP ON RECONCILIATION_ITEM (operation_id);
 --rollback DROP TABLE RECONCILIATION_ITEM;
 
 --changeset sangam:0002-03-sangam_engine_incident dbms:h2
+--validCheckSum: 9:c6a69912df60943e1add1d45fd24f409
 --comment: engine incidents feeding the reconciliation console
 CREATE TABLE SANGAM_ENGINE_INCIDENT (
   incident_id VARCHAR(64) NOT NULL,
@@ -858,6 +860,7 @@ CREATE INDEX FORM_DRAFT_EXPIRY ON FORM_DRAFT (expires_at);
 --rollback DROP TABLE FORM_DRAFT;
 
 --changeset sangam:0010-04-attachment dbms:h2
+--validCheckSum: 9:2489164eb9e1db4c440328c3a19003ab
 --comment: attachments (X.2.5.4)
 CREATE TABLE ATTACHMENT (
   attachment_id VARCHAR(64) NOT NULL,
@@ -914,6 +917,7 @@ CREATE TABLE PACK_TENANT_CONFIG (
 --rollback DROP TABLE PACK_TENANT_CONFIG;
 
 --changeset sangam:0011-03-package_version dbms:h2
+--validCheckSum: 9:e193986c433169dec470826bffcdc624
 --comment: hash-pinned executable package versions and lifecycle (R43, X.2.4)
 CREATE TABLE PACKAGE_VERSION (
   tenant_id VARCHAR(64) NOT NULL,
@@ -1411,6 +1415,7 @@ CREATE TABLE PACK_LEDGER_ACCOUNT (
 --rollback DROP TABLE PACK_LEDGER_ACCOUNT;
 
 --changeset sangam:0015-03-pack_ledger_posting dbms:h2
+--validCheckSum: 9:2d0996d76d432d8a73cae3a3bcc4ddcd
 --comment: pack ledger postings, idempotent by reference; reversal by reference (LedgerStore)
 CREATE TABLE PACK_LEDGER_POSTING (
   tenant_id VARCHAR(64) NOT NULL,
@@ -1461,6 +1466,7 @@ CREATE TABLE SANGAM_TIMER_GUARD (
 --rollback DROP TABLE SANGAM_TIMER_GUARD;
 
 --changeset sangam:0012-02-sangam_pause dbms:h2
+--validCheckSum: 9:e57f7c003fed4864605c6969a4d5ba6a
 --comment: pause/resume balances: paused instances and deadline shift (D-32, R79)
 CREATE TABLE SANGAM_PAUSE (
   process_instance_id VARCHAR(64) NOT NULL,
@@ -5717,6 +5723,7 @@ CREATE TABLE AUDIT_MERKLE_CHECKPOINT (
 --rollback DROP TABLE AUDIT_MERKLE_CHECKPOINT;
 
 --changeset sangam:0039-01-exec_partition dbms:h2
+--validCheckSum: 9:0da62458fddde50fc87eb34adfcf0eb3
 --comment: R39 executor partitions: owner, fencing epoch and lease (X.2.1.3, X.2.1.4); off by default
 CREATE TABLE EXEC_PARTITION (
   partition_id INTEGER NOT NULL,
@@ -5732,6 +5739,7 @@ CREATE TABLE EXEC_PARTITION (
 --rollback DROP TABLE EXEC_PARTITION;
 
 --changeset sangam:0039-02-exec_slot dbms:h2
+--validCheckSum: 9:9c30a11f1aeb8c0ee29f4b9a090d9469
 --comment: R39 slot to partition map; every slot in exactly one row, STABLE or MOVING (X.2.1.2 I-1)
 CREATE TABLE EXEC_SLOT (
   slot INTEGER NOT NULL,
@@ -5746,6 +5754,7 @@ CREATE INDEX EXEC_SLOT_PARTITION ON EXEC_SLOT (partition_id, state, slot);
 --rollback DROP TABLE EXEC_SLOT;
 
 --changeset sangam:0039-03-exec_map dbms:h2
+--validCheckSum: 9:4d53b64e06ba83905affc3ff2e7d3324
 --comment: R39 versioned slot map and the fenced rebalance coordinator lease (X.2.1.6, X.2.1.7)
 CREATE TABLE EXEC_MAP (
   cluster_id VARCHAR(64) NOT NULL,
@@ -6053,6 +6062,7 @@ CREATE INDEX OPS_FMIG_ITEM_TARGET ON OPS_FMIG_ITEM (target_instance_id);
 --rollback DROP TABLE OPS_FMIG_ITEM;
 
 --changeset sangam:0045-01-ops_utc_run dbms:h2
+--validCheckSum: 9:14a12f71c8a54199ba55e3a53c19d12a
 --comment: UTC conversion run record (decisions 150 and 203)
 CREATE TABLE OPS_UTC_RUN (
   run_id VARCHAR(64) NOT NULL,
@@ -7063,6 +7073,56 @@ ALTER TABLE EXEC_MAP ALTER COLUMN coordinator_node SET DATA TYPE VARCHAR(255);
 --comment: R39 executor node id up to 255 chars (= ACT_RU_JOB.LOCK_OWNER_)
 ALTER TABLE EXEC_NODE ALTER COLUMN node_id SET DATA TYPE VARCHAR(255);
 --rollback ALTER TABLE EXEC_NODE ALTER COLUMN node_id SET DATA TYPE VARCHAR(64);
+
+--changeset sangam:0052-01-sangam_lease-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE SANGAM_LEASE ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE SANGAM_LEASE ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-02-sangam_engine_incident-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE SANGAM_ENGINE_INCIDENT ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE SANGAM_ENGINE_INCIDENT ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-03-attachment-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE ATTACHMENT ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE ATTACHMENT ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-04-package_version-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE PACKAGE_VERSION ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE PACKAGE_VERSION ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-05-sangam_pause-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE SANGAM_PAUSE ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE SANGAM_PAUSE ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-06-pack_ledger_posting-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE PACK_LEDGER_POSTING ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE PACK_LEDGER_POSTING ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-07-exec_partition-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE EXEC_PARTITION ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE EXEC_PARTITION ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-08-exec_slot-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE EXEC_SLOT ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE EXEC_SLOT ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-09-exec_map-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE EXEC_MAP ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE EXEC_MAP ALTER COLUMN state SET DATA TYPE VARCHAR(32);
+
+--changeset sangam:0052-10-ops_utc_run-state-widen dbms:h2
+--comment: SD-600: state up to 64 characters on databases created before 6022568a0
+ALTER TABLE OPS_UTC_RUN ALTER COLUMN state SET DATA TYPE VARCHAR(64);
+--rollback ALTER TABLE OPS_UTC_RUN ALTER COLUMN state SET DATA TYPE VARCHAR(32);
 
 --changeset sangam:0043-10-package_version-package_hash-nullable-unique dbms:h2
 --comment: decision 83: draft packages have no hash (NULL); the unique package hash covers frozen hashes only

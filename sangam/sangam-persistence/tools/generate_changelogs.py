@@ -17,6 +17,7 @@ Type tokens (same meaning as org.sangam.core.layer.Dialect, plus H2):
   {dec} legacy NUMERIC(19,4) (no money column may use it: MoneyColumnGuardTest), {ts} timestamp (UTC), {identity}.
 """
 import os
+import re
 
 DIALECTS = {
     "postgresql": {
@@ -1678,7 +1679,52 @@ WIDEN = [
     ("0042-02", "R39 rebalance coordinator node id up to 255 chars (= ACT_RU_JOB.LOCK_OWNER_)", "EXEC_MAP", "coordinator_node",
      "{str64}", "{str}"),
     ("0042-03", "R39 executor node id up to 255 chars (= ACT_RU_JOB.LOCK_OWNER_)", "EXEC_NODE", "node_id", "{str64}", "{str}"),
+] + [
+    # SD-600 (owner 2026-11-25): commit 6022568a0 widened these state columns from 32 to 64 characters inside their
+    # applied CREATE changesets (see PRIOR_CHECKSUMS). A database created before it keeps 32 characters; this widens it.
+    # On a database created after it the column is already 64 characters and the statement changes nothing.
+    (f"0052-{n:02d}", "SD-600: state up to 64 characters on databases created before 6022568a0", table, "state",
+     "{str32}", "{str64}")
+    for n, table in enumerate(["SANGAM_LEASE", "SANGAM_ENGINE_INCIDENT", "ATTACHMENT", "PACKAGE_VERSION",
+                               "SANGAM_PAUSE", "PACK_LEDGER_POSTING", "EXEC_PARTITION", "EXEC_SLOT", "EXEC_MAP",
+                               "OPS_UTC_RUN"], start=1)
 ]
+
+# SD-600 (owner 2026-11-25): applied changesets that were edited in place, with the one prior Liquibase checksum (v9,
+# Liquibase 4.33.0) each still accepts, per dialect: {changeset id: {dbms: checksum}}. The ten CREATE changesets below
+# had "state {str32}" from their first release until commit 6022568a0 (R10-cmmn C1) changed it to {str64} in place;
+# every database created from a build before that commit (for example the demo image built from 0c3ef79140fa, and
+# every commit up to f636d82da) holds these checksums, and Liquibase refused to start on it. Each value was computed
+# by Liquibase 4.33.0 from the changeset text at 0c3ef79140fa (SD-600 evidence: the checksum tool and its output in
+# the commit message). Liquibase accepts a stored checksum only if it is the current one or listed here; nothing else
+# is relaxed (no ANY, no other changeset). The schema difference itself is closed by the WIDEN changesets 0052-*.
+# Rules (check_prior_checksums): every id is an existing CREATE changeset, every dialect is named, every value is one
+# "9:<32 hex>" checksum, never ANY. Adding an entry needs a recorded decision naming the commit that edited it.
+PRIOR_CHECKSUMS = {
+    "0001-01-sangam_lease": {"postgresql": "9:0af8c8d7a29830b6c9d415736e11e6ed", "h2": "9:0af8c8d7a29830b6c9d415736e11e6ed", "mssql": "9:5bc3c10b8343f35c355988f86d5da1f6", "mysql": "9:d5cc3fa96e54f83f3bca2c0777bbace9", "oracle": "9:472667ed1462f14b042abe1e037f1787"},
+    "0002-03-sangam_engine_incident": {"postgresql": "9:dcc1e4e9557a189601363e97ff96d0be", "h2": "9:c6a69912df60943e1add1d45fd24f409", "mssql": "9:bc049ad3a54a2dd33655ea3709755870", "mysql": "9:f2c3187eb5bc50da956ab6c6dbc89cb7", "oracle": "9:14f0c450a21affe58c1fb84eb3e4c015"},
+    "0010-04-attachment": {"postgresql": "9:43729c3200b6156b624dce6e873e0772", "h2": "9:2489164eb9e1db4c440328c3a19003ab", "mssql": "9:46f0dfd74b9dce63178939b7b9521cb7", "mysql": "9:bb637357ffc0254377e7d5a6f2a1a02c", "oracle": "9:24d31d4e8d5195a3f99a4a7752d4118c"},
+    "0011-03-package_version": {"postgresql": "9:3112e535231f5bdef99272cceb1b9c61", "h2": "9:e193986c433169dec470826bffcdc624", "mssql": "9:9b91653928e7e031dda50bbeadbe2182", "mysql": "9:91884f9691eb87fb89e0a0d6f2f105c1", "oracle": "9:c6d63673611d91444982f64affd03e01"},
+    "0012-02-sangam_pause": {"postgresql": "9:e57f7c003fed4864605c6969a4d5ba6a", "h2": "9:e57f7c003fed4864605c6969a4d5ba6a", "mssql": "9:9399e217e77e2a5707157b2e7264a7d8", "mysql": "9:8fb2dfeb778337537343f1d9969eecac", "oracle": "9:9925b0e3c88482b986b2d979bdb4bee8"},
+    "0015-03-pack_ledger_posting": {"postgresql": "9:2d0996d76d432d8a73cae3a3bcc4ddcd", "h2": "9:2d0996d76d432d8a73cae3a3bcc4ddcd", "mssql": "9:d25acaac34a5b9f427e8fc49fb06be8d", "mysql": "9:76e8e5aadde3d0dfea2a57fcae6bf0b2", "oracle": "9:3c4c62afcdc09524abc00ef117faa4ec"},
+    "0039-01-exec_partition": {"postgresql": "9:0da62458fddde50fc87eb34adfcf0eb3", "h2": "9:0da62458fddde50fc87eb34adfcf0eb3", "mssql": "9:a005a747b7f976847273129453e84871", "mysql": "9:4945d40e9d8633b5efc3e1f9210ebcf8", "oracle": "9:12af4376bd02e1adbd1fe54789232c87"},
+    "0039-02-exec_slot": {"postgresql": "9:9c30a11f1aeb8c0ee29f4b9a090d9469", "h2": "9:9c30a11f1aeb8c0ee29f4b9a090d9469", "mssql": "9:25c89c687232e86fa1dd7516bee0f852", "mysql": "9:1d8edb697a6984be719b67a89198e22e", "oracle": "9:f0dd5eff8eb765437e8b1ef7b037f9c3"},
+    "0039-03-exec_map": {"postgresql": "9:4d53b64e06ba83905affc3ff2e7d3324", "h2": "9:4d53b64e06ba83905affc3ff2e7d3324", "mssql": "9:df735b9648655a483db63497e76826fe", "mysql": "9:c4c9c5e4d3e31e98270cd97ee54338f6", "oracle": "9:6ac64a81f151d9b6b8cf7b01480f5985"},
+    "0045-01-ops_utc_run": {"postgresql": "9:88231aa94996698e33d76572920233e6", "h2": "9:14a12f71c8a54199ba55e3a53c19d12a", "mssql": "9:8c36ea9229e09c05d1f261b8ffb9d310", "mysql": "9:963a49b2a70430dd6cf2f8f8723ee149", "oracle": "9:e7f70231e968e5e98da3e95770d25c07"},
+}
+
+
+def check_prior_checksums():
+    """SD-600: PRIOR_CHECKSUMS names only CREATE changesets of TABLES, every dialect, and exact v9 checksums."""
+    ids = {f"{cs_id}-{table.lower()}" for cs_id, _, table, _, _, _ in TABLES}
+    for cs, per in PRIOR_CHECKSUMS.items():
+        if cs not in ids:
+            raise SystemExit(f"PRIOR_CHECKSUMS: {cs} is not a CREATE changeset of TABLES")
+        if set(per) != set(DIALECTS):
+            raise SystemExit(f"PRIOR_CHECKSUMS: {cs} must name every dialect {sorted(DIALECTS)}")
+        for dbms, value in per.items():
+            if not re.fullmatch(r"9:[0-9a-f]{32}", value):
+                raise SystemExit(f"PRIOR_CHECKSUMS: {cs} {dbms}: {value!r} is not one exact checksum (never ANY)")
 
 # A NOT NULL column inside a unique index that held a placeholder value becomes nullable, the placeholder rows become
 # NULL and the unique index covers only real values; applied after WIDEN:
@@ -1880,6 +1926,9 @@ def render(dbms):
            "-- add a new changeset file for any change to an applied table.", ""]
     for cs_id, comment, table, cols, pk, indexes in TABLES:
         out.append(f"--changeset sangam:{cs_id}-{table.lower()} dbms:{dbms_tag(dbms)}")
+        prior = PRIOR_CHECKSUMS.get(f"{cs_id}-{table.lower()}")
+        if prior:  # SD-600: the one checksum this changeset had before it was edited in place
+            out.append(f"--validCheckSum: {prior[dbms]}")
         out.append(f"--comment: {comment}")
         lines = [column_sql(dbms, c) for c in cols]
         types = {c[0]: c[1] for c in cols}
@@ -2201,6 +2250,7 @@ def timestamp_inventory():
 
 def main():
     check_pg_catalog_names()
+    check_prior_checksums()
     base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "db", "changelog")
     for dbms in DIALECTS:
         d = os.path.join(base, dbms)

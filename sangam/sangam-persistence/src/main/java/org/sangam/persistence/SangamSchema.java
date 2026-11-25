@@ -218,13 +218,15 @@ public final class SangamSchema {
      * PostgreSQL); plus SEC_SCIM_RESOURCE.person_id (0046-02) and its backfill with the unique index SEC_SCIM_PERSON
      * (0046-03, decision 393 (a): opaque SCIM ids); plus LDG_ACCOUNTING.payload_json (0049-01, owner decision 126 and
      * the audited GL export waiver: the exact GL payload of each kept accounting entry); plus
-     * SEC_POLICY_CHANGE.decision_reason (0050-01, E-33 follow-up 3 (b): the decision reason beside the request reason).
+     * SEC_POLICY_CHANGE.decision_reason (0050-01, E-33 follow-up 3 (b): the decision reason beside the request reason);
+     * plus the generator {@code WIDEN} changesets SD-600: the state column of ten tables to 64 characters on databases
+     * created before 6022568a0 edited their CREATE changesets in place (0052-01..10).
      * The PostgreSQL changelog also holds optional extension changesets (generator {@code PG_EXTENSION_OPTIONAL}: the
      * pgvector column AI_KB_CHUNK.embedding_vec, 0044-08, decision 170). They are recorded only where the extension is
      * enabled, so they are not in this count.
      * The changelog holds {@code PRODUCT_TABLES.size() + ADDITIONAL_CHANGESETS} changesets.
      */
-    public static final int ADDITIONAL_CHANGESETS = 98;
+    public static final int ADDITIONAL_CHANGESETS = 108;
 
     /** Liquibase dbms names used in the changelogs. */
     public enum Dbms {
