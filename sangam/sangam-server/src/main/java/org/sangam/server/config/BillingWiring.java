@@ -252,7 +252,9 @@ public class BillingWiring {
     @Bean
     public InitializingBean sangamBillingConnectorRegistration(BillingConnector billing,
             LedgerTenantDefinitions definitions, ObjectProvider<PartyService> parties, TxSupport tx,
-            ObjectProvider<ConnectorRegistry> registry, ObjectProvider<PackConnectorBindings> bindings, Environment env) {
+            ObjectProvider<ConnectorRegistry> registry, ObjectProvider<PackConnectorBindings> bindings, Environment env,
+            ObjectProvider<ProfileResolver> profileResolver,
+            ObjectProvider<org.sangam.core.time.BusinessClock> businessClock) {
         return () -> {
             ConfigConnectorBinder binder = new ConfigConnectorBinder(registry, bindings);
             // Billing runs on tenant ledgers: register their definitions before the first billing call.
@@ -274,11 +276,25 @@ public class BillingWiring {
             RegistryPayeeDirectory payees = new RegistryPayeeDirectory(tx.dataSource(), party,
                     env.getProperty("sangam.billing.payee.identifier-type", "BANK_ACCOUNT"),
                     tenant -> new RegistryContext(tenant, "system:payment", null, "payment", null, zone));
-            if (binder.register(new PayeeConnector(payees))) {
+            // SD-611: a tenant's profile may say its parties are validated by an external system of record
+            PayeeConnector.Settings settings = payeeSettings(profileResolver.getIfAvailable(),
+                    businessClock.getIfAvailable());
+            if (binder.register(new PayeeConnector(payees, settings))) {
                 Map<String, String> ids = new LinkedHashMap<>();
                 ids.put("registry.party", null);
                 LOG.info("payee connector registry.party registered; {} pack id bound", binder.bind("registry.party", ids));
             }
         };
+    }
+
+    /**
+     * SD-611: the payee connector's settings, read from the tenant's resolved profile on its business date; null (the
+     * party registry path only) without a profile resolver or business clock.
+     */
+    static PayeeConnector.Settings payeeSettings(ProfileResolver resolver, org.sangam.core.time.BusinessClock clock) {
+        if (resolver == null || clock == null) {
+            return null;
+        }
+        return (tenant, path) -> resolver.resolve(tenant, clock.today(tenant)).get(path);
     }
 }

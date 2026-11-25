@@ -24,10 +24,39 @@ public final class PayeeConnector implements SangamConnector {
     /** The refusal of a payee the party registry does not hold (fail-closed, register E-26 Follow-up 2). */
     public static final String NOT_REGISTERED = "PAYEE_NOT_REGISTERED";
 
+    /**
+     * Profile settings (SD-611; generic, data only). With {@value #EXTERNAL_ENABLED} true for the tenant, the party was
+     * registered and validated by an external system of record before the case, and the case carries its id:
+     * {@code payee.resolve} then answers from the case data only, never from the party registry, and stores nothing.
+     * The id input is {@value #EXTERNAL_ID_INPUT} (default {@code partyId}); {@value #EXTERNAL_MULTIPLE_INPUT}
+     * optionally names a boolean input for "several beneficiaries" (default false). A missing or blank id is refused
+     * (fail-closed); {@code payee.register} is refused (the external system registers parties). Setting off or absent:
+     * the party registry path, unchanged.
+     */
+    public static final String EXTERNAL_ENABLED = "party.externalValidation.enabled";
+    public static final String EXTERNAL_ID_INPUT = "party.externalValidation.idInput";
+    public static final String EXTERNAL_MULTIPLE_INPUT = "party.externalValidation.multipleInput";
+    /** The refusal of {@code payee.register} while parties are kept by the external system. */
+    public static final String EXTERNAL_ONLY = "PAYEE_EXTERNALLY_MANAGED";
+    /** The party status answered for an externally validated id. */
+    public static final String EXTERNAL_STATUS = "EXTERNALLY_VALIDATED";
+
+    /** The tenant's settings, read by path; null when the tenant has none. */
+    @FunctionalInterface
+    public interface Settings {
+        Object get(String tenantId, String path);
+    }
+
     private final PayeeDirectory directory;
+    private final Settings settings;
 
     public PayeeConnector(PayeeDirectory directory) {
+        this(directory, null);
+    }
+
+    public PayeeConnector(PayeeDirectory directory, Settings settings) {
         this.directory = directory;
+        this.settings = settings;
     }
 
     @Override
@@ -38,6 +67,14 @@ public final class PayeeConnector implements SangamConnector {
 
     @Override
     public ConnectorResult invoke(ConnectorRequest r) {
+        try {
+            if (external(r.tenantId())) {
+                return externallyValidated(r);
+            }
+        } catch (RuntimeException e) {
+            // the tenant's settings cannot be read: no answer at all, never a guess either way (fail-closed)
+            return ConnectorResult.BusinessFailure.of("PAYEE_SETTINGS_ERROR", e.getMessage());
+        }
         try {
             PayeeDirectory.Resolution res = "payee.register".equals(r.operation())
                     ? directory.register(r.tenantId(), r.input(), r.operationId().toString(), r.str("actor"))
@@ -62,5 +99,42 @@ public final class PayeeConnector implements SangamConnector {
         } catch (RuntimeException e) {
             return ConnectorResult.BusinessFailure.of("PAYEE_DIRECTORY_ERROR", e.getMessage());
         }
+    }
+
+    /** Only the literal boolean true (or text "true") turns the setting on; anything else keeps the registry path. */
+    private boolean external(String tenant) {
+        if (settings == null) {
+            return false;
+        }
+        Object v = settings.get(tenant, EXTERNAL_ENABLED);
+        return Boolean.TRUE.equals(v) || "true".equalsIgnoreCase(String.valueOf(v).trim());
+    }
+
+    private String setting(String tenant, String path, String def) {
+        Object v = settings.get(tenant, path);
+        return v == null || v.toString().isBlank() ? def : v.toString().trim();
+    }
+
+    private ConnectorResult externallyValidated(ConnectorRequest r) {
+        if (!"payee.resolve".equals(r.operation())) {
+            return ConnectorResult.BusinessFailure.of(EXTERNAL_ONLY, "parties of this tenant are registered and"
+                    + " validated by the external system of record, not here");
+        }
+        String idInput = setting(r.tenantId(), EXTERNAL_ID_INPUT, "partyId");
+        Object id = r.input().get(idInput);
+        if (id == null || id.toString().isBlank()) {
+            return ConnectorResult.BusinessFailure.of(NOT_REGISTERED, "the case carries no " + idInput
+                    + " of a validated party; pick the payee validated in the system of record, then check again");
+        }
+        String multipleInput = setting(r.tenantId(), EXTERNAL_MULTIPLE_INPUT, null);
+        Object multiple = multipleInput == null ? null : r.input().get(multipleInput);
+        String partyId = id.toString().trim();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("partyId", partyId);
+        out.put("partyStatus", EXTERNAL_STATUS);
+        out.put("verified", true);
+        out.put("multiple", Boolean.TRUE.equals(multiple) || "true".equalsIgnoreCase(String.valueOf(multiple).trim()));
+        out.put("matchCount", 1);
+        return ConnectorResult.Success.of(out, partyId);
     }
 }
