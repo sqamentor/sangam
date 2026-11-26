@@ -135,7 +135,8 @@ public final class ChannelRuntimeBinder implements ChannelStatusSource {
             // SD-629/SD-637: IFMS budget reservation; IFMS stays the budget owner
             case org.sangam.channels.enterprise.IfmsBudget.TYPE -> org.sangam.channels.enterprise.IfmsBudget.connector(id, profile,
                     new org.sangam.channels.enterprise.IfmsBudget.Settings(URI.create(required(m, "budget-base")),
-                            URI.create(required(m, "identity-base")), required(m, "source-system"), m.get("minor-units-per-rupee")),
+                            URI.create(required(m, "identity-base")), required(m, "source-system"), m.get("minor-units-per-rupee"),
+                            optionalUri(m, "bill-base"), optionalUri(m, "document-base"), optionalUri(m, "payment-base")),
                     tokens.oauth2(URI.create(required(m, "token-uri")), required(m, "client-id"), required(m, "client-secret-ref"),
                             m.get("scope"), secrets, transport),
                     transport);
@@ -146,6 +147,11 @@ public final class ChannelRuntimeBinder implements ChannelStatusSource {
 
     private static ConnectorProfile profile(Object value) {
         return "SIMULATOR".equalsIgnoreCase(String.valueOf(value)) ? ConnectorProfile.SIMULATOR : ConnectorProfile.LIVE;
+    }
+
+    private static URI optionalUri(Map<String, String> m, String key) {
+        String v = m.get(key);
+        return v == null || v.isBlank() ? null : URI.create(v);
     }
 
     private static String required(Map<String, String> m, String key) {

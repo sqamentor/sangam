@@ -53,7 +53,12 @@ public final class IfmsBudget {
     private static final Pattern SAFE_ID = Pattern.compile("^[A-Za-z0-9._:-]{1,128}$");
 
     /** Settings of one tenant's connector (deployment configuration, never per scenario). */
-    public record Settings(URI budgetBase, URI identityBase, String sourceSystem, String minorUnitsPerRupee) {
+    public record Settings(URI budgetBase, URI identityBase, String sourceSystem, String minorUnitsPerRupee,
+                           URI billBase, URI documentBase, URI paymentBase) {
+        public Settings(URI budgetBase, URI identityBase, String sourceSystem, String minorUnitsPerRupee) {
+            this(budgetBase, identityBase, sourceSystem, minorUnitsPerRupee, null, null, null);
+        }
+
         public Settings {
             if (budgetBase == null || identityBase == null) {
                 throw new IllegalArgumentException("budget-base and identity-base are required");
@@ -71,7 +76,8 @@ public final class IfmsBudget {
     public static SangamConnector connector(String id, ConnectorProfile profile, Settings s, ProviderTokens.TokenSource token,
                                             HttpTransport transport) {
         ConnectorDescriptor d = new ConnectorDescriptor(id, TYPE, CapabilityClass.A_IDEMPOTENT_WITH_LOOKUP,
-                List.of("reserve", "status", "pass", "actual", "release"), profile);
+                List.of("reserve", "status", "pass", "actual", "release", "mirror", "sign", "submit", "billStatus", "payment"),
+                profile);
         return new SangamConnector() {
             @Override
             public ConnectorDescriptor descriptor() {
@@ -80,7 +86,7 @@ public final class IfmsBudget {
 
             @Override
             public boolean readOnly(ConnectorRequest r) {
-                return "status".equals(r.operation());
+                return "status".equals(r.operation()) || "billStatus".equals(r.operation()) || "payment".equals(r.operation());
             }
 
             @Override
@@ -90,6 +96,11 @@ public final class IfmsBudget {
                         case "reserve" -> reserve(r);
                         case "status" -> status(r);
                         case "pass", "actual", "release" -> lifecycle(r);
+                        case "mirror" -> mirror(r);
+                        case "sign" -> sign(r);
+                        case "submit" -> submit(r);
+                        case "billStatus" -> billStatus(r);
+                        case "payment" -> payment(r);
                         default -> ConnectorResult.BusinessFailure.of("UNSUPPORTED_OPERATION", r.operation());
                     };
                 } catch (IllegalArgumentException e) {
@@ -278,8 +289,8 @@ public final class IfmsBudget {
                                     String amount, String stage) {
                 String person = r.required("onBehalfOfUserId");
                 Map<String, Object> scope = new LinkedHashMap<>();
-                if ("budget.reserve".equals(action)) {
-                    // the DDO forwards: the DDO office is the seat's scope
+                if ("budget.reserve".equals(action) || "bill.submit".equals(action)) {
+                    // the DDO forwards and submits (SD-657): the DDO office is the seat's scope
                     scope.put("relationshipType", "ADMINISTRATIVE");
                     scope.put("orgId", r.required("ddoCode"));
                 } else {
@@ -327,6 +338,194 @@ public final class IfmsBudget {
                 }
                 // a decide is read-only: nothing happened, the money command is not sent
                 return new Decision(null, ConnectorResult.TransientFailure.noEffect("identity-authz unavailable"));
+            }
+
+            // ---- SD-655 / SD-657: the bill is mirrored into IFMS; the IFMS treasury passes it ------------------------
+
+            private URI base(URI b, String name) {
+                if (b == null) {
+                    throw new IllegalArgumentException(name + " is not configured for this tenant");
+                }
+                return b;
+            }
+
+            /** cde-bill createBill (2.3.0, sourceModule SANGAM), Idempotency-Key derived from the case: one IFMS bill. */
+            private ConnectorResult mirror(ConnectorRequest r) {
+                Map<String, Object> pos = position(r);
+                Map<String, Object> payee = new LinkedHashMap<>();
+                payee.put("lineId", "L1");
+                payee.put("payeeId", r.required("payeeId"));
+                payee.put("claimedAmount", rupees(r.required("amount")));
+                payee.put("paymentMode", r.str("paymentMode", "EKUBER"));
+                Map<String, Object> body = new LinkedHashMap<>();
+                body.put("billTypeCode", r.required("billTypeCode"));
+                body.put("ddoCode", r.required("ddoCode"));
+                body.put("fy", pos.get("fy"));
+                body.put("head", pos.get("head"));
+                body.put("periodFrom", r.required("periodFrom"));
+                body.put("periodTo", r.required("periodTo"));
+                body.put("payees", List.of(payee));
+                body.put("sourceModule", "SANGAM");
+                body.put("sourceRef", caseKey(r));
+                String key = idempotencyKey(r, "mirror");
+                HttpTransport.Outcome o = send(r, "POST", base(s.billBase(), "bill-base").resolve("bills"), body, key, null);
+                if (o instanceof HttpTransport.Outcome.Response resp && resp.is2xx()) {
+                    String id = tree(resp).path("billId").asText("");
+                    if (!SAFE_ID.matcher(id).matches()) {
+                        return ConnectorResult.OutcomeUnknown.of("IFMS answered without a bill id");
+                    }
+                    return ConnectorResult.Success.of(Map.of("outcome", "MIRRORED", "ifmsBillId", id,
+                            "sourceSystem", s.sourceSystem(), "idempotencyKey", key), id);
+                }
+                return refusalOrUnknown(o, "REFUSED");
+            }
+
+            /**
+             * document-dsc: store the bill text and verify the DDO's signature envelope (SD-656: in the local demo the
+             * envelope carries the static code; anywhere else a real envelope). Only valid=true yields an envelope id.
+             */
+            private ConnectorResult sign(ConnectorRequest r) {
+                String billId = safe(r.required("ifmsBillId"), "ifmsBillId");
+                String signer = r.required("onBehalfOfUserId");
+                String text = "IFMS bill " + billId + " v1 amount " + rupees(r.required("amount")) + " case " + caseKey(r);
+                byte[] doc = text.getBytes(StandardCharsets.UTF_8);
+                String boundary = "sgm" + UUID.randomUUID().toString().replace("-", "");
+                StringBuilder mp = new StringBuilder();
+                for (String[] f : new String[][] {{"docType", "BILL_SUBMISSION"}, {"objectType", "BILL"}, {"objectId", billId},
+                        {"retentionClass", r.str("retentionClass", "BILL")}}) {
+                    mp.append("--").append(boundary).append("\r\nContent-Disposition: form-data; name=\"").append(f[0])
+                            .append("\"\r\n\r\n").append(f[1]).append("\r\n");
+                }
+                mp.append("--").append(boundary).append("\r\nContent-Disposition: form-data; name=\"file\"; filename=\"bill.txt\"")
+                        .append("\r\nContent-Type: text/plain\r\n\r\n").append(text).append("\r\n--").append(boundary).append("--\r\n");
+                URI docs = base(s.documentBase(), "document-base");
+                Map<String, String> h = headers(r, idempotencyKey(r, "sign-doc"), null);
+                h.put("Content-Type", "multipart/form-data; boundary=" + boundary);
+                HttpTransport.Outcome stored = transport.execute(r.tenantId(), new HttpTransport.Call("POST", docs.resolve("documents"), h,
+                        mp.toString().getBytes(StandardCharsets.UTF_8), null, true), deadline(r));
+                if (!(stored instanceof HttpTransport.Outcome.Response sr && sr.is2xx())) {
+                    return refusalOrUnknown(stored, "REFUSED");
+                }
+                String docId = tree((HttpTransport.Outcome.Response) stored).path("docId").asText("");
+                if (!SAFE_ID.matcher(docId).matches()) {
+                    return ConnectorResult.OutcomeUnknown.of("document-dsc answered without a docId");
+                }
+                String envelope = r.str("signatureEnvelopeBase64");
+                if (envelope == null || envelope.isBlank()) {
+                    String code = r.str("signCode");
+                    if (code == null || code.isBlank()) {
+                        return ConnectorResult.BusinessFailure.of("SIGNATURE_MISSING", "the DDO did not sign");
+                    }
+                    // SD-656 demo envelope (accepted only by the demo signer of document-dsc, demo profile + flag)
+                    String env = "ONEIFMS-DEMO-SIGN/1\n" + code + "\n" + sha256Hex(doc);
+                    envelope = java.util.Base64.getEncoder().encodeToString(env.getBytes(StandardCharsets.UTF_8));
+                }
+                Map<String, Object> vb = new LinkedHashMap<>();
+                vb.put("docId", docId);
+                vb.put("envelopeBase64", envelope);
+                vb.put("signerUserId", signer);
+                HttpTransport.Outcome v = send(r, "POST", docs.resolve("signatures/verify"), vb, idempotencyKey(r, "sign"), null);
+                if (v instanceof HttpTransport.Outcome.Response vr && vr.is2xx()) {
+                    JsonNode n = tree(vr);
+                    String envId = n.path("signatureEnvelopeDocId").asText("");
+                    if (!n.path("valid").asBoolean(false) || !SAFE_ID.matcher(envId).matches()) {
+                        return ConnectorResult.BusinessFailure.of("SIGNATURE_INVALID", "document-dsc did not verify the signature");
+                    }
+                    return ConnectorResult.Success.of(Map.of("outcome", "SIGNED", "signatureEnvelopeDocId", envId,
+                            "sourceSystem", s.sourceSystem()), envId);
+                }
+                return refusalOrUnknown(v, "REFUSED");
+            }
+
+            /** cde-bill submitBill, decided for the DDO seat, adopting the reservation made at the forward (2.3.0). */
+            private ConnectorResult submit(ConnectorRequest r) {
+                String billId = safe(r.required("ifmsBillId"), "ifmsBillId");
+                Map<String, Object> body = new LinkedHashMap<>();
+                body.put("version", 1);
+                body.put("signatureEnvelopeDocId", safe(r.required("signatureEnvelopeDocId"), "signatureEnvelopeDocId"));
+                body.put("adoptReservationId", safe(r.required("reservationId"), "reservationId"));
+                Decision decision = decide(r, "bill.submit", "BILL", billId, 1, rupees(r.required("amount")), "SUBMIT");
+                if (decision.refusal() != null) {
+                    return decision.refusal();
+                }
+                String key = idempotencyKey(r, "submit");
+                HttpTransport.Outcome o = send(r, "POST", base(s.billBase(), "bill-base").resolve("bills/" + billId + "/submit"),
+                        body, key, decision.id());
+                if (o instanceof HttpTransport.Outcome.Response resp && resp.is2xx()) {
+                    return ConnectorResult.Success.of(Map.of("outcome", "SUBMITTED", "ifmsBillId", billId,
+                            "billState", tree(resp).path("status").asText(""), "sourceSystem", s.sourceSystem()), billId);
+                }
+                return refusalOrUnknown(o, "REFUSED");
+            }
+
+            /** cde-bill getBill: the IFMS status of the mirrored bill (read-only). */
+            private ConnectorResult billStatus(ConnectorRequest r) {
+                String billId = safe(r.required("ifmsBillId"), "ifmsBillId");
+                HttpTransport.Outcome o = send(r, "GET", base(s.billBase(), "bill-base").resolve("bills/" + billId), null, null, null);
+                if (o instanceof HttpTransport.Outcome.Response resp && resp.is2xx()) {
+                    return ConnectorResult.Success.of(Map.of("outcome", "READ", "billState", tree(resp).path("status").asText(""),
+                            "sourceSystem", s.sourceSystem()), billId);
+                }
+                return ConnectorResult.TransientFailure.noEffect("bill read failed");
+            }
+
+            /**
+             * cde-payment findPayments by bill (read-only): the line state and, for a credit, its evidence. A message
+             * only wakes the case; this read is what the case acts on.
+             */
+            private ConnectorResult payment(ConnectorRequest r) {
+                String billId = safe(r.required("ifmsBillId"), "ifmsBillId");
+                URI uri = base(s.paymentBase(), "payment-base").resolve("payments?billId=" + URLEncoder.encode(billId, StandardCharsets.UTF_8));
+                HttpTransport.Outcome o = send(r, "GET", uri, null, null, null);
+                if (!(o instanceof HttpTransport.Outcome.Response resp && resp.is2xx())) {
+                    return ConnectorResult.TransientFailure.noEffect("payment read failed");
+                }
+                JsonNode list = tree(resp);
+                Map<String, Object> out = new LinkedHashMap<>();
+                out.put("sourceSystem", s.sourceSystem());
+                if (!list.isArray() || list.isEmpty()) {
+                    out.put("outcome", "NONE");
+                    out.put("paymentState", "NONE");
+                    return ConnectorResult.Success.of(out, null);
+                }
+                if (list.size() != 1) {
+                    // one payee line per mirrored bill (mirror sends one); anything else is not decided here
+                    out.put("outcome", "AMBIGUOUS");
+                    out.put("paymentState", "AMBIGUOUS");
+                    return ConnectorResult.Success.of(out, null);
+                }
+                JsonNode p = list.get(0);
+                String state = p.path("state").asText("");
+                out.put("outcome", "READ");
+                out.put("paymentState", state);
+                out.put("logicalPaymentId", p.path("logicalPaymentId").asText(""));
+                String evidence = "";
+                for (JsonNode h : p.path("stateHistory")) {
+                    if (state.equals(h.path("toState").asText()) && !h.path("evidenceId").asText("").isBlank()) {
+                        evidence = h.path("evidenceId").asText();
+                    }
+                }
+                out.put("evidenceId", evidence);
+                out.put("paidAmount", p.path("netAmount").asText(""));
+                return ConnectorResult.Success.of(out, p.path("logicalPaymentId").asText(null));
+            }
+
+            private Map<String, String> headers(ConnectorRequest r, String idem, String decisionId) {
+                Map<String, String> h = new LinkedHashMap<>();
+                h.put("Accept", "application/json");
+                h.put("Authorization", "Bearer " + token.token(r.tenantId()));
+                h.put("X-Correlation-Id", "sgm-" + (r.operationId() == null ? UUID.randomUUID() : r.operationId()));
+                if (idem != null) {
+                    h.put("Idempotency-Key", idem);
+                }
+                if (decisionId != null) {
+                    h.put("X-Authz-Decision-Id", decisionId);
+                }
+                return h;
+            }
+
+            private long deadline(ConnectorRequest r) {
+                return r.deadline() == null ? 0 : r.deadline().toEpochMilli();
             }
 
             // ---- helpers ------------------------------------------------------------------------------------------
@@ -425,8 +624,19 @@ public final class IfmsBudget {
         };
     }
 
-    /** The bill's source id in IFMS: the Sangam business key (SD-636). */
+    /**
+     * The bill's source id in IFMS: the IFMS bill id once the bill is mirrored (SD-657: the reservation is then made for
+     * that bill and adopted at submit), else the Sangam business key (SD-636).
+     */
     static String sourceId(ConnectorRequest r) {
+        String mirrored = r.str("ifmsBillId");
+        if (mirrored != null && !mirrored.isBlank()) {
+            return safe(mirrored, "ifmsBillId");
+        }
+        return caseKey(r);
+    }
+
+    static String caseKey(ConnectorRequest r) {
         String bk = r.businessKey();
         if (bk == null || bk.isBlank() || !SAFE_ID.matcher(bk).matches()) {
             throw new IllegalArgumentException("the case has no safe business key");
@@ -452,7 +662,7 @@ public final class IfmsBudget {
      * same key (SD-157 rule: never a new key after a time-out).
      */
     static String idempotencyKey(ConnectorRequest r, String operation) {
-        String plain = "sgm:" + r.tenantId() + ":" + sourceId(r) + ":" + operation + ":v" + sourceVersion(r);
+        String plain = "sgm:" + r.tenantId() + ":" + caseKey(r) + ":" + operation + ":v" + sourceVersion(r);
         if (KEY.matcher(plain).matches()) {
             return plain;
         }
@@ -469,6 +679,21 @@ public final class IfmsBudget {
             return Json.MAPPER.readTree(resp.body());
         } catch (java.io.IOException e) {
             return Json.MAPPER.createObjectNode();
+        }
+    }
+
+    static String safe(String v, String name) {
+        if (v == null || !SAFE_ID.matcher(v).matches()) {
+            throw new IllegalArgumentException(name + " is not a safe id");
+        }
+        return v;
+    }
+
+    static String sha256Hex(byte[] b) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
         }
     }
 
