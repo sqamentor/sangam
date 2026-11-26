@@ -74,3 +74,32 @@ export async function bridgeToken(): Promise<string | null> {
   refused = !t;
   return t;
 }
+
+/** The user a token names: sub, else preferred_username ('' when unreadable). */
+export function tokenSubject(token: string | null | undefined): string {
+  if (!token || token.split('.').length !== 3) return '';
+  try {
+    const c = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))) as { sub?: unknown; preferred_username?: unknown };
+    return typeof c.sub === 'string' ? c.sub : typeof c.preferred_username === 'string' ? c.preferred_username : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * SD-631: the OneIFMS role switcher may have changed the demo user since this page took its token (another tab,
+ * the back button). Asks the bridge again, bypassing the held token, and answers whether the user is now different:
+ * a different subject, a token where there was none, or no token where there was one. The new token (or none) is
+ * then the held one.
+ */
+export async function bridgeUserChanged(): Promise<boolean> {
+  const path = config().demoBridge;
+  if (!path) return false;
+  const before = held ? tokenSubject(held.token) : '';
+  const wasRefused = refused;
+  held = null;
+  const t = await bridgeToken();
+  const after = t ? tokenSubject(t) : '';
+  if (!t) active = false;
+  return after !== before || (wasRefused && !!t);
+}

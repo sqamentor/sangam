@@ -95,6 +95,26 @@ describe('AuthProvider with the demo bridge (SD-631)', () => {
     await waitFor(() => expect(window.sessionStorage.getItem('sangam.seat')).toBe('s1'));
   });
 
+  it('follows the OneIFMS role switcher: on focus a different bridge user reloads the session', async () => {
+    setConfig({ ...base, demoBridge: '/bff/demo/sangam/token' });
+    const jwtOf = (sub: string) => `eyJhbGciOiJub25lIn0.${btoa(JSON.stringify({ sub, preferred_username: sub })).replace(/=+$/, '')}.sig`;
+    let current = 'pawan.tanwar';
+    vi.stubGlobal('fetch', vi.fn(async () => json({ accessToken: jwtOf(current), expiresAt: new Date(Date.now() + 300_000).toISOString() }, 200)));
+    api.get.mockImplementation(async () => ({ ...ME, userId: current, displayName: current }));
+    render(<AuthProvider><Shell /></AuthProvider>);
+    await waitFor(() => expect(screen.getByTestId('status').textContent).toBe('in:pawan.tanwar'));
+    for (const next of ['saroj.shekhawat', 'vandana.ranawat']) {
+      current = next; // the role was switched in OneIFMS (another tab)
+      window.dispatchEvent(new Event('focus'));
+      await waitFor(() => expect(screen.getByTestId('status').textContent).toBe(`in:${next}`));
+    }
+    // the same user on focus: no reload of the session
+    const calls = api.get.mock.calls.length;
+    window.dispatchEvent(new Event('focus'));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(api.get.mock.calls.length).toBe(calls);
+  });
+
   it('stays signed out when the bridge refuses (outside a demo)', async () => {
     setConfig({ ...base, demoBridge: '/bff/demo/sangam/token' });
     vi.stubGlobal('fetch', vi.fn(async () => json({ code: 'DEMO_LOGIN_NOT_ALLOWED' }, 403)));

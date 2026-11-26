@@ -15,7 +15,7 @@ import type { Me, Role, SeatHolding } from '../api/types';
 import { config } from '../config';
 import { setTenantLocale } from '../i18n';
 import { failureText } from './failure';
-import { bridgeActive, bridgeToken, clearBridge } from './demoBridge';
+import { bridgeActive, bridgeToken, bridgeUserChanged, clearBridge } from './demoBridge';
 
 type Status = 'loading' | 'anonymous' | 'authenticated' | 'error';
 
@@ -218,6 +218,36 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       cancelled = true;
     };
   }, [mode, loadMe, nonce]);
+
+  // SD-631: Sangam follows the OneIFMS demo role switcher. When the page comes back (focus, tab shown again, restored
+  // from the back/forward cache), the bridge is asked again; if it now names another user (or none, or one where
+  // there was none), the session is loaded again for that user (the kept seat of the previous one is dropped there).
+  useEffect(() => {
+    if (mode !== 'oidc' || !config().demoBridge) return;
+    let busy = false;
+    const recheck = () => {
+      if (busy || document.visibilityState === 'hidden') return;
+      busy = true;
+      void bridgeUserChanged()
+        .then((changed) => {
+          if (changed) setNonce((n) => n + 1);
+        })
+        .finally(() => {
+          busy = false;
+        });
+    };
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) recheck();
+    };
+    window.addEventListener('focus', recheck);
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      window.removeEventListener('focus', recheck);
+      document.removeEventListener('visibilitychange', recheck);
+      window.removeEventListener('pageshow', onShow);
+    };
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'oidc') return;
