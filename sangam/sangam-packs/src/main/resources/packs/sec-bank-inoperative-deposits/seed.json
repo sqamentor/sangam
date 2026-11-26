@@ -21,7 +21,7 @@
   "holdings": [
     {
       "seat": "BDV-OPS-CHECKER",
-      "person": "bdv.ops-checker",
+      "person": "bdv.bdv-ops-checker",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

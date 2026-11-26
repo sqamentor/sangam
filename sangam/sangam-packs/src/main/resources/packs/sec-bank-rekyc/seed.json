@@ -21,7 +21,7 @@
   "holdings": [
     {
       "seat": "BRK-OPS-CHECKER",
-      "person": "brk.ops-checker",
+      "person": "brk.brk-ops-checker",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

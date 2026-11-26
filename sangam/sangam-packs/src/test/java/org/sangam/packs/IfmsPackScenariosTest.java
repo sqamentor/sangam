@@ -612,18 +612,15 @@ class IfmsPackScenariosTest {
         noIncidents(bk);
     }
 
-    /** SD-637: lifecycle switch on and the pass not confirmed by IFMS -> the case is held, never paid (fail closed). */
+    /** SD-655 / SD-659 step 5: the old lifecycle switch set ON no longer makes Sangam call IFMS pass or release. */
     @Test
-    void lifecycleOnAndAPassNotConfirmedHoldsTheCase() {
-        String bk = start("sangam-ifms-bill", "BL-LIFE", ifmsBill(";budget.ifms.lifecycle=ON",
-                "FAILED:RESERVATION_VERSION_UNAVAILABLE @ reservationId=RSV-SIM-1||" + RESERVED));
-        List<String> done = run(bk, forwarded().stopAt("bl_ifmsPassHold", 1));
+    void theRemovedLifecycleSwitchNeverCallsIfmsPassOrRelease() {
+        String bk = start("sangam-ifms-bill", "BL-LIFE", ifmsBill(";budget.ifms.lifecycle=ON", RESERVED));
+        List<String> done = run(bk, forwarded());
         String r = report(bk, done);
-        assertFalse(driver.ended(bk), r);
-        assertEquals(1, engine.getTaskService().createTaskQuery().processInstanceId(pid(bk))
-                .taskDefinitionKey("bl_ifmsPassHold").count(), r + ": held for a person");
-        assertEquals(1, count(calls(bk), "ifms.budgetReservation.pass"), r);
-        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing paid");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.pass"), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.release"), r);
+        closed(bk, done);
     }
 
     // ------------------------------------------------------------------ SD-655 / SD-657: IFMS treasury passes

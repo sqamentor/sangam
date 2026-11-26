@@ -320,9 +320,8 @@ def bill():
     # SD-637: the profile paths of the budget-owner settings are values (a start variable never redirects them)
     d = s.setv('bl_defaults', 'Configuration', values='billFormKind=BILL;budgetOwnerPath=budget.owner;'
                'budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;'
-               'budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;budgetSeatScopePath=budget.ifms.treasurySeatScope;'
-               'budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter;'
-               'ifmsReleaseTrigger=FINAL_REJECTION',
+               'budgetEscalatePath=budget.wait.escalateAfter;'
+               'budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter',
                defaults='billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;'
                'payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;'
                'partyId=;ifsc=;docPaymentRail=DEFAULT;'
@@ -420,11 +419,9 @@ def bill():
     s.flow(fwg, obo, "ddoForwardDecision == 'forward'", 'forwarded')
     reads = [('bfy', 'budgetYearPath', 'Financial year (profile)'), ('bretry', 'budgetRetryPath', 'Retry interval (profile)'),
              ('besc', 'budgetEscalatePath', 'Escalate after (profile)'),
-             ('blife', 'budgetLifecyclePath', 'IFMS pass / actual / release switch (profile)'),
-             ('bseat', 'budgetSeatScopePath', 'Treasury seat scope for pass and release (profile)'),
              ('bbill', 'budgetBillOwnerPath', 'Who passes the bill: IFMS treasury (profile; SD-655)'),
              ('bpesc', 'budgetPayEscalatePath', 'Escalate a payment wait after (profile)')]
-    optional_reads = ('bseat', 'bbill', 'bpesc')   # may be unset; the read itself must still complete
+    optional_reads = ('bbill', 'bpesc')   # may be unset; the read itself must still complete
     entries = []
     for pre, path, label in reads:
         entries.append(checked_query(s, 'bl_' + pre, label, 'config.profile', 'profile.value', path + '>path', pre,
@@ -585,30 +582,15 @@ def bill():
     s.flow(bg, unconfirmed_hold(p, s, 'bl_ifmsBookHold', 'Actual not booked in IFMS: check, then try again | '
                                 'IFMS में वास्तविक व्यय दर्ज नहीं', '${scrutinySeat}', ae), None, 'not booked', default=True)
 
-    def lifecycle(op, label, inputs, sangam_step, next_step):
-        """IFMS pass / actual / release behind the profile switch budget.ifms.lifecycle (owner, SD-637 blockers:
-        reservation version not published, payment evidence, no role holds budget.release). Off (unset): IFMS keeps
-        the reservation and nothing is called. On: the call must complete, else the case is held (fail closed)."""
-        cap = op[0].upper() + op[1:]
+    def owner_route(op, sangam_step, next_step):
+        """SD-655/SD-659 step 5: pass (and so a treasury return) happens in IFMS, so Sangam never calls IFMS pass or
+        release (the SD-637 lifecycle switch budget.ifms.lifecycle and its calls are removed). Budget owner IFMS: IFMS
+        keeps and settles its reservation; the IFMS-owned bill route (budget.ifms.billOwner=IFMS) never reaches here."""
         g = s.xgw('bl_' + op + 'OwnerGw', 'Budget owner?')
-        ce, c = checked_query(s, 'bl_ifms' + cap, label, 'ifms.budgetReservation', op,
-                              inputs, 'ifms' + cap, ['ifms' + cap + 'Outcome'], mode='submit', step='ifms' + cap)
-        cg = s.xgw('bl_ifms' + cap + 'Gw', label + '?')
-        s.flow(c, cg)
-        s.flow(cg, next_step, f"ifms{cap}Status == 'COMPLETED' && ifms{cap}Outcome != null", 'done')
-        s.flow(cg, unconfirmed_hold(p, s, 'bl_ifms' + cap + 'Hold', label + ' not confirmed in IFMS: check, then try '
-                                    'again | IFMS में पुष्टि नहीं', '${scrutinySeat}', ce), None, 'not confirmed',
-               default=True)
-        s.flow(g, ce, "bownValue == 'IFMS' && blifeValue == 'ON'", 'IFMS, lifecycle on')
-        s.flow(g, next_step, "bownValue == 'IFMS' && blifeValue != 'ON'", 'IFMS keeps the reservation (switch off)')
+        s.flow(g, next_step, "bownValue == 'IFMS'", 'IFMS keeps the reservation (SD-655)')
         s.flow(g, sangam_step, None, 'Sangam ledger', default=True)
         return g
 
-    # the treasury officer who passed or returned the bill is the last actor of the PAO chain (SD-637, SD-641: the
-    # passing officer's seat holds budget.pass and budget.release); the decision binds Reservation.reservationVersion
-    # (budget-availability 2.3.0, SD-643), read by the connector just before the call
-    life_in = ('ifmsResReservationId>reservationId,amount,ddoCode,bfyValue>fy,headOfAccount,caseVersion>sourceVersion,'
-               'lastActorPerson>onBehalfOfUserId,lastActorSeat>seatId,bseatValue>seatScopeOrgId')
     fg = s.xgw('bl_fundsGw', 'Funds available?')
     s.flow(fa, fg)
     hold = s.catch_msg('bl_hold', 'Held for budget (released on allotment)', 'sangam.ifms.fundsAllotted')
@@ -628,12 +610,9 @@ def bill():
                  form='ifms-bill/revise', decision=('reviseDecision', ['resubmit', 'withdraw']),
                  fields=['objectionMemo', 'remarks*', 'documents'])
     ex = core(s, 'bl_pay', 'Payment through the rail (core execution)', 'execution')
-    passg = lifecycle('pass', 'Confirm the reservation in IFMS (treasury pass)', life_in, 'bl_payeeVerify',
-                      'bl_payeeVerify')
-    # SD-641: a treasury return releases the reservation (contract 2.x trigger FINAL_REJECTION; an objection that only
-    # holds it is IFMS's /hold, not used here); the resubmitted version reserves again under its own key
-    relg = lifecycle('release', 'Release the reservation in IFMS',
-                     life_in + ',ifmsReleaseTrigger>trigger', rel, rev)
+    passg = owner_route('pass', 'bl_payeeVerify', 'bl_payeeVerify')
+    # a Sangam-chain return releases the Sangam encumbrance only; with budget owner IFMS the reservation stays IFMS's
+    relg = owner_route('release', rel, rev)
     outcome(s, 'bl_chainGw', 'paoOutcome', {'PASSED': passg}, relg)
     s.flow(chain, 'bl_chainGw')
     s.flow(rel, rev)

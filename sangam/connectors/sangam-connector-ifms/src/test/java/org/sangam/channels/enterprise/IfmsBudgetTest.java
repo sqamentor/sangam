@@ -301,99 +301,65 @@ class IfmsBudgetTest {
         assertEquals(0, ifms.reserveHeaders.size());
     }
 
+    static ConnectorRequest actual(Map<String, String> extra) {
+        Map<String, String> in = new java.util.HashMap<>(Map.of("reservationId", "RES-1", "amount", "369270",
+                "ddoCode", "PHL-DDO-0442", "onBehalfOfUserId", "ddo.user", "seatId", "DDO-1", "seatScopeOrgId", "PHL-DDO-0442",
+                "evidenceId", "EV-1", "voucherId", "V-1"));
+        in.putAll(extra);
+        return new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1", "actual",
+                Map.copyOf(in), null);
+    }
+
+    /** SD-655 / SD-659 step 5: pass and release happen in IFMS; the connector offers neither and sends nothing. */
     @Test
-    void passWithoutAPublishedReservationVersionFailsClosed() {
-        // a 2.2.0 provider publishes no reservationVersion; the decision cannot be bound, so nothing is sent
+    void passAndReleaseAreNoLongerOffered() {
+        for (String op : new String[] {"pass", "release"}) {
+            ConnectorRequest r = new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1", op,
+                    Map.of("reservationId", "RES-1", "amount", "369270"), null);
+            ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(r), op);
+            assertEquals("UNSUPPORTED_OPERATION", f.code());
+            assertFalse(c.descriptor().operations().contains(op), op);
+        }
+        assertEquals(0, ifms.decides.size());
+        assertEquals(0, ifms.commands.size());
+    }
+
+    @Test
+    void actualWithoutAPublishedReservationVersionFailsClosed() {
         ifms.reservationVersion = null;
-        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(pass()));
+        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(actual(Map.of())));
         assertEquals("RESERVATION_VERSION_UNAVAILABLE", f.code());
         assertEquals(0, ifms.decides.size(), "no decision asked");
         assertEquals(0, ifms.commands.size(), "nothing sent");
     }
 
-    static ConnectorRequest pass() {
-        return new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1", "pass",
-                Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
-                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1", "seatScopeOrgId", "RJ-STATE"), null);
-    }
-
-    /** SD-652 (5): pass is decided on the treasury seat's own scope, never on the DDO office. */
+    /** SD-643: the actual binds the reservation's published version; zero or negative is never bound. */
     @Test
-    void passIsDecidedOnTheTreasurySeatScopeNotTheDdoOffice() {
-        assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
-        JsonNode scope = ifms.decides.get(0).path("scope");
-        assertEquals("RJ-STATE", scope.path("orgId").asText());
-        assertEquals("ADMINISTRATIVE", scope.path("relationshipType").asText());
-    }
-
-    /** SD-652 (1): the pass carries the identity-authz decision taken for the passing seat, not a made-up reference. */
-    @Test
-    void thePassDecisionIdIsTheRealIdentityDecision() {
-        assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
-        assertEquals(ifms.lastDecisionId, ifms.commands.get(0).path("passDecisionId").asText());
-        assertFalse(ifms.commands.get(0).path("passDecisionId").asText().startsWith("sangam:"));
-    }
-
-    /** A repeat after a lost answer finds the reservation PASSED: no new decision, nothing sent again. */
-    @Test
-    void aRepeatedPassOfAPassedReservationSendsNothing() {
-        ifms.reservationState = "PASSED";
-        ConnectorResult.Success s = assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
-        assertTrue(s.duplicate());
-        assertEquals(0, ifms.decides.size());
-        assertEquals(0, ifms.commands.size());
-    }
-
-    /** SD-652 (5) planted gap: no seat scope, no decision and nothing sent. */
-    @Test
-    void passWithoutASeatScopeFailsClosed() {
-        ConnectorRequest r = new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1",
-                "pass", Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
-                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1"), null);
-        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(r));
-        assertEquals("SEAT_SCOPE_MISSING", f.code());
-        assertEquals(0, ifms.decides.size());
-        assertEquals(0, ifms.commands.size());
-    }
-
-    /** SD-643: the pass decision binds the reservation's published version (2.3.0), never a stale or absent one. */
-    @Test
-    void passBindsTheDecisionToThePublishedReservationVersion() {
-        ifms.reservationVersion = 7L;
-        ConnectorResult r = c.invoke(pass());
-        assertInstanceOf(ConnectorResult.Success.class, r, r::toString);
-        assertEquals(1, ifms.decides.size());
-        JsonNode d = ifms.decides.get(0);
-        assertEquals("budget.pass", d.path("action").asText());
-        assertEquals("RESERVATION", d.path("objectType").asText());
-        assertEquals(7L, d.path("onBehalfOf").path("objectVersion").asLong(d.path("objectVersion").asLong()),
-                "bound to version 7: " + d);
-        assertEquals(1, ifms.commands.size());
-    }
-
-    /** SD-643 planted fault: a version that is not a positive integer is never bound. */
-    @Test
-    void aZeroOrNegativeVersionIsNeverBound() {
+    void actualBindsThePublishedVersionAndNeverAZeroOne() {
         for (long v : new long[] {0L, -1L}) {
             ifms.reservationVersion = v;
-            assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(pass()), "version " + v);
+            assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(actual(Map.of())), "version " + v);
         }
         assertEquals(0, ifms.decides.size());
+        ifms.reservationVersion = 7L;
+        ConnectorResult r = c.invoke(actual(Map.of()));
+        assertInstanceOf(ConnectorResult.Success.class, r, r::toString);
+        JsonNode d = ifms.decides.get(0);
+        assertEquals("budget.actual", d.path("action").asText());
+        assertEquals(7L, d.path("onBehalfOf").path("objectVersion").asLong());
+        JsonNode b = ifms.commands.get(0);
+        assertEquals("EV-1", b.path("evidenceId").asText());
+        assertEquals("V-1", b.path("voucherId").asText());
+        assertEquals("3692.70", b.path("amount").asText());
     }
 
-    /** SD-641: a treasury return releases with the contract trigger and the case as reference. */
+    /** Planted gap: no scope named, no decision and nothing sent. */
     @Test
-    void releaseSendsTheContractTriggerAndTheCaseReference() {
-        ConnectorRequest r = new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1",
-                "release", Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
-                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1", "trigger", "final_rejection",
-                        "seatScopeOrgId", "RJ-STATE"), null);
-        assertInstanceOf(ConnectorResult.Success.class, c.invoke(r));
-        assertEquals("budget.release", ifms.decides.get(0).path("action").asText());
-        JsonNode b = ifms.commands.get(0);
-        assertEquals("FINAL_REJECTION", b.path("trigger").asText());
-        assertEquals("sangam:RJ-B-RJ2627-000067-R1", b.path("triggerRef").asText());
-        assertEquals("3692.70", b.path("requestedAmount").asText());
+    void actualWithoutAScopeFailsClosed() {
+        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class,
+                c.invoke(actual(Map.of("seatScopeOrgId", ""))));
+        assertEquals("SEAT_SCOPE_MISSING", f.code());
+        assertEquals(0, ifms.commands.size());
     }
 
     @Test

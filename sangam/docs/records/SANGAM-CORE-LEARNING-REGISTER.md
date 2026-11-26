@@ -39,7 +39,7 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer (connectors/sangam-connector-ifms) |
 | L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | pending (step 6) |
 | L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending |
-| L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted |
+| L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted (pack calls, lifecycle switch, connector pass/release ops, 2 hold forms); actual kept for the IFMS-owned route |
 | L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | pending (step 7) |
 | L-26 | Service-to-service auth needed | auth mode (client credentials / mTLS) as config | EV-M-1302 | PHED | yes | backlog B-01 |
 | L-27 | Deployer rights global | per-tenant deployer role | EV-M-1302 | PHED | yes | pending (step 7) |

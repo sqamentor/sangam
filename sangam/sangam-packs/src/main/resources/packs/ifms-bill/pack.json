@@ -129,14 +129,6 @@
     },
     {
       "kind": "FORM",
-      "path": "packs/ifms-bill/forms/ifmsPassHold.form.json"
-    },
-    {
-      "kind": "FORM",
-      "path": "packs/ifms-bill/forms/ifmsReleaseHold.form.json"
-    },
-    {
-      "kind": "FORM",
       "path": "packs/ifms-bill/forms/payee-hold.form.json"
     },
     {

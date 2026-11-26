@@ -76,7 +76,7 @@ public final class IfmsBudget {
     public static SangamConnector connector(String id, ConnectorProfile profile, Settings s, ProviderTokens.TokenSource token,
                                             HttpTransport transport) {
         ConnectorDescriptor d = new ConnectorDescriptor(id, TYPE, CapabilityClass.A_IDEMPOTENT_WITH_LOOKUP,
-                List.of("reserve", "status", "pass", "actual", "release", "mirror", "sign", "submit", "billStatus", "payment"),
+                List.of("reserve", "status", "actual", "mirror", "sign", "submit", "billStatus", "payment"),
                 profile);
         return new SangamConnector() {
             @Override
@@ -95,7 +95,7 @@ public final class IfmsBudget {
                     return switch (r.operation()) {
                         case "reserve" -> reserve(r);
                         case "status" -> status(r);
-                        case "pass", "actual", "release" -> lifecycle(r);
+                        case "actual" -> lifecycle(r);   // SD-655/SD-659 step 5: pass and release happen in IFMS
                         case "mirror" -> mirror(r);
                         case "sign" -> sign(r);
                         case "submit" -> submit(r);
@@ -202,7 +202,7 @@ public final class IfmsBudget {
                 };
             }
 
-            // ---- pass / actual / release ---------------------------------------------------------------------------
+            // ---- actual (pass and release removed: SD-655) ---------------------------------------------------------------------------
 
             private ConnectorResult lifecycle(ConnectorRequest r) {
                 String rid = r.required("reservationId");
@@ -226,46 +226,14 @@ public final class IfmsBudget {
                 }
                 String op = r.operation();
                 Map<String, Object> body = new LinkedHashMap<>();
-                String done;
-                switch (op) {
-                    case "pass" -> {
-                        // SD-652: passDecisionId is the identity-authz decision taken below for the passing officer's
-                        // seat (never a made-up reference); set once the decision is known
-                        body.put("admittedAmount", rupees(r.required("amount")));
-                        done = "PASSED";
-                    }
-                    case "actual" -> {
-                        body.put("evidenceId", r.required("evidenceId"));
-                        body.put("voucherId", r.required("voucherId"));
-                        body.put("amount", rupees(r.required("amount")));
-                        done = "ACTUAL";
-                    }
-                    default -> {
-                        body.put("trigger", r.required("trigger").toUpperCase(Locale.ROOT));
-                        body.put("triggerRef", r.str("triggerRef", "sangam:" + r.businessKey()));
-                        body.put("requestedAmount", rupees(r.required("amount")));
-                        done = "RELEASED";
-                    }
-                }
-                // a repeat after a lost answer: the change already took effect, so it is the answer (a new decision
-                // would change the body and IFMS would refuse the same key as reused)
-                String already = res.path("state").asText("");
-                if (("pass".equals(op) && "PASSED".equals(already)) || ("release".equals(op) && "RELEASED".equals(already))) {
-                    Map<String, Object> out = new LinkedHashMap<>();
-                    out.put("outcome", done);
-                    out.put("reservationId", rid);
-                    out.put("state", already);
-                    out.put("sourceSystem", s.sourceSystem());
-                    out.put("idempotencyKey", idempotencyKey(r, op));
-                    return new ConnectorResult.Success(out, rid, true);
-                }
+                body.put("evidenceId", r.required("evidenceId"));
+                body.put("voucherId", r.required("voucherId"));
+                body.put("amount", rupees(r.required("amount")));
+                String done = "ACTUAL";
                 Decision decision = decide(r, "budget." + op, "RESERVATION", rid, version, reservedAmount,
                         r.str("workflowStage", "APPROVE"));
                 if (decision.refusal() != null) {
                     return decision.refusal();
-                }
-                if ("pass".equals(op)) {
-                    body.put("passDecisionId", decision.id());
                 }
                 String key = idempotencyKey(r, op);
                 HttpTransport.Outcome o = send(r, "POST", s.budgetBase().resolve("reservations/" + rid + "/" + op), body, key,
@@ -294,8 +262,8 @@ public final class IfmsBudget {
                     scope.put("relationshipType", "ADMINISTRATIVE");
                     scope.put("orgId", r.required("ddoCode"));
                 } else {
-                    // SD-652 (5): pass and release are the treasury seat's acts, decided on that seat's own scope
-                    // (profile data), never on the DDO office; no seat scope, no decision (fail closed)
+                    // actual (SD-657): decided on the scope the pack names (seatScopeOrgId); none named, no decision
+                    // (fail closed). Pass and release are IFMS's own acts (SD-655) and are not offered here.
                     scope.put("relationshipType", r.str("seatScopeType", "ADMINISTRATIVE"));
                     String org = r.str("seatScopeOrgId");
                     if (org == null || org.isBlank()) {
