@@ -59,6 +59,11 @@ export interface SangamConfig {
    * = off; the normal OIDC sign-in is used whenever it is off or answers anything but a token.
    */
   demoBridge: string;
+  /**
+   * SD-651: the tenant menu manifest (src/app/tenantMenu.ts), a same-origin absolute path such as
+   * /sangam/tenant-menu.json. Empty (the default) = no manifest: every tenant sees the default menu.
+   */
+  tenantMenu: string;
 }
 
 /** SD-630: the back link target; a same-origin path or an https URL, else "/". */
@@ -117,6 +122,7 @@ export interface RawConfig {
   session?: { idleMinutes?: number | string };
   homeUrl?: string;
   demoBridge?: string;
+  tenantMenu?: string;
 }
 
 const defaults: SangamConfig = {
@@ -142,6 +148,7 @@ const defaults: SangamConfig = {
   session: { idleMinutes: IDLE_MINUTES.DEFAULT },
   homeUrl: '/',
   demoBridge: '',
+  tenantMenu: '',
 };
 
 /**
@@ -190,6 +197,8 @@ export function normalise(raw: RawConfig): SangamConfig {
     session: { idleMinutes: idleMinutes(raw.session?.idleMinutes) },
     homeUrl: homeUrl(raw.homeUrl),
     demoBridge: demoBridge(raw.demoBridge),
+    // same-origin path rule as demoBridge; anything else = no manifest (default menu)
+    tenantMenu: demoBridge(raw.tenantMenu),
   };
 }
 

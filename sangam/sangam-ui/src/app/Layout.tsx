@@ -12,6 +12,7 @@ import { announce, registerAnnouncer } from '../lib/hooks';
 import { syncFieldRecords, unsentFieldRecords } from '../lib/offline/session';
 import { LogoutPrompt } from './LogoutPrompt';
 import { navEnd, visibleNav } from './nav';
+import { applyTenantStrings, setMenuCaller, tenantMenuOf } from './tenantMenu';
 import { useInstalledModules } from './installed';
 import { usePlugins } from '../plugins/host';
 import { GlobalSearch } from './GlobalSearch';
@@ -173,6 +174,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
   // M-028 and decision 397: the seven job groups as this caller may use them (nav.ts visibleNav).
   const installed = useInstalledModules();
+  // SD-651: the tenant manifest's strings (applied before the children render) and the caller for the breadcrumb.
+  const tenant = tenantMenuOf(me);
+  applyTenantStrings(i18n, tenant);
+  setMenuCaller(me);
   const areas = visibleNav(me, installed);
   const appPages = usePlugins('app.page');
   const adminPages = usePlugins('admin.page');
@@ -210,7 +215,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 {me.displayName}
                 {me.tenantName ? ` · ${me.tenantName}` : ''}
               </Link>
-              <SandboxBadge sandbox={me.sandbox} />
+              <SandboxBadge sandbox={tenant?.badges?.sandbox === false ? false : me.sandbox} />
               {mode === 'dev' && <span className="badge badge-warn">{t('auth.devMode')}</span>}
               <button type="button" onClick={() => void signOut()}>
                 {t('auth.signOut')}

@@ -15,12 +15,17 @@ import { initI18n } from './i18n';
 import { AuthProvider } from './auth/AuthProvider';
 import { SeatContextGuard } from './auth/SeatContextGuard';
 import { App } from './app/App';
+import { NAV_AREA_IDS, NAV_ROUTES } from './app/nav';
+import { loadTenantMenus } from './app/tenantMenu';
+import i18n from 'i18next';
 
 async function boot() {
   applyTheme();
   const cfg = await loadConfig();
   await applyFonts(cfg.fonts);
   initI18n(cfg.defaultLanguage);
+  // SD-651: the tenant menu manifest; any failure leaves the default menu (logged).
+  await loadTenantMenus(cfg.tenantMenu, { routes: NAV_ROUTES, areaIds: NAV_AREA_IDS, knownKey: (k) => typeof i18n.getResource('en', 'translation', k) === 'string' });
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <AuthProvider>
