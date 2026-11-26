@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const files = [join(root, 'vendor/ux4g/3.4.0/ux4g.css'), join(root, 'src/theme-sangam.css')].filter(existsSync);
+const APP = join(root, 'src/styles.css');
+const files = [join(root, 'vendor/ux4g/3.4.0/ux4g.css'), join(root, 'src/theme-sangam.css'), APP].filter(existsSync);
 
 /** light / dark maps of custom properties from :root-like rules (later files win). */
 function tokens(css) {
@@ -26,7 +27,7 @@ function tokens(css) {
       const i = d.indexOf(':');
       if (i < 0) continue;
       const k = d.slice(0, i).trim(), v = d.slice(i + 1).trim();
-      if (!k.startsWith('--ux4g-')) continue;
+      if (!k.startsWith('--')) continue;
       (isDark ? dark : light)[k] = v;
     }
   }
@@ -84,6 +85,50 @@ const PAIRS = [
   ['--ux4g-text-neutral-inverse', '--ux4g-bg-error-strong', 4.5, 'count badge (bell)'],
 ];
 
+// SD-428 finding 2: every colour Sangam sets directly in src/styles.css is checked too. Each rule with a var() colour is
+// paired with its own var() background; a rule without one is checked on the page (--bg) and the card (--surface); a
+// var() background without a colour is checked with the body text. Rules inside a coloured container use its background.
+const SCOPED = /^--ux4g-alert-/;
+const CONTEXT = [];
+// text colour inherited from the base rule of the same control
+all.light['--literal-sg-badge'] = '#fff'; // .sg-badge text, kept by its tone variants
+const INHERIT_FG = [[/^button\.primary\b/, '--primary-text'], [/^\.sg-badge-/, '--literal-sg-badge']];
+// shapes without text (logo block, timeline dots, chart bars): non-text contrast 3:1 against the card
+const NONTEXT = /::before|::after|\.logo\b|\.bar-fill\b|^\.tone-(info|ok|warn|bad)\b|^\.seg-(ok|warn|bad)\b/;
+let lit = 0;
+const colourToken = (v) => {
+  const s = (v ?? '').replace(/!important/, '').trim();
+  if (/^#[0-9a-f]{3,8}$/i.test(s)) { const k = `--literal-${lit++}`; all.light[k] = s; return k; }
+  return varName(s);
+};
+const varName = (v) => /^var\((--[a-z0-9-]+)/i.exec((v ?? '').replace(/!important/, '').trim())?.[1];
+{
+  const css = readFileSync(APP, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = /([^{}]+)\{([^{}]*)\}/g;
+  const seen = new Set();
+  let m;
+  while ((m = rule.exec(css))) {
+    const sel = m[1].trim().replace(/\s+/g, ' ');
+    if (/^(:root|:host|@)/.test(sel)) continue;
+    const decl = Object.fromEntries(m[2].split(';').map((d) => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim()]));
+    const fg = colourToken(decl['color']) ?? INHERIT_FG.find(([re]) => re.test(sel))?.[1];
+    const bg = colourToken(decl['background'] ?? decl['background-color']);
+    if ((fg && SCOPED.test(fg)) || (bg && SCOPED.test(bg))) continue;
+    const add = (f, b) => {
+      const k = `${f}|${b}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      PAIRS.push([f, b, 4.5, `styles.css ${sel.slice(0, 60)}`]);
+    };
+    if (bg && !fg && NONTEXT.test(sel)) { PAIRS.push([bg, '--surface', 3, `styles.css ${sel.slice(0, 60)} (shape)`]); continue; }
+    if (fg && bg) add(fg, bg);
+    else if (fg) {
+      const ctx = CONTEXT.find(([re]) => re.test(sel))?.[1];
+      if (ctx) add(fg, ctx);
+      else { add(fg, '--bg'); add(fg, '--surface'); }
+    } else if (bg) add('--text', bg);
+  }
+}
 const planted = process.argv.includes('--planted');
 if (planted) {
   all.light['--ux4g-planted-fg'] = '#777777';

@@ -17,6 +17,7 @@ import { usePlugins } from '../plugins/host';
 import { GlobalSearch } from './GlobalSearch';
 import { config } from '../config';
 import { THEME_CHOICES, applyTheme, storedTheme, type ThemeChoice } from '../theme';
+import { FOCUSABLE, trapTab } from './focusTrap';
 
 /**
  * Owner option (b) 2026-11-19: the "Sandbox" badge, shown only when the server says the signed-in tenant is a demo
@@ -148,7 +149,10 @@ export function Layout({ children }: { children: ReactNode }) {
   // UX4G slice 3: Esc closes the menu drawer and returns focus to the Menu button.
   useEffect(() => {
     if (!navOpen) return;
+    // SD-428 finding 3: focus moves into the open drawer and Tab / Shift+Tab stay inside it.
+    (document.querySelector(`#primary-nav ${FOCUSABLE}`) as HTMLElement | null)?.focus();
     const onKey = (e: KeyboardEvent) => {
+      if (trapTab(document.querySelector('#primary-nav'), e, document)) return;
       if (e.key !== 'Escape') return;
       setNavOpen(false);
       (document.querySelector('.nav-toggle') as HTMLElement | null)?.focus();

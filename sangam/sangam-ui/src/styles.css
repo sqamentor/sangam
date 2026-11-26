@@ -352,7 +352,7 @@ button.primary:hover:not(:disabled) {
 }
 button.danger {
   background: var(--danger);
-  color: #fff;
+  color: var(--ux4g-text-neutral-inverse, #fff);
   border-color: var(--danger);
 }
 button.link {
@@ -1373,4 +1373,10 @@ table.ux4g-table tbody tr:hover td {
   .toolbar.bulk button {
     flex: 1 1 auto;
   }
+}
+
+/* SD-428 finding 2: in UX4G dark mode the chart series (legend text, lines) use lighter kit steps so they pass AA on the dark card */[data-mode='dark'] {
+  --series-1: var(--ux4g-color-primary-300);
+  --series-2: var(--ux4g-color-orange-400);
+  --series-3: var(--ux4g-color-green-400);
 }

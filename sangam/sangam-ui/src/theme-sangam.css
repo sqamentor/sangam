@@ -25,3 +25,10 @@
 :root[data-mode='dark'] {
   color-scheme: dark;
 }
+
+/* SD-428 finding 4: the kit swaps a dic.svg logo for assets/images/dic-dark.svg in dark mode. That government logo is not
+   vendored (SD-615), so the swap is switched off here and nothing requests the missing file. */
+.dark img[src*='dic-dark.svg'], .dark img[src*='dic.svg'],
+[data-mode='dark'] img[src*='dic-dark.svg'], [data-mode='dark'] img[src*='dic.svg'] {
+  content: normal;
+}
