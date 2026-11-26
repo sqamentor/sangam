@@ -1,2 +1,4 @@
 org.springframework.boot.EnvironmentPostProcessor=\
 org.sangam.server.config.EngineTimeZoneEnvironmentPostProcessor
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+org.sangam.server.config.StartupSelfCheck

@@ -40,11 +40,11 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | yes: format (docs/design/SANGAM-PACK-FORMAT.md) + DataPackDirectory loader (sangam.packs.data-dirs), generator optional; packs not yet moved (B-06) |
 | L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending |
 | L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted (pack calls, lifecycle switch, connector pass/release ops, 2 hold forms); actual kept for the IFMS-owned route |
-| L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | pending (step 7) |
+| L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | see step 7 note |
 | L-26 | Service-to-service auth needed | auth mode (client credentials / mTLS) as config | EV-M-1302 | PHED | yes | backlog B-01 |
-| L-27 | Deployer rights global | per-tenant deployer role | EV-M-1302 | PHED | yes | pending (step 7) |
+| L-27 | Deployer rights global | per-tenant deployer role | EV-M-1302 | PHED | yes | see step 7 note |
 | L-28 | External identity groups | external identity source + group-name prefix per tenant | EV-M-1302 | PHED | yes | backlog B-02 |
-| L-29 | Four-eyes coded per process | core four-eyes guard (initiator != approver) configured per process | EV-M-1302 | PHED | yes | pending (step 7) |
+| L-29 | Four-eyes coded per process | core four-eyes guard (initiator != approver) configured per process | EV-M-1302 | PHED | yes | see step 7 note |
 | L-30 | Pack deploy needs code/build | pack (BPMN+DMN+group map+menu) as versioned data via REST | EV-M-1302 | PHED | yes | pending (step 6) |
 | L-31 | Escalation/delegation timers in code | timers as pack data | EV-M-1302 | PHED | yes | backlog B-03 |
 | L-32 | No release artifact for consumers | versioned release artifact with changelog | EV-M-1302 | PHED | yes | backlog B-04 |
@@ -52,6 +52,12 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-35 | Merged branches pushed classes past M-098 ceilings; base already red on SL-104/SG-37/SPDX from the IFMS connector inside channels | integration branch runs the core guards; plug-in moved out | SD-659 step 1, 4 | IFMS | yes (process) | yes: guards are the enforcement |
 | L-34 | Same lane changes IFMS and Sangam together; many unmerged branches | branch discipline, integration branch, neutrality gate | EV-M-1299, SD-659 step 1-2 | IFMS | yes (process) | pending |
 
+## Step 7 notes (2026-11-27)
+
+- L-25 start-up self-check: done, StartupSelfCheck (FailureAnalyzer) names PACK / CONNECTOR_PLUGIN / SCHEMA_MIGRATION / DATABASE / WEB_SERVER / IDENTITY / CONFIGURATION; promoted to core: yes.
+- L-27 per-tenant deployer role: already generic - group sangam-model-deployer (PACKAGE_DEPLOY/OPERATE, Permissions.java) evaluated in the caller's tenant context; separate author/reviewer/deployer enforced in JdbcPackageAdapter. INFERRED that the group is tenant-scoped through the tenant token; a per-tenant test is backlog B-08.
+- L-29 four-eyes as configuration per process: already generic - SodGuardListener (initiator, checker, approver differ by person and seat; fields steps/excludeVar set in the pack BPMN, i.e. pack data) and SeatResolutionDelegate EXCLUDE_ACTORS (422 SOD_VIOLATION). No new code needed; PHED configures it in its pack.
+
 ## Backlog
 
-- B-01 service-to-service auth mode as config. B-02 external identity source + group prefix. B-03 escalation/delegation timers as pack data. B-04 versioned release artifact + changelog. B-05 contract-test kit. B-06 department packs moved out of sangam-packs into data directories (needs packgen --out per pack family and ~40 class-path pack tests switched to a data dir). B-07 IFMS connector as its own microservice behind the remote-connector contract.
+- B-01 service-to-service auth mode as config. B-02 external identity source + group prefix. B-03 escalation/delegation timers as pack data. B-04 versioned release artifact + changelog. B-05 contract-test kit. B-06 department packs moved out of sangam-packs into data directories (needs packgen --out per pack family and ~40 class-path pack tests switched to a data dir). B-07 IFMS connector as its own microservice behind the remote-connector contract (or moved to the IFMS repo). B-08 per-tenant deployer test (tenant A deployer cannot deploy in tenant B).
