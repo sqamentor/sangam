@@ -77,12 +77,15 @@ class IfmsBudgetTest {
                 send(ex, decideStatus, Map.of("code", "SUBJECT_MISMATCH"));
                 return;
             }
-            send(ex, 200, Map.of("allow", allow, "decisionId", "AZD-" + UUID.randomUUID(),
+            lastDecisionId = "AZD-" + UUID.randomUUID();
+            send(ex, 200, Map.of("allow", allow, "decisionId", lastDecisionId,
                     "reasonCodes", List.of(allow ? "ALLOWED" : "CAPABILITY_NOT_GRANTED")));
         }
 
         /** SD-643: the reservation read (2.3.0 reservationVersion; null = a 2.2.0 provider without it). */
         volatile Long reservationVersion = 3L;
+        volatile String reservationState = "RESERVED";
+        volatile String lastDecisionId;
         final List<JsonNode> commands = new ArrayList<>();
 
         private void reservations(HttpExchange ex) throws IOException {
@@ -92,7 +95,7 @@ class IfmsBudgetTest {
                 String[] parts = rest.substring(1).split("/");
                 if ("GET".equals(ex.getRequestMethod()) && parts.length == 1) {
                     Map<String, Object> r = new java.util.LinkedHashMap<>(Map.of("reservationId", parts[0],
-                            "state", "RESERVED", "amount", "3692.70"));
+                            "state", reservationState, "amount", "3692.70"));
                     if (reservationVersion != null) {
                         r.put("reservationVersion", reservationVersion);
                     }
@@ -311,7 +314,46 @@ class IfmsBudgetTest {
     static ConnectorRequest pass() {
         return new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1", "pass",
                 Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
+                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1", "seatScopeOrgId", "RJ-STATE"), null);
+    }
+
+    /** SD-652 (5): pass is decided on the treasury seat's own scope, never on the DDO office. */
+    @Test
+    void passIsDecidedOnTheTreasurySeatScopeNotTheDdoOffice() {
+        assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
+        JsonNode scope = ifms.decides.get(0).path("scope");
+        assertEquals("RJ-STATE", scope.path("orgId").asText());
+        assertEquals("ADMINISTRATIVE", scope.path("relationshipType").asText());
+    }
+
+    /** SD-652 (1): the pass carries the identity-authz decision taken for the passing seat, not a made-up reference. */
+    @Test
+    void thePassDecisionIdIsTheRealIdentityDecision() {
+        assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
+        assertEquals(ifms.lastDecisionId, ifms.commands.get(0).path("passDecisionId").asText());
+        assertFalse(ifms.commands.get(0).path("passDecisionId").asText().startsWith("sangam:"));
+    }
+
+    /** A repeat after a lost answer finds the reservation PASSED: no new decision, nothing sent again. */
+    @Test
+    void aRepeatedPassOfAPassedReservationSendsNothing() {
+        ifms.reservationState = "PASSED";
+        ConnectorResult.Success s = assertInstanceOf(ConnectorResult.Success.class, c.invoke(pass()));
+        assertTrue(s.duplicate());
+        assertEquals(0, ifms.decides.size());
+        assertEquals(0, ifms.commands.size());
+    }
+
+    /** SD-652 (5) planted gap: no seat scope, no decision and nothing sent. */
+    @Test
+    void passWithoutASeatScopeFailsClosed() {
+        ConnectorRequest r = new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1",
+                "pass", Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
                         "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1"), null);
+        ConnectorResult.BusinessFailure f = assertInstanceOf(ConnectorResult.BusinessFailure.class, c.invoke(r));
+        assertEquals("SEAT_SCOPE_MISSING", f.code());
+        assertEquals(0, ifms.decides.size());
+        assertEquals(0, ifms.commands.size());
     }
 
     /** SD-643: the pass decision binds the reservation's published version (2.3.0), never a stale or absent one. */
@@ -344,7 +386,8 @@ class IfmsBudgetTest {
     void releaseSendsTheContractTriggerAndTheCaseReference() {
         ConnectorRequest r = new ConnectorRequest("GOI.FIN", UUID.randomUUID(), "a", 1, "root", "RJ-B-RJ2627-000067-R1",
                 "release", Map.of("reservationId", "RES-1", "amount", "369270", "ddoCode", "PHL-DDO-0442",
-                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1", "trigger", "final_rejection"), null);
+                        "onBehalfOfUserId", "to.user", "seatId", "TRS-PHL-1", "trigger", "final_rejection",
+                        "seatScopeOrgId", "RJ-STATE"), null);
         assertInstanceOf(ConnectorResult.Success.class, c.invoke(r));
         assertEquals("budget.release", ifms.decides.get(0).path("action").asText());
         JsonNode b = ifms.commands.get(0);

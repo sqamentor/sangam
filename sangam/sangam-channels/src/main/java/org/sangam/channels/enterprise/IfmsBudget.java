@@ -218,9 +218,8 @@ public final class IfmsBudget {
                 String done;
                 switch (op) {
                     case "pass" -> {
-                        // the Sangam treasury pass of this bill version (the case's own record), unless given
-                        body.put("passDecisionId", r.str("passDecisionId",
-                                "sangam:" + r.businessKey() + ":pass:v" + sourceVersion(r)));
+                        // SD-652: passDecisionId is the identity-authz decision taken below for the passing officer's
+                        // seat (never a made-up reference); set once the decision is known
                         body.put("admittedAmount", rupees(r.required("amount")));
                         done = "PASSED";
                     }
@@ -237,10 +236,25 @@ public final class IfmsBudget {
                         done = "RELEASED";
                     }
                 }
+                // a repeat after a lost answer: the change already took effect, so it is the answer (a new decision
+                // would change the body and IFMS would refuse the same key as reused)
+                String already = res.path("state").asText("");
+                if (("pass".equals(op) && "PASSED".equals(already)) || ("release".equals(op) && "RELEASED".equals(already))) {
+                    Map<String, Object> out = new LinkedHashMap<>();
+                    out.put("outcome", done);
+                    out.put("reservationId", rid);
+                    out.put("state", already);
+                    out.put("sourceSystem", s.sourceSystem());
+                    out.put("idempotencyKey", idempotencyKey(r, op));
+                    return new ConnectorResult.Success(out, rid, true);
+                }
                 Decision decision = decide(r, "budget." + op, "RESERVATION", rid, version, reservedAmount,
                         r.str("workflowStage", "APPROVE"));
                 if (decision.refusal() != null) {
                     return decision.refusal();
+                }
+                if ("pass".equals(op)) {
+                    body.put("passDecisionId", decision.id());
                 }
                 String key = idempotencyKey(r, op);
                 HttpTransport.Outcome o = send(r, "POST", s.budgetBase().resolve("reservations/" + rid + "/" + op), body, key,
@@ -264,8 +278,21 @@ public final class IfmsBudget {
                                     String amount, String stage) {
                 String person = r.required("onBehalfOfUserId");
                 Map<String, Object> scope = new LinkedHashMap<>();
-                scope.put("relationshipType", "ADMINISTRATIVE");
-                scope.put("orgId", r.required("ddoCode"));
+                if ("budget.reserve".equals(action)) {
+                    // the DDO forwards: the DDO office is the seat's scope
+                    scope.put("relationshipType", "ADMINISTRATIVE");
+                    scope.put("orgId", r.required("ddoCode"));
+                } else {
+                    // SD-652 (5): pass and release are the treasury seat's acts, decided on that seat's own scope
+                    // (profile data), never on the DDO office; no seat scope, no decision (fail closed)
+                    scope.put("relationshipType", r.str("seatScopeType", "ADMINISTRATIVE"));
+                    String org = r.str("seatScopeOrgId");
+                    if (org == null || org.isBlank()) {
+                        return new Decision(null, ConnectorResult.BusinessFailure.of("SEAT_SCOPE_MISSING",
+                                "no treasury seat scope for " + action + "; the decision is not asked"));
+                    }
+                    scope.put("orgId", org);
+                }
                 Map<String, Object> obo = new LinkedHashMap<>();
                 obo.put("sourceRef", r.str("sourceRef", "sangam:" + r.tenantId() + ":" + r.businessKey() + ":" + r.operation()));
                 obo.put("seatId", r.str("seatId"));

@@ -308,7 +308,7 @@ def bill():
     # SD-637: the profile paths of the budget-owner settings are values (a start variable never redirects them)
     d = s.setv('bl_defaults', 'Configuration', values='billFormKind=BILL;budgetOwnerPath=budget.owner;'
                'budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;'
-               'budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;'
+               'budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;budgetSeatScopePath=budget.ifms.treasurySeatScope;'
                'ifmsReleaseTrigger=FINAL_REJECTION',
                defaults='billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;'
                'payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;'
@@ -406,7 +406,8 @@ def bill():
     s.flow(fwg, obo, "ddoForwardDecision == 'forward'", 'forwarded')
     reads = [('bfy', 'budgetYearPath', 'Financial year (profile)'), ('bretry', 'budgetRetryPath', 'Retry interval (profile)'),
              ('besc', 'budgetEscalatePath', 'Escalate after (profile)'),
-             ('blife', 'budgetLifecyclePath', 'IFMS pass / actual / release switch (profile)')]
+             ('blife', 'budgetLifecyclePath', 'IFMS pass / actual / release switch (profile)'),
+             ('bseat', 'budgetSeatScopePath', 'Treasury seat scope for pass and release (profile)')]
     entries = []
     for pre, path, label in reads:
         entries.append(checked_query(s, 'bl_' + pre, label, 'config.profile', 'profile.value', path + '>path', pre,
@@ -418,7 +419,8 @@ def bill():
     s.flow(entries[-1][1], cfg)
     s.flow(cfg, unconfirmed_hold(p, s, 'bl_bcfgHold', 'Budget settings not confirmed: check the profile, then check '
                                  'again | बजट सेटिंग की पुष्टि नहीं', '${scrutinySeat}', entries[0][0]),
-           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads) +
+           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads if pre != 'bseat') +
+           " || bseatStatus != 'COMPLETED'" +
            " || bfyValue == ''", 'settings not confirmed')
     # the 24-hour (profile budget.wait.escalateAfter) deadline of the wait, from the tenant calendar
     wplan = s.svc('bl_ifmsWaitPlan', 'Budget wait deadline', C['SLA'],
@@ -482,7 +484,7 @@ def bill():
     # passing officer's seat holds budget.pass and budget.release); the decision binds Reservation.reservationVersion
     # (budget-availability 2.3.0, SD-643), read by the connector just before the call
     life_in = ('ifmsResReservationId>reservationId,amount,ddoCode,bfyValue>fy,headOfAccount,caseVersion>sourceVersion,'
-               'lastActorPerson>onBehalfOfUserId,lastActorSeat>seatId')
+               'lastActorPerson>onBehalfOfUserId,lastActorSeat>seatId,bseatValue>seatScopeOrgId')
     fg = s.xgw('bl_fundsGw', 'Funds available?')
     s.flow(fa, fg)
     hold = s.catch_msg('bl_hold', 'Held for budget (released on allotment)', 'sangam.ifms.fundsAllotted')
