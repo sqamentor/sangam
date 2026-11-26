@@ -20,6 +20,16 @@ const EARLY_MS = 30_000;
 let held: Held | null = null;
 let inFlight: Promise<string | null> | null = null;
 let active = false;
+/** The last bridge call gave no token (no OneIFMS demo session, expired, or not reachable). */
+let refused = false;
+
+/**
+ * True when the bridge is configured and its last answer was not a token: the sign-in screen then says to pick a
+ * user on OneIFMS first (SD-631 defect: never a blank page).
+ */
+export function bridgeRefused(): boolean {
+  return !!config().demoBridge && refused;
+}
 
 /** True once the bridge has given a token in this page (the session is a demo bridge session). */
 export function bridgeActive(): boolean {
@@ -30,6 +40,7 @@ export function bridgeActive(): boolean {
 export function clearBridge(): void {
   held = null;
   active = false;
+  refused = false;
 }
 
 async function fetchToken(path: string): Promise<string | null> {
@@ -60,5 +71,6 @@ export async function bridgeToken(): Promise<string | null> {
   }
   const t = await inFlight;
   if (!t) held = null;
+  refused = !t;
   return t;
 }

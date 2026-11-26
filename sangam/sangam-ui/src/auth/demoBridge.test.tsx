@@ -15,7 +15,9 @@ vi.mock('../api/client', async (orig) => {
   return { ...real, http: { ...real.http, get: api.get } };
 });
 
-import { initI18n } from '../i18n';
+import { initI18n, tr } from '../i18n';
+import { SignIn } from '../areas/auth/SignIn';
+import { MemoryRouter } from 'react-router-dom';
 import { demoBridge, homeUrl, normalise, setConfig } from '../config';
 import { AuthProvider, useAuth } from './AuthProvider';
 import { bridgeActive, clearBridge } from './demoBridge';
@@ -27,6 +29,12 @@ const json = (body: unknown, status: number) => new Response(JSON.stringify(body
 function Shell() {
   const { status, me } = useAuth();
   return <output data-testid="status">{status === 'authenticated' ? `in:${me?.displayName}` : status}</output>;
+}
+
+/** What App renders when nobody is signed in (App.tsx: status !== 'authenticated' gives SignIn). */
+function SignInWhenOut() {
+  const { status } = useAuth();
+  return status === 'loading' ? <output>loading</output> : status === 'authenticated' ? <output>in</output> : <SignIn />;
 }
 
 beforeAll(async () => {
@@ -94,6 +102,20 @@ describe('AuthProvider with the demo bridge (SD-631)', () => {
     await waitFor(() => expect(screen.getByTestId('status').textContent).toBe('anonymous'));
     expect(bridgeActive()).toBe(false);
     expect(api.get).not.toHaveBeenCalled();
+  });
+
+  it('never leaves a blank page: a refused bridge shows "pick a user on OneIFMS first" with a link home', async () => {
+    setConfig({ ...base, demoBridge: '/bff/demo/sangam/token', homeUrl: '/' });
+    vi.stubGlobal('fetch', vi.fn(async () => json({ code: 'UNAUTHENTICATED' }, 401)));
+    window.history.replaceState(null, '', '/m/rosters');
+    const { container } = render(<MemoryRouter><AuthProvider><SignInWhenOut /></AuthProvider></MemoryRouter>);
+    await waitFor(() => expect(screen.getByTestId('bridge-refused')).toBeTruthy());
+    expect(container.textContent?.trim().length ?? 0).toBeGreaterThan(20);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(tr('auth.bridgeTitle'));
+    expect(screen.getByTestId('bridge-home').getAttribute('href')).toBe('/');
+    // the provider's sign-in (unreachable on this route) is not offered in its place
+    expect(screen.queryByText(tr('auth.signInSso'))).toBeNull();
+    window.history.replaceState(null, '', '/');
   });
 
   it('never calls the bridge when it is not configured', async () => {

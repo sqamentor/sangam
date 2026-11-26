@@ -109,6 +109,9 @@
   },
   "auth": {
     "assisted": "Need help? Visit your nearest service centre for assisted applications.",
+    "bridgeTitle": "Pick a user on OneIFMS first",
+    "bridgeText": "Sangam opens as the user chosen in the OneIFMS role list. No user is chosen in this browser now, or the session has ended. Open OneIFMS, pick a user, then open Sangam again.",
+    "bridgeOpen": "Open OneIFMS",
     "completing": "Completing sign-in…",
     "devMode": "Dev token mode",
     "sandbox": "Sandbox",
