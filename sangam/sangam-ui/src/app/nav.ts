@@ -9,6 +9,7 @@
  */
 import type { Me, Role } from '../api/types';
 import { EVENT_ADMIN, ROUTE_ACCESS, TEAM_READ, canAccess, type Access } from './access';
+import { menuShapeOf, tenantMenus, whenMatches, type TenantMenu, type TenantMenuSet } from './tenantMenu';
 
 export interface NavItem {
   to: string;
@@ -385,11 +386,87 @@ export function navVisible(me: Pick<Me, 'roles' | 'permissions'> | null | undefi
   return hasAny(me, a.roles) && (!i.only || hasAny(me, i.only));
 }
 
-/** The menu as one caller sees it: groups and sections with no visible entry are left out. */
-export function visibleNav(me: Pick<Me, 'roles' | 'permissions'> | null | undefined, installed?: ReadonlySet<string> | null): NavArea[] {
+type Caller = Pick<Me, 'roles' | 'permissions'> & Partial<Pick<Me, 'tenantId' | 'tenantName' | 'seats'>>;
+
+function defaultVisible(me: Caller | null | undefined, installed?: ReadonlySet<string> | null): NavArea[] {
   return NAV.map((a) => ({ ...a, sections: a.sections.map((s) => ({ ...s, items: s.items.filter((i) => navVisible(me, a, i, installed)) })).filter((s) => s.items.length > 0) })).filter(
     (a) => a.sections.length > 0,
   );
+}
+
+/** For the manifest validator (tenantMenu.ts): what a manifest may name. */
+export const NAV_ROUTES: ReadonlySet<string> = new Set(NAV_ITEMS.map((i) => i.to));
+export const NAV_AREA_IDS: ReadonlySet<string> = new Set(NAV.map((a) => a.id));
+
+/**
+ * SD-651: the menu reshaped by the caller's tenant manifest. Every entry is first judged by navVisible against its OWN
+ * nav.ts group (so moving it never widens who sees it), then by the manifest's extra condition. Presentation only.
+ */
+function shapedVisible(me: Caller, m: TenantMenu, installed?: ReadonlySet<string> | null): NavArea[] {
+  const full = { tenantId: '', seats: [], ...me } as Pick<Me, 'roles' | 'permissions' | 'seats'>;
+  const over = new Map((m.areas ?? []).map((a) => [a.id, a]));
+  type Entry = { item: NavItem; order: number };
+  type Slot = { area: NavArea; order: number; sections: { label?: string; items: Entry[] }[]; extra: Entry[] };
+  const slots = new Map<string, Slot>();
+  NAV.forEach((a, k) => slots.set(a.id, { area: a, order: (k + 1) * 10, sections: a.sections.map((s) => ({ label: s.label, items: [] })), extra: [] }));
+  for (const a of m.areas ?? [])
+    if (!slots.has(a.id)) slots.set(a.id, { area: { id: a.id, label: a.label!, icon: a.icon ?? 'folder', zone: a.zone!, roles: [], sections: [] }, order: a.order ?? 0, sections: [], extra: [] });
+  // moved and added entries go to one trailing unnamed section of their target group
+  const tail = (id: string) => slots.get(id)!.extra;
+  const byRoute = new Map<string, { area: NavArea; item: NavItem }>();
+  NAV.forEach((a) =>
+    a.sections.forEach((s, si) =>
+      s.items.forEach((i, ii) => {
+        byRoute.set(i.to, { area: a, item: i });
+        const o = m.items?.[i.to];
+        if (o?.hidden || !navVisible(me, a, i, installed) || !whenMatches(full, o?.when)) return;
+        const item = { ...i, label: o?.label ?? i.label, description: o?.description ?? i.description };
+        const order = o?.order ?? (ii + 1) * 10;
+        if (o?.area && o.area !== a.id) tail(o.area).push({ item, order });
+        else slots.get(a.id)!.sections[si].items.push({ item, order });
+      }),
+    ),
+  );
+  for (const x of m.add ?? []) {
+    const base = byRoute.get(x.to);
+    if (!base || !navVisible(me, base.area, base.item, installed) || !whenMatches(full, x.when)) continue;
+    tail(x.area).push({ item: { ...base.item, label: x.label, description: x.description ?? base.item.description }, order: x.order ?? 999 });
+  }
+  const zone = (z: Zone) => ZONES.indexOf(z);
+  return [...slots.values()]
+    .filter((s) => !over.get(s.area.id)?.hidden)
+    .map((s) => {
+      const o = over.get(s.area.id);
+      const area: NavArea = { ...s.area, label: o?.label ?? s.area.label, icon: o?.icon ?? s.area.icon, zone: o?.zone ?? s.area.zone };
+      if (o?.stage !== undefined) area.stage = o.stage || undefined;
+      area.sections = [...s.sections, { items: s.extra }]
+        .map((sec) => ({ ...(sec.label ? { label: sec.label } : {}), items: [...sec.items].sort((p, q) => p.order - q.order).map((x) => x.item) }))
+        .filter((sec) => sec.items.length > 0);
+      return { area, order: o?.order ?? s.order };
+    })
+    .filter((x) => x.area.sections.length > 0)
+    .sort((p, q) => zone(p.area.zone) - zone(q.area.zone) || p.order - q.order)
+    .map((x) => x.area);
+}
+
+/**
+ * The menu as one caller sees it: groups and sections with no visible entry are left out. With a tenant manifest
+ * (SD-651) for the caller's tenant, the menu is reshaped by it; should the result be empty, the default menu is shown.
+ */
+export function visibleNav(me: Caller | null | undefined, installed?: ReadonlySet<string> | null, menus: TenantMenuSet | null = tenantMenus()): NavArea[] {
+  const m = me ? menuShapeOf({ tenantId: '', ...me }, menus) : null;
+  if (!m || !me) return defaultVisible(me, installed);
+  const shaped = shapedVisible(me, m, installed);
+  return shaped.length > 0 ? shaped : defaultVisible(me, installed);
+}
+
+/** SD-651: the page label of a path in the caller's (possibly reshaped) menu, for the breadcrumb. */
+export function navLocateFor(pathname: string, areas: NavArea[]): { area: NavArea; item: NavItem } | null {
+  let best: { area: NavArea; item: NavItem } | null = null;
+  for (const area of areas)
+    for (const item of areaItems(area))
+      if ((pathname === item.to || pathname.startsWith(item.to + '/')) && (!best || item.to.length > best.item.to.length)) best = { area, item };
+  return best;
 }
 
 /** A link must match exactly when another entry lies below it (/tasks vs /tasks/filters, /ops vs /ops/jobs). */
