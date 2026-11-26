@@ -7,7 +7,7 @@ remitter, 10 payroll per-employee salary batch (child sangam-sec-hr-salary-payme
 (child sangam-tender-emd-refund); R1 payee pre-verification (bill, p1, intl), R2 DBT batch seal and retry sanction;
 the zero-TCS month (gt_tcsGw). Elements are written as lib node dicts (tag, id, name, kind, attrs, ext, body); put()
 adds or replaces in place, putf() a sequence flow, drop() removes, defaults() sets a gateway's default flow."""
-from money_out import TOP_NAMES, defaults, drop, fields_xml, form, put, putb, putf, tlistener, xlistener  # noqa: F401
+from money_out import TOP_NAMES, defaults, drop, find, fields_xml, form, put, putb, putf, tlistener, xlistener  # noqa: F401
 
 PORTS = {}
 NEW = []
@@ -75,17 +75,26 @@ def port_sangam_intl_pfm_execution(p):
 
 @port('sangam-ifms-bill')
 def port_sangam_ifms_bill(p):
-    putf(p, None, 'ifms_bill_f42', 'bl_rail', 'bl_payeeVerifyPre')
+    # Flows are found by source (and condition), never by generated number: bill() numbering shifts when flows are
+    # added upstream (SD-637), and a stale number silently rewires another flow.
+    def fid(src, tgt=None, cond=None):
+        s = find(p, src)[0]
+        hits = [f['id'] for f in s.flows if f['src'] == src and (tgt is None or f['tgt'] == tgt)
+                and (cond is None or cond in (f.get('cond') or ''))]
+        if len(hits) != 1:
+            raise SystemExit(f'money_out_ports: sangam-ifms-bill flow {src}->{tgt} {cond}: {hits}')
+        return hits[0]
+    putf(p, None, fid('bl_rail', 'bl_chain'), 'bl_rail', 'bl_payeeVerifyPre')
     put(p, None, dict(tag='serviceTask', id='bl_payeeVerifyPre', name='Verified payee before the PAO pass', kind='task', attrs={'operaton:class': 'org.sangam.packs.core.PayeeResolutionDelegate'}, ext=[fields_xml({'currency': 'INR'})], body=[]))
     put(p, None, dict(tag='exclusiveGateway', id='bl_payeePreGw', name='Payee verified?', kind='gateway', attrs={}, ext=[], body=[]))
-    defaults(p, 'bl_payeePreGw', 'ifms_bill_f78')
-    putf(p, None, 'ifms_bill_f77', 'bl_payeeVerifyPre', 'bl_payeePreGw')
-    putf(p, None, 'ifms_bill_f79', 'bl_payeePreGw', 'bl_chain', c='${payeeVerified}', name='verified')
-    putf(p, None, 'ifms_bill_f78', 'bl_payeePreGw', 'bl_payeeHold', name='not verified', default=True)
-    putf(p, None, 'ifms_bill_f57', 'bl_payeeHoldGw', 'bl_payeeVerifyPre', c="${payeeHoldDecision == 'checkAgain'}", name='check again')
+    putf(p, None, 'bl_payeeVerifyPre_f', 'bl_payeeVerifyPre', 'bl_payeePreGw')
+    putf(p, None, 'bl_payeePreGw_yes', 'bl_payeePreGw', 'bl_chain', c='${payeeVerified}', name='verified')
+    putf(p, None, 'bl_payeePreGw_no', 'bl_payeePreGw', 'bl_payeeHold', name='not verified', default=True)
+    defaults(p, 'bl_payeePreGw', 'bl_payeePreGw_no')
+    putf(p, None, fid('bl_payeeHoldGw', cond='checkAgain'), 'bl_payeeHoldGw', 'bl_payeeVerifyPre', c="${payeeHoldDecision == 'checkAgain'}", name='check again')
     putb(p, None, dict(tag='boundaryEvent', id='bl_payInvalidated', name='Payee account or payload changed after the PAO pass: fresh approval', host='bl_pay', kind='event', cancel=True, body=['<errorEventDefinition errorRef="err_APPROVAL_INVALIDATED"/>']))
-    putf(p, None, 'ifms_bill_f76', 'bl_payInvalidated', 'bl_rail', name='approval invalidated')
-    putf(p, None, 'ifms_bill_f63', 'bl_payCorrectGw', 'bl_rail', c="${payCorrectDecision == 'reissue'}", name='reissue after correction')
+    putf(p, None, 'bl_payInvalidated_f', 'bl_payInvalidated', 'bl_rail', name='approval invalidated')
+    putf(p, None, fid('bl_payCorrectGw', cond='reissue'), 'bl_payCorrectGw', 'bl_rail', c="${payCorrectDecision == 'reissue'}", name='reissue after correction')
 
 
 @port('sangam-ifms-pao-chain')

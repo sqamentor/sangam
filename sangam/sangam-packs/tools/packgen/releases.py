@@ -469,6 +469,17 @@ DMN_MONEY_HOLD = {
     'gov.pension': ('1.0.3', '1.0.4'),
 }
 
+# SD-637 (owner "A + DDO forward"): the bill gains the budget-owner switch, the DDO forward and the IFMS reservation
+# wait loop; 1.0.6 may be deployed, so its content ships as 1.0.7 (decision 390 (4)).
+SD637_IFMS_BUDGET = {
+    'gov.ifms.bill': ('1.0.6', '1.0.7'),
+    # their call activities pin the bill's version tag, so their content changes with it
+    'gov.ifms.gia-uc': ('1.0.5', '1.0.6'),
+    'gov.ifms.gpf': ('1.0.6', '1.0.7'),
+    'gov.ifms.loans-advances': ('1.0.5', '1.0.6'),
+}
+
+
 def version_of(pack_id, declared):
     """The version a pack ships as: NEXT for a BUMPED pack still declaring the RELEASED version, then the SHIPS bump of
     a pack still at its HELD_AT version; else as declared."""
@@ -482,6 +493,9 @@ def version_of(pack_id, declared):
     if v == frm:
         v = to
     frm, to = DMN_MONEY_HOLD.get(pack_id, (None, None))
+    if v == frm:
+        v = to
+    frm, to = SD637_IFMS_BUDGET.get(pack_id, (None, None))
     return to if v == frm else v
 
 

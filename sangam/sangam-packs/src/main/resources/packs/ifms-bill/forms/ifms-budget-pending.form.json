@@ -1,0 +1,56 @@
+{
+  "key": "ifms-bill/ifms-budget-pending",
+  "version": "1.0.7",
+  "pack": "gov.ifms.bill",
+  "title": {
+    "en": "Budget not reserved in IFMS: try again or withdraw",
+    "hi": "IFMS में बजट आरक्षित नहीं: पुनः प्रयास करें या वापस लें"
+  },
+  "caseSummary": {
+    "source": "materialFields",
+    "label": {
+      "en": "Case details",
+      "hi": "प्रकरण का विवरण"
+    }
+  },
+  "fields": [
+    {
+      "id": "ifmsResReasonCode",
+      "type": "readonly",
+      "required": false,
+      "label": {
+        "en": "IFMS budget reservation: reason",
+        "hi": "IFMS बजट आरक्षण: कारण"
+      }
+    },
+    {
+      "id": "remarks",
+      "type": "text",
+      "required": true,
+      "label": {
+        "en": "Remarks",
+        "hi": "टिप्पणी"
+      }
+    }
+  ],
+  "decision": {
+    "variable": "ifmsPendingDecision",
+    "required": true,
+    "options": [
+      {
+        "value": "retry",
+        "label": {
+          "en": "Retry",
+          "hi": "पुनः प्रयास करें"
+        }
+      },
+      {
+        "value": "withdraw",
+        "label": {
+          "en": "Withdraw",
+          "hi": "वापस लें"
+        }
+      }
+    ]
+  }
+}

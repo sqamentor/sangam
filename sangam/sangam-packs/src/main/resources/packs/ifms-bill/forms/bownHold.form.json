@@ -1,0 +1,27 @@
+{
+  "key": "ifms-bill/bownHold",
+  "version": "1.0.7",
+  "pack": "gov.ifms.bill",
+  "title": {
+    "en": "Budget owner not confirmed: set budget.owner in the profile, then check again",
+    "hi": "बजट स्वामी की पुष्टि नहीं"
+  },
+  "caseSummary": {
+    "source": "materialFields",
+    "label": {
+      "en": "Case details",
+      "hi": "प्रकरण का विवरण"
+    }
+  },
+  "fields": [
+    {
+      "id": "remarks",
+      "type": "text",
+      "required": true,
+      "label": {
+        "en": "Remarks",
+        "hi": "टिप्पणी"
+      }
+    }
+  ]
+}

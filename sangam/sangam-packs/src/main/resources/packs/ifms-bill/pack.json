@@ -1,6 +1,6 @@
 {
   "id": "gov.ifms.bill",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "name": {
     "en": "Bill by catalogue type (all bill-type families)",
     "hi": "सूची प्रकार अनुसार बिल (सभी बिल श्रेणियाँ)"
@@ -89,7 +89,31 @@
     },
     {
       "kind": "FORM",
+      "path": "packs/ifms-bill/forms/bownHold.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ddo-forward.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/bcfgHold.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifms-budget-pending.form.json"
+    },
+    {
+      "kind": "FORM",
       "path": "packs/ifms-bill/forms/revise.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsPassHold.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsReleaseHold.form.json"
     },
     {
       "kind": "FORM",
@@ -213,6 +237,13 @@
       "capabilityClass": "a",
       "govTag": "G-LEDGER",
       "purpose": "Release the encumbrance on rejection / cancel (sangam-ledger, idempotent by operationId)"
+    },
+    {
+      "id": "ifms.budgetReservation",
+      "moneyMovement": "NONE",
+      "capabilityClass": "a",
+      "govTag": "G-IFMS",
+      "purpose": "IFMS budget reservation on behalf of the DDO (budget-availability 2.1.0, SD-637)"
     },
     {
       "id": "ifms.duplicateBill",

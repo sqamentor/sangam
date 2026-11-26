@@ -183,6 +183,7 @@ MOVEMENT = {
     'iam.revokeAll': 'NONE',
     'idv.verify': 'NONE',
     'ifms.budget': 'NONE',
+'ifms.budgetReservation': 'NONE',
     'ifms.duplicateBill': 'NONE',
     'ifms.encumber': 'NONE',
     'ifms.release': 'NONE',

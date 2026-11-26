@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/nil-bill",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Nil bill (adjustment)",

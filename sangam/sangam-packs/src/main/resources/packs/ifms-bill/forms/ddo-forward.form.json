@@ -1,0 +1,85 @@
+{
+  "key": "ifms-bill/ddo-forward",
+  "version": "1.0.7",
+  "pack": "gov.ifms.bill",
+  "title": {
+    "en": "Approve and forward the bill to the treasury",
+    "hi": "बिल स्वीकृत कर कोषालय को भेजें"
+  },
+  "caseSummary": {
+    "source": "materialFields",
+    "label": {
+      "en": "Case details",
+      "hi": "प्रकरण का विवरण"
+    }
+  },
+  "fields": [
+    {
+      "id": "billType",
+      "type": "select",
+      "required": false,
+      "label": {
+        "en": "Bill type",
+        "hi": "बिल का प्रकार"
+      }
+    },
+    {
+      "id": "headOfAccount",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Head of account",
+        "hi": "लेखा शीर्ष"
+      }
+    },
+    {
+      "id": "amount",
+      "type": "money",
+      "currency": "INR",
+      "exponent": 2,
+      "required": false,
+      "label": {
+        "en": "Amount (INR)",
+        "hi": "राशि (रुपये)"
+      }
+    },
+    {
+      "id": "payee",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Payee",
+        "hi": "आदाता"
+      }
+    },
+    {
+      "id": "remarks",
+      "type": "text",
+      "required": true,
+      "label": {
+        "en": "Remarks",
+        "hi": "टिप्पणी"
+      }
+    }
+  ],
+  "decision": {
+    "variable": "ddoForwardDecision",
+    "required": true,
+    "options": [
+      {
+        "value": "forward",
+        "label": {
+          "en": "Forward",
+          "hi": "अग्रेषित करें"
+        }
+      },
+      {
+        "value": "return",
+        "label": {
+          "en": "Return",
+          "hi": "वापस करें"
+        }
+      }
+    ]
+  }
+}

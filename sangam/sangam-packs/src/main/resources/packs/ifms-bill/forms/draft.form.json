@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/draft",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Bill",

@@ -505,6 +505,127 @@ class IfmsPackScenariosTest {
         noIncidents(bk);
     }
 
+    // ------------------------------------------------------------------ SD-637: IFMS owns the budget
+
+    static final String RESERVED = "outcome=RESERVED;reservationId=RSV-SIM-1";
+
+    /** A bill of a tenant whose profile says IFMS owns the budget (budget.owner), with the reservation's answer. */
+    static Map<String, Object> ifmsBill(String profile, String reservation) {
+        Map<String, Object> v = bill();
+        v.put("sim_config_profile", "budget.owner=IFMS;budget.financialYear=2026-27" + profile);
+        v.put("sim_ifms_budgetReservation", reservation);
+        return v;
+    }
+
+    static Script forwarded() {
+        return new Script().at("bl_ddoForward", 1, "ddoForwardDecision", "forward", "remarks", "Forwarded to the treasury");
+    }
+
+    static String pid(String bk) {
+        return engine.getRuntimeService().createProcessInstanceQuery().processInstanceBusinessKey(bk).singleResult().getId();
+    }
+
+    /** SD-637: the DDO approver forwards, IFMS reserves on that seat's behalf, the Sangam ledger is never used. */
+    @Test
+    void ifmsOwnedBillIsForwardedReservedOnBehalfOfTheDdoAndNeverTouchesTheSangamLedger() {
+        String bk = start("sangam-ifms-bill", "BL-IFMS", ifmsBill("", RESERVED));
+        List<String> done = run(bk, forwarded());
+        String r = report(bk, done);
+        inOrder(done, List.of("bl_ddoForward", "pc_pao"), r);
+        List<String> c = calls(bk);
+        assertEquals(1, count(c, "ifms.budgetReservation.reserve"), r + ": reserved once");
+        for (String op : List.of("pass", "actual", "release")) {
+            assertEquals(0, count(c, "ifms.budgetReservation." + op), r + ": " + op + " stays off (switch unset)");
+        }
+        for (String l : List.of("ledger.available", "ledger.encumber", "ledger.consume", "ledger.release")) {
+            assertEquals(0, count(c, l), r + ": no Sangam ledger call " + l);
+        }
+        assertTrue(driver.var(bk, "ifmsOboSeat") != null, r + ": the forwarding seat is kept for the reservation");
+        assertEquals("RSV-SIM-1", String.valueOf(driver.var(bk, "ifmsResReservationId")), r);
+        closed(bk, done);
+    }
+
+    /** SD-637: a bill whose budget.owner is unset keeps today's Sangam ledger path and has no DDO forward step. */
+    @Test
+    void billWithoutABudgetOwnerKeepsTheSangamLedgerPath() {
+        String bk = start("sangam-ifms-bill", "BL-SGM", bill());
+        List<String> done = run(bk, new Script());
+        String r = report(bk, done);
+        assertFalse(done.contains("bl_ddoForward"), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation."), r);
+        assertEquals(1, count(calls(bk), "ledger.encumber."), r);
+        closed(bk, done);
+    }
+
+    /** SD-637: not reserved (insufficient) -> the case waits; the retry timer reserves again; paid once. */
+    @Test
+    void notReservedWaitsThenTheRetryReservesAndTheBillIsPaid() {
+        String bk = start("sangam-ifms-bill", "BL-WAIT", ifmsBill("", "FAILED:BUDGET_INSUFFICIENT"));
+        List<String> done = new ArrayList<>(run(bk, forwarded()));
+        String r = report(bk, done);
+        assertFalse(driver.ended(bk), r + ": waits");
+        assertFalse(done.contains("pc_pao"), r + ": never reaches the treasury unreserved");
+        assertEquals(1, count(calls(bk), "ifms.budgetReservation.reserve"), r);
+        engine.getRuntimeService().setVariable(pid(bk), "sim_ifms_budgetReservation", RESERVED);
+        try {
+            driver.advance(java.time.Duration.ofMinutes(16));
+            done.addAll(run(bk, forwarded()));
+        } finally {
+            driver.resetClock();
+        }
+        r = report(bk, done);
+        assertEquals(2, count(calls(bk), "ifms.budgetReservation.reserve"), r + ": retried once");
+        assertEquals(0, count(calls(bk), "ledger.encumber"), r);
+        closed(bk, done);
+    }
+
+    /** SD-637: not reserved within the escalation period -> alert and a DDO task; withdraw ends the case. */
+    @Test
+    void notReservedWithinTheEscalationPeriodGoesToTheDdoWhoMayWithdraw() {
+        String bk = start("sangam-ifms-bill", "BL-ESC", ifmsBill(";budget.wait.escalateAfter=PT2H",
+                "FAILED:BUDGET_INSUFFICIENT"));
+        List<String> done = new ArrayList<>(run(bk, forwarded()));
+        try {
+            driver.advance(java.time.Duration.ofHours(3));
+            done.addAll(run(bk, forwarded().at("bl_ifmsPending", 1, "ifmsPendingDecision", "withdraw",
+                    "remarks", "Budget not allotted")));
+        } finally {
+            driver.resetClock();
+        }
+        String r = report(bk, done);
+        assertTrue(done.contains("bl_ifmsPending"), r + ": the DDO is asked");
+        assertTrue(driver.ended(bk), r);
+        assertEquals("WITHDRAWN", String.valueOf(driver.var(bk, "caseState")), r);
+        assertEquals(0, count(calls(bk), "ledger."), r + ": no Sangam ledger call");
+        noIncidents(bk);
+    }
+
+    /** SD-637: returned at the DDO forward -> the maker revises; nothing is reserved. */
+    @Test
+    void billReturnedAtTheDdoForwardIsNeverReserved() {
+        String bk = start("sangam-ifms-bill", "BL-FRET", ifmsBill("", RESERVED));
+        List<String> done = run(bk, new Script().at("bl_ddoForward", 1, "ddoForwardDecision", "return", "remarks", "Wrong head")
+                .at("bl_revise", 1, "reviseDecision", "withdraw", "remarks", "Withdrawn"));
+        String r = report(bk, done);
+        assertTrue(driver.ended(bk), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation."), r);
+        noIncidents(bk);
+    }
+
+    /** SD-637: lifecycle switch on and the pass not confirmed by IFMS -> the case is held, never paid (fail closed). */
+    @Test
+    void lifecycleOnAndAPassNotConfirmedHoldsTheCase() {
+        String bk = start("sangam-ifms-bill", "BL-LIFE", ifmsBill(";budget.ifms.lifecycle=ON",
+                "FAILED:RESERVATION_VERSION_UNAVAILABLE @ reservationId=RSV-SIM-1||" + RESERVED));
+        List<String> done = run(bk, forwarded().stopAt("bl_ifmsPassHold", 1));
+        String r = report(bk, done);
+        assertFalse(driver.ended(bk), r);
+        assertEquals(1, engine.getTaskService().createTaskQuery().processInstanceId(pid(bk))
+                .taskDefinitionKey("bl_ifmsPassHold").count(), r + ": held for a person");
+        assertEquals(1, count(calls(bk), "ifms.budgetReservation.pass"), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing paid");
+    }
+
     @Test
     void grantInAidReleaseIsSanctionedPaidAndClosed() {
         Map<String, Object> v = systemsAnswer();
