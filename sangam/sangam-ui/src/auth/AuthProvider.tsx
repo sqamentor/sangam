@@ -172,6 +172,13 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       const m = await api.me.get();
       // M-045: money and digit grouping follow the tenant locale (no currency is assumed when it is absent)
       setTenantLocale(m.locale);
+      // SD-631: a demo bridge session follows the OneIFMS role dropdown, so the user can change between page loads; a
+      // seat kept in this tab for the previous user is dropped silently instead of being sent and refused.
+      const kept = safeSession()?.getItem(SEAT_KEY);
+      if (bridgeActive() && kept && !(m.seats ?? []).some((s) => s.seatId === kept)) {
+        safeSession()?.removeItem(SEAT_KEY);
+        setSeatId(null);
+      }
       const claimRoles = rolesFromClaims(decodeClaims(token));
       setMe({ ...m, roles: m.roles?.length ? m.roles : claimRoles, seats: m.seats ?? [] });
       // signed in again (console or Teams tab): the reason the last session ended is no longer news

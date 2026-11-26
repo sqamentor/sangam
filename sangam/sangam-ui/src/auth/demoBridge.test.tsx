@@ -77,6 +77,16 @@ describe('AuthProvider with the demo bridge (SD-631)', () => {
     expect(fetchMock).toHaveBeenCalledWith('/bff/demo/sangam/token', expect.objectContaining({ credentials: 'same-origin' }));
   });
 
+  it('drops a seat kept for the previous demo user and takes the new user\'s seat', async () => {
+    setConfig({ ...base, demoBridge: '/bff/demo/sangam/token' });
+    window.sessionStorage.setItem('sangam.seat', 'seat-of-previous-user');
+    vi.stubGlobal('fetch', vi.fn(async () => json({ accessToken: JWT, expiresAt: new Date(Date.now() + 300_000).toISOString() }, 200)));
+    api.get.mockResolvedValue(ME);
+    render(<AuthProvider><Shell /></AuthProvider>);
+    await waitFor(() => expect(screen.getByTestId('status').textContent).toBe('in:Harish Mathur'));
+    await waitFor(() => expect(window.sessionStorage.getItem('sangam.seat')).toBe('s1'));
+  });
+
   it('stays signed out when the bridge refuses (outside a demo)', async () => {
     setConfig({ ...base, demoBridge: '/bff/demo/sangam/token' });
     vi.stubGlobal('fetch', vi.fn(async () => json({ code: 'DEMO_LOGIN_NOT_ALLOWED' }, 403)));
