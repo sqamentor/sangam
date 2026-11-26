@@ -5,12 +5,19 @@
  */
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { navLocate } from '../app/nav';
+import { navLocate, navLocateFor, visibleNav } from '../app/nav';
+import { menuCaller, menuShapeOf } from '../app/tenantMenu';
+
+/** SD-651: with a tenant menu manifest the breadcrumb follows the caller's reshaped menu (labels, groups). */
+function locate(pathname: string) {
+  const me = menuCaller();
+  return (me && menuShapeOf(me) && navLocateFor(pathname, visibleNav(me))) || navLocate(pathname);
+}
 
 export function Breadcrumbs({ current }: { current?: string }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const hit = navLocate(pathname);
+  const hit = locate(pathname);
   if (!hit || hit.area.id === 'help') return null;
   const atEntry = pathname === hit.item.to;
   const entry = t(hit.item.label);
@@ -36,7 +43,7 @@ export function Breadcrumbs({ current }: { current?: string }) {
 export function PageDescription({ given }: { given?: string }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const hit = navLocate(pathname);
+  const hit = locate(pathname);
   const text = given ?? (hit && hit.item.to === pathname ? t(hit.item.description) : undefined);
   return text ? <p className="muted">{text}</p> : null;
 }
