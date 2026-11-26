@@ -1,0 +1,4 @@
+org.sangam.channels.spi.BuiltInConnectorFactories$SapOData
+org.sangam.channels.spi.BuiltInConnectorFactories$ServiceNow
+org.sangam.channels.spi.BuiltInConnectorFactories$SapRfcFactory
+org.sangam.channels.enterprise.IfmsBudgetConnectorFactory

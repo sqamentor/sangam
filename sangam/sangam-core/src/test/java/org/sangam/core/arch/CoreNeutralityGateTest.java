@@ -48,9 +48,7 @@ class CoreNeutralityGateTest {
             "himachalpradesh", "arunachalpradesh");
 
     /** Pending items "path" -> reason. Shrink-only. */
-    static final Map<String, String> RATCHET = Map.of(
-            "sangam-server/src/main/java/org/sangam/server/bridge/ChannelRuntimeBinder.java",
-            "SD-659 step 3: connector type switch names the IFMS connector; replaced by the connector SPI");
+    static final Map<String, String> RATCHET = Map.of();
 
     private static final Pattern TOKEN = Pattern.compile("[A-Za-z][A-Za-z0-9]*");
     private static final Pattern CAMEL = Pattern.compile("(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])");

@@ -227,8 +227,10 @@ public class ChannelsWiring {
 
     @Bean
     public ChannelRuntimeBinder sangamChannelRuntime(RegistryPort registry, ConnectorRegistry connectors, OptInRegistry optIns,
-            ObjectProvider<SecretResolver> secrets, Environment env) {
-        return new ChannelRuntimeBinder(registry, connectors, optIns, secrets.getIfAvailable(SecretResolver::fromEnvironment), env);
+            ObjectProvider<SecretResolver> secrets, Environment env,
+            ObjectProvider<org.sangam.channels.spi.EnterpriseConnectorFactory> connectorFactories) {
+        return new ChannelRuntimeBinder(registry, connectors, optIns, secrets.getIfAvailable(SecretResolver::fromEnvironment), env,
+                connectorFactories.orderedStream().toList());
     }
 
     /**

@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.server.bridge;
 
-import java.net.URI;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -14,12 +12,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 
-import org.sangam.channels.enterprise.EnterpriseConnectors;
-import org.sangam.channels.enterprise.JcoRfcClient;
-import org.sangam.channels.enterprise.SapRfc;
 import org.sangam.channels.messenger.ChannelRuntime;
 import org.sangam.channels.messenger.OptInRegistry;
 import org.sangam.channels.messenger.ProviderTokens;
+import org.sangam.channels.spi.EnterpriseConnectorFactory;
+import org.sangam.channels.spi.EnterpriseConnectorTypes;
 import org.sangam.core.integration.ConnectorProfile;
 import org.sangam.core.integration.ConnectorRequest;
 import org.sangam.core.integration.SangamConnector;
@@ -65,10 +62,16 @@ public final class ChannelRuntimeBinder implements ChannelStatusSource {
     private final Environment env;
     private final Map<String, List<ChannelStatus>> status = new ConcurrentHashMap<>();
     private final ProviderTokens tokens = new ProviderTokens(Clock.systemUTC());
-    private final SapRfc.Client rfc = new JcoRfcClient();
+    private final EnterpriseConnectorTypes types;
 
     public ChannelRuntimeBinder(RegistryPort registry, ConnectorRegistry connectors, OptInRegistry optIns, SecretResolver secrets,
                                 Environment env) {
+        this(registry, connectors, optIns, secrets, env, List.of());
+    }
+
+    public ChannelRuntimeBinder(RegistryPort registry, ConnectorRegistry connectors, OptInRegistry optIns, SecretResolver secrets,
+                                Environment env, List<? extends EnterpriseConnectorFactory> extraFactories) {
+        this.types = EnterpriseConnectorTypes.discover(ChannelRuntimeBinder.class.getClassLoader(), extraFactories);
         this.registry = registry;
         this.connectors = connectors;
         this.optIns = optIns;
@@ -114,44 +117,19 @@ public final class ChannelRuntimeBinder implements ChannelStatusSource {
             throw new IllegalArgumentException("enterprise connector id must match " + ID.pattern());
         }
         ConnectorProfile profile = profile(m.get("profile"));
-        String type = required(m, "type").toLowerCase(Locale.ROOT);
-        return switch (type) {
-            case "sap-odata" -> EnterpriseConnectors.sapOData(id, profile, URI.create(required(m, "service-root")), required(m, "auth-ref"),
-                    transport, secrets);
-            case "servicenow" -> EnterpriseConnectors.serviceNow(id, profile, URI.create(required(m, "instance")), required(m, "auth-ref"),
-                    required(m, "correlation-column"), transport, secrets);
-            case "sap-rfc" -> {
-                Map<String, String> extra = new LinkedHashMap<>();
-                m.forEach((k, v) -> {
-                    if (k.startsWith("properties.")) {
-                        extra.put(k.substring("properties.".length()), v);
-                    }
-                });
-                SapRfc.Destination d = new SapRfc.Destination(m.getOrDefault("destination", "sangam-" + tenant + "-" + id),
-                        required(m, "host"), required(m, "system-number"), required(m, "client"), required(m, "user"),
-                        required(m, "password-ref"), m.getOrDefault("language", "EN"), Map.copyOf(extra));
-                yield SapRfc.connector(id, profile, d, rfc, egress(tenant), secrets);
-            }
-            // SD-629/SD-637: IFMS budget reservation; IFMS stays the budget owner
-            case org.sangam.channels.enterprise.IfmsBudget.TYPE -> org.sangam.channels.enterprise.IfmsBudget.connector(id, profile,
-                    new org.sangam.channels.enterprise.IfmsBudget.Settings(URI.create(required(m, "budget-base")),
-                            URI.create(required(m, "identity-base")), required(m, "source-system"), m.get("minor-units-per-rupee"),
-                            optionalUri(m, "bill-base"), optionalUri(m, "document-base"), optionalUri(m, "payment-base")),
-                    tokens.oauth2(URI.create(required(m, "token-uri")), required(m, "client-id"), required(m, "client-secret-ref"),
-                            m.get("scope"), secrets, transport),
-                    transport);
-            default -> throw new IllegalArgumentException("unknown enterprise connector type " + type
-                    + " (sap-odata, sap-rfc, servicenow, ifms-budget)");
-        };
+        // SD-659 step 3: the type picks a plug-in factory; the core names no connector type. Unknown type: refused.
+        EnterpriseConnectorFactory factory = types.require(required(m, "type"));
+        return factory.create(new EnterpriseConnectorFactory.Context(tenant, transport, egress(tenant), secrets, tokens), id,
+                profile, m);
+    }
+
+    /** The connector types this server can build (ServiceLoader plus Spring-bean factories). */
+    public Set<String> enterpriseTypes() {
+        return types.types();
     }
 
     private static ConnectorProfile profile(Object value) {
         return "SIMULATOR".equalsIgnoreCase(String.valueOf(value)) ? ConnectorProfile.SIMULATOR : ConnectorProfile.LIVE;
-    }
-
-    private static URI optionalUri(Map<String, String> m, String key) {
-        String v = m.get(key);
-        return v == null || v.isBlank() ? null : URI.create(v);
     }
 
     private static String required(Map<String, String> m, String key) {
