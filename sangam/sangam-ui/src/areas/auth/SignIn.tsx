@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../auth/AuthProvider';
 import { failureText } from '../../auth/failure';
+import { bridgeRefused } from '../../auth/demoBridge';
 import { SignedOutNotice } from '../../auth/SignedOutNotice';
 import { config } from '../../config';
 import { LanguageSwitch } from '../../app/Layout';
@@ -33,6 +34,30 @@ export function SignIn() {
       })
       .finally(() => setBusy(false));
   };
+  // SD-631: opened through the OneIFMS demo with no live demo user (none picked yet, or the session ended), the
+  // bridge gives no token. The provider's own sign-in is not reachable on that route, so the page says what to do and
+  // links back to OneIFMS instead of leaving the user on a sign-in that cannot complete (never a blank page).
+  if (mode === 'oidc' && bridgeRefused()) {
+    return (
+      <main id="main" className="signin" tabIndex={-1}>
+        <div className="signin-card" data-testid="bridge-refused">
+          <LanguageSwitch />
+          <h1 id="page-title" tabIndex={-1}>
+            {t('auth.bridgeTitle')}
+          </h1>
+          <p>{t('auth.bridgeText')}</p>
+          <p>
+            <a className="primary" href={config().homeUrl} data-testid="bridge-home">
+              {t('auth.bridgeOpen')}
+            </a>
+          </p>
+          <button type="button" onClick={() => window.location.reload()}>
+            {t('common.retry')}
+          </button>
+        </div>
+      </main>
+    );
+  }
   return (
     <main id="main" className="signin" tabIndex={-1}>
       <div className="signin-card">

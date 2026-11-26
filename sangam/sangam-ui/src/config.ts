@@ -48,6 +48,43 @@ export interface SangamConfig {
   dsc: { agentUrl: string };
   /** Decision 349: the idle period of a signed-in session, in whole minutes (IDLE_MINUTES). */
   session: { idleMinutes: number };
+  /**
+   * SD-630: the header's "← OneIFMS" link back to the host application. A same-origin path (default "/") or an
+   * https URL; anything else falls back to "/".
+   */
+  homeUrl: string;
+  /**
+   * SD-631 DEMO ONLY: a same-origin path (e.g. /bff/demo/sangam/token) that hands the UI the access token of the user
+   * picked in the OneIFMS demo role dropdown, so Sangam opens as that user with no second login. Empty (the default)
+   * = off; the normal OIDC sign-in is used whenever it is off or answers anything but a token.
+   */
+  demoBridge: string;
+  /**
+   * SD-651: the tenant menu manifest (src/app/tenantMenu.ts), a same-origin absolute path such as
+   * /sangam/tenant-menu.json. Empty (the default) = no manifest: every tenant sees the default menu.
+   */
+  tenantMenu: string;
+}
+
+/** SD-630: the back link target; a same-origin path or an https URL, else "/". */
+export function homeUrl(v: unknown): string {
+  if (typeof v !== 'string') return '/';
+  const s = v.trim();
+  // same-origin path: no "//" (protocol-relative) and no backslash (browsers read "/\" as "//")
+  if (s.startsWith('/') && !s.startsWith('//') && !/[\s\\]/.test(s)) return s;
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' && !u.username && !u.password ? u.toString() : '/';
+  } catch {
+    return '/';
+  }
+}
+
+/** SD-631: the demo token bridge path; only a same-origin absolute path, never a URL. '' = off. */
+export function demoBridge(v: unknown): string {
+  if (typeof v !== 'string') return '';
+  const s = v.trim();
+  return /^\/(?!\/)[A-Za-z0-9._~/-]+$/.test(s) && !s.includes('/../') && !s.endsWith('/..') ? s : '';
 }
 
 /**
@@ -83,6 +120,9 @@ export interface RawConfig {
   teams?: { enabled?: boolean };
   dsc?: { agentUrl?: string };
   session?: { idleMinutes?: number | string };
+  homeUrl?: string;
+  demoBridge?: string;
+  tenantMenu?: string;
 }
 
 const defaults: SangamConfig = {
@@ -106,6 +146,9 @@ const defaults: SangamConfig = {
   teams: { enabled: false },
   dsc: { agentUrl: '' },
   session: { idleMinutes: IDLE_MINUTES.DEFAULT },
+  homeUrl: '/',
+  demoBridge: '',
+  tenantMenu: '',
 };
 
 /**
@@ -152,6 +195,10 @@ export function normalise(raw: RawConfig): SangamConfig {
     teams: { enabled: raw.teams?.enabled === true },
     dsc: { agentUrl: loopbackOrigin(raw.dsc?.agentUrl) },
     session: { idleMinutes: idleMinutes(raw.session?.idleMinutes) },
+    homeUrl: homeUrl(raw.homeUrl),
+    demoBridge: demoBridge(raw.demoBridge),
+    // same-origin path rule as demoBridge; anything else = no manifest (default menu)
+    tenantMenu: demoBridge(raw.tenantMenu),
   };
 }
 

@@ -16,10 +16,11 @@
     "build:embed": "tsc -p tsconfig.json --noEmit && vite build --config vite.embed.config.ts",
     "teams:package": "node scripts/teams-package.mjs",
     "e2e": "playwright test --config playwright.config.ts",
-    "lint": "tsc -p tsconfig.json --noEmit && node scripts/check-i18n.mjs && node scripts/check-no-cdn.mjs",
+    "lint": "tsc -p tsconfig.json --noEmit && node scripts/check-i18n.mjs && node scripts/check-no-cdn.mjs && node scripts/ux4g-contrast.mjs",
     "test": "vitest --run",
     "preview": "vite preview",
     "i18n:check": "node scripts/check-i18n.mjs",
+    "contrast:check": "node scripts/ux4g-contrast.mjs",
     "licences": "node scripts/list-licences.mjs",
     "compat": "node scripts/gen-compat.mjs"
   },

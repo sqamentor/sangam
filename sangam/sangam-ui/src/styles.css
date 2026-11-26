@@ -1,41 +1,48 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* Sangam UI styles. Colour pairs are chosen for WCAG 2.1 AA (≥ 4.5:1 for text, ≥ 3:1 for UI parts). */
 
+/* UX4G theme (owner decisions SD-605, SD-614, SD-616): the UX4G 3.4.0 semantic tokens are the source
+   (vendor/ux4g/3.4.0/ux4g.css, imported first in main.tsx; overrides in theme-sangam.css; contrast gate
+   scripts/ux4g-contrast.mjs). Sangam's own names are aliases of them, so every existing class keeps working. Each
+   fallback is the kit's light value: it applies where the kit is not loaded (the embed web components' host page). */
 /* :host carries the same tokens into the shadow root of the embeddable web components (M-043, src/embed/). */
 :root,
 :host {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --text: #1b1f24;
-  --muted: #4a5360;
-  --border: #c5ccd6;
-  --primary: #0b4f8a;
-  --primary-text: #ffffff;
-  --primary-hover: #083c69;
-  --focus: #b35c00;
-  --ok-bg: #e6f4ea;
-  --ok-fg: #1e5b2e;
-  --warn-bg: #fff4d6;
-  --warn-fg: #6b4a00;
-  --bad-bg: #fde8e8;
-  --bad-fg: #8a1c1c;
-  --info-bg: #e7f0fa;
-  --info-fg: #0b3f6e;
-  --danger: #a3211a;
-  --series-1: #0b4f8a;
-  --series-2: #b35c00;
-  --series-3: #2e7d32;
-  --radius: 6px;
+  --bg: var(--ux4g-bg-neutral, #fafafa);
+  --surface: var(--ux4g-bg-neutral-elevated, #ffffff);
+  --text: var(--ux4g-text-neutral-primary, #171717);
+  --muted: var(--ux4g-text-neutral-secondary, #404040);
+  --border: var(--ux4g-border-color-neutral-default, #d9d9d9);
+  --primary: var(--ux4g-bg-primary-strong, #4a2bc2);
+  --primary-text: var(--ux4g-text-neutral-inverse, #fafafa);
+  --primary-hover: var(--ux4g-bg-primary-strong-hover, #3d239f);
+  --focus: var(--ux4g-border-color-primary-strong, #4a2bc2);
+  --ok-bg: var(--ux4g-bg-success-subtle, #beefb8);
+  --ok-fg: var(--ux4g-text-status-success, #00522c);
+  --warn-bg: var(--ux4g-bg-warning-subtle, #ffd899);
+  --warn-fg: var(--ux4g-text-status-warning, #873800);
+  --bad-bg: var(--ux4g-bg-error-subtle, #ffdadc);
+  --bad-fg: var(--ux4g-text-status-error, #8a1a16);
+  --info-bg: var(--ux4g-bg-info-subtle, #adf0e9);
+  --info-fg: var(--ux4g-text-status-info, #006d75);
+  --danger: var(--ux4g-bg-error-strong, #b3251e);
+  --series-1: var(--ux4g-color-primary-600, #4a2bc2);
+  --series-2: var(--ux4g-color-orange-800, #ad4e00);
+  --series-3: var(--ux4g-color-green-700, #006c35);
+  --radius: var(--ux4g-radius-3, 6px);
   /* Font stacks per language (state govt → central govt → bundled Noto → system); src/fonts.ts overrides these at boot
      from the language map and /config.json. These static values apply until then. See FONTS.md. */
   --font-en: 'Noto Sans', system-ui, sans-serif;
   --font-hi: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
   --font: var(--font-en);
+  /* UX4G components use Sangam's font stack (fonts.ts keeps writing --font-en / --font-hi at boot). */
+  --ux4g-font-family-base: var(--font);
   color-scheme: light;
 }
 
+/* Dark mode of the app comes from the kit: data-mode="dark" on <html> (src/theme.ts: Light / Dark / System). This
+   block is kept only for the embed web components on a host page without the kit. */
 @media (prefers-color-scheme: dark) {
-  :root,
   :host {
     --bg: #12161b;
     --surface: #1b2128;
@@ -184,6 +191,16 @@ h3 {
 .nav-toggle {
   display: none;
 }
+/* SD-630: back link to OneIFMS in the banner */
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .body {
   display: flex;
   flex: 1;
@@ -225,13 +242,13 @@ h3 {
   border-left: 4px solid transparent;
 }
 .sidenav a:hover {
-  background: var(--info-bg);
+  background: var(--ux4g-bg-primary-subtle, var(--info-bg));
 }
 .sidenav a.active,
 .sidenav a[aria-current='page'] {
   border-left-color: var(--primary);
   font-weight: 600;
-  background: var(--info-bg);
+  background: var(--ux4g-bg-primary-subtle, var(--info-bg));
 }
 main {
   flex: 1;
@@ -255,24 +272,58 @@ main:focus {
   padding: 0;
   flex-wrap: wrap;
 }
-@media (max-width: 860px) {
+/* UX4G slice 3 (owner decision SD-605): mobile-first on the kit breakpoints. Below 992px the menu is a left drawer
+   over a backdrop (Menu button; Esc, the backdrop and a navigation close it); 44px touch targets; no page-wide
+   horizontal scroll down to 320px. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.nav-backdrop {
+  display: none;
+}
+@media (max-width: 991.98px) {
   .nav-toggle {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
   .sidenav {
     display: none;
-    position: absolute;
+    position: fixed;
     z-index: 50;
-    top: 3.5rem;
+    top: 0;
     bottom: 0;
     left: 0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: min(20rem, 88vw);
+    box-shadow: var(--ux4g-shadow-l3, 0 4px 16px rgba(0, 0, 0, 0.2));
   }
   .sidenav.open {
     display: block;
   }
+  .sidenav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.45);
+  }
   main {
     padding: 1rem;
+  }
+}
+@media (max-width: 575.98px) {
+  main {
+    padding: 0.75rem;
+  }
+  .banner-right {
+    width: 100%;
   }
 }
 
@@ -311,7 +362,7 @@ button.primary:hover:not(:disabled) {
 }
 button.danger {
   background: var(--danger);
-  color: #fff;
+  color: var(--ux4g-text-neutral-inverse, #fff);
   border-color: var(--danger);
 }
 button.link {
@@ -1201,16 +1252,9 @@ dialog::backdrop {
   margin: 0.25rem 0;
 }
 
-/* SD-592 (PHED design, owner decision 2026-11-25 Q2): UX4G token NAMES mapped onto Sangam's own palette; the UX4G
-   stylesheet itself is not used. Zone headings of the PHED menu model (Act now, Monitor, Workflow lifecycle, ...). */
-:root {
-  --ux4g-bg-neutral: var(--bg, #f6f7f9);
-  --ux4g-text-neutral-primary: var(--fg, #1b1f24);
-  --ux4g-text-neutral-secondary: var(--muted, #4b5563);
-  --ux4g-text-brand-primary-default: var(--primary, #0b4f8a);
-  --ux4g-border-color-primary-strong: var(--primary, #0b4f8a);
-  --ux4g-radius-sm: var(--radius, 6px);
-}
+/* SD-592 zone headings of the menu model (Act now, Monitor, Workflow lifecycle, ...). SD-614 superseded the earlier
+   "UX4G token names only" answer: the alias block that stood here (UX4G names defined over Sangam's palette) is
+   removed, because the names now come from the kit itself. */
 .nav-zone {
   margin: 1rem 0 0.25rem;
   padding: 0.25rem 0.5rem;
@@ -1220,4 +1264,129 @@ dialog::backdrop {
   text-transform: uppercase;
   color: var(--ux4g-text-brand-primary-default);
   border-bottom: 2px solid var(--ux4g-border-color-primary-strong);
+}
+
+/* UX4G slice 1 (owner decisions SD-605, SD-614): Accessibility Bar with the colour-mode switch, Breadcrumb, Footer. */
+.sangam-topbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.sangam-topbar .ux4g-topbar__wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.25rem 1rem;
+}
+.theme-switch {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+.theme-switch button {
+  width: auto;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.theme-switch button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+
+/* UX4G slice 2 (owner decision SD-605): group icons (Material Icons Outlined from the kit; names are nav.ts data,
+   aria-hidden; the text heading is always shown) and UX4G tooltips carrying each entry's one-line description. */
+.nav-icon {
+  font-family: 'UX4G Material Icons Outlined', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.15rem !important;
+  line-height: 1;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.25rem;
+  font-feature-settings: 'liga';
+  overflow: hidden;
+}
+.nav-tip {
+  display: block;
+}
+.nav-tip .ux4g-tooltip {
+  z-index: 20;
+  max-width: 18rem;
+}
+.nav-tip:focus-within .ux4g-tooltip {
+  display: flex;
+  opacity: 1;
+}
+
+/* ---------------- SD-621 slice 4: full UX4G kit on My Tasks, Case detail and the bill case (generic, no business terms) */
+/* status chips and badges are UX4G tags; colours stay on the Sangam tone tokens, which alias the UX4G status tokens */
+.badge.ux4g-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+/* dense grid with a sticky header: the wrap scrolls so the header stays in view on long lists */
+.table-wrap {
+  max-height: min(70vh, 40rem);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+table.ux4g-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0;
+}
+table.ux4g-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+  font-weight: 600;
+}
+table.ux4g-table th,
+table.ux4g-table td {
+  padding: 0.35rem 0.6rem;
+}
+table.ux4g-table tbody tr:hover td {
+  background: var(--ux4g-bg-primary-subtle, var(--bg));
+}
+.num,
+.kv dd.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* the bulk action bar on My Tasks stays reachable while the list scrolls (the decision bar already does) */
+.toolbar.bulk {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  box-shadow: 0 -2px 6px rgb(0 0 0 / 0.06);
+}
+/* KPI stat cards on the dashboards */
+.stats .stat {
+  border-radius: var(--ux4g-radius-lg, var(--radius));
+  box-shadow: var(--ux4g-shadow-l1, none);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 575.98px) {
+  .table-wrap {
+    max-height: none;
+  }
+  .decision-bar button,
+  .toolbar.bulk button {
+    flex: 1 1 auto;
+  }
+}
+
+/* SD-428 finding 2: in UX4G dark mode the chart series (legend text, lines) use lighter kit steps so they pass AA on the dark card */[data-mode='dark'] {
+  --series-1: var(--ux4g-color-primary-300);
+  --series-2: var(--ux4g-color-orange-400);
+  --series-3: var(--ux4g-color-green-400);
 }

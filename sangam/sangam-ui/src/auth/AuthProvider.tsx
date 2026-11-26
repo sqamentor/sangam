@@ -15,6 +15,7 @@ import type { Me, Role, SeatHolding } from '../api/types';
 import { config } from '../config';
 import { setTenantLocale } from '../i18n';
 import { failureText } from './failure';
+import { bridgeActive, bridgeToken, bridgeUserChanged, clearBridge } from './demoBridge';
 
 type Status = 'loading' | 'anonymous' | 'authenticated' | 'error';
 
@@ -135,6 +136,8 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
   useEffect(() => {
     setTokenProvider(async () => {
       if (mode === 'dev') return safeSession()?.getItem(DEV_TOKEN_KEY) ?? null;
+      // SD-631 demo bridge session: the token comes from the bridge (renewed there), not from the OIDC store
+      if (bridgeActive()) return bridgeToken();
       const u = await manager().getUser();
       return u && !u.expired ? u.access_token : null;
     });
@@ -169,6 +172,13 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       const m = await api.me.get();
       // M-045: money and digit grouping follow the tenant locale (no currency is assumed when it is absent)
       setTenantLocale(m.locale);
+      // SD-631: a demo bridge session follows the OneIFMS role dropdown, so the user can change between page loads; a
+      // seat kept in this tab for the previous user is dropped silently instead of being sent and refused.
+      const kept = safeSession()?.getItem(SEAT_KEY);
+      if (bridgeActive() && kept && !(m.seats ?? []).some((s) => s.seatId === kept)) {
+        safeSession()?.removeItem(SEAT_KEY);
+        setSeatId(null);
+      }
       const claimRoles = rolesFromClaims(decodeClaims(token));
       setMe({ ...m, roles: m.roles?.length ? m.roles : claimRoles, seats: m.seats ?? [] });
       // signed in again (console or Teams tab): the reason the last session ended is no longer news
@@ -195,8 +205,12 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       let token: string | null;
       if (mode === 'dev') token = safeSession()?.getItem(DEV_TOKEN_KEY) ?? null;
       else {
-        const u: OidcUser | null = await manager().getUser().catch(() => null);
-        token = u && !u.expired ? u.access_token : null;
+        // SD-631: opened from the OneIFMS demo, the bridge gives the picked user's token; otherwise normal OIDC
+        token = await bridgeToken();
+        if (!token) {
+          const u: OidcUser | null = await manager().getUser().catch(() => null);
+          token = u && !u.expired ? u.access_token : null;
+        }
       }
       if (!cancelled) await loadMe(token);
     })();
@@ -204,6 +218,36 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       cancelled = true;
     };
   }, [mode, loadMe, nonce]);
+
+  // SD-631: Sangam follows the OneIFMS demo role switcher. When the page comes back (focus, tab shown again, restored
+  // from the back/forward cache), the bridge is asked again; if it now names another user (or none, or one where
+  // there was none), the session is loaded again for that user (the kept seat of the previous one is dropped there).
+  useEffect(() => {
+    if (mode !== 'oidc' || !config().demoBridge) return;
+    let busy = false;
+    const recheck = () => {
+      if (busy || document.visibilityState === 'hidden') return;
+      busy = true;
+      void bridgeUserChanged()
+        .then((changed) => {
+          if (changed) setNonce((n) => n + 1);
+        })
+        .finally(() => {
+          busy = false;
+        });
+    };
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) recheck();
+    };
+    window.addEventListener('focus', recheck);
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener('pageshow', onShow);
+    return () => {
+      window.removeEventListener('focus', recheck);
+      document.removeEventListener('visibilitychange', recheck);
+      window.removeEventListener('pageshow', onShow);
+    };
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'oidc') return;
@@ -241,6 +285,12 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
         await loadMe(t);
         return;
       }
+      const bridged = await bridgeToken();
+      if (bridged) {
+        setStatus('loading');
+        await loadMe(bridged);
+        return;
+      }
       await manager().signinRedirect({ state: window.location.pathname + window.location.search });
     },
     [mode, loadMe],
@@ -255,6 +305,14 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       setStatus('anonymous');
       return;
     }
+    if (bridgeActive()) {
+      // SD-631: a demo bridge session belongs to OneIFMS; signing out of Sangam goes back there
+      clearBridge();
+      setMe(null);
+      setStatus('anonymous');
+      window.location.assign(config().homeUrl);
+      return;
+    }
     await manager().signoutRedirect();
   }, [mode]);
 
@@ -266,6 +324,8 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
    */
   const endSession = useCallback(
     async (reason: SignedOutReason) => {
+      const wasBridge = bridgeActive();
+      clearBridge();
       const s = safeSession();
       s?.setItem(SIGNED_OUT_KEY, reason);
       s?.removeItem(SEAT_KEY);
@@ -276,7 +336,7 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       setMe(null);
       setTenantLocale(null);
       setStatus('anonymous');
-      if (mode !== 'oidc') return;
+      if (mode !== 'oidc' || wasBridge) return;
       const m = manager();
       const u = await m.getUser().catch(() => null);
       await m.removeUser().catch(() => undefined);

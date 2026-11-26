@@ -180,6 +180,29 @@ function format(nf: Intl.NumberFormat, n: number): string {
   return tenant.grouping ? regroup(nf.formatToParts(n)) : nf.format(n);
 }
 
+/**
+ * SD-621: decimal text formatted by src/lib/decimal.ts got the locale grouping only, so an INR tenant with
+ * {first: 3, rest: 2} saw 123,456,789.50. The first run of integer digits (with the locale's group separator) is
+ * re-grouped by the tenant rule; digits only, never a float. No tenant grouping: unchanged.
+ */
+function regroupText(s: string): string {
+  const g = tenant.grouping;
+  if (!g?.first || !g.rest) return s;
+  const sep = new Intl.NumberFormat(locale()).formatToParts(1234567).find((p) => p.type === 'group')?.value ?? ',';
+  const esc = sep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return s.replace(new RegExp(`\\d(?:\\d|${esc}(?=\\d))*`), (m) => {
+    let rest = m.split(sep).join('');
+    if (rest.length <= g.first!) return rest;
+    const groups = [rest.slice(-g.first!)];
+    rest = rest.slice(0, -g.first!);
+    while (rest.length > g.rest!) {
+      groups.unshift(rest.slice(-g.rest!));
+      rest = rest.slice(0, -g.rest!);
+    }
+    if (rest) groups.unshift(rest);
+    return groups.join(sep);
+  });
+}
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -199,7 +222,7 @@ export function fmtDate(iso?: string | null, withTime = true): string {
 /** Decision 138: decimal text (or a DecimalValue) shown with the locale's separators and every digit it has. */
 export function fmtDecimal(v?: string | DecimalValue | null): string {
   const text = v === undefined || v === null ? undefined : decimalText(v);
-  return text === undefined ? '—' : formatDecimalText(text, locale());
+  return text === undefined ? '—' : regroupText(formatDecimalText(text, locale()));
 }
 
 export function fmtNumber(n?: number | null, digits = 0): string {
@@ -220,12 +243,12 @@ export function fmtMoney(n?: number | string | DecimalValue | null, currency?: s
     if (text === undefined) return '—';
     if (cur) {
       try {
-        return formatDecimalText(text, locale(), cur);
+        return regroupText(formatDecimalText(text, locale(), cur));
       } catch {
-        return `${formatDecimalText(text, locale())} ${cur}`;
+        return `${regroupText(formatDecimalText(text, locale()))} ${cur}`;
       }
     }
-    return formatDecimalText(text, locale());
+    return regroupText(formatDecimalText(text, locale()));
   }
   if (cur) {
     try {
