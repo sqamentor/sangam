@@ -4,12 +4,13 @@
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:operaton="http://operaton.org/schema/1.0/bpmn" xmlns:sangam="http://sangam.org/schema/1.0/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs_ifms_bill" targetNamespace="http://sangam.org/packs" exporter="sangam-packs" exporterVersion="1.0.7">
   <message id="msg_sangam_cancelCase" name="sangam.cancelCase"/>
   <message id="msg_sangam_ifms_fundsAllotted" name="sangam.ifms.fundsAllotted"/>
+  <message id="msg_sangam_ifms_paymentConfirmed" name="sangam.ifms.paymentConfirmed"/>
   <message id="msg_sangam_withdrawCase" name="sangam.withdrawCase"/>
   <error id="err_APPROVAL_INVALIDATED" name="APPROVAL_INVALIDATED" errorCode="APPROVAL_INVALIDATED"/>
   <process id="sangam-ifms-bill" name="Bill by catalogue type" isExecutable="true" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.7">
     <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:field name="packVersion"><operaton:string>1.0.7</operaton:string></operaton:field><operaton:field name="materialFields"><operaton:string>billType,headOfAccount,amount,payee,payeeAccount,sanctionRef,currency,purpose</operaton:string></operaton:field></operaton:executionListener></extensionElements>
     <startEvent id="bl_start" name="Bill drafted by the DDO" operaton:initiator="initiator" operaton:formKey="sangam:ifms-bill/draft"></startEvent>
-    <serviceTask id="bl_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>billFormKind=BILL;budgetOwnerPath=budget.owner;budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;budgetSeatScopePath=budget.ifms.treasurySeatScope;ifmsReleaseTrigger=FINAL_REJECTION</operaton:string></operaton:field><operaton:field name="defaults"><operaton:string>billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;partyId=;ifsc=;docPaymentRail=DEFAULT;dealingSeat=DH-1;paoOutcome=PASSED;caseType=BILL;routingDecisionKey=ifms-bill-authority;scrutinySeat=DDO-1;executionStep=pay;reconcileRequired=true;outputTemplate=payment-advice;appealAllowed=false;encumbranceLedger=BUDGET;releaseConnector=ledger.release;ddoForwardSeat=DDO-1</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>billFormKind=BILL;budgetOwnerPath=budget.owner;budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;budgetSeatScopePath=budget.ifms.treasurySeatScope;budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter;ifmsReleaseTrigger=FINAL_REJECTION</operaton:string></operaton:field><operaton:field name="defaults"><operaton:string>billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;partyId=;ifsc=;docPaymentRail=DEFAULT;dealingSeat=DH-1;paoOutcome=PASSED;caseType=BILL;routingDecisionKey=ifms-bill-authority;scrutinySeat=DDO-1;executionStep=pay;reconcileRequired=true;outputTemplate=payment-advice;appealAllowed=false;encumbranceLedger=BUDGET;releaseConnector=ledger.release;ddoForwardSeat=DDO-1</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_profile" name="Bind profile version" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.binding</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>billType</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>prof</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_type" name="Bill type from the catalogue" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.documentType</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>documentType.get</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>billType&gt;typeRef,billFormKind&gt;formKind</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>doc</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_cls" name="Validate head of account" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.classification</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>classification.validate</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>headOfAccount&gt;code,docId&gt;typeId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>cls</operaton:string></operaton:field></extensionElements></serviceTask>
@@ -46,7 +47,7 @@
     <callActivity id="bl_rjPayee_reject" name="Rejection with reasons (core)" calledElement="sangam-core-rejection" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
     <endEvent id="bl_rjPayee_endRejected" name="Rejected"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>REJECTED</operaton:string></operaton:field><operaton:field name="reasonVar"><operaton:string>rejectionReasonCodes</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
     <exclusiveGateway id="bl_ddoForwardGw" name="Forwarded?" default="ifms_bill_f41"></exclusiveGateway>
-    <serviceTask id="bl_ifmsActor" name="On behalf of the forwarding DDO" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsOboUser=@lastActorPerson;ifmsOboSeat=@lastActorSeat;encumbranceLedger=;releaseConnector=</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsActor" name="On behalf of the forwarding DDO" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsOboUser=@lastActorPerson;ifmsOboSeat=@lastActorSeat;encumbranceLedger=;releaseConnector=;ifmsBillId=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_bfy_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>bfyValue=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_bfy" name="Financial year (profile)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.value</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>budgetYearPath&gt;path</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>bfy</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_bretry_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>bretryValue=null</operaton:string></operaton:field></extensionElements></serviceTask>
@@ -57,23 +58,66 @@
     <serviceTask id="bl_blife" name="IFMS pass / actual / release switch (profile)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.value</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>budgetLifecyclePath&gt;path</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>blife</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_bseat_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>bseatValue=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_bseat" name="Treasury seat scope for pass and release (profile)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.value</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>budgetSeatScopePath&gt;path</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>bseat</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_bcfgGw" name="Budget settings read?" default="ifms_bill_f56"></exclusiveGateway>
+    <serviceTask id="bl_bbill_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>bbillValue=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_bbill" name="Who passes the bill: IFMS treasury (profile; SD-655)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.value</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>budgetBillOwnerPath&gt;path</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>bbill</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_bpesc_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>bpescValue=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_bpesc" name="Escalate a payment wait after (profile)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.profile</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>profile.value</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>budgetPayEscalatePath&gt;path</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>bpesc</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_bcfgGw" name="Budget settings read?" default="ifms_bill_f60"></exclusiveGateway>
     <userTask id="bl_bcfgHold" name="Budget settings not confirmed: check the profile, then check again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/bcfgHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
     <serviceTask id="bl_ifmsWaitPlan" name="Budget wait deadline" operaton:class="org.sangam.packs.core.SlaDelegate"><extensionElements><operaton:field name="op"><operaton:string>DEADLINE</operaton:string></operaton:field><operaton:field name="clock"><operaton:string>ifmsWait</operaton:string></operaton:field><operaton:field name="spec"><operaton:expression>${bescValue}</operaton:expression></operaton:field><operaton:field name="defaultSpec"><operaton:string>PT24H</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_ifmsRes_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsResOutcome=null;ifmsResReservationId=null</operaton:string></operaton:field></extensionElements></serviceTask>
-    <serviceTask id="bl_ifmsRes" name="Reserve the budget in IFMS (on behalf of the DDO)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.budgetReservation</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>reserve</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>bfyValue&gt;fy,headOfAccount,ddoCode,amount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,ifmsOboSeat&gt;seatId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsRes</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsReserve</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_ifmsResGw" name="Reserved in IFMS?" default="ifms_bill_f61"></exclusiveGateway>
+    <serviceTask id="bl_ifmsRes" name="Reserve the budget in IFMS (on behalf of the DDO)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.budgetReservation</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>reserve</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>bfyValue&gt;fy,headOfAccount,ddoCode,amount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,ifmsOboSeat&gt;seatId,ifmsBillId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsRes</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsReserve</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_billOwnerGw" name="Bill passed in IFMS?" default="ifms_bill_f63"></exclusiveGateway>
+    <exclusiveGateway id="bl_ifmsResGw" name="Reserved in IFMS?" default="ifms_bill_f67"></exclusiveGateway>
+    <exclusiveGateway id="bl_ifmsResNextGw" name="Bill passed in IFMS?" default="ifms_bill_f66"></exclusiveGateway>
     <eventBasedGateway id="bl_ifmsWait" name="Wait for allotment or retry"></eventBasedGateway>
     <intermediateCatchEvent id="bl_ifmsAllotted" name="Allotment received"><messageEventDefinition messageRef="msg_sangam_ifms_fundsAllotted"/></intermediateCatchEvent>
     <intermediateCatchEvent id="bl_ifmsRetry" name="Retry (profile budget.wait.retryInterval)"><timerEventDefinition><timeDuration xsi:type="tFormalExpression">${empty bretryValue ? 'PT15M' : bretryValue}</timeDuration></timerEventDefinition></intermediateCatchEvent>
     <intermediateCatchEvent id="bl_ifmsEscalate" name="Not reserved within the escalation period"><timerEventDefinition><timeDate xsi:type="tFormalExpression">${ifmsWaitDueAt}</timeDate></timerEventDefinition></intermediateCatchEvent>
     <serviceTask id="bl_ifmsAlert" name="Budget not reserved in IFMS: tell the DDO" operaton:class="org.sangam.packs.core.NotifyDelegate"><extensionElements><operaton:field name="template"><operaton:string>ifms-budget-pending</operaton:string></operaton:field><operaton:field name="channel"><operaton:string>inapp</operaton:string></operaton:field><operaton:field name="recipientVar"><operaton:string>ddoForwardSeat</operaton:string></operaton:field></extensionElements></serviceTask>
     <userTask id="bl_ifmsPending" name="Budget not reserved in IFMS: try again or withdraw" operaton:candidateGroups="${ddoForwardSeat}" operaton:formKey="sangam:ifms-bill/ifms-budget-pending"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>ifmsPendingDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
-    <exclusiveGateway id="bl_ifmsPendingGw" name="" default="ifms_bill_f73"></exclusiveGateway>
+    <exclusiveGateway id="bl_ifmsPendingGw" name="" default="ifms_bill_f79"></exclusiveGateway>
     <serviceTask id="bl_ifmsWd_kind" name="Kind: withdrawal" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=WITHDRAWN</operaton:string></operaton:field></extensionElements></serviceTask>
     <callActivity id="bl_ifmsWd_call" name="Withdraw (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
     <endEvent id="bl_ifmsWd_end" name="Withdrawn"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>WITHDRAWN</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
-    <exclusiveGateway id="bl_fundsGw" name="Funds available?" default="ifms_bill_f80"></exclusiveGateway>
+    <serviceTask id="bl_ifmsMir_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsMirOutcome=null;ifmsMirIfmsBillId=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsMir" name="Mirror the bill into IFMS" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.billMirror</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>mirror</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>bfyValue&gt;fy,headOfAccount,ddoCode,amount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,ifmsOboSeat&gt;seatId,billType&gt;billTypeCode,payee&gt;payeeId,claimPeriodFrom&gt;periodFrom,claimPeriodTo&gt;periodTo</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsMir</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsMirror</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_ifmsMirGw" name="Mirrored in IFMS?" default="ifms_bill_f85"></exclusiveGateway>
+    <serviceTask id="bl_ifmsBillRef" name="The IFMS bill of this case version" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsBillId=@ifmsMirIfmsBillId</operaton:string></operaton:field></extensionElements></serviceTask>
+    <userTask id="bl_ifmsMirHold" name="Bill not mirrored in IFMS: check the bill data, then try again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/ifmsMirHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
+    <userTask id="bl_ifmsSign" name="Sign the bill for the treasury" operaton:candidateGroups="${ddoForwardSeat}" operaton:formKey="sangam:ifms-bill/ifms-sign"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>ifmsSignDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
+    <exclusiveGateway id="bl_ifmsSignGw" name="" default="ifms_bill_f93"></exclusiveGateway>
+    <serviceTask id="bl_ifmsSig_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsSigOutcome=null;ifmsSigSignatureEnvelopeDocId=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsSig" name="DDO signature (document-dsc)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.billSign</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>sign</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsBillId,amount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,signCode</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsSig</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsSign</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsSignWd_kind" name="Kind: withdrawal" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=WITHDRAWN</operaton:string></operaton:field></extensionElements></serviceTask>
+    <callActivity id="bl_ifmsSignWd_call" name="Withdraw (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
+    <endEvent id="bl_ifmsSignWd_end" name="Withdrawn"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>WITHDRAWN</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
+    <serviceTask id="bl_ifmsSignForget" name="Forget the signing code" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>signCode=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_ifmsSigGw" name="Signed?" default="ifms_bill_f98"></exclusiveGateway>
+    <serviceTask id="bl_ifmsSub_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsSubOutcome=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsSub" name="Submit the bill in IFMS (adopting the reservation)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.billSubmit</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>bfyValue&gt;fy,headOfAccount,ddoCode,amount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,ifmsOboSeat&gt;seatId,ifmsBillId,ifmsSigSignatureEnvelopeDocId&gt;signatureEnvelopeDocId,ifmsResReservationId&gt;reservationId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsSub</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsSubmit</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_ifmsSubGw" name="Submitted?" default="ifms_bill_f101"></exclusiveGateway>
+    <userTask id="bl_ifmsSubHold" name="Bill not submitted in IFMS: check, then try again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/ifmsSubHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
+    <serviceTask id="bl_ifmsPayPlan" name="Payment wait deadline" operaton:class="org.sangam.packs.core.SlaDelegate"><extensionElements><operaton:field name="op"><operaton:string>DEADLINE</operaton:string></operaton:field><operaton:field name="clock"><operaton:string>ifmsPayWait</operaton:string></operaton:field><operaton:field name="spec"><operaton:expression>${bpescValue}</operaton:expression></operaton:field><operaton:field name="defaultSpec"><operaton:string>P3D</operaton:string></operaton:field></extensionElements></serviceTask>
+    <eventBasedGateway id="bl_ifmsPayWait" name="Wait for the IFMS treasury and payment"></eventBasedGateway>
+    <intermediateCatchEvent id="bl_ifmsPayConfirmed" name="Payment confirmation from IFMS"><messageEventDefinition messageRef="msg_sangam_ifms_paymentConfirmed"/></intermediateCatchEvent>
+    <intermediateCatchEvent id="bl_ifmsPayReread" name="Read again (profile budget.wait.retryInterval)"><timerEventDefinition><timeDuration xsi:type="tFormalExpression">${empty bretryValue ? 'PT15M' : bretryValue}</timeDuration></timerEventDefinition></intermediateCatchEvent>
+    <intermediateCatchEvent id="bl_ifmsPayEscalate" name="Not paid within the period"><timerEventDefinition><timeDate xsi:type="tFormalExpression">${ifmsPayWaitDueAt}</timeDate></timerEventDefinition></intermediateCatchEvent>
+    <serviceTask id="bl_ifmsBst_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsBstBillState=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsBst" name="IFMS bill status" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.billRead</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>billStatus</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsBillId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsBst</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsPayRd_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsPayPaymentState=null;ifmsPayEvidenceId=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsPayRd" name="IFMS payment" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.billRead</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>payment</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsBillId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsPay</operaton:string></operaton:field></extensionElements></serviceTask>
+    <exclusiveGateway id="bl_ifmsReadGw" name="Passed, paid, returned or rejected in IFMS?" sangam:routingPolicy="priority" default="ifms_bill_f120"></exclusiveGateway>
+    <serviceTask id="bl_rjIfms_code" name="Reason: IFMS_REJECTED" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>rejectionReasonCodes=IFMS_REJECTED</operaton:string></operaton:field></extensionElements></serviceTask>
+    <callActivity id="bl_rjIfms_reject" name="Rejection with reasons (core)" calledElement="sangam-core-rejection" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
+    <endEvent id="bl_rjIfms_endRejected" name="Rejected"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>REJECTED</operaton:string></operaton:field><operaton:field name="reasonVar"><operaton:string>rejectionReasonCodes</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
+    <serviceTask id="bl_ifmsBook_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsBookOutcome=null</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsBook" name="Book the actual in IFMS (payment evidence and voucher)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.budgetReservation</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>actual</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsResReservationId&gt;reservationId,amount,ddoCode,bfyValue&gt;fy,headOfAccount,caseVersion&gt;sourceVersion,ifmsOboUser&gt;onBehalfOfUserId,ifmsOboSeat&gt;seatId,ddoCode&gt;seatScopeOrgId,ifmsPayEvidenceId&gt;evidenceId,ifmsVoucherId&gt;voucherId,ifmsBillId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsBook</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsActual</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="bl_ifmsPayAlert" name="Bill not paid in IFMS within the period: tell the DDO" operaton:class="org.sangam.packs.core.NotifyDelegate"><extensionElements><operaton:field name="template"><operaton:string>ifms-payment-pending</operaton:string></operaton:field><operaton:field name="channel"><operaton:string>inapp</operaton:string></operaton:field><operaton:field name="recipientVar"><operaton:string>ddoForwardSeat</operaton:string></operaton:field></extensionElements></serviceTask>
+    <userTask id="bl_ifmsPayPending" name="Bill not paid in IFMS: follow up with the treasury, then check again" operaton:candidateGroups="${ddoForwardSeat}" operaton:formKey="sangam:ifms-bill/ifms-payment-pending"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
+    <exclusiveGateway id="bl_ifmsBookGw" name="Actual booked?" default="ifms_bill_f127"></exclusiveGateway>
+    <userTask id="bl_ifmsBookHold" name="Actual not booked in IFMS: check, then try again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/ifmsBookHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
+    <exclusiveGateway id="bl_fundsGw" name="Funds available?" default="ifms_bill_f134"></exclusiveGateway>
     <intermediateCatchEvent id="bl_hold" name="Held for budget (released on allotment)"><messageEventDefinition messageRef="msg_sangam_ifms_fundsAllotted"/></intermediateCatchEvent>
     <serviceTask id="bl_rjFunds_code" name="Reason: FUNDS_NOT_CONFIRMED" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>rejectionReasonCodes=FUNDS_NOT_CONFIRMED</operaton:string></operaton:field></extensionElements></serviceTask>
     <callActivity id="bl_rjFunds_reject" name="Rejection with reasons (core)" calledElement="sangam-core-rejection" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
@@ -84,18 +128,18 @@
     <serviceTask id="bl_release" name="Release encumbrance" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ledger.release</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>release</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ledgerId,headOfAccount,ddoCode,amount</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>rel</operaton:string></operaton:field><operaton:field name="step"><operaton:string>release</operaton:string></operaton:field></extensionElements></serviceTask>
     <userTask id="bl_revise" name="Reply to objection / correct" operaton:candidateGroups="${initiatorSeat}" operaton:formKey="sangam:ifms-bill/revise"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>reviseDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
     <callActivity id="bl_pay" name="Payment through the rail (core execution)" calledElement="sangam-core-execution" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
-    <exclusiveGateway id="bl_passOwnerGw" name="Budget owner?" default="ifms_bill_f90"></exclusiveGateway>
+    <exclusiveGateway id="bl_passOwnerGw" name="Budget owner?" default="ifms_bill_f144"></exclusiveGateway>
     <serviceTask id="bl_ifmsPass_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsPassOutcome=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_ifmsPass" name="Confirm the reservation in IFMS (treasury pass)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.budgetReservation</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>pass</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsResReservationId&gt;reservationId,amount,ddoCode,bfyValue&gt;fy,headOfAccount,caseVersion&gt;sourceVersion,lastActorPerson&gt;onBehalfOfUserId,lastActorSeat&gt;seatId,bseatValue&gt;seatScopeOrgId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsPass</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsPass</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_ifmsPassGw" name="Confirm the reservation in IFMS (treasury pass)?" default="ifms_bill_f87"></exclusiveGateway>
+    <exclusiveGateway id="bl_ifmsPassGw" name="Confirm the reservation in IFMS (treasury pass)?" default="ifms_bill_f141"></exclusiveGateway>
     <userTask id="bl_ifmsPassHold" name="Confirm the reservation in IFMS (treasury pass) not confirmed in IFMS: check, then try again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/ifmsPassHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
-    <exclusiveGateway id="bl_releaseOwnerGw" name="Budget owner?" default="ifms_bill_f98"></exclusiveGateway>
+    <exclusiveGateway id="bl_releaseOwnerGw" name="Budget owner?" default="ifms_bill_f152"></exclusiveGateway>
     <serviceTask id="bl_ifmsRelease_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>ifmsReleaseOutcome=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_ifmsRelease" name="Release the reservation in IFMS" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ifms.budgetReservation</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>release</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ifmsResReservationId&gt;reservationId,amount,ddoCode,bfyValue&gt;fy,headOfAccount,caseVersion&gt;sourceVersion,lastActorPerson&gt;onBehalfOfUserId,lastActorSeat&gt;seatId,bseatValue&gt;seatScopeOrgId,ifmsReleaseTrigger&gt;trigger</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>ifmsRelease</operaton:string></operaton:field><operaton:field name="step"><operaton:string>ifmsRelease</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_ifmsReleaseGw" name="Release the reservation in IFMS?" default="ifms_bill_f95"></exclusiveGateway>
+    <exclusiveGateway id="bl_ifmsReleaseGw" name="Release the reservation in IFMS?" default="ifms_bill_f149"></exclusiveGateway>
     <userTask id="bl_ifmsReleaseHold" name="Release the reservation in IFMS not confirmed in IFMS: check, then try again" operaton:candidateGroups="${scrutinySeat}" operaton:formKey="sangam:ifms-bill/ifmsReleaseHold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"></operaton:taskListener></extensionElements></userTask>
-    <exclusiveGateway id="bl_chainGw" name="paoOutcome?" default="ifms_bill_f100"></exclusiveGateway>
-    <exclusiveGateway id="bl_revGw" name="" default="ifms_bill_f108"></exclusiveGateway>
+    <exclusiveGateway id="bl_chainGw" name="paoOutcome?" default="ifms_bill_f154"></exclusiveGateway>
+    <exclusiveGateway id="bl_revGw" name="" default="ifms_bill_f162"></exclusiveGateway>
     <serviceTask id="bl_version" name="New bill version (same case, GP-50)" operaton:class="org.sangam.packs.core.CaseRecordDelegate"><extensionElements><operaton:field name="op"><operaton:string>RESUBMIT</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="bl_wd_kind" name="Kind: withdrawal" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=WITHDRAWN</operaton:string></operaton:field></extensionElements></serviceTask>
     <callActivity id="bl_wd_call" name="Withdraw (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
@@ -103,14 +147,14 @@
     <serviceTask id="bl_consume" name="Post payment (consume)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>ledger.consume</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>consume</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>ledgerId,headOfAccount,ddoCode,amount,operationId</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>con</operaton:string></operaton:field><operaton:field name="step"><operaton:string>consume</operaton:string></operaton:field></extensionElements></serviceTask>
     <callActivity id="bl_close" name="Payment advice and voucher (core closure)" calledElement="sangam-core-closure" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
     <serviceTask id="bl_payeeVerify" name="Verified payee version on the payment date" operaton:class="org.sangam.packs.core.PayeeResolutionDelegate"><extensionElements><operaton:field name="currency"><operaton:string>INR</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_payeeVerifiedGw" name="Payee verified?" default="ifms_bill_f111"></exclusiveGateway>
+    <exclusiveGateway id="bl_payeeVerifiedGw" name="Payee verified?" default="ifms_bill_f165"></exclusiveGateway>
     <userTask id="bl_payeeHold" name="Payee not verified: complete the payee record, then check again" operaton:candidateGroups="${initiatorSeat}" operaton:formKey="sangam:ifms-bill/payee-hold"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>payeeHoldDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
-    <exclusiveGateway id="bl_payeeHoldGw" name="" default="ifms_bill_f125"></exclusiveGateway>
+    <exclusiveGateway id="bl_payeeHoldGw" name="" default="ifms_bill_f179"></exclusiveGateway>
     <serviceTask id="bl_payFailed" name="Payment refused or returned: correct and reissue, or cancel" operaton:class="org.sangam.packs.core.NotifyDelegate"><extensionElements><operaton:field name="template"><operaton:string>ifms-payment-failed</operaton:string></operaton:field><operaton:field name="channel"><operaton:string>inapp</operaton:string></operaton:field><operaton:field name="recipientVar"><operaton:string>initiatorSeat</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="bl_actualOwnerGw" name="Budget owner?" default="ifms_bill_f115"></exclusiveGateway>
-    <exclusiveGateway id="bl_exGw" name="executionOutcome?" default="ifms_bill_f117"></exclusiveGateway>
+    <exclusiveGateway id="bl_actualOwnerGw" name="Budget owner?" default="ifms_bill_f169"></exclusiveGateway>
+    <exclusiveGateway id="bl_exGw" name="executionOutcome?" default="ifms_bill_f171"></exclusiveGateway>
     <userTask id="bl_payCorrect" name="Payment refused or returned: correct and reissue, or cancel" operaton:candidateGroups="${initiatorSeat}" operaton:formKey="sangam:ifms-bill/pay-correct"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>payCorrectDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
-    <exclusiveGateway id="bl_payCorrectGw" name="" default="ifms_bill_f124"></exclusiveGateway>
+    <exclusiveGateway id="bl_payCorrectGw" name="" default="ifms_bill_f178"></exclusiveGateway>
     <serviceTask id="bl_payCancel_kind" name="Kind: withdrawal" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=WITHDRAWN</operaton:string></operaton:field></extensionElements></serviceTask>
     <callActivity id="bl_payCancel_call" name="Withdraw (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
     <endEvent id="bl_payCancel_end" name="Withdrawn"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>WITHDRAWN</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
@@ -165,86 +209,140 @@
     <sequenceFlow id="ifms_bill_f45" sourceRef="bl_besc_clear" targetRef="bl_besc"/>
     <sequenceFlow id="ifms_bill_f46" sourceRef="bl_blife_clear" targetRef="bl_blife"/>
     <sequenceFlow id="ifms_bill_f47" sourceRef="bl_bseat_clear" targetRef="bl_bseat"/>
-    <sequenceFlow id="ifms_bill_f48" sourceRef="bl_ifmsActor" targetRef="bl_bfy_clear"/>
-    <sequenceFlow id="ifms_bill_f49" sourceRef="bl_bfy" targetRef="bl_bretry_clear"/>
-    <sequenceFlow id="ifms_bill_f50" sourceRef="bl_bretry" targetRef="bl_besc_clear"/>
-    <sequenceFlow id="ifms_bill_f51" sourceRef="bl_besc" targetRef="bl_blife_clear"/>
-    <sequenceFlow id="ifms_bill_f52" sourceRef="bl_blife" targetRef="bl_bseat_clear"/>
-    <sequenceFlow id="ifms_bill_f53" sourceRef="bl_bseat" targetRef="bl_bcfgGw"/>
-    <sequenceFlow id="ifms_bill_f54" sourceRef="bl_bcfgHold" targetRef="bl_bfy_clear"/>
-    <sequenceFlow id="ifms_bill_f55" name="settings not confirmed" sourceRef="bl_bcfgGw" targetRef="bl_bcfgHold"><conditionExpression xsi:type="tFormalExpression">${bfyStatus != 'COMPLETED' || bfyValue == null || bretryStatus != 'COMPLETED' || bretryValue == null || bescStatus != 'COMPLETED' || bescValue == null || blifeStatus != 'COMPLETED' || blifeValue == null || bseatStatus != 'COMPLETED' || bfyValue == ''}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f56" name="settings read" sourceRef="bl_bcfgGw" targetRef="bl_ifmsWaitPlan"/>
-    <sequenceFlow id="ifms_bill_f57" sourceRef="bl_ifmsRes_clear" targetRef="bl_ifmsRes"/>
-    <sequenceFlow id="ifms_bill_f58" sourceRef="bl_ifmsWaitPlan" targetRef="bl_ifmsRes_clear"/>
-    <sequenceFlow id="ifms_bill_f59" sourceRef="bl_ifmsRes" targetRef="bl_ifmsResGw"/>
-    <sequenceFlow id="ifms_bill_f60" name="reserved" sourceRef="bl_ifmsResGw" targetRef="bl_rail"><conditionExpression xsi:type="tFormalExpression">${ifmsResStatus == 'COMPLETED' &amp;&amp; ifmsResOutcome == 'RESERVED' &amp;&amp; ifmsResReservationId != null}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f61" name="not reserved: wait" sourceRef="bl_ifmsResGw" targetRef="bl_ifmsWait"/>
-    <sequenceFlow id="ifms_bill_f62" sourceRef="bl_ifmsWait" targetRef="bl_ifmsAllotted"/>
-    <sequenceFlow id="ifms_bill_f63" sourceRef="bl_ifmsWait" targetRef="bl_ifmsRetry"/>
-    <sequenceFlow id="ifms_bill_f64" sourceRef="bl_ifmsWait" targetRef="bl_ifmsEscalate"/>
-    <sequenceFlow id="ifms_bill_f65" sourceRef="bl_ifmsAllotted" targetRef="bl_ifmsRes_clear"/>
-    <sequenceFlow id="ifms_bill_f66" sourceRef="bl_ifmsRetry" targetRef="bl_ifmsRes_clear"/>
-    <sequenceFlow id="ifms_bill_f67" sourceRef="bl_ifmsEscalate" targetRef="bl_ifmsAlert"/>
-    <sequenceFlow id="ifms_bill_f68" sourceRef="bl_ifmsAlert" targetRef="bl_ifmsPending"/>
-    <sequenceFlow id="ifms_bill_f69" sourceRef="bl_ifmsPending" targetRef="bl_ifmsPendingGw"/>
-    <sequenceFlow id="ifms_bill_f70" name="try again (new deadline)" sourceRef="bl_ifmsPendingGw" targetRef="bl_ifmsWaitPlan"><conditionExpression xsi:type="tFormalExpression">${ifmsPendingDecision == 'retry'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f71" sourceRef="bl_ifmsWd_kind" targetRef="bl_ifmsWd_call"/>
-    <sequenceFlow id="ifms_bill_f72" sourceRef="bl_ifmsWd_call" targetRef="bl_ifmsWd_end"/>
-    <sequenceFlow id="ifms_bill_f73" name="withdraw" sourceRef="bl_ifmsPendingGw" targetRef="bl_ifmsWd_kind"/>
-    <sequenceFlow id="ifms_bill_f74" sourceRef="bl_funds" targetRef="bl_fundsGw"/>
-    <sequenceFlow id="ifms_bill_f75" sourceRef="bl_rjFunds_reject" targetRef="bl_rjFunds_endRejected"/>
-    <sequenceFlow id="ifms_bill_f76" sourceRef="bl_rjFunds_code" targetRef="bl_rjFunds_reject"/>
-    <sequenceFlow id="ifms_bill_f77" name="availability not confirmed" sourceRef="bl_fundsGw" targetRef="bl_rjFunds_code"><conditionExpression xsi:type="tFormalExpression">${fundsStatus != 'COMPLETED' || fundsAvailable == null}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f78" name="pending for budget" sourceRef="bl_fundsGw" targetRef="bl_hold"><conditionExpression xsi:type="tFormalExpression">${fundsStatus == 'COMPLETED' &amp;&amp; fundsAvailable != null &amp;&amp; fundsAvailable &lt; amount}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f79" sourceRef="bl_hold" targetRef="bl_funds_clear"/>
-    <sequenceFlow id="ifms_bill_f80" name="available" sourceRef="bl_fundsGw" targetRef="bl_encumber"/>
-    <sequenceFlow id="ifms_bill_f81" sourceRef="bl_encumber" targetRef="bl_rail"/>
-    <sequenceFlow id="ifms_bill_f82" sourceRef="bl_rail" targetRef="bl_payeeVerifyPre"/>
-    <sequenceFlow id="ifms_bill_f83" sourceRef="bl_ifmsPass_clear" targetRef="bl_ifmsPass"/>
-    <sequenceFlow id="ifms_bill_f84" sourceRef="bl_ifmsPass" targetRef="bl_ifmsPassGw"/>
-    <sequenceFlow id="ifms_bill_f85" name="done" sourceRef="bl_ifmsPassGw" targetRef="bl_payeeVerify"><conditionExpression xsi:type="tFormalExpression">${ifmsPassStatus == 'COMPLETED' &amp;&amp; ifmsPassOutcome != null}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f86" sourceRef="bl_ifmsPassHold" targetRef="bl_ifmsPass_clear"/>
-    <sequenceFlow id="ifms_bill_f87" name="not confirmed" sourceRef="bl_ifmsPassGw" targetRef="bl_ifmsPassHold"/>
-    <sequenceFlow id="ifms_bill_f88" name="IFMS, lifecycle on" sourceRef="bl_passOwnerGw" targetRef="bl_ifmsPass_clear"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue == 'ON'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f89" name="IFMS keeps the reservation (switch off)" sourceRef="bl_passOwnerGw" targetRef="bl_payeeVerify"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue != 'ON'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f90" name="Sangam ledger" sourceRef="bl_passOwnerGw" targetRef="bl_payeeVerify"/>
-    <sequenceFlow id="ifms_bill_f91" sourceRef="bl_ifmsRelease_clear" targetRef="bl_ifmsRelease"/>
-    <sequenceFlow id="ifms_bill_f92" sourceRef="bl_ifmsRelease" targetRef="bl_ifmsReleaseGw"/>
-    <sequenceFlow id="ifms_bill_f93" name="done" sourceRef="bl_ifmsReleaseGw" targetRef="bl_revise"><conditionExpression xsi:type="tFormalExpression">${ifmsReleaseStatus == 'COMPLETED' &amp;&amp; ifmsReleaseOutcome != null}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f94" sourceRef="bl_ifmsReleaseHold" targetRef="bl_ifmsRelease_clear"/>
-    <sequenceFlow id="ifms_bill_f95" name="not confirmed" sourceRef="bl_ifmsReleaseGw" targetRef="bl_ifmsReleaseHold"/>
-    <sequenceFlow id="ifms_bill_f96" name="IFMS, lifecycle on" sourceRef="bl_releaseOwnerGw" targetRef="bl_ifmsRelease_clear"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue == 'ON'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f97" name="IFMS keeps the reservation (switch off)" sourceRef="bl_releaseOwnerGw" targetRef="bl_revise"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue != 'ON'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f98" name="Sangam ledger" sourceRef="bl_releaseOwnerGw" targetRef="bl_release"/>
-    <sequenceFlow id="ifms_bill_f99" name="PASSED" sourceRef="bl_chainGw" targetRef="bl_passOwnerGw"><conditionExpression xsi:type="tFormalExpression">${paoOutcome == 'PASSED'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f100" name="otherwise" sourceRef="bl_chainGw" targetRef="bl_releaseOwnerGw"/>
-    <sequenceFlow id="ifms_bill_f101" sourceRef="bl_chain" targetRef="bl_chainGw"/>
-    <sequenceFlow id="ifms_bill_f102" sourceRef="bl_release" targetRef="bl_revise"/>
-    <sequenceFlow id="ifms_bill_f103" sourceRef="bl_revise" targetRef="bl_revGw"/>
-    <sequenceFlow id="ifms_bill_f104" name="resubmit" sourceRef="bl_revGw" targetRef="bl_version"><conditionExpression xsi:type="tFormalExpression">${reviseDecision == 'resubmit'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f105" sourceRef="bl_version" targetRef="bl_type"/>
-    <sequenceFlow id="ifms_bill_f106" sourceRef="bl_wd_kind" targetRef="bl_wd_call"/>
-    <sequenceFlow id="ifms_bill_f107" sourceRef="bl_wd_call" targetRef="bl_wd_end"/>
-    <sequenceFlow id="ifms_bill_f108" name="withdraw" sourceRef="bl_revGw" targetRef="bl_wd_kind"/>
-    <sequenceFlow id="ifms_bill_f109" sourceRef="bl_payeeVerify" targetRef="bl_payeeVerifiedGw"/>
-    <sequenceFlow id="ifms_bill_f110" name="verified" sourceRef="bl_payeeVerifiedGw" targetRef="bl_pay"><conditionExpression xsi:type="tFormalExpression">${payeeVerified}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f111" name="not verified" sourceRef="bl_payeeVerifiedGw" targetRef="bl_payeeHold"/>
-    <sequenceFlow id="ifms_bill_f112" sourceRef="bl_payeeHold" targetRef="bl_payeeHoldGw"/>
-    <sequenceFlow id="ifms_bill_f113" name="check again" sourceRef="bl_payeeHoldGw" targetRef="bl_payeeVerifyPre"><conditionExpression xsi:type="tFormalExpression">${payeeHoldDecision == 'checkAgain'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f114" name="IFMS books the actual on its payment confirmation" sourceRef="bl_actualOwnerGw" targetRef="bl_close"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f115" name="Sangam ledger" sourceRef="bl_actualOwnerGw" targetRef="bl_consume"/>
-    <sequenceFlow id="ifms_bill_f116" name="DONE" sourceRef="bl_exGw" targetRef="bl_actualOwnerGw"><conditionExpression xsi:type="tFormalExpression">${executionOutcome == 'DONE'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f117" name="otherwise" sourceRef="bl_exGw" targetRef="bl_payFailed"/>
-    <sequenceFlow id="ifms_bill_f118" sourceRef="bl_pay" targetRef="bl_exGw"/>
-    <sequenceFlow id="ifms_bill_f119" sourceRef="bl_payFailed" targetRef="bl_payCorrect"/>
-    <sequenceFlow id="ifms_bill_f120" sourceRef="bl_payCorrect" targetRef="bl_payCorrectGw"/>
-    <sequenceFlow id="ifms_bill_f121" name="reissue after correction" sourceRef="bl_payCorrectGw" targetRef="bl_rail"><conditionExpression xsi:type="tFormalExpression">${payCorrectDecision == 'reissue'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_bill_f122" sourceRef="bl_payCancel_kind" targetRef="bl_payCancel_call"/>
-    <sequenceFlow id="ifms_bill_f123" sourceRef="bl_payCancel_call" targetRef="bl_payCancel_end"/>
-    <sequenceFlow id="ifms_bill_f124" name="cancel" sourceRef="bl_payCorrectGw" targetRef="bl_payCancel_kind"/>
-    <sequenceFlow id="ifms_bill_f125" name="cancel" sourceRef="bl_payeeHoldGw" targetRef="bl_payCancel_kind"/>
-    <sequenceFlow id="ifms_bill_f126" sourceRef="bl_consume" targetRef="bl_close"/>
-    <sequenceFlow id="ifms_bill_f127" sourceRef="bl_close" targetRef="bl_end"/>
+    <sequenceFlow id="ifms_bill_f48" sourceRef="bl_bbill_clear" targetRef="bl_bbill"/>
+    <sequenceFlow id="ifms_bill_f49" sourceRef="bl_bpesc_clear" targetRef="bl_bpesc"/>
+    <sequenceFlow id="ifms_bill_f50" sourceRef="bl_ifmsActor" targetRef="bl_bfy_clear"/>
+    <sequenceFlow id="ifms_bill_f51" sourceRef="bl_bfy" targetRef="bl_bretry_clear"/>
+    <sequenceFlow id="ifms_bill_f52" sourceRef="bl_bretry" targetRef="bl_besc_clear"/>
+    <sequenceFlow id="ifms_bill_f53" sourceRef="bl_besc" targetRef="bl_blife_clear"/>
+    <sequenceFlow id="ifms_bill_f54" sourceRef="bl_blife" targetRef="bl_bseat_clear"/>
+    <sequenceFlow id="ifms_bill_f55" sourceRef="bl_bseat" targetRef="bl_bbill_clear"/>
+    <sequenceFlow id="ifms_bill_f56" sourceRef="bl_bbill" targetRef="bl_bpesc_clear"/>
+    <sequenceFlow id="ifms_bill_f57" sourceRef="bl_bpesc" targetRef="bl_bcfgGw"/>
+    <sequenceFlow id="ifms_bill_f58" sourceRef="bl_bcfgHold" targetRef="bl_bfy_clear"/>
+    <sequenceFlow id="ifms_bill_f59" name="settings not confirmed" sourceRef="bl_bcfgGw" targetRef="bl_bcfgHold"><conditionExpression xsi:type="tFormalExpression">${bfyStatus != 'COMPLETED' || bfyValue == null || bretryStatus != 'COMPLETED' || bretryValue == null || bescStatus != 'COMPLETED' || bescValue == null || blifeStatus != 'COMPLETED' || blifeValue == null || bseatStatus != 'COMPLETED' || bbillStatus != 'COMPLETED' || bpescStatus != 'COMPLETED' || bfyValue == ''}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f60" name="settings read" sourceRef="bl_bcfgGw" targetRef="bl_ifmsWaitPlan"/>
+    <sequenceFlow id="ifms_bill_f61" sourceRef="bl_ifmsRes_clear" targetRef="bl_ifmsRes"/>
+    <sequenceFlow id="ifms_bill_f62" sourceRef="bl_ifmsWaitPlan" targetRef="bl_billOwnerGw"/>
+    <sequenceFlow id="ifms_bill_f63" name="Sangam PAO chain" sourceRef="bl_billOwnerGw" targetRef="bl_ifmsRes_clear"/>
+    <sequenceFlow id="ifms_bill_f64" sourceRef="bl_ifmsRes" targetRef="bl_ifmsResGw"/>
+    <sequenceFlow id="ifms_bill_f65" name="reserved" sourceRef="bl_ifmsResGw" targetRef="bl_ifmsResNextGw"><conditionExpression xsi:type="tFormalExpression">${ifmsResStatus == 'COMPLETED' &amp;&amp; ifmsResOutcome == 'RESERVED' &amp;&amp; ifmsResReservationId != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f66" name="Sangam PAO chain" sourceRef="bl_ifmsResNextGw" targetRef="bl_rail"/>
+    <sequenceFlow id="ifms_bill_f67" name="not reserved: wait" sourceRef="bl_ifmsResGw" targetRef="bl_ifmsWait"/>
+    <sequenceFlow id="ifms_bill_f68" sourceRef="bl_ifmsWait" targetRef="bl_ifmsAllotted"/>
+    <sequenceFlow id="ifms_bill_f69" sourceRef="bl_ifmsWait" targetRef="bl_ifmsRetry"/>
+    <sequenceFlow id="ifms_bill_f70" sourceRef="bl_ifmsWait" targetRef="bl_ifmsEscalate"/>
+    <sequenceFlow id="ifms_bill_f71" sourceRef="bl_ifmsAllotted" targetRef="bl_ifmsRes_clear"/>
+    <sequenceFlow id="ifms_bill_f72" sourceRef="bl_ifmsRetry" targetRef="bl_ifmsRes_clear"/>
+    <sequenceFlow id="ifms_bill_f73" sourceRef="bl_ifmsEscalate" targetRef="bl_ifmsAlert"/>
+    <sequenceFlow id="ifms_bill_f74" sourceRef="bl_ifmsAlert" targetRef="bl_ifmsPending"/>
+    <sequenceFlow id="ifms_bill_f75" sourceRef="bl_ifmsPending" targetRef="bl_ifmsPendingGw"/>
+    <sequenceFlow id="ifms_bill_f76" name="try again (new deadline)" sourceRef="bl_ifmsPendingGw" targetRef="bl_ifmsWaitPlan"><conditionExpression xsi:type="tFormalExpression">${ifmsPendingDecision == 'retry'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f77" sourceRef="bl_ifmsWd_kind" targetRef="bl_ifmsWd_call"/>
+    <sequenceFlow id="ifms_bill_f78" sourceRef="bl_ifmsWd_call" targetRef="bl_ifmsWd_end"/>
+    <sequenceFlow id="ifms_bill_f79" name="withdraw" sourceRef="bl_ifmsPendingGw" targetRef="bl_ifmsWd_kind"/>
+    <sequenceFlow id="ifms_bill_f80" sourceRef="bl_ifmsMir_clear" targetRef="bl_ifmsMir"/>
+    <sequenceFlow id="ifms_bill_f81" name="IFMS treasury passes" sourceRef="bl_billOwnerGw" targetRef="bl_ifmsMir_clear"><conditionExpression xsi:type="tFormalExpression">${bbillValue == 'IFMS'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f82" sourceRef="bl_ifmsMir" targetRef="bl_ifmsMirGw"/>
+    <sequenceFlow id="ifms_bill_f83" name="mirrored" sourceRef="bl_ifmsMirGw" targetRef="bl_ifmsBillRef"><conditionExpression xsi:type="tFormalExpression">${ifmsMirStatus == 'COMPLETED' &amp;&amp; ifmsMirOutcome == 'MIRRORED' &amp;&amp; ifmsMirIfmsBillId != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f84" sourceRef="bl_ifmsMirHold" targetRef="bl_ifmsMir_clear"/>
+    <sequenceFlow id="ifms_bill_f85" name="not mirrored" sourceRef="bl_ifmsMirGw" targetRef="bl_ifmsMirHold"/>
+    <sequenceFlow id="ifms_bill_f86" sourceRef="bl_ifmsBillRef" targetRef="bl_ifmsRes_clear"/>
+    <sequenceFlow id="ifms_bill_f87" name="IFMS treasury passes" sourceRef="bl_ifmsResNextGw" targetRef="bl_ifmsSign"><conditionExpression xsi:type="tFormalExpression">${bbillValue == 'IFMS'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f88" sourceRef="bl_ifmsSign" targetRef="bl_ifmsSignGw"/>
+    <sequenceFlow id="ifms_bill_f89" sourceRef="bl_ifmsSig_clear" targetRef="bl_ifmsSig"/>
+    <sequenceFlow id="ifms_bill_f90" name="sign" sourceRef="bl_ifmsSignGw" targetRef="bl_ifmsSig_clear"><conditionExpression xsi:type="tFormalExpression">${ifmsSignDecision == 'sign'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f91" sourceRef="bl_ifmsSignWd_kind" targetRef="bl_ifmsSignWd_call"/>
+    <sequenceFlow id="ifms_bill_f92" sourceRef="bl_ifmsSignWd_call" targetRef="bl_ifmsSignWd_end"/>
+    <sequenceFlow id="ifms_bill_f93" name="withdraw" sourceRef="bl_ifmsSignGw" targetRef="bl_ifmsSignWd_kind"/>
+    <sequenceFlow id="ifms_bill_f94" sourceRef="bl_ifmsSig" targetRef="bl_ifmsSignForget"/>
+    <sequenceFlow id="ifms_bill_f95" sourceRef="bl_ifmsSignForget" targetRef="bl_ifmsSigGw"/>
+    <sequenceFlow id="ifms_bill_f96" sourceRef="bl_ifmsSub_clear" targetRef="bl_ifmsSub"/>
+    <sequenceFlow id="ifms_bill_f97" name="signed" sourceRef="bl_ifmsSigGw" targetRef="bl_ifmsSub_clear"><conditionExpression xsi:type="tFormalExpression">${ifmsSigStatus == 'COMPLETED' &amp;&amp; ifmsSigOutcome == 'SIGNED' &amp;&amp; ifmsSigSignatureEnvelopeDocId != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f98" name="not signed: sign again" sourceRef="bl_ifmsSigGw" targetRef="bl_ifmsSign"/>
+    <sequenceFlow id="ifms_bill_f99" sourceRef="bl_ifmsSub" targetRef="bl_ifmsSubGw"/>
+    <sequenceFlow id="ifms_bill_f100" sourceRef="bl_ifmsSubHold" targetRef="bl_ifmsSub_clear"/>
+    <sequenceFlow id="ifms_bill_f101" name="not submitted" sourceRef="bl_ifmsSubGw" targetRef="bl_ifmsSubHold"/>
+    <sequenceFlow id="ifms_bill_f102" name="submitted" sourceRef="bl_ifmsSubGw" targetRef="bl_ifmsPayPlan"><conditionExpression xsi:type="tFormalExpression">${ifmsSubStatus == 'COMPLETED' &amp;&amp; ifmsSubOutcome == 'SUBMITTED'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f103" sourceRef="bl_ifmsPayPlan" targetRef="bl_ifmsPayWait"/>
+    <sequenceFlow id="ifms_bill_f104" sourceRef="bl_ifmsPayWait" targetRef="bl_ifmsPayConfirmed"/>
+    <sequenceFlow id="ifms_bill_f105" sourceRef="bl_ifmsPayWait" targetRef="bl_ifmsPayReread"/>
+    <sequenceFlow id="ifms_bill_f106" sourceRef="bl_ifmsPayWait" targetRef="bl_ifmsPayEscalate"/>
+    <sequenceFlow id="ifms_bill_f107" sourceRef="bl_ifmsBst_clear" targetRef="bl_ifmsBst"/>
+    <sequenceFlow id="ifms_bill_f108" sourceRef="bl_ifmsPayRd_clear" targetRef="bl_ifmsPayRd"/>
+    <sequenceFlow id="ifms_bill_f109" sourceRef="bl_ifmsPayConfirmed" targetRef="bl_ifmsBst_clear"/>
+    <sequenceFlow id="ifms_bill_f110" sourceRef="bl_ifmsPayReread" targetRef="bl_ifmsBst_clear"/>
+    <sequenceFlow id="ifms_bill_f111" sourceRef="bl_ifmsBst" targetRef="bl_ifmsPayRd_clear"/>
+    <sequenceFlow id="ifms_bill_f112" sourceRef="bl_ifmsPayRd" targetRef="bl_ifmsReadGw"/>
+    <sequenceFlow id="ifms_bill_f113" name="status not read: wait" sangam:priority="1" sourceRef="bl_ifmsReadGw" targetRef="bl_ifmsPayWait"><conditionExpression xsi:type="tFormalExpression">${ifmsBstStatus != 'COMPLETED' || ifmsBstBillState == null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f114" name="returned in IFMS" sangam:priority="2" sourceRef="bl_ifmsReadGw" targetRef="bl_revise"><conditionExpression xsi:type="tFormalExpression">${ifmsBstBillState == 'OBJECTED'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f115" sourceRef="bl_rjIfms_reject" targetRef="bl_rjIfms_endRejected"/>
+    <sequenceFlow id="ifms_bill_f116" sourceRef="bl_rjIfms_code" targetRef="bl_rjIfms_reject"/>
+    <sequenceFlow id="ifms_bill_f117" name="rejected in IFMS" sangam:priority="3" sourceRef="bl_ifmsReadGw" targetRef="bl_rjIfms_code"><conditionExpression xsi:type="tFormalExpression">${ifmsBstBillState == 'REJECTED' || ifmsBstBillState == 'CANCELLED' || ifmsBstBillState == 'RECALLED'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f118" sourceRef="bl_ifmsBook_clear" targetRef="bl_ifmsBook"/>
+    <sequenceFlow id="ifms_bill_f119" name="paid with evidence and voucher" sangam:priority="4" sourceRef="bl_ifmsReadGw" targetRef="bl_ifmsBook_clear"><conditionExpression xsi:type="tFormalExpression">${ifmsPayStatus == 'COMPLETED' &amp;&amp; ifmsPayPaymentState == 'CREDIT_DEEMED' &amp;&amp; ifmsPayEvidenceId != null &amp;&amp; ifmsPayEvidenceId != '' &amp;&amp; ifmsVoucherId != null &amp;&amp; ifmsEvidenceId == ifmsPayEvidenceId}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f120" name="not yet: wait" sourceRef="bl_ifmsReadGw" targetRef="bl_ifmsPayWait"/>
+    <sequenceFlow id="ifms_bill_f121" sourceRef="bl_ifmsPayEscalate" targetRef="bl_ifmsPayAlert"/>
+    <sequenceFlow id="ifms_bill_f122" sourceRef="bl_ifmsPayAlert" targetRef="bl_ifmsPayPending"/>
+    <sequenceFlow id="ifms_bill_f123" sourceRef="bl_ifmsPayPending" targetRef="bl_ifmsPayPlan"/>
+    <sequenceFlow id="ifms_bill_f124" sourceRef="bl_ifmsBook" targetRef="bl_ifmsBookGw"/>
+    <sequenceFlow id="ifms_bill_f125" name="booked" sourceRef="bl_ifmsBookGw" targetRef="bl_close"><conditionExpression xsi:type="tFormalExpression">${ifmsBookStatus == 'COMPLETED' &amp;&amp; ifmsBookOutcome != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f126" sourceRef="bl_ifmsBookHold" targetRef="bl_ifmsBook_clear"/>
+    <sequenceFlow id="ifms_bill_f127" name="not booked" sourceRef="bl_ifmsBookGw" targetRef="bl_ifmsBookHold"/>
+    <sequenceFlow id="ifms_bill_f128" sourceRef="bl_funds" targetRef="bl_fundsGw"/>
+    <sequenceFlow id="ifms_bill_f129" sourceRef="bl_rjFunds_reject" targetRef="bl_rjFunds_endRejected"/>
+    <sequenceFlow id="ifms_bill_f130" sourceRef="bl_rjFunds_code" targetRef="bl_rjFunds_reject"/>
+    <sequenceFlow id="ifms_bill_f131" name="availability not confirmed" sourceRef="bl_fundsGw" targetRef="bl_rjFunds_code"><conditionExpression xsi:type="tFormalExpression">${fundsStatus != 'COMPLETED' || fundsAvailable == null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f132" name="pending for budget" sourceRef="bl_fundsGw" targetRef="bl_hold"><conditionExpression xsi:type="tFormalExpression">${fundsStatus == 'COMPLETED' &amp;&amp; fundsAvailable != null &amp;&amp; fundsAvailable &lt; amount}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f133" sourceRef="bl_hold" targetRef="bl_funds_clear"/>
+    <sequenceFlow id="ifms_bill_f134" name="available" sourceRef="bl_fundsGw" targetRef="bl_encumber"/>
+    <sequenceFlow id="ifms_bill_f135" sourceRef="bl_encumber" targetRef="bl_rail"/>
+    <sequenceFlow id="ifms_bill_f136" sourceRef="bl_rail" targetRef="bl_payeeVerifyPre"/>
+    <sequenceFlow id="ifms_bill_f137" sourceRef="bl_ifmsPass_clear" targetRef="bl_ifmsPass"/>
+    <sequenceFlow id="ifms_bill_f138" sourceRef="bl_ifmsPass" targetRef="bl_ifmsPassGw"/>
+    <sequenceFlow id="ifms_bill_f139" name="done" sourceRef="bl_ifmsPassGw" targetRef="bl_payeeVerify"><conditionExpression xsi:type="tFormalExpression">${ifmsPassStatus == 'COMPLETED' &amp;&amp; ifmsPassOutcome != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f140" sourceRef="bl_ifmsPassHold" targetRef="bl_ifmsPass_clear"/>
+    <sequenceFlow id="ifms_bill_f141" name="not confirmed" sourceRef="bl_ifmsPassGw" targetRef="bl_ifmsPassHold"/>
+    <sequenceFlow id="ifms_bill_f142" name="IFMS, lifecycle on" sourceRef="bl_passOwnerGw" targetRef="bl_ifmsPass_clear"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue == 'ON'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f143" name="IFMS keeps the reservation (switch off)" sourceRef="bl_passOwnerGw" targetRef="bl_payeeVerify"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue != 'ON'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f144" name="Sangam ledger" sourceRef="bl_passOwnerGw" targetRef="bl_payeeVerify"/>
+    <sequenceFlow id="ifms_bill_f145" sourceRef="bl_ifmsRelease_clear" targetRef="bl_ifmsRelease"/>
+    <sequenceFlow id="ifms_bill_f146" sourceRef="bl_ifmsRelease" targetRef="bl_ifmsReleaseGw"/>
+    <sequenceFlow id="ifms_bill_f147" name="done" sourceRef="bl_ifmsReleaseGw" targetRef="bl_revise"><conditionExpression xsi:type="tFormalExpression">${ifmsReleaseStatus == 'COMPLETED' &amp;&amp; ifmsReleaseOutcome != null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f148" sourceRef="bl_ifmsReleaseHold" targetRef="bl_ifmsRelease_clear"/>
+    <sequenceFlow id="ifms_bill_f149" name="not confirmed" sourceRef="bl_ifmsReleaseGw" targetRef="bl_ifmsReleaseHold"/>
+    <sequenceFlow id="ifms_bill_f150" name="IFMS, lifecycle on" sourceRef="bl_releaseOwnerGw" targetRef="bl_ifmsRelease_clear"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue == 'ON'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f151" name="IFMS keeps the reservation (switch off)" sourceRef="bl_releaseOwnerGw" targetRef="bl_revise"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS' &amp;&amp; blifeValue != 'ON'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f152" name="Sangam ledger" sourceRef="bl_releaseOwnerGw" targetRef="bl_release"/>
+    <sequenceFlow id="ifms_bill_f153" name="PASSED" sourceRef="bl_chainGw" targetRef="bl_passOwnerGw"><conditionExpression xsi:type="tFormalExpression">${paoOutcome == 'PASSED'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f154" name="otherwise" sourceRef="bl_chainGw" targetRef="bl_releaseOwnerGw"/>
+    <sequenceFlow id="ifms_bill_f155" sourceRef="bl_chain" targetRef="bl_chainGw"/>
+    <sequenceFlow id="ifms_bill_f156" sourceRef="bl_release" targetRef="bl_revise"/>
+    <sequenceFlow id="ifms_bill_f157" sourceRef="bl_revise" targetRef="bl_revGw"/>
+    <sequenceFlow id="ifms_bill_f158" name="resubmit" sourceRef="bl_revGw" targetRef="bl_version"><conditionExpression xsi:type="tFormalExpression">${reviseDecision == 'resubmit'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f159" sourceRef="bl_version" targetRef="bl_type"/>
+    <sequenceFlow id="ifms_bill_f160" sourceRef="bl_wd_kind" targetRef="bl_wd_call"/>
+    <sequenceFlow id="ifms_bill_f161" sourceRef="bl_wd_call" targetRef="bl_wd_end"/>
+    <sequenceFlow id="ifms_bill_f162" name="withdraw" sourceRef="bl_revGw" targetRef="bl_wd_kind"/>
+    <sequenceFlow id="ifms_bill_f163" sourceRef="bl_payeeVerify" targetRef="bl_payeeVerifiedGw"/>
+    <sequenceFlow id="ifms_bill_f164" name="verified" sourceRef="bl_payeeVerifiedGw" targetRef="bl_pay"><conditionExpression xsi:type="tFormalExpression">${payeeVerified}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f165" name="not verified" sourceRef="bl_payeeVerifiedGw" targetRef="bl_payeeHold"/>
+    <sequenceFlow id="ifms_bill_f166" sourceRef="bl_payeeHold" targetRef="bl_payeeHoldGw"/>
+    <sequenceFlow id="ifms_bill_f167" name="check again" sourceRef="bl_payeeHoldGw" targetRef="bl_payeeVerifyPre"><conditionExpression xsi:type="tFormalExpression">${payeeHoldDecision == 'checkAgain'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f168" name="IFMS books the actual on its payment confirmation" sourceRef="bl_actualOwnerGw" targetRef="bl_close"><conditionExpression xsi:type="tFormalExpression">${bownValue == 'IFMS'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f169" name="Sangam ledger" sourceRef="bl_actualOwnerGw" targetRef="bl_consume"/>
+    <sequenceFlow id="ifms_bill_f170" name="DONE" sourceRef="bl_exGw" targetRef="bl_actualOwnerGw"><conditionExpression xsi:type="tFormalExpression">${executionOutcome == 'DONE'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f171" name="otherwise" sourceRef="bl_exGw" targetRef="bl_payFailed"/>
+    <sequenceFlow id="ifms_bill_f172" sourceRef="bl_pay" targetRef="bl_exGw"/>
+    <sequenceFlow id="ifms_bill_f173" sourceRef="bl_payFailed" targetRef="bl_payCorrect"/>
+    <sequenceFlow id="ifms_bill_f174" sourceRef="bl_payCorrect" targetRef="bl_payCorrectGw"/>
+    <sequenceFlow id="ifms_bill_f175" name="reissue after correction" sourceRef="bl_payCorrectGw" targetRef="bl_rail"><conditionExpression xsi:type="tFormalExpression">${payCorrectDecision == 'reissue'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_bill_f176" sourceRef="bl_payCancel_kind" targetRef="bl_payCancel_call"/>
+    <sequenceFlow id="ifms_bill_f177" sourceRef="bl_payCancel_call" targetRef="bl_payCancel_end"/>
+    <sequenceFlow id="ifms_bill_f178" name="cancel" sourceRef="bl_payCorrectGw" targetRef="bl_payCancel_kind"/>
+    <sequenceFlow id="ifms_bill_f179" name="cancel" sourceRef="bl_payeeHoldGw" targetRef="bl_payCancel_kind"/>
+    <sequenceFlow id="ifms_bill_f180" sourceRef="bl_consume" targetRef="bl_close"/>
+    <sequenceFlow id="ifms_bill_f181" sourceRef="bl_close" targetRef="bl_end"/>
     <sequenceFlow id="bl_payeeVerifyPre_f" sourceRef="bl_payeeVerifyPre" targetRef="bl_payeePreGw"/>
     <sequenceFlow id="bl_payeePreGw_yes" name="verified" sourceRef="bl_payeePreGw" targetRef="bl_chain"><conditionExpression xsi:type="tFormalExpression">${payeeVerified}</conditionExpression></sequenceFlow>
     <sequenceFlow id="bl_payeePreGw_no" name="not verified" sourceRef="bl_payeePreGw" targetRef="bl_payeeHold"/>
@@ -254,18 +352,18 @@
       <serviceTask id="bl_withdrawKind" name="Kind: withdrawal" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=WITHDRAWN</operaton:string></operaton:field></extensionElements></serviceTask>
       <callActivity id="bl_withdrawCall" name="Withdraw (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
       <endEvent id="bl_withdrawEnd" name="Withdrawn"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>WITHDRAWN</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
-      <sequenceFlow id="ifms_bill_f128" sourceRef="bl_withdrawStart" targetRef="bl_withdrawKind"/>
-      <sequenceFlow id="ifms_bill_f129" sourceRef="bl_withdrawKind" targetRef="bl_withdrawCall"/>
-      <sequenceFlow id="ifms_bill_f130" sourceRef="bl_withdrawCall" targetRef="bl_withdrawEnd"/>
+      <sequenceFlow id="ifms_bill_f182" sourceRef="bl_withdrawStart" targetRef="bl_withdrawKind"/>
+      <sequenceFlow id="ifms_bill_f183" sourceRef="bl_withdrawKind" targetRef="bl_withdrawCall"/>
+      <sequenceFlow id="ifms_bill_f184" sourceRef="bl_withdrawCall" targetRef="bl_withdrawEnd"/>
     </subProcess>
     <subProcess id="bl_cancel" name="Authorised cancellation" triggeredByEvent="true">
       <startEvent id="bl_cancelStart" name="Cancellation ordered" isInterrupting="true"><messageEventDefinition messageRef="msg_sangam_cancelCase"/></startEvent>
       <serviceTask id="bl_cancelKind" name="Kind: cancellation" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>cancelKind=CANCELLED</operaton:string></operaton:field></extensionElements></serviceTask>
       <callActivity id="bl_cancelCall" name="Cancel (core)" calledElement="sangam-core-cancellation" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in businessKey="#{execution.processBusinessKey}"/><operaton:in variables="all"/><operaton:out variables="all"/></extensionElements></callActivity>
       <endEvent id="bl_cancelEnd" name="Cancelled"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><operaton:string>CANCELLED</operaton:string></operaton:field></operaton:executionListener></extensionElements></endEvent>
-      <sequenceFlow id="ifms_bill_f131" sourceRef="bl_cancelStart" targetRef="bl_cancelKind"/>
-      <sequenceFlow id="ifms_bill_f132" sourceRef="bl_cancelKind" targetRef="bl_cancelCall"/>
-      <sequenceFlow id="ifms_bill_f133" sourceRef="bl_cancelCall" targetRef="bl_cancelEnd"/>
+      <sequenceFlow id="ifms_bill_f185" sourceRef="bl_cancelStart" targetRef="bl_cancelKind"/>
+      <sequenceFlow id="ifms_bill_f186" sourceRef="bl_cancelKind" targetRef="bl_cancelCall"/>
+      <sequenceFlow id="ifms_bill_f187" sourceRef="bl_cancelCall" targetRef="bl_cancelEnd"/>
     </subProcess>
   </process>
   <bpmndi:BPMNDiagram id="ifms_bill_diagram">
@@ -319,77 +417,120 @@
       <bpmndi:BPMNShape id="bl_blife_di" bpmnElement="bl_blife"><dc:Bounds x="4475" y="530" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_bseat_clear_di" bpmnElement="bl_bseat_clear"><dc:Bounds x="4640" y="530" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_bseat_di" bpmnElement="bl_bseat"><dc:Bounds x="4805" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_bcfgGw_di" bpmnElement="bl_bcfgGw"><dc:Bounds x="4995" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_bcfgHold_di" bpmnElement="bl_bcfgHold"><dc:Bounds x="5135" y="655" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsWaitPlan_di" bpmnElement="bl_ifmsWaitPlan"><dc:Bounds x="5135" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsRes_clear_di" bpmnElement="bl_ifmsRes_clear"><dc:Bounds x="5300" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsRes_di" bpmnElement="bl_ifmsRes"><dc:Bounds x="5465" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsResGw_di" bpmnElement="bl_ifmsResGw"><dc:Bounds x="5655" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsWait_di" bpmnElement="bl_ifmsWait"><dc:Bounds x="5820" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsAllotted_di" bpmnElement="bl_ifmsAllotted"><dc:Bounds x="5992" y="802" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsRetry_di" bpmnElement="bl_ifmsRetry"><dc:Bounds x="5992" y="677" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsEscalate_di" bpmnElement="bl_ifmsEscalate"><dc:Bounds x="5992" y="552" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsAlert_di" bpmnElement="bl_ifmsAlert"><dc:Bounds x="6125" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPending_di" bpmnElement="bl_ifmsPending"><dc:Bounds x="6290" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPendingGw_di" bpmnElement="bl_ifmsPendingGw"><dc:Bounds x="6480" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsWd_kind_di" bpmnElement="bl_ifmsWd_kind"><dc:Bounds x="6620" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsWd_call_di" bpmnElement="bl_ifmsWd_call"><dc:Bounds x="6785" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsWd_end_di" bpmnElement="bl_ifmsWd_end"><dc:Bounds x="6982" y="552" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bbill_clear_di" bpmnElement="bl_bbill_clear"><dc:Bounds x="4970" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bbill_di" bpmnElement="bl_bbill"><dc:Bounds x="5135" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bpesc_clear_di" bpmnElement="bl_bpesc_clear"><dc:Bounds x="5300" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bpesc_di" bpmnElement="bl_bpesc"><dc:Bounds x="5465" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bcfgGw_di" bpmnElement="bl_bcfgGw"><dc:Bounds x="5655" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_bcfgHold_di" bpmnElement="bl_bcfgHold"><dc:Bounds x="5795" y="655" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsWaitPlan_di" bpmnElement="bl_ifmsWaitPlan"><dc:Bounds x="5795" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsRes_clear_di" bpmnElement="bl_ifmsRes_clear"><dc:Bounds x="6785" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsRes_di" bpmnElement="bl_ifmsRes"><dc:Bounds x="6950" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_billOwnerGw_di" bpmnElement="bl_billOwnerGw"><dc:Bounds x="5985" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsResGw_di" bpmnElement="bl_ifmsResGw"><dc:Bounds x="7140" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsResNextGw_di" bpmnElement="bl_ifmsResNextGw"><dc:Bounds x="7305" y="670" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsWait_di" bpmnElement="bl_ifmsWait"><dc:Bounds x="7305" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsAllotted_di" bpmnElement="bl_ifmsAllotted"><dc:Bounds x="7477" y="802" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsRetry_di" bpmnElement="bl_ifmsRetry"><dc:Bounds x="7477" y="677" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsEscalate_di" bpmnElement="bl_ifmsEscalate"><dc:Bounds x="7477" y="552" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsAlert_di" bpmnElement="bl_ifmsAlert"><dc:Bounds x="7610" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPending_di" bpmnElement="bl_ifmsPending"><dc:Bounds x="7775" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPendingGw_di" bpmnElement="bl_ifmsPendingGw"><dc:Bounds x="7965" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsWd_kind_di" bpmnElement="bl_ifmsWd_kind"><dc:Bounds x="8105" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsWd_call_di" bpmnElement="bl_ifmsWd_call"><dc:Bounds x="8270" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsWd_end_di" bpmnElement="bl_ifmsWd_end"><dc:Bounds x="8467" y="552" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsMir_clear_di" bpmnElement="bl_ifmsMir_clear"><dc:Bounds x="6125" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsMir_di" bpmnElement="bl_ifmsMir"><dc:Bounds x="6290" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsMirGw_di" bpmnElement="bl_ifmsMirGw"><dc:Bounds x="6480" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBillRef_di" bpmnElement="bl_ifmsBillRef"><dc:Bounds x="6620" y="655" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsMirHold_di" bpmnElement="bl_ifmsMirHold"><dc:Bounds x="6620" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSign_di" bpmnElement="bl_ifmsSign"><dc:Bounds x="7445" y="905" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSignGw_di" bpmnElement="bl_ifmsSignGw"><dc:Bounds x="7635" y="920" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSig_clear_di" bpmnElement="bl_ifmsSig_clear"><dc:Bounds x="7775" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSig_di" bpmnElement="bl_ifmsSig"><dc:Bounds x="7940" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSignWd_kind_di" bpmnElement="bl_ifmsSignWd_kind"><dc:Bounds x="7775" y="905" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSignWd_call_di" bpmnElement="bl_ifmsSignWd_call"><dc:Bounds x="7940" y="905" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSignWd_end_di" bpmnElement="bl_ifmsSignWd_end"><dc:Bounds x="8137" y="927" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSignForget_di" bpmnElement="bl_ifmsSignForget"><dc:Bounds x="8105" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSigGw_di" bpmnElement="bl_ifmsSigGw"><dc:Bounds x="8295" y="1045" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSub_clear_di" bpmnElement="bl_ifmsSub_clear"><dc:Bounds x="8435" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSub_di" bpmnElement="bl_ifmsSub"><dc:Bounds x="8600" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSubGw_di" bpmnElement="bl_ifmsSubGw"><dc:Bounds x="8790" y="1045" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsSubHold_di" bpmnElement="bl_ifmsSubHold"><dc:Bounds x="8930" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayPlan_di" bpmnElement="bl_ifmsPayPlan"><dc:Bounds x="8930" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayWait_di" bpmnElement="bl_ifmsPayWait"><dc:Bounds x="9120" y="1045" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayConfirmed_di" bpmnElement="bl_ifmsPayConfirmed"><dc:Bounds x="9292" y="1302" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayReread_di" bpmnElement="bl_ifmsPayReread"><dc:Bounds x="9292" y="1177" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayEscalate_di" bpmnElement="bl_ifmsPayEscalate"><dc:Bounds x="9292" y="1052" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBst_clear_di" bpmnElement="bl_ifmsBst_clear"><dc:Bounds x="9425" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBst_di" bpmnElement="bl_ifmsBst"><dc:Bounds x="9590" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayRd_clear_di" bpmnElement="bl_ifmsPayRd_clear"><dc:Bounds x="9755" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayRd_di" bpmnElement="bl_ifmsPayRd"><dc:Bounds x="9920" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsReadGw_di" bpmnElement="bl_ifmsReadGw"><dc:Bounds x="10110" y="1170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_rjIfms_code_di" bpmnElement="bl_rjIfms_code"><dc:Bounds x="10250" y="1280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_rjIfms_reject_di" bpmnElement="bl_rjIfms_reject"><dc:Bounds x="10415" y="1280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_rjIfms_endRejected_di" bpmnElement="bl_rjIfms_endRejected"><dc:Bounds x="10612" y="1302" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBook_clear_di" bpmnElement="bl_ifmsBook_clear"><dc:Bounds x="10250" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBook_di" bpmnElement="bl_ifmsBook"><dc:Bounds x="10415" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayAlert_di" bpmnElement="bl_ifmsPayAlert"><dc:Bounds x="9425" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPayPending_di" bpmnElement="bl_ifmsPayPending"><dc:Bounds x="9590" y="1030" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBookGw_di" bpmnElement="bl_ifmsBookGw"><dc:Bounds x="10605" y="1170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsBookHold_di" bpmnElement="bl_ifmsBookHold"><dc:Bounds x="10745" y="1155" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_fundsGw_di" bpmnElement="bl_fundsGw"><dc:Bounds x="3180" y="170" width="50" height="50"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_hold_di" bpmnElement="bl_hold"><dc:Bounds x="3352" y="302" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_rjFunds_code_di" bpmnElement="bl_rjFunds_code"><dc:Bounds x="3320" y="405" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_rjFunds_reject_di" bpmnElement="bl_rjFunds_reject"><dc:Bounds x="3485" y="405" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_rjFunds_endRejected_di" bpmnElement="bl_rjFunds_endRejected"><dc:Bounds x="3682" y="427" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="bl_encumber_di" bpmnElement="bl_encumber"><dc:Bounds x="3320" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_rail_di" bpmnElement="bl_rail"><dc:Bounds x="5795" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_chain_di" bpmnElement="bl_chain"><dc:Bounds x="6290" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_release_di" bpmnElement="bl_release"><dc:Bounds x="6785" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_revise_di" bpmnElement="bl_revise"><dc:Bounds x="7280" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_pay_di" bpmnElement="bl_pay"><dc:Bounds x="7610" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_passOwnerGw_di" bpmnElement="bl_passOwnerGw"><dc:Bounds x="6645" y="295" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPass_clear_di" bpmnElement="bl_ifmsPass_clear"><dc:Bounds x="6785" y="405" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPass_di" bpmnElement="bl_ifmsPass"><dc:Bounds x="6950" y="405" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPassGw_di" bpmnElement="bl_ifmsPassGw"><dc:Bounds x="7140" y="420" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsPassHold_di" bpmnElement="bl_ifmsPassHold"><dc:Bounds x="7280" y="405" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_releaseOwnerGw_di" bpmnElement="bl_releaseOwnerGw"><dc:Bounds x="6645" y="170" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsRelease_clear_di" bpmnElement="bl_ifmsRelease_clear"><dc:Bounds x="6785" y="280" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsRelease_di" bpmnElement="bl_ifmsRelease"><dc:Bounds x="6950" y="280" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsReleaseGw_di" bpmnElement="bl_ifmsReleaseGw"><dc:Bounds x="7140" y="295" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_ifmsReleaseHold_di" bpmnElement="bl_ifmsReleaseHold"><dc:Bounds x="7280" y="280" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_chainGw_di" bpmnElement="bl_chainGw"><dc:Bounds x="6480" y="170" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_revGw_di" bpmnElement="bl_revGw"><dc:Bounds x="7470" y="170" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_version_di" bpmnElement="bl_version"><dc:Bounds x="7610" y="405" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_wd_kind_di" bpmnElement="bl_wd_kind"><dc:Bounds x="7610" y="280" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_wd_call_di" bpmnElement="bl_wd_call"><dc:Bounds x="7775" y="280" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_wd_end_di" bpmnElement="bl_wd_end"><dc:Bounds x="7972" y="302" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_consume_di" bpmnElement="bl_consume"><dc:Bounds x="8105" y="655" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_close_di" bpmnElement="bl_close"><dc:Bounds x="8270" y="655" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeeVerify_di" bpmnElement="bl_payeeVerify"><dc:Bounds x="7280" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeeVerifiedGw_di" bpmnElement="bl_payeeVerifiedGw"><dc:Bounds x="7470" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeeHold_di" bpmnElement="bl_payeeHold"><dc:Bounds x="7610" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeeHoldGw_di" bpmnElement="bl_payeeHoldGw"><dc:Bounds x="7800" y="170" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payFailed_di" bpmnElement="bl_payFailed"><dc:Bounds x="7940" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_actualOwnerGw_di" bpmnElement="bl_actualOwnerGw"><dc:Bounds x="7965" y="670" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_exGw_di" bpmnElement="bl_exGw"><dc:Bounds x="7800" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payCorrect_di" bpmnElement="bl_payCorrect"><dc:Bounds x="8105" y="530" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payCorrectGw_di" bpmnElement="bl_payCorrectGw"><dc:Bounds x="8295" y="545" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payCancel_kind_di" bpmnElement="bl_payCancel_kind"><dc:Bounds x="8435" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payCancel_call_di" bpmnElement="bl_payCancel_call"><dc:Bounds x="8600" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payCancel_end_di" bpmnElement="bl_payCancel_end"><dc:Bounds x="8797" y="177" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_end_di" bpmnElement="bl_end"><dc:Bounds x="8467" y="677" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeeVerifyPre_di" bpmnElement="bl_payeeVerifyPre"><dc:Bounds x="5960" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payeePreGw_di" bpmnElement="bl_payeePreGw"><dc:Bounds x="6150" y="170" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_payInvalidated_di" bpmnElement="bl_payInvalidated"><dc:Bounds x="7618" y="592" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_withdraw_di" bpmnElement="bl_withdraw" isExpanded="true"><dc:Bounds x="30" y="888" width="623" height="150"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_withdrawStart_di" bpmnElement="bl_withdrawStart"><dc:Bounds x="92" y="950" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_withdrawKind_di" bpmnElement="bl_withdrawKind"><dc:Bounds x="225" y="928" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_withdrawCall_di" bpmnElement="bl_withdrawCall"><dc:Bounds x="390" y="928" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_withdrawEnd_di" bpmnElement="bl_withdrawEnd"><dc:Bounds x="587" y="950" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_cancel_di" bpmnElement="bl_cancel" isExpanded="true"><dc:Bounds x="30" y="1078" width="623" height="150"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_cancelStart_di" bpmnElement="bl_cancelStart"><dc:Bounds x="92" y="1140" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_cancelKind_di" bpmnElement="bl_cancelKind"><dc:Bounds x="225" y="1118" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_cancelCall_di" bpmnElement="bl_cancelCall"><dc:Bounds x="390" y="1118" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="bl_cancelEnd_di" bpmnElement="bl_cancelEnd"><dc:Bounds x="587" y="1140" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_rail_di" bpmnElement="bl_rail"><dc:Bounds x="7445" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_chain_di" bpmnElement="bl_chain"><dc:Bounds x="7940" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_release_di" bpmnElement="bl_release"><dc:Bounds x="8435" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_revise_di" bpmnElement="bl_revise"><dc:Bounds x="10250" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_pay_di" bpmnElement="bl_pay"><dc:Bounds x="9260" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_passOwnerGw_di" bpmnElement="bl_passOwnerGw"><dc:Bounds x="8295" y="295" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPass_clear_di" bpmnElement="bl_ifmsPass_clear"><dc:Bounds x="8435" y="405" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPass_di" bpmnElement="bl_ifmsPass"><dc:Bounds x="8600" y="405" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPassGw_di" bpmnElement="bl_ifmsPassGw"><dc:Bounds x="8790" y="420" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsPassHold_di" bpmnElement="bl_ifmsPassHold"><dc:Bounds x="8930" y="405" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_releaseOwnerGw_di" bpmnElement="bl_releaseOwnerGw"><dc:Bounds x="8295" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsRelease_clear_di" bpmnElement="bl_ifmsRelease_clear"><dc:Bounds x="8435" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsRelease_di" bpmnElement="bl_ifmsRelease"><dc:Bounds x="8600" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsReleaseGw_di" bpmnElement="bl_ifmsReleaseGw"><dc:Bounds x="8790" y="295" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_ifmsReleaseHold_di" bpmnElement="bl_ifmsReleaseHold"><dc:Bounds x="8930" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_chainGw_di" bpmnElement="bl_chainGw"><dc:Bounds x="8130" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_revGw_di" bpmnElement="bl_revGw"><dc:Bounds x="10440" y="295" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_version_di" bpmnElement="bl_version"><dc:Bounds x="10580" y="405" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_wd_kind_di" bpmnElement="bl_wd_kind"><dc:Bounds x="10580" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_wd_call_di" bpmnElement="bl_wd_call"><dc:Bounds x="10745" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_wd_end_di" bpmnElement="bl_wd_end"><dc:Bounds x="10942" y="302" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_consume_di" bpmnElement="bl_consume"><dc:Bounds x="9755" y="655" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_close_di" bpmnElement="bl_close"><dc:Bounds x="10745" y="655" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeeVerify_di" bpmnElement="bl_payeeVerify"><dc:Bounds x="8930" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeeVerifiedGw_di" bpmnElement="bl_payeeVerifiedGw"><dc:Bounds x="9120" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeeHold_di" bpmnElement="bl_payeeHold"><dc:Bounds x="9260" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeeHoldGw_di" bpmnElement="bl_payeeHoldGw"><dc:Bounds x="9450" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payFailed_di" bpmnElement="bl_payFailed"><dc:Bounds x="9590" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_actualOwnerGw_di" bpmnElement="bl_actualOwnerGw"><dc:Bounds x="9615" y="670" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_exGw_di" bpmnElement="bl_exGw"><dc:Bounds x="9450" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payCorrect_di" bpmnElement="bl_payCorrect"><dc:Bounds x="9755" y="530" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payCorrectGw_di" bpmnElement="bl_payCorrectGw"><dc:Bounds x="9945" y="545" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payCancel_kind_di" bpmnElement="bl_payCancel_kind"><dc:Bounds x="10085" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payCancel_call_di" bpmnElement="bl_payCancel_call"><dc:Bounds x="10250" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payCancel_end_di" bpmnElement="bl_payCancel_end"><dc:Bounds x="10447" y="177" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_end_di" bpmnElement="bl_end"><dc:Bounds x="10942" y="677" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeeVerifyPre_di" bpmnElement="bl_payeeVerifyPre"><dc:Bounds x="7610" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payeePreGw_di" bpmnElement="bl_payeePreGw"><dc:Bounds x="7800" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_payInvalidated_di" bpmnElement="bl_payInvalidated"><dc:Bounds x="9268" y="592" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_withdraw_di" bpmnElement="bl_withdraw" isExpanded="true"><dc:Bounds x="30" y="1410" width="623" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_withdrawStart_di" bpmnElement="bl_withdrawStart"><dc:Bounds x="92" y="1472" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_withdrawKind_di" bpmnElement="bl_withdrawKind"><dc:Bounds x="225" y="1450" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_withdrawCall_di" bpmnElement="bl_withdrawCall"><dc:Bounds x="390" y="1450" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_withdrawEnd_di" bpmnElement="bl_withdrawEnd"><dc:Bounds x="587" y="1472" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_cancel_di" bpmnElement="bl_cancel" isExpanded="true"><dc:Bounds x="30" y="1600" width="623" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_cancelStart_di" bpmnElement="bl_cancelStart"><dc:Bounds x="92" y="1662" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_cancelKind_di" bpmnElement="bl_cancelKind"><dc:Bounds x="225" y="1640" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_cancelCall_di" bpmnElement="bl_cancelCall"><dc:Bounds x="390" y="1640" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="bl_cancelEnd_di" bpmnElement="bl_cancelEnd"><dc:Bounds x="587" y="1662" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="ifms_bill_f1_di" bpmnElement="ifms_bill_f1"><di:waypoint x="1275" y="70"/><di:waypoint x="1340" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f2_di" bpmnElement="ifms_bill_f2"><di:waypoint x="1605" y="70"/><di:waypoint x="1670" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f3_di" bpmnElement="ifms_bill_f3"><di:waypoint x="88" y="70"/><di:waypoint x="185" y="70"/></bpmndi:BPMNEdge>
@@ -430,103 +571,157 @@
       <bpmndi:BPMNEdge id="ifms_bill_f38_di" bpmnElement="ifms_bill_f38"><di:waypoint x="2240" y="70"/><di:waypoint x="2330" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f39_di" bpmnElement="ifms_bill_f39"><di:waypoint x="1910" y="70"/><di:waypoint x="2120" y="70"/><di:waypoint x="2120" y="195"/><di:waypoint x="2330" y="195"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f40_di" bpmnElement="ifms_bill_f40"><di:waypoint x="2925" y="320"/><di:waypoint x="3015" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f41_di" bpmnElement="ifms_bill_f41"><di:waypoint x="3065" y="320"/><di:waypoint x="5172" y="320"/><di:waypoint x="5172" y="195"/><di:waypoint x="7280" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f41_di" bpmnElement="ifms_bill_f41"><di:waypoint x="3065" y="320"/><di:waypoint x="10250" y="320"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f42_di" bpmnElement="ifms_bill_f42"><di:waypoint x="3065" y="320"/><di:waypoint x="3155" y="320"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f43_di" bpmnElement="ifms_bill_f43"><di:waypoint x="3420" y="570"/><di:waypoint x="3485" y="570"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f44_di" bpmnElement="ifms_bill_f44"><di:waypoint x="3750" y="570"/><di:waypoint x="3815" y="570"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f45_di" bpmnElement="ifms_bill_f45"><di:waypoint x="4080" y="570"/><di:waypoint x="4145" y="570"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f46_di" bpmnElement="ifms_bill_f46"><di:waypoint x="4410" y="570"/><di:waypoint x="4475" y="570"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_bill_f47_di" bpmnElement="ifms_bill_f47"><di:waypoint x="4740" y="570"/><di:waypoint x="4805" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f48_di" bpmnElement="ifms_bill_f48"><di:waypoint x="3255" y="320"/><di:waypoint x="3287" y="320"/><di:waypoint x="3287" y="570"/><di:waypoint x="3320" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f49_di" bpmnElement="ifms_bill_f49"><di:waypoint x="3585" y="570"/><di:waypoint x="3650" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f50_di" bpmnElement="ifms_bill_f50"><di:waypoint x="3915" y="570"/><di:waypoint x="3980" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f51_di" bpmnElement="ifms_bill_f51"><di:waypoint x="4245" y="570"/><di:waypoint x="4310" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f52_di" bpmnElement="ifms_bill_f52"><di:waypoint x="4575" y="570"/><di:waypoint x="4640" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f53_di" bpmnElement="ifms_bill_f53"><di:waypoint x="4905" y="570"/><di:waypoint x="4995" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f54_di" bpmnElement="ifms_bill_f54"><di:waypoint x="5185" y="735"/><di:waypoint x="5185" y="760"/><di:waypoint x="3370" y="760"/><di:waypoint x="3370" y="610"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f55_di" bpmnElement="ifms_bill_f55"><di:waypoint x="5045" y="570"/><di:waypoint x="5090" y="570"/><di:waypoint x="5090" y="695"/><di:waypoint x="5135" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f56_di" bpmnElement="ifms_bill_f56"><di:waypoint x="5045" y="570"/><di:waypoint x="5135" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f57_di" bpmnElement="ifms_bill_f57"><di:waypoint x="5400" y="570"/><di:waypoint x="5465" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f58_di" bpmnElement="ifms_bill_f58"><di:waypoint x="5235" y="570"/><di:waypoint x="5300" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f59_di" bpmnElement="ifms_bill_f59"><di:waypoint x="5565" y="570"/><di:waypoint x="5655" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f60_di" bpmnElement="ifms_bill_f60"><di:waypoint x="5705" y="570"/><di:waypoint x="5750" y="570"/><di:waypoint x="5750" y="195"/><di:waypoint x="5795" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f61_di" bpmnElement="ifms_bill_f61"><di:waypoint x="5705" y="570"/><di:waypoint x="5820" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f62_di" bpmnElement="ifms_bill_f62"><di:waypoint x="5870" y="570"/><di:waypoint x="5931" y="570"/><di:waypoint x="5931" y="820"/><di:waypoint x="5992" y="820"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f63_di" bpmnElement="ifms_bill_f63"><di:waypoint x="5870" y="570"/><di:waypoint x="5931" y="570"/><di:waypoint x="5931" y="695"/><di:waypoint x="5992" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f64_di" bpmnElement="ifms_bill_f64"><di:waypoint x="5870" y="570"/><di:waypoint x="5992" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f65_di" bpmnElement="ifms_bill_f65"><di:waypoint x="6010" y="838"/><di:waypoint x="6010" y="856"/><di:waypoint x="5350" y="856"/><di:waypoint x="5350" y="610"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f66_di" bpmnElement="ifms_bill_f66"><di:waypoint x="6010" y="713"/><di:waypoint x="6010" y="738"/><di:waypoint x="5350" y="738"/><di:waypoint x="5350" y="610"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f67_di" bpmnElement="ifms_bill_f67"><di:waypoint x="6028" y="570"/><di:waypoint x="6125" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f68_di" bpmnElement="ifms_bill_f68"><di:waypoint x="6225" y="570"/><di:waypoint x="6290" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f69_di" bpmnElement="ifms_bill_f69"><di:waypoint x="6390" y="570"/><di:waypoint x="6480" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f70_di" bpmnElement="ifms_bill_f70"><di:waypoint x="6505" y="595"/><di:waypoint x="6505" y="635"/><di:waypoint x="5185" y="635"/><di:waypoint x="5185" y="610"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f71_di" bpmnElement="ifms_bill_f71"><di:waypoint x="6720" y="570"/><di:waypoint x="6785" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f72_di" bpmnElement="ifms_bill_f72"><di:waypoint x="6885" y="570"/><di:waypoint x="6982" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f73_di" bpmnElement="ifms_bill_f73"><di:waypoint x="6530" y="570"/><di:waypoint x="6620" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f74_di" bpmnElement="ifms_bill_f74"><di:waypoint x="3090" y="195"/><di:waypoint x="3180" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f75_di" bpmnElement="ifms_bill_f75"><di:waypoint x="3585" y="445"/><di:waypoint x="3682" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f76_di" bpmnElement="ifms_bill_f76"><di:waypoint x="3420" y="445"/><di:waypoint x="3485" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f77_di" bpmnElement="ifms_bill_f77"><di:waypoint x="3230" y="195"/><di:waypoint x="3275" y="195"/><di:waypoint x="3275" y="445"/><di:waypoint x="3320" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f78_di" bpmnElement="ifms_bill_f78"><di:waypoint x="3230" y="195"/><di:waypoint x="3291" y="195"/><di:waypoint x="3291" y="320"/><di:waypoint x="3352" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f79_di" bpmnElement="ifms_bill_f79"><di:waypoint x="3370" y="338"/><di:waypoint x="3370" y="370"/><di:waypoint x="2875" y="370"/><di:waypoint x="2875" y="235"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f80_di" bpmnElement="ifms_bill_f80"><di:waypoint x="3230" y="195"/><di:waypoint x="3320" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f81_di" bpmnElement="ifms_bill_f81"><di:waypoint x="3420" y="195"/><di:waypoint x="5795" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f82_di" bpmnElement="ifms_bill_f82"><di:waypoint x="5895" y="195"/><di:waypoint x="5960" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f83_di" bpmnElement="ifms_bill_f83"><di:waypoint x="6885" y="445"/><di:waypoint x="6950" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f84_di" bpmnElement="ifms_bill_f84"><di:waypoint x="7050" y="445"/><di:waypoint x="7140" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f85_di" bpmnElement="ifms_bill_f85"><di:waypoint x="7190" y="445"/><di:waypoint x="7235" y="445"/><di:waypoint x="7235" y="570"/><di:waypoint x="7280" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f86_di" bpmnElement="ifms_bill_f86"><di:waypoint x="7330" y="485"/><di:waypoint x="7330" y="510"/><di:waypoint x="6835" y="510"/><di:waypoint x="6835" y="485"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f87_di" bpmnElement="ifms_bill_f87"><di:waypoint x="7190" y="445"/><di:waypoint x="7280" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f88_di" bpmnElement="ifms_bill_f88"><di:waypoint x="6695" y="320"/><di:waypoint x="6740" y="320"/><di:waypoint x="6740" y="445"/><di:waypoint x="6785" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f89_di" bpmnElement="ifms_bill_f89"><di:waypoint x="6695" y="320"/><di:waypoint x="6987" y="320"/><di:waypoint x="6987" y="570"/><di:waypoint x="7280" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f90_di" bpmnElement="ifms_bill_f90"><di:waypoint x="6695" y="320"/><di:waypoint x="6987" y="320"/><di:waypoint x="6987" y="570"/><di:waypoint x="7280" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f91_di" bpmnElement="ifms_bill_f91"><di:waypoint x="6885" y="320"/><di:waypoint x="6950" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f92_di" bpmnElement="ifms_bill_f92"><di:waypoint x="7050" y="320"/><di:waypoint x="7140" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f93_di" bpmnElement="ifms_bill_f93"><di:waypoint x="7190" y="320"/><di:waypoint x="7235" y="320"/><di:waypoint x="7235" y="195"/><di:waypoint x="7280" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f94_di" bpmnElement="ifms_bill_f94"><di:waypoint x="7330" y="360"/><di:waypoint x="7330" y="385"/><di:waypoint x="6835" y="385"/><di:waypoint x="6835" y="360"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f95_di" bpmnElement="ifms_bill_f95"><di:waypoint x="7190" y="320"/><di:waypoint x="7280" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f96_di" bpmnElement="ifms_bill_f96"><di:waypoint x="6695" y="195"/><di:waypoint x="6740" y="195"/><di:waypoint x="6740" y="320"/><di:waypoint x="6785" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f97_di" bpmnElement="ifms_bill_f97"><di:waypoint x="6695" y="195"/><di:waypoint x="7280" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f98_di" bpmnElement="ifms_bill_f98"><di:waypoint x="6695" y="195"/><di:waypoint x="6785" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f99_di" bpmnElement="ifms_bill_f99"><di:waypoint x="6530" y="195"/><di:waypoint x="6587" y="195"/><di:waypoint x="6587" y="320"/><di:waypoint x="6645" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f100_di" bpmnElement="ifms_bill_f100"><di:waypoint x="6530" y="195"/><di:waypoint x="6645" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f101_di" bpmnElement="ifms_bill_f101"><di:waypoint x="6390" y="195"/><di:waypoint x="6480" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f102_di" bpmnElement="ifms_bill_f102"><di:waypoint x="6885" y="195"/><di:waypoint x="7280" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f103_di" bpmnElement="ifms_bill_f103"><di:waypoint x="7380" y="195"/><di:waypoint x="7470" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f104_di" bpmnElement="ifms_bill_f104"><di:waypoint x="7520" y="195"/><di:waypoint x="7565" y="195"/><di:waypoint x="7565" y="445"/><di:waypoint x="7610" y="445"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f105_di" bpmnElement="ifms_bill_f105"><di:waypoint x="7660" y="485"/><di:waypoint x="7660" y="503"/><di:waypoint x="730" y="503"/><di:waypoint x="730" y="110"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f106_di" bpmnElement="ifms_bill_f106"><di:waypoint x="7710" y="320"/><di:waypoint x="7775" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f107_di" bpmnElement="ifms_bill_f107"><di:waypoint x="7875" y="320"/><di:waypoint x="7972" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f108_di" bpmnElement="ifms_bill_f108"><di:waypoint x="7520" y="195"/><di:waypoint x="7565" y="195"/><di:waypoint x="7565" y="320"/><di:waypoint x="7610" y="320"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f109_di" bpmnElement="ifms_bill_f109"><di:waypoint x="7380" y="570"/><di:waypoint x="7470" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f110_di" bpmnElement="ifms_bill_f110"><di:waypoint x="7520" y="570"/><di:waypoint x="7610" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f111_di" bpmnElement="ifms_bill_f111"><di:waypoint x="7520" y="570"/><di:waypoint x="7565" y="570"/><di:waypoint x="7565" y="195"/><di:waypoint x="7610" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f112_di" bpmnElement="ifms_bill_f112"><di:waypoint x="7710" y="195"/><di:waypoint x="7800" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f113_di" bpmnElement="ifms_bill_f113"><di:waypoint x="7825" y="220"/><di:waypoint x="7825" y="253"/><di:waypoint x="6010" y="253"/><di:waypoint x="6010" y="235"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f114_di" bpmnElement="ifms_bill_f114"><di:waypoint x="8015" y="695"/><di:waypoint x="8270" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f115_di" bpmnElement="ifms_bill_f115"><di:waypoint x="8015" y="695"/><di:waypoint x="8105" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f116_di" bpmnElement="ifms_bill_f116"><di:waypoint x="7850" y="570"/><di:waypoint x="7907" y="570"/><di:waypoint x="7907" y="695"/><di:waypoint x="7965" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f117_di" bpmnElement="ifms_bill_f117"><di:waypoint x="7850" y="570"/><di:waypoint x="7940" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f118_di" bpmnElement="ifms_bill_f118"><di:waypoint x="7710" y="570"/><di:waypoint x="7800" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f119_di" bpmnElement="ifms_bill_f119"><di:waypoint x="8040" y="570"/><di:waypoint x="8105" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f120_di" bpmnElement="ifms_bill_f120"><di:waypoint x="8205" y="570"/><di:waypoint x="8295" y="570"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f121_di" bpmnElement="ifms_bill_f121"><di:waypoint x="8320" y="595"/><di:waypoint x="8320" y="613"/><di:waypoint x="5845" y="613"/><di:waypoint x="5845" y="235"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f122_di" bpmnElement="ifms_bill_f122"><di:waypoint x="8535" y="195"/><di:waypoint x="8600" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f123_di" bpmnElement="ifms_bill_f123"><di:waypoint x="8700" y="195"/><di:waypoint x="8797" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f124_di" bpmnElement="ifms_bill_f124"><di:waypoint x="8345" y="570"/><di:waypoint x="8390" y="570"/><di:waypoint x="8390" y="195"/><di:waypoint x="8435" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f125_di" bpmnElement="ifms_bill_f125"><di:waypoint x="7850" y="195"/><di:waypoint x="8435" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f126_di" bpmnElement="ifms_bill_f126"><di:waypoint x="8205" y="695"/><di:waypoint x="8270" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f127_di" bpmnElement="ifms_bill_f127"><di:waypoint x="8370" y="695"/><di:waypoint x="8467" y="695"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="bl_payeeVerifyPre_f_di" bpmnElement="bl_payeeVerifyPre_f"><di:waypoint x="6060" y="195"/><di:waypoint x="6150" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="bl_payeePreGw_yes_di" bpmnElement="bl_payeePreGw_yes"><di:waypoint x="6200" y="195"/><di:waypoint x="6290" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="bl_payeePreGw_no_di" bpmnElement="bl_payeePreGw_no"><di:waypoint x="6200" y="195"/><di:waypoint x="7610" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="bl_payInvalidated_f_di" bpmnElement="bl_payInvalidated_f"><di:waypoint x="7636" y="628"/><di:waypoint x="7636" y="660"/><di:waypoint x="5845" y="660"/><di:waypoint x="5845" y="235"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f128_di" bpmnElement="ifms_bill_f128"><di:waypoint x="128" y="968"/><di:waypoint x="225" y="968"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f129_di" bpmnElement="ifms_bill_f129"><di:waypoint x="325" y="968"/><di:waypoint x="390" y="968"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f130_di" bpmnElement="ifms_bill_f130"><di:waypoint x="490" y="968"/><di:waypoint x="587" y="968"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f131_di" bpmnElement="ifms_bill_f131"><di:waypoint x="128" y="1158"/><di:waypoint x="225" y="1158"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f132_di" bpmnElement="ifms_bill_f132"><di:waypoint x="325" y="1158"/><di:waypoint x="390" y="1158"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_bill_f133_di" bpmnElement="ifms_bill_f133"><di:waypoint x="490" y="1158"/><di:waypoint x="587" y="1158"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f48_di" bpmnElement="ifms_bill_f48"><di:waypoint x="5070" y="570"/><di:waypoint x="5135" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f49_di" bpmnElement="ifms_bill_f49"><di:waypoint x="5400" y="570"/><di:waypoint x="5465" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f50_di" bpmnElement="ifms_bill_f50"><di:waypoint x="3255" y="320"/><di:waypoint x="3287" y="320"/><di:waypoint x="3287" y="570"/><di:waypoint x="3320" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f51_di" bpmnElement="ifms_bill_f51"><di:waypoint x="3585" y="570"/><di:waypoint x="3650" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f52_di" bpmnElement="ifms_bill_f52"><di:waypoint x="3915" y="570"/><di:waypoint x="3980" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f53_di" bpmnElement="ifms_bill_f53"><di:waypoint x="4245" y="570"/><di:waypoint x="4310" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f54_di" bpmnElement="ifms_bill_f54"><di:waypoint x="4575" y="570"/><di:waypoint x="4640" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f55_di" bpmnElement="ifms_bill_f55"><di:waypoint x="4905" y="570"/><di:waypoint x="4970" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f56_di" bpmnElement="ifms_bill_f56"><di:waypoint x="5235" y="570"/><di:waypoint x="5300" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f57_di" bpmnElement="ifms_bill_f57"><di:waypoint x="5565" y="570"/><di:waypoint x="5655" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f58_di" bpmnElement="ifms_bill_f58"><di:waypoint x="5845" y="735"/><di:waypoint x="5845" y="760"/><di:waypoint x="3370" y="760"/><di:waypoint x="3370" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f59_di" bpmnElement="ifms_bill_f59"><di:waypoint x="5705" y="570"/><di:waypoint x="5750" y="570"/><di:waypoint x="5750" y="695"/><di:waypoint x="5795" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f60_di" bpmnElement="ifms_bill_f60"><di:waypoint x="5705" y="570"/><di:waypoint x="5795" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f61_di" bpmnElement="ifms_bill_f61"><di:waypoint x="6885" y="570"/><di:waypoint x="6950" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f62_di" bpmnElement="ifms_bill_f62"><di:waypoint x="5895" y="570"/><di:waypoint x="5985" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f63_di" bpmnElement="ifms_bill_f63"><di:waypoint x="6035" y="570"/><di:waypoint x="6785" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f64_di" bpmnElement="ifms_bill_f64"><di:waypoint x="7050" y="570"/><di:waypoint x="7140" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f65_di" bpmnElement="ifms_bill_f65"><di:waypoint x="7190" y="570"/><di:waypoint x="7247" y="570"/><di:waypoint x="7247" y="695"/><di:waypoint x="7305" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f66_di" bpmnElement="ifms_bill_f66"><di:waypoint x="7355" y="695"/><di:waypoint x="7400" y="695"/><di:waypoint x="7400" y="195"/><di:waypoint x="7445" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f67_di" bpmnElement="ifms_bill_f67"><di:waypoint x="7190" y="570"/><di:waypoint x="7305" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f68_di" bpmnElement="ifms_bill_f68"><di:waypoint x="7355" y="570"/><di:waypoint x="7416" y="570"/><di:waypoint x="7416" y="820"/><di:waypoint x="7477" y="820"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f69_di" bpmnElement="ifms_bill_f69"><di:waypoint x="7355" y="570"/><di:waypoint x="7416" y="570"/><di:waypoint x="7416" y="695"/><di:waypoint x="7477" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f70_di" bpmnElement="ifms_bill_f70"><di:waypoint x="7355" y="570"/><di:waypoint x="7477" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f71_di" bpmnElement="ifms_bill_f71"><di:waypoint x="7495" y="838"/><di:waypoint x="7495" y="870"/><di:waypoint x="6835" y="870"/><di:waypoint x="6835" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f72_di" bpmnElement="ifms_bill_f72"><di:waypoint x="7495" y="713"/><di:waypoint x="7495" y="752"/><di:waypoint x="6835" y="752"/><di:waypoint x="6835" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f73_di" bpmnElement="ifms_bill_f73"><di:waypoint x="7513" y="570"/><di:waypoint x="7610" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f74_di" bpmnElement="ifms_bill_f74"><di:waypoint x="7710" y="570"/><di:waypoint x="7775" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f75_di" bpmnElement="ifms_bill_f75"><di:waypoint x="7875" y="570"/><di:waypoint x="7965" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f76_di" bpmnElement="ifms_bill_f76"><di:waypoint x="7990" y="595"/><di:waypoint x="7990" y="649"/><di:waypoint x="5845" y="649"/><di:waypoint x="5845" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f77_di" bpmnElement="ifms_bill_f77"><di:waypoint x="8205" y="570"/><di:waypoint x="8270" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f78_di" bpmnElement="ifms_bill_f78"><di:waypoint x="8370" y="570"/><di:waypoint x="8467" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f79_di" bpmnElement="ifms_bill_f79"><di:waypoint x="8015" y="570"/><di:waypoint x="8105" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f80_di" bpmnElement="ifms_bill_f80"><di:waypoint x="6225" y="570"/><di:waypoint x="6290" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f81_di" bpmnElement="ifms_bill_f81"><di:waypoint x="6035" y="570"/><di:waypoint x="6125" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f82_di" bpmnElement="ifms_bill_f82"><di:waypoint x="6390" y="570"/><di:waypoint x="6480" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f83_di" bpmnElement="ifms_bill_f83"><di:waypoint x="6530" y="570"/><di:waypoint x="6575" y="570"/><di:waypoint x="6575" y="695"/><di:waypoint x="6620" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f84_di" bpmnElement="ifms_bill_f84"><di:waypoint x="6670" y="610"/><di:waypoint x="6670" y="649"/><di:waypoint x="6175" y="649"/><di:waypoint x="6175" y="610"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f85_di" bpmnElement="ifms_bill_f85"><di:waypoint x="6530" y="570"/><di:waypoint x="6620" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f86_di" bpmnElement="ifms_bill_f86"><di:waypoint x="6720" y="695"/><di:waypoint x="6752" y="695"/><di:waypoint x="6752" y="570"/><di:waypoint x="6785" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f87_di" bpmnElement="ifms_bill_f87"><di:waypoint x="7355" y="695"/><di:waypoint x="7400" y="695"/><di:waypoint x="7400" y="945"/><di:waypoint x="7445" y="945"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f88_di" bpmnElement="ifms_bill_f88"><di:waypoint x="7545" y="945"/><di:waypoint x="7635" y="945"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f89_di" bpmnElement="ifms_bill_f89"><di:waypoint x="7875" y="1070"/><di:waypoint x="7940" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f90_di" bpmnElement="ifms_bill_f90"><di:waypoint x="7685" y="945"/><di:waypoint x="7730" y="945"/><di:waypoint x="7730" y="1070"/><di:waypoint x="7775" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f91_di" bpmnElement="ifms_bill_f91"><di:waypoint x="7875" y="945"/><di:waypoint x="7940" y="945"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f92_di" bpmnElement="ifms_bill_f92"><di:waypoint x="8040" y="945"/><di:waypoint x="8137" y="945"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f93_di" bpmnElement="ifms_bill_f93"><di:waypoint x="7685" y="945"/><di:waypoint x="7775" y="945"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f94_di" bpmnElement="ifms_bill_f94"><di:waypoint x="8040" y="1070"/><di:waypoint x="8105" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f95_di" bpmnElement="ifms_bill_f95"><di:waypoint x="8205" y="1070"/><di:waypoint x="8295" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f96_di" bpmnElement="ifms_bill_f96"><di:waypoint x="8535" y="1070"/><di:waypoint x="8600" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f97_di" bpmnElement="ifms_bill_f97"><di:waypoint x="8345" y="1070"/><di:waypoint x="8435" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f98_di" bpmnElement="ifms_bill_f98"><di:waypoint x="8320" y="1095"/><di:waypoint x="8320" y="1120"/><di:waypoint x="7495" y="1120"/><di:waypoint x="7495" y="985"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f99_di" bpmnElement="ifms_bill_f99"><di:waypoint x="8700" y="1070"/><di:waypoint x="8790" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f100_di" bpmnElement="ifms_bill_f100"><di:waypoint x="8980" y="1235"/><di:waypoint x="8980" y="1274"/><di:waypoint x="8485" y="1274"/><di:waypoint x="8485" y="1110"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f101_di" bpmnElement="ifms_bill_f101"><di:waypoint x="8840" y="1070"/><di:waypoint x="8885" y="1070"/><di:waypoint x="8885" y="1195"/><di:waypoint x="8930" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f102_di" bpmnElement="ifms_bill_f102"><di:waypoint x="8840" y="1070"/><di:waypoint x="8930" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f103_di" bpmnElement="ifms_bill_f103"><di:waypoint x="9030" y="1070"/><di:waypoint x="9120" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f104_di" bpmnElement="ifms_bill_f104"><di:waypoint x="9170" y="1070"/><di:waypoint x="9231" y="1070"/><di:waypoint x="9231" y="1320"/><di:waypoint x="9292" y="1320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f105_di" bpmnElement="ifms_bill_f105"><di:waypoint x="9170" y="1070"/><di:waypoint x="9231" y="1070"/><di:waypoint x="9231" y="1195"/><di:waypoint x="9292" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f106_di" bpmnElement="ifms_bill_f106"><di:waypoint x="9170" y="1070"/><di:waypoint x="9292" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f107_di" bpmnElement="ifms_bill_f107"><di:waypoint x="9525" y="1195"/><di:waypoint x="9590" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f108_di" bpmnElement="ifms_bill_f108"><di:waypoint x="9855" y="1195"/><di:waypoint x="9920" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f109_di" bpmnElement="ifms_bill_f109"><di:waypoint x="9328" y="1320"/><di:waypoint x="9376" y="1320"/><di:waypoint x="9376" y="1195"/><di:waypoint x="9425" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f110_di" bpmnElement="ifms_bill_f110"><di:waypoint x="9328" y="1195"/><di:waypoint x="9425" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f111_di" bpmnElement="ifms_bill_f111"><di:waypoint x="9690" y="1195"/><di:waypoint x="9755" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f112_di" bpmnElement="ifms_bill_f112"><di:waypoint x="10020" y="1195"/><di:waypoint x="10110" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f113_di" bpmnElement="ifms_bill_f113"><di:waypoint x="10135" y="1220"/><di:waypoint x="10135" y="1238"/><di:waypoint x="9145" y="1238"/><di:waypoint x="9145" y="1095"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f114_di" bpmnElement="ifms_bill_f114"><di:waypoint x="10160" y="1195"/><di:waypoint x="10205" y="1195"/><di:waypoint x="10205" y="320"/><di:waypoint x="10250" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f115_di" bpmnElement="ifms_bill_f115"><di:waypoint x="10515" y="1320"/><di:waypoint x="10612" y="1320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f116_di" bpmnElement="ifms_bill_f116"><di:waypoint x="10350" y="1320"/><di:waypoint x="10415" y="1320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f117_di" bpmnElement="ifms_bill_f117"><di:waypoint x="10160" y="1195"/><di:waypoint x="10205" y="1195"/><di:waypoint x="10205" y="1320"/><di:waypoint x="10250" y="1320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f118_di" bpmnElement="ifms_bill_f118"><di:waypoint x="10350" y="1195"/><di:waypoint x="10415" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f119_di" bpmnElement="ifms_bill_f119"><di:waypoint x="10160" y="1195"/><di:waypoint x="10250" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f120_di" bpmnElement="ifms_bill_f120"><di:waypoint x="10135" y="1220"/><di:waypoint x="10135" y="1259"/><di:waypoint x="9145" y="1259"/><di:waypoint x="9145" y="1095"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f121_di" bpmnElement="ifms_bill_f121"><di:waypoint x="9328" y="1070"/><di:waypoint x="9425" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f122_di" bpmnElement="ifms_bill_f122"><di:waypoint x="9525" y="1070"/><di:waypoint x="9590" y="1070"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f123_di" bpmnElement="ifms_bill_f123"><di:waypoint x="9640" y="1110"/><di:waypoint x="9640" y="1142"/><di:waypoint x="8980" y="1142"/><di:waypoint x="8980" y="1110"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f124_di" bpmnElement="ifms_bill_f124"><di:waypoint x="10515" y="1195"/><di:waypoint x="10605" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f125_di" bpmnElement="ifms_bill_f125"><di:waypoint x="10655" y="1195"/><di:waypoint x="10700" y="1195"/><di:waypoint x="10700" y="695"/><di:waypoint x="10745" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f126_di" bpmnElement="ifms_bill_f126"><di:waypoint x="10795" y="1235"/><di:waypoint x="10795" y="1260"/><di:waypoint x="10300" y="1260"/><di:waypoint x="10300" y="1235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f127_di" bpmnElement="ifms_bill_f127"><di:waypoint x="10655" y="1195"/><di:waypoint x="10745" y="1195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f128_di" bpmnElement="ifms_bill_f128"><di:waypoint x="3090" y="195"/><di:waypoint x="3180" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f129_di" bpmnElement="ifms_bill_f129"><di:waypoint x="3585" y="445"/><di:waypoint x="3682" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f130_di" bpmnElement="ifms_bill_f130"><di:waypoint x="3420" y="445"/><di:waypoint x="3485" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f131_di" bpmnElement="ifms_bill_f131"><di:waypoint x="3230" y="195"/><di:waypoint x="3275" y="195"/><di:waypoint x="3275" y="445"/><di:waypoint x="3320" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f132_di" bpmnElement="ifms_bill_f132"><di:waypoint x="3230" y="195"/><di:waypoint x="3291" y="195"/><di:waypoint x="3291" y="320"/><di:waypoint x="3352" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f133_di" bpmnElement="ifms_bill_f133"><di:waypoint x="3370" y="338"/><di:waypoint x="3370" y="356"/><di:waypoint x="2875" y="356"/><di:waypoint x="2875" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f134_di" bpmnElement="ifms_bill_f134"><di:waypoint x="3230" y="195"/><di:waypoint x="3320" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f135_di" bpmnElement="ifms_bill_f135"><di:waypoint x="3420" y="195"/><di:waypoint x="7445" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f136_di" bpmnElement="ifms_bill_f136"><di:waypoint x="7545" y="195"/><di:waypoint x="7610" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f137_di" bpmnElement="ifms_bill_f137"><di:waypoint x="8535" y="445"/><di:waypoint x="8600" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f138_di" bpmnElement="ifms_bill_f138"><di:waypoint x="8700" y="445"/><di:waypoint x="8790" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f139_di" bpmnElement="ifms_bill_f139"><di:waypoint x="8840" y="445"/><di:waypoint x="8885" y="445"/><di:waypoint x="8885" y="570"/><di:waypoint x="8930" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f140_di" bpmnElement="ifms_bill_f140"><di:waypoint x="8980" y="485"/><di:waypoint x="8980" y="524"/><di:waypoint x="8485" y="524"/><di:waypoint x="8485" y="485"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f141_di" bpmnElement="ifms_bill_f141"><di:waypoint x="8840" y="445"/><di:waypoint x="8930" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f142_di" bpmnElement="ifms_bill_f142"><di:waypoint x="8345" y="320"/><di:waypoint x="8390" y="320"/><di:waypoint x="8390" y="445"/><di:waypoint x="8435" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f143_di" bpmnElement="ifms_bill_f143"><di:waypoint x="8345" y="320"/><di:waypoint x="8637" y="320"/><di:waypoint x="8637" y="570"/><di:waypoint x="8930" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f144_di" bpmnElement="ifms_bill_f144"><di:waypoint x="8345" y="320"/><di:waypoint x="8637" y="320"/><di:waypoint x="8637" y="570"/><di:waypoint x="8930" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f145_di" bpmnElement="ifms_bill_f145"><di:waypoint x="8535" y="320"/><di:waypoint x="8600" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f146_di" bpmnElement="ifms_bill_f146"><di:waypoint x="8700" y="320"/><di:waypoint x="8790" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f147_di" bpmnElement="ifms_bill_f147"><di:waypoint x="8840" y="320"/><di:waypoint x="10250" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f148_di" bpmnElement="ifms_bill_f148"><di:waypoint x="8980" y="360"/><di:waypoint x="8980" y="399"/><di:waypoint x="8485" y="399"/><di:waypoint x="8485" y="360"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f149_di" bpmnElement="ifms_bill_f149"><di:waypoint x="8840" y="320"/><di:waypoint x="8930" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f150_di" bpmnElement="ifms_bill_f150"><di:waypoint x="8345" y="195"/><di:waypoint x="8390" y="195"/><di:waypoint x="8390" y="320"/><di:waypoint x="8435" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f151_di" bpmnElement="ifms_bill_f151"><di:waypoint x="8345" y="195"/><di:waypoint x="9297" y="195"/><di:waypoint x="9297" y="320"/><di:waypoint x="10250" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f152_di" bpmnElement="ifms_bill_f152"><di:waypoint x="8345" y="195"/><di:waypoint x="8435" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f153_di" bpmnElement="ifms_bill_f153"><di:waypoint x="8180" y="195"/><di:waypoint x="8237" y="195"/><di:waypoint x="8237" y="320"/><di:waypoint x="8295" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f154_di" bpmnElement="ifms_bill_f154"><di:waypoint x="8180" y="195"/><di:waypoint x="8295" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f155_di" bpmnElement="ifms_bill_f155"><di:waypoint x="8040" y="195"/><di:waypoint x="8130" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f156_di" bpmnElement="ifms_bill_f156"><di:waypoint x="8535" y="195"/><di:waypoint x="9392" y="195"/><di:waypoint x="9392" y="320"/><di:waypoint x="10250" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f157_di" bpmnElement="ifms_bill_f157"><di:waypoint x="10350" y="320"/><di:waypoint x="10440" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f158_di" bpmnElement="ifms_bill_f158"><di:waypoint x="10490" y="320"/><di:waypoint x="10535" y="320"/><di:waypoint x="10535" y="445"/><di:waypoint x="10580" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f159_di" bpmnElement="ifms_bill_f159"><di:waypoint x="10630" y="485"/><di:waypoint x="10630" y="517"/><di:waypoint x="730" y="517"/><di:waypoint x="730" y="110"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f160_di" bpmnElement="ifms_bill_f160"><di:waypoint x="10680" y="320"/><di:waypoint x="10745" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f161_di" bpmnElement="ifms_bill_f161"><di:waypoint x="10845" y="320"/><di:waypoint x="10942" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f162_di" bpmnElement="ifms_bill_f162"><di:waypoint x="10490" y="320"/><di:waypoint x="10580" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f163_di" bpmnElement="ifms_bill_f163"><di:waypoint x="9030" y="570"/><di:waypoint x="9120" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f164_di" bpmnElement="ifms_bill_f164"><di:waypoint x="9170" y="570"/><di:waypoint x="9260" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f165_di" bpmnElement="ifms_bill_f165"><di:waypoint x="9170" y="570"/><di:waypoint x="9215" y="570"/><di:waypoint x="9215" y="195"/><di:waypoint x="9260" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f166_di" bpmnElement="ifms_bill_f166"><di:waypoint x="9360" y="195"/><di:waypoint x="9450" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f167_di" bpmnElement="ifms_bill_f167"><di:waypoint x="9475" y="220"/><di:waypoint x="9475" y="267"/><di:waypoint x="7660" y="267"/><di:waypoint x="7660" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f168_di" bpmnElement="ifms_bill_f168"><di:waypoint x="9665" y="695"/><di:waypoint x="10745" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f169_di" bpmnElement="ifms_bill_f169"><di:waypoint x="9665" y="695"/><di:waypoint x="9755" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f170_di" bpmnElement="ifms_bill_f170"><di:waypoint x="9500" y="570"/><di:waypoint x="9557" y="570"/><di:waypoint x="9557" y="695"/><di:waypoint x="9615" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f171_di" bpmnElement="ifms_bill_f171"><di:waypoint x="9500" y="570"/><di:waypoint x="9590" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f172_di" bpmnElement="ifms_bill_f172"><di:waypoint x="9360" y="570"/><di:waypoint x="9450" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f173_di" bpmnElement="ifms_bill_f173"><di:waypoint x="9690" y="570"/><di:waypoint x="9755" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f174_di" bpmnElement="ifms_bill_f174"><di:waypoint x="9855" y="570"/><di:waypoint x="9945" y="570"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f175_di" bpmnElement="ifms_bill_f175"><di:waypoint x="9970" y="595"/><di:waypoint x="9970" y="627"/><di:waypoint x="7495" y="627"/><di:waypoint x="7495" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f176_di" bpmnElement="ifms_bill_f176"><di:waypoint x="10185" y="195"/><di:waypoint x="10250" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f177_di" bpmnElement="ifms_bill_f177"><di:waypoint x="10350" y="195"/><di:waypoint x="10447" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f178_di" bpmnElement="ifms_bill_f178"><di:waypoint x="9995" y="570"/><di:waypoint x="10040" y="570"/><di:waypoint x="10040" y="195"/><di:waypoint x="10085" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f179_di" bpmnElement="ifms_bill_f179"><di:waypoint x="9500" y="195"/><di:waypoint x="10085" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f180_di" bpmnElement="ifms_bill_f180"><di:waypoint x="9855" y="695"/><di:waypoint x="10745" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f181_di" bpmnElement="ifms_bill_f181"><di:waypoint x="10845" y="695"/><di:waypoint x="10942" y="695"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="bl_payeeVerifyPre_f_di" bpmnElement="bl_payeeVerifyPre_f"><di:waypoint x="7710" y="195"/><di:waypoint x="7800" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="bl_payeePreGw_yes_di" bpmnElement="bl_payeePreGw_yes"><di:waypoint x="7850" y="195"/><di:waypoint x="7940" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="bl_payeePreGw_no_di" bpmnElement="bl_payeePreGw_no"><di:waypoint x="7850" y="195"/><di:waypoint x="9260" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="bl_payInvalidated_f_di" bpmnElement="bl_payInvalidated_f"><di:waypoint x="9286" y="628"/><di:waypoint x="9286" y="646"/><di:waypoint x="7495" y="646"/><di:waypoint x="7495" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f182_di" bpmnElement="ifms_bill_f182"><di:waypoint x="128" y="1490"/><di:waypoint x="225" y="1490"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f183_di" bpmnElement="ifms_bill_f183"><di:waypoint x="325" y="1490"/><di:waypoint x="390" y="1490"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f184_di" bpmnElement="ifms_bill_f184"><di:waypoint x="490" y="1490"/><di:waypoint x="587" y="1490"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f185_di" bpmnElement="ifms_bill_f185"><di:waypoint x="128" y="1680"/><di:waypoint x="225" y="1680"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f186_di" bpmnElement="ifms_bill_f186"><di:waypoint x="325" y="1680"/><di:waypoint x="390" y="1680"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_bill_f187_di" bpmnElement="ifms_bill_f187"><di:waypoint x="490" y="1680"/><di:waypoint x="587" y="1680"/></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>

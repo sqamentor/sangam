@@ -107,6 +107,24 @@
       }
     },
     {
+      "id": "claimPeriodFrom",
+      "type": "date",
+      "required": false,
+      "label": {
+        "en": "Claim period from",
+        "hi": "दावा अवधि से"
+      }
+    },
+    {
+      "id": "claimPeriodTo",
+      "type": "date",
+      "required": false,
+      "label": {
+        "en": "Claim period to",
+        "hi": "दावा अवधि तक"
+      }
+    },
+    {
       "id": "ddoCode",
       "type": "string",
       "required": true,

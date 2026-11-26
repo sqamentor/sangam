@@ -169,6 +169,12 @@
       }
     },
     {
+      "code": "IFMS_REJECTED",
+      "label": {
+        "en": "Rejected, cancelled or recalled in the IFMS treasury"
+      }
+    },
+    {
       "code": "INCOME_ABOVE_CEILING",
       "label": {
         "en": "Income above the ceiling"

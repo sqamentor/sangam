@@ -1,0 +1,45 @@
+{
+  "key": "ifms-bill/ifms-payment-pending",
+  "version": "1.0.7",
+  "pack": "gov.ifms.bill",
+  "title": {
+    "en": "Bill not paid in IFMS: follow up with the treasury, then check again",
+    "hi": "IFMS में भुगतान लंबित"
+  },
+  "caseSummary": {
+    "source": "materialFields",
+    "label": {
+      "en": "Case details",
+      "hi": "प्रकरण का विवरण"
+    }
+  },
+  "fields": [
+    {
+      "id": "ifmsBstBillState",
+      "type": "readonly",
+      "required": false,
+      "label": {
+        "en": "IFMS bill status",
+        "hi": "IFMS बिल स्थिति"
+      }
+    },
+    {
+      "id": "ifmsPayPaymentState",
+      "type": "readonly",
+      "required": false,
+      "label": {
+        "en": "IFMS payment status",
+        "hi": "IFMS भुगतान स्थिति"
+      }
+    },
+    {
+      "id": "remarks",
+      "type": "text",
+      "required": true,
+      "label": {
+        "en": "Remarks",
+        "hi": "टिप्पणी"
+      }
+    }
+  ]
+}

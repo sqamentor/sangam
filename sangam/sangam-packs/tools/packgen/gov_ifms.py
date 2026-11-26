@@ -87,6 +87,11 @@ IFMS_L = {
     'opReasonCode': ('Payment refusal / return reason', 'भुगतान अस्वीकृति / वापसी का कारण', 'readonly'),
     'payeeNotVerifiedReason': ('Payee not verified: reason', 'आदाता सत्यापित नहीं: कारण', 'readonly'),
     'ifmsResReasonCode': ('IFMS budget reservation: reason', 'IFMS बजट आरक्षण: कारण', 'readonly'),
+    'claimPeriodFrom': ('Claim period from', 'दावा अवधि से', 'date'),
+    'claimPeriodTo': ('Claim period to', 'दावा अवधि तक', 'date'),
+    'signCode': ('Signing code (demo signer, SD-656)', 'हस्ताक्षर कोड (डेमो, SD-656)', 'string'),
+    'ifmsBstBillState': ('IFMS bill status', 'IFMS बिल स्थिति', 'readonly'),
+    'ifmsPayPaymentState': ('IFMS payment status', 'IFMS भुगतान स्थिति', 'readonly'),
     'payeeVersionId': ('Verified payee version', 'सत्यापित आदाता संस्करण', 'readonly'),
     'gpfPurpose': ('Purpose of advance / withdrawal', 'अग्रिम / आहरण का प्रयोजन', 'select'),
     'gpfBalance': ('GPF balance', 'जीपीएफ शेष', 'money'),
@@ -286,6 +291,12 @@ def bill():
                                                ledger_conn('release', 'Release the encumbrance on rejection / cancel'),
                                                ('ifms.budgetReservation', 'a', 'G-IFMS', 'IFMS budget reservation on '
                                                 'behalf of the DDO (budget-availability 2.1.0, SD-637)'),
+                                               ('ifms.billMirror', 'a', 'G-IFMS', 'Mirror the bill into IFMS (cde-bill 2.3.0 '
+                                                'createBill, sourceModule SANGAM; SD-655/657)'),
+                                               ('ifms.billSign', 'a', 'G-IFMS', 'DDO signature through document-dsc (SD-656)'),
+                                               ('ifms.billSubmit', 'a', 'G-IFMS', 'Submit the mirrored bill, adopting the '
+                                                'reservation (cde-bill 2.3.0)'),
+                                               ('ifms.billRead', 'a', 'G-IFMS', 'IFMS bill status and payment (read-only)'),
                                                ('ifms.duplicateBill', 'a', 'G-PFMS', 'Duplicate / similar claim check'),
                                                ('registry.party', 'a', 'G-REGISTRY', 'Payee golden record (sangam-registry party registry, GA-12)'),
                                                ('pfms.payment', 'c', 'G-PFMS', 'Payment file (PFMS)'),
@@ -302,13 +313,15 @@ def bill():
     st = s.start('bl_start', 'Bill drafted by the DDO', form='ifms-bill/draft')
     p.forms.append(dict(key='ifms-bill/draft', name='Bill | बिल', decision=None,
                         fields=['billType*', 'headOfAccount*', 'grantNo', 'chargedVoted', 'amount*', 'payee*', 'payeeAccount*',
-                                'ifsc', 'sanctionRef', 'claimPeriod', 'ddoCode*', 'documents'], doc=None))
+                                'ifsc', 'sanctionRef', 'claimPeriod', 'claimPeriodFrom', 'claimPeriodTo', 'ddoCode*',
+                                'documents'], doc=None))
     # billFormKind is a value, not a default: the bill always asks the catalogue for a BILL row (coordinator Q2 on
     # APPROVE-401 step 2b, defence in depth), so a later non-bill row in documentTypes never resolves as a bill
     # SD-637: the profile paths of the budget-owner settings are values (a start variable never redirects them)
     d = s.setv('bl_defaults', 'Configuration', values='billFormKind=BILL;budgetOwnerPath=budget.owner;'
                'budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;'
                'budgetEscalatePath=budget.wait.escalateAfter;budgetLifecyclePath=budget.ifms.lifecycle;budgetSeatScopePath=budget.ifms.treasurySeatScope;'
+               'budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter;'
                'ifmsReleaseTrigger=FINAL_REJECTION',
                defaults='billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;'
                'payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;'
@@ -402,12 +415,16 @@ def bill():
     # the seat and person that forwarded are kept for the reservation (the retry loop runs later tasks); no Sangam
     # encumbrance exists in this mode, so a cancellation releases nothing in the Sangam ledger
     obo = s.setv('bl_ifmsActor', 'On behalf of the forwarding DDO',
-                 values='ifmsOboUser=@lastActorPerson;ifmsOboSeat=@lastActorSeat;encumbranceLedger=;releaseConnector=')
+                 values='ifmsOboUser=@lastActorPerson;ifmsOboSeat=@lastActorSeat;encumbranceLedger=;releaseConnector=;'
+                 'ifmsBillId=null')
     s.flow(fwg, obo, "ddoForwardDecision == 'forward'", 'forwarded')
     reads = [('bfy', 'budgetYearPath', 'Financial year (profile)'), ('bretry', 'budgetRetryPath', 'Retry interval (profile)'),
              ('besc', 'budgetEscalatePath', 'Escalate after (profile)'),
              ('blife', 'budgetLifecyclePath', 'IFMS pass / actual / release switch (profile)'),
-             ('bseat', 'budgetSeatScopePath', 'Treasury seat scope for pass and release (profile)')]
+             ('bseat', 'budgetSeatScopePath', 'Treasury seat scope for pass and release (profile)'),
+             ('bbill', 'budgetBillOwnerPath', 'Who passes the bill: IFMS treasury (profile; SD-655)'),
+             ('bpesc', 'budgetPayEscalatePath', 'Escalate a payment wait after (profile)')]
+    optional_reads = ('bseat', 'bbill', 'bpesc')   # may be unset; the read itself must still complete
     entries = []
     for pre, path, label in reads:
         entries.append(checked_query(s, 'bl_' + pre, label, 'config.profile', 'profile.value', path + '>path', pre,
@@ -419,8 +436,9 @@ def bill():
     s.flow(entries[-1][1], cfg)
     s.flow(cfg, unconfirmed_hold(p, s, 'bl_bcfgHold', 'Budget settings not confirmed: check the profile, then check '
                                  'again | बजट सेटिंग की पुष्टि नहीं', '${scrutinySeat}', entries[0][0]),
-           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads if pre != 'bseat') +
-           " || bseatStatus != 'COMPLETED'" +
+           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads
+                       if pre not in optional_reads) +
+           ''.join(f" || {pre}Status != 'COMPLETED'" for pre in optional_reads) +
            " || bfyValue == ''", 'settings not confirmed')
     # the 24-hour (profile budget.wait.escalateAfter) deadline of the wait, from the tenant calendar
     wplan = s.svc('bl_ifmsWaitPlan', 'Budget wait deadline', C['SLA'],
@@ -432,13 +450,19 @@ def bill():
     re_, res = checked_query(s, 'bl_ifmsRes', 'Reserve the budget in IFMS (on behalf of the DDO)',
                              'ifms.budgetReservation', 'reserve',
                              'bfyValue>fy,headOfAccount,ddoCode,amount,caseVersion>sourceVersion,'
-                             'ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId', 'ifmsRes',
+                             'ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId,ifmsBillId', 'ifmsRes',
                              ['ifmsResOutcome', 'ifmsResReservationId'], mode='submit', step='ifmsReserve')
-    s.flow(wplan, re_)
+    # SD-655/657: where the profile says the IFMS treasury passes the bill (budget.ifms.billOwner=IFMS), the bill is
+    # mirrored into IFMS first and the reservation is made for that IFMS bill (adopted at submit); otherwise as before
+    bog2 = s.xgw('bl_billOwnerGw', 'Bill passed in IFMS?')
+    s.flow(wplan, bog2)
+    s.flow(bog2, re_, None, 'Sangam PAO chain', default=True)
     rg_ = s.xgw('bl_ifmsResGw', 'Reserved in IFMS?')
     s.flow(res, rg_)
-    s.flow(rg_, 'bl_rail', "ifmsResStatus == 'COMPLETED' && ifmsResOutcome == 'RESERVED' && "
-                           "ifmsResReservationId != null", 'reserved')
+    rnext = s.xgw('bl_ifmsResNextGw', 'Bill passed in IFMS?')
+    s.flow(rg_, rnext, "ifmsResStatus == 'COMPLETED' && ifmsResOutcome == 'RESERVED' && "
+                       "ifmsResReservationId != null", 'reserved')
+    s.flow(rnext, 'bl_rail', None, 'Sangam PAO chain', default=True)
     wait = s.egw('bl_ifmsWait', 'Wait for allotment or retry')
     s.flow(rg_, wait, None, 'not reserved: wait', default=True)
     allot = s.catch_msg('bl_ifmsAllotted', 'Allotment received', 'sangam.ifms.fundsAllotted')
@@ -460,6 +484,106 @@ def bill():
     s.flow(pend, pgw_)
     s.flow(pgw_, wplan, "ifmsPendingDecision == 'retry'", 'try again (new deadline)')
     s.flow(pgw_, withdraw(p, s, 'bl_ifmsWd'), None, 'withdraw', default=True)
+
+    # ---- SD-655 / SD-657: the IFMS treasury passes the bill (profile budget.ifms.billOwner=IFMS) -----------------
+    # Sangam mirrors the bill (createBill, key from the case and its version), reserves for that IFMS bill, the DDO
+    # signs (document-dsc), the bill is submitted adopting the reservation, and the IFMS treasury tokens, checks,
+    # passes (DSC) and pays it (payment-svc, FT-09/FT-10). Sangam never runs the PAO pass / release for it. The case
+    # waits for sangam.ifms.paymentConfirmed (sangam-payment-confirmation 1.0.0); the message only wakes it: the case
+    # re-reads the bill and the payment and acts on the read (a timer re-reads too, SD-634), then books budget.actual
+    # with the IFMS evidence and voucher (budget checks the evidence itself). Every step fails closed.
+    ifms_in = 'bfyValue>fy,headOfAccount,ddoCode,amount,caseVersion>sourceVersion,ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId'
+    me, mc = checked_query(s, 'bl_ifmsMir', 'Mirror the bill into IFMS', 'ifms.billMirror', 'mirror',
+                           ifms_in + ',billType>billTypeCode,payee>payeeId,claimPeriodFrom>periodFrom,'
+                           'claimPeriodTo>periodTo', 'ifmsMir', ['ifmsMirOutcome', 'ifmsMirIfmsBillId'],
+                           mode='submit', step='ifmsMirror')
+    s.flow(bog2, me, "bbillValue == 'IFMS'", 'IFMS treasury passes')
+    mg = s.xgw('bl_ifmsMirGw', 'Mirrored in IFMS?')
+    s.flow(mc, mg)
+    mset = s.setv('bl_ifmsBillRef', 'The IFMS bill of this case version', values='ifmsBillId=@ifmsMirIfmsBillId')
+    s.flow(mg, mset, "ifmsMirStatus == 'COMPLETED' && ifmsMirOutcome == 'MIRRORED' && ifmsMirIfmsBillId != null",
+           'mirrored')
+    s.flow(mg, unconfirmed_hold(p, s, 'bl_ifmsMirHold', 'Bill not mirrored in IFMS: check the bill data, then try again | '
+                                'IFMS में बिल दर्ज नहीं', '${scrutinySeat}', me), None, 'not mirrored', default=True)
+    s.flow(mset, re_)
+    sign = s.user('bl_ifmsSign', 'Sign the bill for the treasury | कोषालय हेतु बिल पर हस्ताक्षर करें', '${ddoForwardSeat}',
+                  form='ifms-bill/ifms-sign', decision=('ifmsSignDecision', ['sign', 'withdraw']),
+                  fields=['billType', 'headOfAccount', 'amount', 'payee', 'signCode*'])
+    s.flow(rnext, sign, "bbillValue == 'IFMS'", 'IFMS treasury passes')
+    sgw = s.xgw('bl_ifmsSignGw')
+    s.flow(sign, sgw)
+    se, sc = checked_query(s, 'bl_ifmsSig', 'DDO signature (document-dsc)', 'ifms.billSign', 'sign',
+                           'ifmsBillId,amount,caseVersion>sourceVersion,ifmsOboUser>onBehalfOfUserId,signCode', 'ifmsSig',
+                           ['ifmsSigOutcome', 'ifmsSigSignatureEnvelopeDocId'], mode='submit', step='ifmsSign')
+    s.flow(sgw, se, "ifmsSignDecision == 'sign'", 'sign')
+    s.flow(sgw, withdraw(p, s, 'bl_ifmsSignWd'), None, 'withdraw', default=True)
+    # the code is never kept on the case after the call, signed or not
+    sclr = s.setv('bl_ifmsSignForget', 'Forget the signing code', values='signCode=null')
+    s.flow(sc, sclr)
+    sg2 = s.xgw('bl_ifmsSigGw', 'Signed?')
+    s.flow(sclr, sg2)
+    ue, uc = checked_query(s, 'bl_ifmsSub', 'Submit the bill in IFMS (adopting the reservation)', 'ifms.billSubmit',
+                           'submit', ifms_in + ',ifmsBillId,ifmsSigSignatureEnvelopeDocId>signatureEnvelopeDocId,'
+                           'ifmsResReservationId>reservationId', 'ifmsSub', ['ifmsSubOutcome'],
+                           mode='submit', step='ifmsSubmit')
+    s.flow(sg2, ue, "ifmsSigStatus == 'COMPLETED' && ifmsSigOutcome == 'SIGNED' && "
+                    "ifmsSigSignatureEnvelopeDocId != null", 'signed')
+    s.flow(sg2, sign, None, 'not signed: sign again', default=True)
+    ug = s.xgw('bl_ifmsSubGw', 'Submitted?')
+    s.flow(uc, ug)
+    s.flow(ug, unconfirmed_hold(p, s, 'bl_ifmsSubHold', 'Bill not submitted in IFMS: check, then try again | '
+                                'IFMS में बिल प्रस्तुत नहीं', '${scrutinySeat}', ue), None, 'not submitted', default=True)
+    pplan = s.svc('bl_ifmsPayPlan', 'Payment wait deadline', C['SLA'],
+                  {'op': 'DEADLINE', 'clock': 'ifmsPayWait', 'spec': '${bpescValue}', 'defaultSpec': 'P3D'})
+    s.flow(ug, pplan, "ifmsSubStatus == 'COMPLETED' && ifmsSubOutcome == 'SUBMITTED'", 'submitted')
+    pwait = s.egw('bl_ifmsPayWait', 'Wait for the IFMS treasury and payment')
+    s.flow(pplan, pwait)
+    pmsg = s.catch_msg('bl_ifmsPayConfirmed', 'Payment confirmation from IFMS', 'sangam.ifms.paymentConfirmed')
+    pre_ = s.catch_timer('bl_ifmsPayReread', 'Read again (profile budget.wait.retryInterval)',
+                         duration="${empty bretryValue ? 'PT15M' : bretryValue}")
+    pesc = s.catch_timer('bl_ifmsPayEscalate', 'Not paid within the period', date='${ifmsPayWaitDueAt}')
+    for ev in (pmsg, pre_, pesc):
+        s.flow(pwait, ev)
+    be, bc = checked_query(s, 'bl_ifmsBst', 'IFMS bill status', 'ifms.billRead', 'billStatus', 'ifmsBillId', 'ifmsBst',
+                           ['ifmsBstBillState'])
+    pe2, pc2 = checked_query(s, 'bl_ifmsPayRd', 'IFMS payment', 'ifms.billRead', 'payment', 'ifmsBillId', 'ifmsPay',
+                             ['ifmsPayPaymentState', 'ifmsPayEvidenceId'])
+    s.flow(pmsg, be)
+    s.flow(pre_, be)
+    s.seq(bc, pe2)
+    rg2 = s.xgw('bl_ifmsReadGw', 'Passed, paid, returned or rejected in IFMS?', policy='priority')
+    s.flow(pc2, rg2)
+    # an IFMS objection returns the case to the maker (IFMS releases its reservation); a resubmission is a new case
+    # version, mirrored as a new IFMS bill. A rejection, cancellation or recall in IFMS ends the case.
+    s.flow(rg2, pwait, "ifmsBstStatus != 'COMPLETED' || ifmsBstBillState == null", 'status not read: wait', priority=1)
+    s.flow(rg2, 'bl_revise', "ifmsBstBillState == 'OBJECTED'", 'returned in IFMS', priority=2)
+    s.flow(rg2, reject_with(p, s, 'bl_rjIfms', 'IFMS_REJECTED'),
+           "ifmsBstBillState == 'REJECTED' || ifmsBstBillState == 'CANCELLED' || ifmsBstBillState == 'RECALLED'",
+           'rejected in IFMS', priority=3)
+    # paid: only a credit read back from IFMS with its evidence, the same evidence the message named, and the voucher
+    # of that evidence (from the message) books the actual
+    ae, ac = checked_query(s, 'bl_ifmsBook', 'Book the actual in IFMS (payment evidence and voucher)',
+                           'ifms.budgetReservation', 'actual',
+                           'ifmsResReservationId>reservationId,amount,ddoCode,bfyValue>fy,headOfAccount,'
+                           'caseVersion>sourceVersion,ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId,'
+                           'ddoCode>seatScopeOrgId,ifmsPayEvidenceId>evidenceId,ifmsVoucherId>voucherId,ifmsBillId',
+                           'ifmsBook', ['ifmsBookOutcome'], mode='submit', step='ifmsActual')
+    s.flow(rg2, ae, "ifmsPayStatus == 'COMPLETED' && ifmsPayPaymentState == 'CREDIT_DEEMED' && "
+                    "ifmsPayEvidenceId != null && ifmsPayEvidenceId != '' && ifmsVoucherId != null && "
+                    "ifmsEvidenceId == ifmsPayEvidenceId", 'paid with evidence and voucher', priority=4)
+    s.flow(rg2, pwait, None, 'not yet: wait', default=True)
+    palert = s.notify('bl_ifmsPayAlert', 'Bill not paid in IFMS within the period: tell the DDO', 'ifms-payment-pending',
+                      'inapp', 'ddoForwardSeat')
+    ppend = s.user('bl_ifmsPayPending', 'Bill not paid in IFMS: follow up with the treasury, then check again | '
+                   'IFMS में भुगतान लंबित', '${ddoForwardSeat}', form='ifms-bill/ifms-payment-pending',
+                   decision=None, fields=['ifmsBstBillState', 'ifmsPayPaymentState', 'remarks*'])
+    s.seq(pesc, palert, ppend)
+    s.flow(ppend, pplan)
+    bg = s.xgw('bl_ifmsBookGw', 'Actual booked?')
+    s.flow(ac, bg)
+    s.flow(bg, 'bl_close', "ifmsBookStatus == 'COMPLETED' && ifmsBookOutcome != null", 'booked')
+    s.flow(bg, unconfirmed_hold(p, s, 'bl_ifmsBookHold', 'Actual not booked in IFMS: check, then try again | '
+                                'IFMS में वास्तविक व्यय दर्ज नहीं', '${scrutinySeat}', ae), None, 'not booked', default=True)
 
     def lifecycle(op, label, inputs, sangam_step, next_step):
         """IFMS pass / actual / release behind the profile switch budget.ifms.lifecycle (owner, SD-637 blockers:

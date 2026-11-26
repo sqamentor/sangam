@@ -626,6 +626,145 @@ class IfmsPackScenariosTest {
         assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing paid");
     }
 
+    // ------------------------------------------------------------------ SD-655 / SD-657: IFMS treasury passes
+
+    /** A bill whose profile says the IFMS treasury passes it (budget.ifms.billOwner=IFMS), with each IFMS answer. */
+    static Map<String, Object> treasuryBill(String billState, String payment) {
+        Map<String, Object> v = ifmsBill(";budget.ifms.billOwner=IFMS", RESERVED);
+        v.put("claimPeriodFrom", "2026-04-01");
+        v.put("claimPeriodTo", "2026-04-30");
+        v.put("sim_ifms_billMirror", "outcome=MIRRORED;ifmsBillId=IFB-1");
+        v.put("sim_ifms_billSign", "outcome=SIGNED;signatureEnvelopeDocId=ENV-1");
+        v.put("sim_ifms_billSubmit", "outcome=SUBMITTED");
+        v.put("sim_ifms_billRead", "outcome=READ;billState=" + billState + ";" + payment);
+        return v;
+    }
+
+    static final String CREDITED = "paymentState=CREDIT_DEEMED;evidenceId=EVD-1";
+
+    static Script signed() {
+        return forwarded().at("bl_ifmsSign", 1, "ifmsSignDecision", "sign", "signCode", "123456");
+    }
+
+    static Map<String, Object> payload(String bk, String connectorOp) {
+        List<Map<String, Object>> m = ((SimulatorConnectorGateway) PackRuntime.gateway()).journal().stream()
+                .filter(r -> bk.equals(r.businessKey()) && connectorOp.equals(r.connector() + "." + r.operation()))
+                .map(r -> r.payload()).toList();
+        assertFalse(m.isEmpty(), bk + ": no call " + connectorOp);
+        return m.get(m.size() - 1);
+    }
+
+    /** SD-657: mirrored, reserved for the IFMS bill, signed, submitted adopting the reservation; the IFMS treasury
+     *  passes and pays it; the confirmation wakes the case, the read decides, the actual is booked, the case closes.
+     *  Sangam never runs its PAO chain or the pass / release for it. */
+    @Test
+    void ifmsTreasuryPassesTheMirroredBillAndTheConfirmedPaymentBooksTheActual() {
+        String bk = start("sangam-ifms-bill", "BL-TRS", treasuryBill("PAID", CREDITED));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        String r = report(bk, done);
+        assertFalse(driver.ended(bk), r + ": waits for IFMS");
+        assertFalse(done.contains("pc_pao"), r + ": no Sangam PAO chain");
+        assertEquals("IFB-1", String.valueOf(payload(bk, "ifms.budgetReservation.reserve").get("ifmsBillId")),
+                r + ": reserved for the IFMS bill");
+        Map<String, Object> sub = payload(bk, "ifms.billSubmit.submit");
+        assertEquals("RSV-SIM-1", String.valueOf(sub.get("reservationId")), r + ": submit adopts the reservation");
+        assertEquals("ENV-1", String.valueOf(sub.get("signatureEnvelopeDocId")), r);
+        assertEquals("123456", String.valueOf(payload(bk, "ifms.billSign.sign").get("signCode")), r);
+        assertEquals(null, driver.var(bk, "signCode"), r + ": the code is not kept on the case");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing booked before the payment");
+        correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsEvidenceId", "EVD-1", "ifmsVoucherId", "VCH-1"));
+        done.addAll(run(bk, signed()));
+        r = report(bk, done);
+        List<String> c = calls(bk);
+        assertEquals(1, count(c, "ifms.billMirror.mirror"), r);
+        assertEquals(1, count(c, "ifms.budgetReservation.reserve"), r + ": reserved once");
+        assertEquals(1, count(c, "ifms.billSubmit.submit"), r);
+        for (String op : List.of("pass", "release")) {
+            assertEquals(0, count(c, "ifms.budgetReservation." + op), r + ": no Sangam " + op);
+        }
+        assertEquals(1, count(c, "ifms.budgetReservation.actual"), r + ": actual booked once");
+        Map<String, Object> act = payload(bk, "ifms.budgetReservation.actual");
+        assertEquals("EVD-1", String.valueOf(act.get("evidenceId")), r);
+        assertEquals("VCH-1", String.valueOf(act.get("voucherId")), r);
+        assertEquals(0, count(c, "ledger."), r + ": no Sangam ledger call");
+        closed(bk, done);
+    }
+
+    /** SD-657: a confirmation whose evidence the IFMS read does not show books nothing; the case keeps waiting. */
+    @Test
+    void aConfirmationTheIfmsReadDoesNotBearOutBooksNothing() {
+        String bk = start("sangam-ifms-bill", "BL-TRF", treasuryBill("PASSED", "paymentState=DISPATCHED;evidenceId="));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsEvidenceId", "EVD-1", "ifmsVoucherId", "VCH-1"));
+        done.addAll(run(bk, signed()));
+        String r = report(bk, done);
+        assertFalse(driver.ended(bk), r + ": still waits");
+        assertEquals(1, count(calls(bk), "ifms.billRead.payment"), r + ": the message made the case read");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing booked");
+        noIncidents(bk);
+    }
+
+    /** SD-655: an objection in the IFMS treasury returns the case to the maker; nothing is passed in Sangam. */
+    @Test
+    void anIfmsObjectionReturnsTheCaseToTheMaker() {
+        String bk = start("sangam-ifms-bill", "BL-TRO", treasuryBill("OBJECTED", "paymentState=NONE"));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsDedupKey", "x"));
+        done.addAll(run(bk, signed().at("bl_revise", 1, "reviseDecision", "withdraw", "remarks", "Withdrawn")));
+        String r = report(bk, done);
+        assertTrue(done.contains("bl_revise"), r + ": back to the maker");
+        assertTrue(driver.ended(bk), r);
+        assertEquals("WITHDRAWN", String.valueOf(driver.var(bk, "caseState")), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.release"), r + ": IFMS releases, not Sangam");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r);
+        noIncidents(bk);
+    }
+
+    /** SD-655: a rejection in the IFMS treasury ends the case as rejected. */
+    @Test
+    void anIfmsRejectionEndsTheCase() {
+        String bk = start("sangam-ifms-bill", "BL-TRR", treasuryBill("REJECTED", "paymentState=NONE"));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        driver.advance(java.time.Duration.ofMinutes(16));
+        try {
+            done.addAll(run(bk, signed()));
+        } finally {
+            driver.resetClock();
+        }
+        String r = report(bk, done);
+        assertTrue(driver.ended(bk), r + ": the timer re-read found the rejection");
+        assertEquals("REJECTED", String.valueOf(driver.var(bk, "caseState")), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r);
+        noIncidents(bk);
+    }
+
+    /** SD-656: a signature that IFMS does not verify is never submitted; the DDO signs again. */
+    @Test
+    void anUnverifiedSignatureIsNeverSubmitted() {
+        Map<String, Object> v = treasuryBill("PAID", CREDITED);
+        v.put("sim_ifms_billSign", "FAILED:SIGNATURE_INVALID");
+        String bk = start("sangam-ifms-bill", "BL-TRS2", v);
+        List<String> done = run(bk, signed().stopAt("bl_ifmsSign", 2));
+        String r = report(bk, done);
+        assertEquals(1, engine.getTaskService().createTaskQuery().processInstanceId(pid(bk))
+                .taskDefinitionKey("bl_ifmsSign").count(), r + ": asked to sign again");
+        assertEquals(0, count(calls(bk), "ifms.billSubmit."), r + ": not submitted");
+        assertEquals(null, driver.var(bk, "signCode"), r + ": the code is not kept");
+    }
+
+    /** SD-657: a mirror that IFMS did not confirm reserves nothing and holds the case for a person. */
+    @Test
+    void anUnconfirmedMirrorReservesNothing() {
+        Map<String, Object> v = treasuryBill("PAID", CREDITED);
+        v.put("sim_ifms_billMirror", "UNKNOWN");
+        String bk = start("sangam-ifms-bill", "BL-TRM", v);
+        List<String> done = run(bk, forwarded().stopAt("bl_ifmsMirHold", 1));
+        String r = report(bk, done);
+        assertEquals(1, engine.getTaskService().createTaskQuery().processInstanceId(pid(bk))
+                .taskDefinitionKey("bl_ifmsMirHold").count(), r + ": held");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation."), r + ": nothing reserved");
+    }
+
     @Test
     void grantInAidReleaseIsSanctionedPaidAndClosed() {
         Map<String, Object> v = systemsAnswer();

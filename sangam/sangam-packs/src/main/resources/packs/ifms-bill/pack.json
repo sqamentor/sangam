@@ -105,6 +105,26 @@
     },
     {
       "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsMirHold.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifms-sign.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsSubHold.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifms-payment-pending.form.json"
+    },
+    {
+      "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsBookHold.form.json"
+    },
+    {
+      "kind": "FORM",
       "path": "packs/ifms-bill/forms/revise.form.json"
     },
     {
@@ -244,6 +264,34 @@
       "capabilityClass": "a",
       "govTag": "G-IFMS",
       "purpose": "IFMS budget reservation on behalf of the DDO (budget-availability 2.1.0, SD-637)"
+    },
+    {
+      "id": "ifms.billMirror",
+      "moneyMovement": "NONE",
+      "capabilityClass": "a",
+      "govTag": "G-IFMS",
+      "purpose": "Mirror the bill into IFMS (cde-bill 2.3.0 createBill, sourceModule SANGAM; SD-655/657)"
+    },
+    {
+      "id": "ifms.billSign",
+      "moneyMovement": "NONE",
+      "capabilityClass": "a",
+      "govTag": "G-IFMS",
+      "purpose": "DDO signature through document-dsc (SD-656)"
+    },
+    {
+      "id": "ifms.billSubmit",
+      "moneyMovement": "NONE",
+      "capabilityClass": "a",
+      "govTag": "G-IFMS",
+      "purpose": "Submit the mirrored bill, adopting the reservation (cde-bill 2.3.0)"
+    },
+    {
+      "id": "ifms.billRead",
+      "moneyMovement": "NONE",
+      "capabilityClass": "a",
+      "govTag": "G-IFMS",
+      "purpose": "IFMS bill status and payment (read-only)"
     },
     {
       "id": "ifms.duplicateBill",

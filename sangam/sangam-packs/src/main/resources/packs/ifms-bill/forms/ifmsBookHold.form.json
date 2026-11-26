@@ -1,0 +1,27 @@
+{
+  "key": "ifms-bill/ifmsBookHold",
+  "version": "1.0.7",
+  "pack": "gov.ifms.bill",
+  "title": {
+    "en": "Actual not booked in IFMS: check, then try again",
+    "hi": "IFMS में वास्तविक व्यय दर्ज नहीं"
+  },
+  "caseSummary": {
+    "source": "materialFields",
+    "label": {
+      "en": "Case details",
+      "hi": "प्रकरण का विवरण"
+    }
+  },
+  "fields": [
+    {
+      "id": "remarks",
+      "type": "text",
+      "required": true,
+      "label": {
+        "en": "Remarks",
+        "hi": "टिप्पणी"
+      }
+    }
+  ]
+}

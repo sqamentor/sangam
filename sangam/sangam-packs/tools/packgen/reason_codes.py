@@ -26,6 +26,7 @@ CODES = {
     'GPF_NOT_ELIGIBLE': 'Not eligible for the GPF advance or withdrawal',
     'MOF_NOT_APPROVED': 'Ministry of Finance / Budget Division did not approve',
     'NO_ACTIVE_MOTHER_SANCTION': 'No active (or an exhausted) mother sanction',
+    'IFMS_REJECTED': 'Rejected, cancelled or recalled in the IFMS treasury',
     'NO_BUDGET': 'No budget available',
     'NOT_INCLUDED_BY_BUDGET_DIVISION': 'Not included by the Budget Division in the supplementary batch',
     'PAYEE_EXCLUDED': 'Payee failed the integrity check (excluded, deceased or duplicate)',
