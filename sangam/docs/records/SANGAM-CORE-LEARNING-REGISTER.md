@@ -37,7 +37,7 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-19 | Domain words leaking into core | SL-104 domain neutrality, HostFrameworkBoundaryTest | EV-M-1300 | IFMS | yes | extended by core-neutrality gate (SD-660) |
 | L-20 | Connector type switch in ChannelRuntimeBinder (case IfmsBudget.TYPE) | connector SPI + registry, unknown type fail-closed | SD-659 step 3 (67c37ed9b) | IFMS | yes | yes: generic SPI in core, done |
 | L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer (connectors/sangam-connector-ifms) |
-| L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | pending (step 6) |
+| L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | yes: format (docs/design/SANGAM-PACK-FORMAT.md) + DataPackDirectory loader (sangam.packs.data-dirs), generator optional; packs not yet moved (B-06) |
 | L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending |
 | L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted (pack calls, lifecycle switch, connector pass/release ops, 2 hold forms); actual kept for the IFMS-owned route |
 | L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | pending (step 7) |
@@ -54,4 +54,4 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 
 ## Backlog
 
-- B-01 service-to-service auth mode as config. B-02 external identity source + group prefix. B-03 escalation/delegation timers as pack data. B-04 versioned release artifact + changelog. B-05 contract-test kit. B-06 remaining packs moved out of core build. B-07 IFMS connector as its own microservice behind the remote-connector contract.
+- B-01 service-to-service auth mode as config. B-02 external identity source + group prefix. B-03 escalation/delegation timers as pack data. B-04 versioned release artifact + changelog. B-05 contract-test kit. B-06 department packs moved out of sangam-packs into data directories (needs packgen --out per pack family and ~40 class-path pack tests switched to a data dir). B-07 IFMS connector as its own microservice behind the remote-connector contract.

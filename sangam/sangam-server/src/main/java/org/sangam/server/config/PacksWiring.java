@@ -85,9 +85,16 @@ public class PacksWiring {
     private static final Logger LOG = LoggerFactory.getLogger(PacksWiring.class);
 
     @Bean
-    public PackRegistry sangamPackRegistry(ObjectProvider<org.sangam.server.plugins.PluginManager> plugins) {
+    public PackRegistry sangamPackRegistry(ObjectProvider<org.sangam.server.plugins.PluginManager> plugins, Environment env) {
         PackRegistry r = PackRegistry.discover();
         plugins.ifAvailable(m -> m.packs().forEach(r::add));
+        // SD-659 step 6: packs as data from directories outside the build (sangam.packs.data-dirs); an invalid pack
+        // refuses the start and names the pack and the path (fail closed)
+        for (String d : env.getProperty("sangam.packs.data-dirs", String[].class, new String[0])) {
+            if (!d.isBlank()) {
+                org.sangam.packs.spi.DataPackDirectory.load(java.nio.file.Path.of(d.trim())).forEach(r::add);
+            }
+        }
         LOG.info("Discovered {} packs", r.all().size());
         return r;
     }
