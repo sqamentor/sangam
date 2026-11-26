@@ -132,7 +132,15 @@ public final class ChannelRuntimeBinder implements ChannelStatusSource {
                         required(m, "password-ref"), m.getOrDefault("language", "EN"), Map.copyOf(extra));
                 yield SapRfc.connector(id, profile, d, rfc, egress(tenant), secrets);
             }
-            default -> throw new IllegalArgumentException("unknown enterprise connector type " + type + " (sap-odata, sap-rfc, servicenow)");
+            // SD-629/SD-637: IFMS budget reservation; IFMS stays the budget owner
+            case org.sangam.channels.enterprise.IfmsBudget.TYPE -> org.sangam.channels.enterprise.IfmsBudget.connector(id, profile,
+                    new org.sangam.channels.enterprise.IfmsBudget.Settings(URI.create(required(m, "budget-base")),
+                            URI.create(required(m, "identity-base")), required(m, "source-system"), m.get("minor-units-per-rupee")),
+                    tokens.oauth2(URI.create(required(m, "token-uri")), required(m, "client-id"), required(m, "client-secret-ref"),
+                            m.get("scope"), secrets, transport),
+                    transport);
+            default -> throw new IllegalArgumentException("unknown enterprise connector type " + type
+                    + " (sap-odata, sap-rfc, servicenow, ifms-budget)");
         };
     }
 
