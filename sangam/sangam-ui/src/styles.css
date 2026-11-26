@@ -191,6 +191,16 @@ h3 {
 .nav-toggle {
   display: none;
 }
+/* SD-630: back link to OneIFMS in the banner */
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
 .body {
   display: flex;
   flex: 1;

@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "संगम"
+    "name": "संगम",
+    "backToHome": "← OneIFMS",
+    "backToHomeLabel": "OneIFMS पर वापस जाएँ"
   },
   "lang": {
     "en": "अंग्रेज़ी",

@@ -192,6 +192,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <button type="button" className="nav-toggle" aria-expanded={navOpen} aria-controls="primary-nav" onClick={() => setNavOpen((v) => !v)}>
           {t('common.menu')}
         </button>
+        {/* SD-630: back to the host application (config homeUrl, default "/" on the same origin); leaves the SPA. */}
+        <a href={config().homeUrl} className="home-link" data-testid="home-link" aria-label={t('app.backToHomeLabel')} title={t('app.backToHomeLabel')}>
+          {t('app.backToHome')}
+        </a>
         <Link to="/" className="brand">
           <span aria-hidden="true" className="logo" />
           {t('app.name')}

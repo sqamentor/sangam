@@ -1,6 +1,8 @@
 {
   "app": {
-    "name": "Sangam"
+    "name": "Sangam",
+    "backToHome": "← OneIFMS",
+    "backToHomeLabel": "Back to OneIFMS"
   },
   "lang": {
     "en": "English",

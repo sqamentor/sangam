@@ -15,6 +15,7 @@ import type { Me, Role, SeatHolding } from '../api/types';
 import { config } from '../config';
 import { setTenantLocale } from '../i18n';
 import { failureText } from './failure';
+import { bridgeActive, bridgeToken, clearBridge } from './demoBridge';
 
 type Status = 'loading' | 'anonymous' | 'authenticated' | 'error';
 
@@ -135,6 +136,8 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
   useEffect(() => {
     setTokenProvider(async () => {
       if (mode === 'dev') return safeSession()?.getItem(DEV_TOKEN_KEY) ?? null;
+      // SD-631 demo bridge session: the token comes from the bridge (renewed there), not from the OIDC store
+      if (bridgeActive()) return bridgeToken();
       const u = await manager().getUser();
       return u && !u.expired ? u.access_token : null;
     });
@@ -195,8 +198,12 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       let token: string | null;
       if (mode === 'dev') token = safeSession()?.getItem(DEV_TOKEN_KEY) ?? null;
       else {
-        const u: OidcUser | null = await manager().getUser().catch(() => null);
-        token = u && !u.expired ? u.access_token : null;
+        // SD-631: opened from the OneIFMS demo, the bridge gives the picked user's token; otherwise normal OIDC
+        token = await bridgeToken();
+        if (!token) {
+          const u: OidcUser | null = await manager().getUser().catch(() => null);
+          token = u && !u.expired ? u.access_token : null;
+        }
       }
       if (!cancelled) await loadMe(token);
     })();
@@ -241,6 +248,12 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
         await loadMe(t);
         return;
       }
+      const bridged = await bridgeToken();
+      if (bridged) {
+        setStatus('loading');
+        await loadMe(bridged);
+        return;
+      }
       await manager().signinRedirect({ state: window.location.pathname + window.location.search });
     },
     [mode, loadMe],
@@ -255,6 +268,14 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       setStatus('anonymous');
       return;
     }
+    if (bridgeActive()) {
+      // SD-631: a demo bridge session belongs to OneIFMS; signing out of Sangam goes back there
+      clearBridge();
+      setMe(null);
+      setStatus('anonymous');
+      window.location.assign(config().homeUrl);
+      return;
+    }
     await manager().signoutRedirect();
   }, [mode]);
 
@@ -266,6 +287,8 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
    */
   const endSession = useCallback(
     async (reason: SignedOutReason) => {
+      const wasBridge = bridgeActive();
+      clearBridge();
       const s = safeSession();
       s?.setItem(SIGNED_OUT_KEY, reason);
       s?.removeItem(SEAT_KEY);
@@ -276,7 +299,7 @@ export function AuthProvider({ children, providerSignOut = true }: { children: R
       setMe(null);
       setTenantLocale(null);
       setStatus('anonymous');
-      if (mode !== 'oidc') return;
+      if (mode !== 'oidc' || wasBridge) return;
       const m = manager();
       const u = await m.getUser().catch(() => null);
       await m.removeUser().catch(() => undefined);
