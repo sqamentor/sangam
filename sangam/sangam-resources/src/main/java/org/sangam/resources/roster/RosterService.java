@@ -169,7 +169,9 @@ public final class RosterService {
 
     public RosterPeriod createPeriod(Connection c, SecurityIdentity actor, String unitId, String name, LocalDate firstDay,
                                      LocalDate lastDay, Map<String, Object> constraints) {
-        ctx.guard().require(c, actor, ResourcesContext.RT_ROSTER, ResourcesContext.P_ADMIN, unitId);
+        if (unitId == null || unitId.isBlank()) {
+            throw ResourcesException.invalid("UNIT_REQUIRED", "a roster period needs a unit");
+        }
         if (lastDay.isBefore(firstDay)) {
             throw ResourcesException.invalid("INVALID_RANGE", "lastDay is before firstDay");
         }
@@ -179,6 +181,11 @@ public final class RosterService {
                         + " constraints_json, row_version, created_at) VALUES (?,?,?,?,?,?,?,?,0,?)",
                 actor.tenantId(), id, unitId, name, firstDay.toString(), lastDay.toString(), PeriodState.DRAFT,
                 Sql.toJson(k.toMap()), ctx.now(c));
+        // SD-645: RES_ROSTER is table-backed (RES_ROSTER_PERIOD, scope 'unit:' + unit_id). The old check named the unit
+        // id as a period id, which no row carries, so only a wildcard grant could ever create. The check now runs on
+        // the new row inside the command transaction: a grant on the unit scope (or module-wide) allows it; anything
+        // else throws and the insert is rolled back with the transaction (fail-closed).
+        ctx.guard().require(c, actor, ResourcesContext.RT_ROSTER, ResourcesContext.P_ADMIN, id);
         ctx.event(c, actor, ET_PERIOD, id, "PERIOD_CREATED", null, null,
                 Map.of("unitId", unitId, "firstDay", firstDay.toString(), "lastDay", lastDay.toString()));
         return requirePeriod(c, actor.tenantId(), id);
