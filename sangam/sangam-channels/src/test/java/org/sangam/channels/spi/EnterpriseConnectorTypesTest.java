@@ -27,7 +27,7 @@ class EnterpriseConnectorTypesTest {
     @Test
     void serviceLoaderFindsTheShippedFactories() {
         EnterpriseConnectorTypes t = EnterpriseConnectorTypes.discover(getClass().getClassLoader(), List.of());
-        assertTrue(t.types().containsAll(Set.of("sap-odata", "servicenow", "sap-rfc", "ifms-budget")), "types " + t.types());
+        assertEquals(Set.of("sap-odata", "servicenow", "sap-rfc"), t.types(), "generic types only; plug-ins add more");
     }
 
     @Test

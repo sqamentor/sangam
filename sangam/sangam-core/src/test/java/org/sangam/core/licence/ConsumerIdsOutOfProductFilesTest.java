@@ -92,6 +92,11 @@ class ConsumerIdsOutOfProductFilesTest {
                 return false;
             }
         }
+        // SD-659/SD-660: connectors/* are outer-layer plug-ins owned by one consumer (not Sangam product files); the
+        // core-neutrality gate keeps them out of core modules.
+        if (rel.startsWith("connectors/")) {
+            return false;
+        }
         if (rel.contains("/src/test/") || rel.equals(EVIDENCE_RECORD)) {
             return false;
         }

@@ -110,6 +110,7 @@
     <!-- PREMIUM-GAP workstream: spike/results/PREMIUM-GAP-RECHECK.md NG-01..41 -->
     <module>sangam-ai</module>
     <module>sangam-channels</module>
+    <module>connectors/sangam-connector-ifms</module>
     <module>sangam-ops</module>
     <module>sangam-modeller</module>
     <module>tools/sangam-cli</module>

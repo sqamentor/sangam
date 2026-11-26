@@ -35,8 +35,8 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-17 | Task section list and count disagreed | list uses the count predicate; unknown section 400 | 9b88f7ef5, 166784c51 | IFMS | yes | n/a |
 | L-18 | Oracle concurrent claim / relay double-send | skip-locked claim, relay fences | EV-M-1300 group | IFMS | yes | n/a |
 | L-19 | Domain words leaking into core | SL-104 domain neutrality, HostFrameworkBoundaryTest | EV-M-1300 | IFMS | yes | extended by core-neutrality gate (SD-660) |
-| L-20 | Connector type switch in ChannelRuntimeBinder (case IfmsBudget.TYPE) | connector SPI + registry, unknown type fail-closed | SD-659 step 3 | IFMS | yes | pending (step 3) |
-| L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer |
+| L-20 | Connector type switch in ChannelRuntimeBinder (case IfmsBudget.TYPE) | connector SPI + registry, unknown type fail-closed | SD-659 step 3 (67c37ed9b) | IFMS | yes | yes: generic SPI in core, done |
+| L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer (connectors/sangam-connector-ifms) |
 | L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | pending (step 6) |
 | L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending |
 | L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted |
@@ -49,6 +49,7 @@ Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam
 | L-31 | Escalation/delegation timers in code | timers as pack data | EV-M-1302 | PHED | yes | backlog B-03 |
 | L-32 | No release artifact for consumers | versioned release artifact with changelog | EV-M-1302 | PHED | yes | backlog B-04 |
 | L-33 | Consumers cannot test their integration | embeddable contract-test kit | EV-M-1302 | PHED | yes | backlog B-05 |
+| L-35 | Merged branches pushed classes past M-098 ceilings; base already red on SL-104/SG-37/SPDX from the IFMS connector inside channels | integration branch runs the core guards; plug-in moved out | SD-659 step 1, 4 | IFMS | yes (process) | yes: guards are the enforcement |
 | L-34 | Same lane changes IFMS and Sangam together; many unmerged branches | branch discipline, integration branch, neutrality gate | EV-M-1299, SD-659 step 1-2 | IFMS | yes (process) | pending |
 
 ## Backlog

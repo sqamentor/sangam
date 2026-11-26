@@ -300,6 +300,13 @@
       <artifactId>sangam-channels</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <!-- SD-659 step 4: outer-layer connector plug-in, discovered through the connector SPI only -->
+    <dependency>
+      <groupId>io.github.sqamentor</groupId>
+      <artifactId>sangam-connector-ifms</artifactId>
+      <version>${project.version}</version>
+      <scope>runtime</scope>
+    </dependency>
     <dependency>
       <groupId>io.github.sqamentor</groupId>
       <artifactId>sangam-modeller</artifactId>

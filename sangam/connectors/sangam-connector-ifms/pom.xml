@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SD-659 step 4: the IFMS budget/bill connector is an outer-layer plug-in (SD-660), not part of Sangam core.
+     It reaches Sangam only through the EnterpriseConnectorFactory SPI (ServiceLoader). Put this jar on the server
+     class path to enable type "ifms-budget"; leave it out and that type is refused at bind time (fail closed). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>io.github.sqamentor</groupId>
+    <artifactId>sangam-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+  <artifactId>sangam-connector-ifms</artifactId>
+  <name>Sangam connector plug-in: IFMS budget reservation and bill (outer layer)</name>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.github.sqamentor</groupId>
+      <artifactId>sangam-channels</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.github.sqamentor</groupId>
+      <artifactId>sangam-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.github.sqamentor</groupId>
+      <artifactId>sangam-integration</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

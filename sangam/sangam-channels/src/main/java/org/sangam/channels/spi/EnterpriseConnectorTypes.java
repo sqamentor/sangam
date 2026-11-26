@@ -18,7 +18,7 @@ public final class EnterpriseConnectorTypes {
     private final Map<String, EnterpriseConnectorFactory> byType;
 
     private EnterpriseConnectorTypes(Map<String, EnterpriseConnectorFactory> byType) {
-        this.byType = Map.copyOf(byType);
+        this.byType = java.util.Collections.unmodifiableMap(new TreeMap<>(byType)); // sorted: stable refusal text
     }
 
     public static EnterpriseConnectorTypes discover(ClassLoader loader, Collection<? extends EnterpriseConnectorFactory> extra) {
