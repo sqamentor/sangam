@@ -142,7 +142,7 @@ public final class ConfigConnector implements SangamConnector {
     @Override
     public ConnectorDescriptor descriptor() {
         return new ConnectorDescriptor("config", "in-process", CapabilityClass.A_IDEMPOTENT_WITH_LOOKUP,
-                List.of("profile.get", "profile.binding", "classification.validate", "documentType.get", "documentType.check",
+                List.of("profile.get", "profile.value", "profile.binding", "classification.validate", "documentType.get", "documentType.check",
                         "chain.signatures", "series.next", "crosswalk.map"), ConnectorProfile.LIVE);
     }
 
@@ -152,8 +152,8 @@ public final class ConfigConnector implements SangamConnector {
     @Override
     public boolean readOnly(ConnectorRequest r) {
         return switch (r.operation()) {
-            case "profile.get", "profile.binding", "classification.validate", "documentType.get", "documentType.check",
-                 "chain.signatures", "crosswalk.map" -> true;
+            case "profile.get", "profile.value", "profile.binding", "classification.validate", "documentType.get",
+                 "documentType.check", "chain.signatures", "crosswalk.map" -> true;
             default -> false;
         };
     }
@@ -173,6 +173,17 @@ public final class ConfigConnector implements SangamConnector {
                     out.put("values", values);
                     out.put("binding", p.binding());
                     out.put("placeholders", new ArrayList<>(p.placeholders().keySet()));
+                }
+                // SD-637: one profile value as a plain scalar ({@code value}, empty text when unset), so a model
+                // gateway can read it; a structured value is refused (read it with profile.get)
+                case "profile.value" -> {
+                    String path = r.required("path");
+                    Object v = p.get(path);
+                    if (v instanceof Map<?, ?> || v instanceof java.util.Collection<?>) {
+                        return ConnectorResult.BusinessFailure.of("PROFILE_VALUE_NOT_SCALAR", path + " is not a scalar value");
+                    }
+                    out.put("value", v == null ? "" : v.toString());
+                    out.put("binding", p.binding());
                 }
                 case "profile.binding" -> out.put("binding", p.binding());
                 case "classification.validate" -> {

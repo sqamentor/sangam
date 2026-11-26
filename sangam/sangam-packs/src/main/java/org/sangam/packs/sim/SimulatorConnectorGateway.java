@@ -93,6 +93,14 @@ public class SimulatorConnectorGateway implements ConnectorGateway {
      */
     static Map<String, Object> profileAnswer(ConnectorRequest r, Map<String, Object> profileValues) {
         Map<String, Object> out = new java.util.LinkedHashMap<>();
+        if ("profile.value".equals(r.operation())) {
+            // SD-637: one scalar value, "" when the simulated profile does not hold the path (as ConfigConnector)
+            Object path = r.payload().get("path");
+            Object v = path == null ? null : profileValues.get(path.toString().trim());
+            out.put("value", v == null ? "" : v.toString());
+            out.put("binding", "SIMULATOR");
+            return out;
+        }
         if (!"profile.get".equals(r.operation())) {
             return out;
         }
@@ -362,6 +370,13 @@ public class SimulatorConnectorGateway implements ConnectorGateway {
                 }
             }
             case "config.classification" -> d.put("valid", p.get("code") != null);
+            case PROFILE -> {
+                if ("profile.value".equals(r.operation())) {
+                    d.putAll(profileAnswer(r, Map.of()));
+                } else {
+                    d.put("ok", true);
+                }
+            }
             default -> d.put("ok", true);
         }
         return d;

@@ -34,6 +34,7 @@ class ConfigConnectorReadOnlyTest {
                 new ClassificationRegistry(new MasterStore.InMemory()), new NumberSeries.InMemory());
         Map<String, Boolean> expected = new LinkedHashMap<>();
         expected.put("profile.get", true);
+        expected.put("profile.value", true);
         expected.put("profile.binding", true);
         expected.put("classification.validate", true);
         expected.put("documentType.get", true);
