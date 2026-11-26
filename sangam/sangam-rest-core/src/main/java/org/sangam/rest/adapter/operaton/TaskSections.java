@@ -44,7 +44,8 @@ final class TaskSections {
         switch (section) {
             case "MY_SEAT" -> {
                 if (ctx.effectiveSeatId() != null) {
-                    q.or().taskAssignee(ctx.principalId()).taskCandidateGroup(ctx.effectiveSeatId()).endOr();
+                    q.or().taskAssignee(ctx.principalId()).taskCandidateGroupIn(seatGroups(List.of(ctx.effectiveSeatId())))
+                            .endOr();
                 } else {
                     q.taskAssignee(ctx.principalId());
                 }
@@ -56,7 +57,7 @@ final class TaskSections {
                 }
                 // in an OR branch, so a candidateGroup/seatId filter on the query does not clash (Operaton refuses
                 // candidateGroup together with candidateGroupIn on one query)
-                q.or().taskCandidateGroupIn(seats).endOr();
+                q.or().taskCandidateGroupIn(seatGroups(seats)).endOr();
             }
             case "POOL" -> visible(ctx, q).taskUnassigned();
             case "ESCALATED" -> visible(ctx, q).taskVariableValueEquals(OperatonWorkspaceAdapter.ESCALATED, true);
@@ -77,8 +78,12 @@ final class TaskSections {
             return q;
         }
         List<String> groups = new ArrayList<>(ctx.groups());
-        if (ctx.effectiveSeatId() != null && !groups.contains(ctx.effectiveSeatId())) {
-            groups.add(ctx.effectiveSeatId());
+        if (ctx.effectiveSeatId() != null) {
+            for (String g : seatGroups(List.of(ctx.effectiveSeatId()))) {
+                if (!groups.contains(g)) {
+                    groups.add(g);
+                }
+            }
         }
         // Operaton's or() returns the OR branch: every criterion of the branch and endOr() go on that object (on q the
         // engine refuses "cannot set endOr() before or()", R7-ui sweep).
@@ -87,6 +92,26 @@ final class TaskSections {
             any.taskCandidateGroupIn(groups);
         }
         return any.endOr();
+    }
+
+    /** The candidate-group prefix the seat task listener writes ({@code SecurityIdentity.SEAT}, "seat:"). */
+    static final String SEAT_GROUP_PREFIX = "seat:";
+
+    /**
+     * SD-649: the candidate groups that name the given seats. A seat is offered either by its bare id (pack processes) or
+     * as {@code seat:<id>} (sangam-security SeatTaskListener); both name the same seat. Only the seats passed in, which
+     * are seats the caller holds or acts for, are ever expanded (fail-closed).
+     */
+    static List<String> seatGroups(List<String> seats) {
+        List<String> out = new ArrayList<>();
+        for (String s : seats) {
+            if (s == null || s.isBlank()) {
+                continue;
+            }
+            out.add(s);
+            out.add(s.startsWith(SEAT_GROUP_PREFIX) ? s : SEAT_GROUP_PREFIX + s);
+        }
+        return out;
     }
 
     static boolean seesAll(RequestContext ctx) {

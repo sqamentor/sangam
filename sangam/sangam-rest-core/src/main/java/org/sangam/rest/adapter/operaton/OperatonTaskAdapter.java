@@ -797,7 +797,8 @@ public class OperatonTaskAdapter implements TaskPort {
     private boolean isCandidate(RequestContext ctx, String taskId) {
         Set<String> ids = new LinkedHashSet<>(ctx.groups());
         if (ctx.effectiveSeatId() != null) {
-            ids.add(ctx.effectiveSeatId());   // the seat the caller acts in (the acted-for seat when one is named)
+            // the seat the caller acts in (the acted-for seat when one is named), bare or "seat:"-prefixed (SD-649)
+            ids.addAll(TaskSections.seatGroups(List.of(ctx.effectiveSeatId())));
         }
         for (IdentityLink l : OperatonSupport.call(() -> tasks.getIdentityLinksForTask(taskId))) {
             if (!IdentityLinkType.CANDIDATE.equals(l.getType())) {
