@@ -293,11 +293,12 @@ public final class Vars {
 
     /** The material fields of the case, canonicalised (decimals as plain strings). */
     public static Map<String, Object> materialPayload(VariableScope s) {
-        Map<String, Object> m = new LinkedHashMap<>();
-        for (String f : csv(str(s, MATERIAL_FIELDS))) {
-            m.put(f, canonical(s.getVariable(f)));
-        }
-        return m;
+        // SD-669 F1: the one definition (sangam-core MaterialHash), the same one GET /tasks/{id} shows
+        return org.sangam.core.layer.MaterialHash.payload(n -> canonicalVar(s.getVariable(n)), s.getVariableNames());
+    }
+
+    private static Object canonicalVar(Object v) {
+        return v instanceof Double || v instanceof Float ? decimal(v) : v; // decision 138 refusal kept
     }
 
     public static Map<String, Object> payloadOf(VariableScope s, List<String> names) {
@@ -317,19 +318,7 @@ public final class Vars {
     }
 
     public static Object canonical(Object v) {
-        if (v == null || v instanceof String || v instanceof Boolean || v instanceof Integer || v instanceof Long) {
-            return v;
-        }
-        if (v instanceof Number) {
-            return decimal(v).stripTrailingZeros().toPlainString();
-        }
-        if (v instanceof Date d) {
-            return d.toInstant().toString();
-        }
-        if (v instanceof byte[] b) {
-            return "sha256:" + Hashes.hex(Hashes.sha256(b)); // deterministic, not the array identity
-        }
-        return v.toString();
+        return org.sangam.core.layer.MaterialHash.canonical(canonicalVar(v));
     }
 
     /**
@@ -365,7 +354,7 @@ public final class Vars {
     }
 
     public static String materialHash(VariableScope s) {
-        return hash(materialPayload(s));
+        return hash(materialPayload(s)); // = MaterialHash.hash(variables), see materialPayload
     }
 
     /**

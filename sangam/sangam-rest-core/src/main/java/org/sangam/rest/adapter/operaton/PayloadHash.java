@@ -12,6 +12,7 @@ import java.util.TreeSet;
 
 import org.sangam.core.layer.CanonicalJson;
 import org.sangam.core.layer.Hashes;
+import org.sangam.core.layer.MaterialHash;
 import org.sangam.rest.support.TypedVariables;
 
 /**
@@ -28,16 +29,10 @@ public final class PayloadHash {
     }
 
     public static List<String> materialFields(Map<String, ?> vars) {
-        Object declared = vars == null ? null : vars.get(MATERIAL_FIELDS);
-        TreeSet<String> names = new TreeSet<>();
-        if (declared instanceof Collection<?> c) {
-            c.forEach(x -> names.add(String.valueOf(x).trim()));
-        } else if (declared instanceof String s && !s.isBlank()) {
-            Arrays.stream(s.split(",")).map(String::trim).filter(x -> !x.isEmpty()).forEach(names::add);
-        } else if (vars != null) {
-            vars.keySet().stream().filter(k -> !k.startsWith("sangam")).forEach(names::add);
-        }
-        return new ArrayList<>(names);
+        // SD-669 F1: the field set of the one definition (sangam-core MaterialHash; the pack form materialFields
+        // first, then sangamMaterialFields, else every non-sangam variable)
+        Map<String, ?> v = vars == null ? Map.of() : vars;
+        return MaterialHash.fields(v::get, v.keySet());
     }
 
     public static Map<String, Object> material(Map<String, ?> vars) {
@@ -90,7 +85,7 @@ public final class PayloadHash {
     }
 
     public static String hash(Map<String, ?> vars) {
-        return Hashes.hex(Hashes.sha256(CanonicalJson.write(material(vars))));
+        return MaterialHash.hash(vars); // SD-669 F1: the same hash the pack approval binding compares
     }
 
     /** Material fields whose values differ between two variable maps (the fields of {@code before} decide). */
