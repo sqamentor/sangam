@@ -225,6 +225,7 @@ public class SangamProcessEnginePlugin implements ProcessEnginePlugin {
         List<org.operaton.bpm.engine.impl.persistence.deploy.Deployer> postDeployers =
                 cfg.getCustomPostDeployers() == null ? new ArrayList<>() : new ArrayList<>(cfg.getCustomPostDeployers());
         postDeployers.add(new FeelBindingDeployer(feel, components.clock()));
+        postDeployers.add(new org.sangam.engine.deploy.VersionTagUniqueness.DeployRule()); // SD-669 F2
         cfg.setCustomPostDeployers(postDeployers);
         DefaultDmnEngineConfiguration dmn = cfg.getDmnEngineConfiguration() != null ? cfg.getDmnEngineConfiguration()
                 : (DefaultDmnEngineConfiguration) DmnEngineConfiguration.createDefaultDmnEngineConfiguration();
