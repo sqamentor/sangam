@@ -59,7 +59,8 @@ public final class PacksSeatDirectory implements SeatDirectory {
 
     @Override
     public Optional<String> roleOf(String tenantId, String seatId) {
-        return seat(tenantId, seatId).map(OrgModel.Seat::designation);
+        // SD-669 F3: the seat's role (its seat: role binding), never only its display designation
+        return db(c -> security.seats().routingRoleOf(c, tenantId, seatId, businessClock.clock().instant()));
     }
 
     @Override

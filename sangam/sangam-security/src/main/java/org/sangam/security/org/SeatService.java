@@ -127,10 +127,52 @@ public final class SeatService {
         String base = "SELECT s.seat_id FROM SEC_SEAT s JOIN SEC_SEAT_PLACEMENT p ON p.tenant_id=s.tenant_id AND p.seat_id=s.seat_id"
                 + " WHERE s.tenant_id=? AND p.unit_id=? AND s.status='ACTIVE' AND " + Sql.validAt("p");
         String order = " ORDER BY s.rank_no DESC, s.seat_id";
+        List<String> all = Jdbc.query(c, base + order, rs -> rs.getString(1), tenant, unitId, at, at);
         if (designation == null) {
-            return Jdbc.query(c, base + order, rs -> rs.getString(1), tenant, unitId, at, at);
+            return all;
         }
-        return Jdbc.query(c, base + " AND s.designation=?" + order, rs -> rs.getString(1), tenant, unitId, at, at, designation);
+        // SD-669 F3: a routing role is the seat's role, never only its display designation. A seat serves role R when
+        // it holds a seat: binding to R in force at `at`, or (seats without role bindings, the earlier model) when its
+        // designation is R.
+        java.util.Set<String> byDesignation = new java.util.HashSet<>(Jdbc.query(c, base + " AND s.designation=?" + order,
+                rs -> rs.getString(1), tenant, unitId, at, at, designation));
+        java.util.Set<String> byRole = new java.util.HashSet<>(seatsBoundToRole(c, tenant, designation, at));
+        return all.stream().filter(s -> byRole.contains(s) || byDesignation.contains(s)).toList();
+    }
+
+    private static final String BINDING_IN_FORCE = " AND (valid_from IS NULL OR valid_from <= ?) AND (valid_to IS NULL OR valid_to > ?)";
+
+    /** Seat ids bound to {@code roleId} (member {@code seat:<id>}) at {@code at}. */
+    public List<String> seatsBoundToRole(Connection c, String tenant, String roleId, Instant at) {
+        return Jdbc.query(c, "SELECT member_id FROM SEC_ROLE_BINDING WHERE tenant_id=? AND role_id=? AND member_id LIKE ?"
+                        + BINDING_IN_FORCE, rs -> rs.getString(1).substring(SecurityIdentity.SEAT.length()),
+                tenant, roleId, SecurityIdentity.SEAT + "%", at, at);
+    }
+
+    /** The role codes a seat holds (its seat: role bindings in force at {@code at}), sorted. */
+    public List<String> roleCodesOf(Connection c, String tenant, String seatId, Instant at) {
+        return Jdbc.query(c, "SELECT role_id FROM SEC_ROLE_BINDING WHERE tenant_id=? AND member_id=?" + BINDING_IN_FORCE
+                + " ORDER BY role_id", rs -> rs.getString(1), tenant, SecurityIdentity.SEAT + seatId, at, at);
+    }
+
+    /** Binding ids and role ids of a seat's role bindings in force at {@code at}. */
+    public Map<String, String> roleBindingsOf(Connection c, String tenant, String seatId, Instant at) {
+        Map<String, String> out = new java.util.LinkedHashMap<>();
+        Jdbc.query(c, "SELECT binding_id, role_id FROM SEC_ROLE_BINDING WHERE tenant_id=? AND member_id=?" + BINDING_IN_FORCE
+                + " ORDER BY role_id", rs -> out.put(rs.getString(1), rs.getString(2)), tenant, SecurityIdentity.SEAT + seatId,
+                at, at);
+        return out;
+    }
+
+    /**
+     * The routing role of a seat: its designation when it holds no role binding or one equal to its designation, else
+     * the first of its bound role codes (SD-669 F3).
+     */
+    public Optional<String> routingRoleOf(Connection c, String tenant, String seatId, Instant at) {
+        return seatAt(c, tenant, seatId, at).map(s -> {
+            List<String> roles = roleCodesOf(c, tenant, seatId, at);
+            return roles.isEmpty() || roles.contains(s.designation()) ? s.designation() : roles.get(0);
+        });
     }
 
     /**
