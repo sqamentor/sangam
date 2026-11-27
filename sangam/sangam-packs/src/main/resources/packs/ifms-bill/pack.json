@@ -121,10 +121,6 @@
     },
     {
       "kind": "FORM",
-      "path": "packs/ifms-bill/forms/ifmsBookHold.form.json"
-    },
-    {
-      "kind": "FORM",
       "path": "packs/ifms-bill/forms/revise.form.json"
     },
     {

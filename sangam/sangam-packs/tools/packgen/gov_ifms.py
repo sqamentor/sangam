@@ -558,16 +558,11 @@ def bill():
            "ifmsBstBillState == 'REJECTED' || ifmsBstBillState == 'CANCELLED' || ifmsBstBillState == 'RECALLED'",
            'rejected in IFMS', priority=3)
     # paid: only a credit read back from IFMS with its evidence, the same evidence the message named, and the voucher
-    # of that evidence (from the message) books the actual
-    ae, ac = checked_query(s, 'bl_ifmsBook', 'Book the actual in IFMS (payment evidence and voucher)',
-                           'ifms.budgetReservation', 'actual',
-                           'ifmsResReservationId>reservationId,amount,ddoCode,bfyValue>fy,headOfAccount,'
-                           'caseVersion>sourceVersion,ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId,'
-                           'ddoCode>seatScopeOrgId,ifmsPayEvidenceId>evidenceId,ifmsVoucherId>voucherId,ifmsBillId',
-                           'ifmsBook', ['ifmsBookOutcome'], mode='submit', step='ifmsActual')
-    s.flow(rg2, ae, "ifmsPayStatus == 'COMPLETED' && ifmsPayPaymentState == 'CREDIT_DEEMED' && "
-                    "ifmsPayEvidenceId != null && ifmsPayEvidenceId != '' && ifmsVoucherId != null && "
-                    "ifmsEvidenceId == ifmsPayEvidenceId", 'paid with evidence and voucher', priority=4)
+    # of that evidence (from the message) closes the case. SD-665 (owner "A"): IFMS books budget.actual itself when
+    # the voucher is created (and tells the case only after that), so Sangam books nothing for an IFMS-owned bill.
+    s.flow(rg2, 'bl_close', "ifmsPayStatus == 'COMPLETED' && ifmsPayPaymentState == 'CREDIT_DEEMED' && "
+                            "ifmsPayEvidenceId != null && ifmsPayEvidenceId != '' && ifmsVoucherId != null && "
+                            "ifmsEvidenceId == ifmsPayEvidenceId", 'paid with evidence and voucher', priority=4)
     s.flow(rg2, pwait, None, 'not yet: wait', default=True)
     palert = s.notify('bl_ifmsPayAlert', 'Bill not paid in IFMS within the period: tell the DDO', 'ifms-payment-pending',
                       'inapp', 'ddoForwardSeat')
@@ -576,11 +571,6 @@ def bill():
                    decision=None, fields=['ifmsBstBillState', 'ifmsPayPaymentState', 'remarks*'])
     s.seq(pesc, palert, ppend)
     s.flow(ppend, pplan)
-    bg = s.xgw('bl_ifmsBookGw', 'Actual booked?')
-    s.flow(ac, bg)
-    s.flow(bg, 'bl_close', "ifmsBookStatus == 'COMPLETED' && ifmsBookOutcome != null", 'booked')
-    s.flow(bg, unconfirmed_hold(p, s, 'bl_ifmsBookHold', 'Actual not booked in IFMS: check, then try again | '
-                                'IFMS में वास्तविक व्यय दर्ज नहीं', '${scrutinySeat}', ae), None, 'not booked', default=True)
 
     def owner_route(op, sangam_step, next_step):
         """SD-655/SD-659 step 5: pass (and so a treasury return) happens in IFMS, so Sangam never calls IFMS pass or

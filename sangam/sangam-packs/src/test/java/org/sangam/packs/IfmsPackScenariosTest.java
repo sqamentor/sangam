@@ -652,10 +652,10 @@ class IfmsPackScenariosTest {
     }
 
     /** SD-657: mirrored, reserved for the IFMS bill, signed, submitted adopting the reservation; the IFMS treasury
-     *  passes and pays it; the confirmation wakes the case, the read decides, the actual is booked, the case closes.
-     *  Sangam never runs its PAO chain or the pass / release for it. */
+     *  passes and pays it; the confirmation wakes the case, the read decides, the case closes. Sangam never runs
+     *  its PAO chain or the pass / release for it, and never books the actual (SD-665: IFMS books it). */
     @Test
-    void ifmsTreasuryPassesTheMirroredBillAndTheConfirmedPaymentBooksTheActual() {
+    void ifmsTreasuryPassesTheMirroredBillAndTheConfirmedPaymentClosesTheCase() {
         String bk = start("sangam-ifms-bill", "BL-TRS", treasuryBill("PAID", CREDITED));
         List<String> done = new ArrayList<>(run(bk, signed()));
         String r = report(bk, done);
@@ -668,7 +668,6 @@ class IfmsPackScenariosTest {
         assertEquals("ENV-1", String.valueOf(sub.get("signatureEnvelopeDocId")), r);
         assertEquals("123456", String.valueOf(payload(bk, "ifms.billSign.sign").get("signCode")), r);
         assertEquals(null, driver.var(bk, "signCode"), r + ": the code is not kept on the case");
-        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing booked before the payment");
         correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsEvidenceId", "EVD-1", "ifmsVoucherId", "VCH-1"));
         done.addAll(run(bk, signed()));
         r = report(bk, done);
@@ -676,13 +675,9 @@ class IfmsPackScenariosTest {
         assertEquals(1, count(c, "ifms.billMirror.mirror"), r);
         assertEquals(1, count(c, "ifms.budgetReservation.reserve"), r + ": reserved once");
         assertEquals(1, count(c, "ifms.billSubmit.submit"), r);
-        for (String op : List.of("pass", "release")) {
-            assertEquals(0, count(c, "ifms.budgetReservation." + op), r + ": no Sangam " + op);
+        for (String op : List.of("pass", "release", "actual")) {
+            assertEquals(0, count(c, "ifms.budgetReservation." + op), r + ": no Sangam " + op + " (IFMS books it)");
         }
-        assertEquals(1, count(c, "ifms.budgetReservation.actual"), r + ": actual booked once");
-        Map<String, Object> act = payload(bk, "ifms.budgetReservation.actual");
-        assertEquals("EVD-1", String.valueOf(act.get("evidenceId")), r);
-        assertEquals("VCH-1", String.valueOf(act.get("voucherId")), r);
         assertEquals(0, count(c, "ledger."), r + ": no Sangam ledger call");
         closed(bk, done);
     }
