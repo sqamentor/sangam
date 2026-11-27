@@ -521,10 +521,14 @@ class SandboxBillJourneyTest {
         String bk = c.path("businessKey").asText() + "/other-tenant";
         List<String> done = run(c, bk, boundAnswers());
         assertFalse(driver.ended(bk), "the bill of a tenant that is not a sandbox tenant does not get through");
-        assertEquals("FAILED", driver.var(bk, "dupStatus"));
-        assertEquals(NOT_CONFIGURED, driver.var(bk, "dupReasonCode"));
-        assertTrue(done.toString().contains("could not be issued: " + NOT_CONFIGURED), "stops as before: " + done);
-        assertTrue(deployed.of(deployed.refused, bk).containsAll(SANDBOX_CHECKS), "both reached the installed gateway");
+        // SD-670: a missing connector holds the case at the step (failed job -> incident), it is never decided as a
+        // FAILED check and the bill is never rejected for it; before SD-670 dupStatus was FAILED and the case went on
+        // to a rejection order
+        assertNull(driver.var(bk, "dupStatus"), "no business outcome is recorded for a configuration gap");
+        assertTrue(done.toString().contains(org.sangam.packs.core.ConnectorHold.HOLD + ": connector 'ifms.duplicateBill'"),
+                "held at the duplicate check: " + done);
+        assertFalse(done.toString().contains("could not be issued"), "no rejection order: " + done);
+        assertTrue(deployed.of(deployed.refused, bk).contains("ifms.duplicateBill"), "reached the installed gateway");
         audit.timeline(bk).forEach(e -> {
             assertNull(e.details().get(DemoSandbox.AUDIT_KEY), e.toString());
             assertNull(e.details().get("simulated"), e.toString());

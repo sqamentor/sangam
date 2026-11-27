@@ -79,12 +79,14 @@ public class ConnectorCallDelegate implements JavaDelegate {
             ex.setVariable(prefix + "OperationId", id);
             r = PackRuntime.gateway().submit(new ConnectorRequest(Vars.tenant(ex), c, opName, id, bk,
                     ex.getProcessInstanceId(), Vars.withDirective(ex, c, payload), Vars.hash(payload)));
+            r = ConnectorHold.holdIfNotConfigured(ex, c, r); // SD-670
             Vars.audit(ex, r.status() == OperationStatus.FAILED ? "EXT_OP_FAILED" : "EXT_OP_REQUESTED",
                     Vars.map("connector", c, "operation", opName, "status", r.status().name(),
                             "reasonCode", r.reasonCode()));
         } else {
             r = PackRuntime.gateway().query(new ConnectorRequest(Vars.tenant(ex), c, opName, null, bk,
                     ex.getProcessInstanceId(), Vars.withDirective(ex, c, payload), Vars.hash(payload)));
+            r = ConnectorHold.holdIfNotConfigured(ex, c, r); // SD-670
             if ("true".equalsIgnoreCase(Vars.field(failedWhenInvalid, ex))) {
                 r = failedWhenInvalid(r);
             }

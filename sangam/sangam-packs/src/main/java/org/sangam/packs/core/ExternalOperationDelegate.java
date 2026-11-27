@@ -175,7 +175,7 @@ public class ExternalOperationDelegate implements JavaDelegate {
         ConnectorResult r = PackRuntime.gateway().submit(new ConnectorRequest(Vars.tenant(ex), c,
                 Vars.field(operation, ex, Vars.str(ex, "executionOperation", "execute")), id, bk(ex),
                 ex.getProcessInstanceId(), Vars.withDirective(ex, c, p), Vars.hash(p)));
-        apply(ex, r);
+        apply(ex, ConnectorHold.holdIfNotConfigured(ex, c, r)); // SD-670: hold, never REJECTED
     }
 
     private void apply(DelegateExecution ex, ConnectorResult r) {
