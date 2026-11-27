@@ -134,6 +134,7 @@ public class BatchDelegate implements JavaDelegate {
         org.sangam.packs.port.ConnectorResult r = PackRuntime.gateway().query(new org.sangam.packs.port.ConnectorRequest(
                 Vars.tenant(ex), c, "list", null, ex.getProcessBusinessKey(), ex.getProcessInstanceId(),
                 Vars.withDirective(ex, c, p), Vars.hash(p)));
+        ConnectorHold.holdIfNotConfigured(ex, c, r); // SD-670: no synthetic items for a configuration gap
         Object items = r.data().get("items");
         if (items instanceof List<?> l) {
             Vars.setJsonDocument(ex, iv, l);

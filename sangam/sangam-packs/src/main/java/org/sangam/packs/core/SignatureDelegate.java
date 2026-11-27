@@ -59,6 +59,7 @@ public class SignatureDelegate implements JavaDelegate {
         Vars.audit(ex, "SIGNATURE_REQUESTED", Vars.map("connector", connector, "esp", esp, "hash", hash));
         ConnectorResult r = PackRuntime.gateway().submit(new ConnectorRequest(Vars.tenant(ex), connector, "sign",
                 opId, bk, ex.getProcessInstanceId(), Vars.withDirective(ex, connector, payload), Vars.hash(payload)));
+        ConnectorHold.holdIfNotConfigured(ex, connector, r); // SD-670
         ex.setVariable("signatureStatus", r.status().name());
         ex.setVariable("signatureOperationId", opId);
         Object serial = r.data().get("certSerial");

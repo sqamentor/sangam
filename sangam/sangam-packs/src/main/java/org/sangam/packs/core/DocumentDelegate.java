@@ -52,6 +52,7 @@ public class DocumentDelegate implements JavaDelegate {
         ConnectorResult r = PackRuntime.gateway().submit(new ConnectorRequest(Vars.tenant(ex), "docs.issue", tpl,
                 opId, bk, ex.getProcessInstanceId(), Vars.withDirective(ex, "docs.issue", payload),
                 Vars.hash(payload)));
+        ConnectorHold.holdIfNotConfigured(ex, "docs.issue", r); // SD-670
         if (r.status() == OperationStatus.FAILED) {
             throw new ProcessEngineException("document " + tpl + " could not be issued: " + r.reasonCode());
         }
