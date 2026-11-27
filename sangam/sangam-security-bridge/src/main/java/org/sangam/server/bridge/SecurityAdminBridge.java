@@ -181,10 +181,52 @@ public final class SecurityAdminBridge implements AdminPort {
 
     @Override
     public Seat seat(RequestContext ctx, String id) {
-        return run(c -> security.seats().seatAt(c, ctx.tenantId(), id, dbNow(c))
-                .map(s -> seat(ctx.tenantId(), s.seatId(), s.designation(), s.rankNo(), s.pool(), s.escalationSeatId(),
-                        s.status(), s.unitId()))
-                .orElseThrow(() -> ApiProblem.notFound("seat", id)));
+        return run(c -> {
+            Instant now = dbNow(c);
+            return security.seats().seatAt(c, ctx.tenantId(), id, now)
+                    .map(s -> {
+                        Seat x = seat(ctx.tenantId(), s.seatId(), s.designation(), s.rankNo(), s.pool(),
+                                s.escalationSeatId(), s.status(), s.unitId());
+                        return new Seat(x.id(), x.tenantId(), x.orgUnitId(), x.code(), x.designation(), x.name(),
+                                x.hierarchyLevel(), x.reportsToSeatId(),
+                                security.seats().roleCodesOf(c, ctx.tenantId(), id, now), x.active(), x.attributes(),
+                                x.revision());
+                    })
+                    .orElseThrow(() -> ApiProblem.notFound("seat", id));
+        });
+    }
+
+    /**
+     * SD-669 F5: a seat's roles are its seat: role bindings. A given role list is persisted exactly (missing roles bound,
+     * extra ones unbound); a role that is no defined role of the tenant is refused (409 UNKNOWN_ROLE), never dropped.
+     * A null list leaves the roles unchanged.
+     */
+    private void applyRoles(RequestContext ctx, String seatId, List<String> roles) {
+        if (roles == null) {
+            return;
+        }
+        run(c -> {
+            Instant now = dbNow(c);
+            java.util.Set<String> wanted = new java.util.TreeSet<>();
+            for (String r : roles) {
+                if (r == null || r.isBlank()) {
+                    throw ApiProblem.badRequest("VALIDATION_FAILED", "a seat role is a role id").with("field", "roles");
+                }
+                wanted.add(r.trim());
+            }
+            Map<String, String> held = security.seats().roleBindingsOf(c, ctx.tenantId(), seatId, now);
+            for (Map.Entry<String, String> b : held.entrySet()) {
+                if (!wanted.contains(b.getValue())) {
+                    security.roles().unbind(c, actor(ctx), b.getKey());
+                }
+            }
+            for (String r : wanted) {
+                if (!held.containsValue(r)) {
+                    security.roles().bind(c, actor(ctx), r, SecurityIdentity.SEAT + seatId, now, null);
+                }
+            }
+            return null;
+        });
     }
 
     @Override
@@ -196,6 +238,7 @@ public final class SecurityAdminBridge implements AdminPort {
         int rank = s.hierarchyLevel() == null ? 0 : s.hierarchyLevel();
         run(c -> security.seats().createSeat(c, actor(ctx), id, s.designation(), s.orgUnitId(), rank, pool,
                 s.reportsToSeatId(), dbNow(c)));
+        applyRoles(ctx, id, s.roles());
         return seat(ctx, id);
     }
 
@@ -212,6 +255,7 @@ public final class SecurityAdminBridge implements AdminPort {
             throw ApiProblem.unprocessable("OPERATION_NOT_SUPPORTED",
                     "A seat's designation is fixed; abolish the seat and create a new one (IX.5 rule 1)");
         }
+        applyRoles(ctx, id, s.roles());
         return seat(ctx, id);
     }
 
