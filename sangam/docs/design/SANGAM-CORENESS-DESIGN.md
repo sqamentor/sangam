@@ -1,7 +1,7 @@
 ---
 id: SANGAM-CORENESS-DESIGN
 title: Sangam core-ness design (core / connector plug-ins / packs as data)
-version: 0.1
+version: 0.2
 date: 2026-11-26
 owner: Sangam core-ness lane (for the IFMS master)
 decisions: SD-659 (owner approval), SD-660 (governing rule), SD-655, SD-658
@@ -10,6 +10,20 @@ status: DRAFT
 ---
 
 # Sangam core-ness design
+
+## Sangam charter (SD-666, owner, standing; outranks everything below)
+
+Sangam's code stays like Operaton/Flowable: a workflow product. Sangam develops only workflow capabilities that
+Operaton/Flowable lack and that suit most sectors. Billing, ledger, budget, voucher, payment, programme, resources,
+field and geo are NOT Sangam modules or plug-ins: they belong in the consumers' own core modules, and IFMS is
+designed to fit Sangam. No per-system connectors (no "connector flood": no IFMS, e-commerce or similar connector);
+only generic integration patterns (REST call, message in/out, external task, webhook) configured by data.
+
+**Charter test, before every Sangam change:** (a) is it workflow? (b) is it missing in Operaton/Flowable? (c) is it
+generic for most sectors? (d) is it free of consumer names and consumer logic? Any "no" -> it goes to the consumer.
+Enforcement: `CoreNeutralityGateTest` (names and logic in core modules) and `ModuleCharterGateTest` (a new domain
+module or per-system connector module fails the build; the existing ones sit on a shrink-only ratchet until the owner
+decides their removal).
 
 ## 0. Governing rule (SD-660, owner verbatim 2026-11-26)
 
@@ -79,6 +93,83 @@ No step needs a breaking API or contract change in this design. If one turns out
 - PHED items (step 7): self-check names the failing component on a planted bad datasource / missing pack; four-eyes guard refuses initiator == approver when configured, allows when not.
 - Real engines: Postgres, Oracle and SQL Server local images where the affected tests have engine variants; `--pull never`.
 
+## 7. Module classification under the charter (SD-666, 2026-11-27)
+
+Classes: **keep** (workflow product), **generic-capability** (optional workflow add-on that passes the charter test),
+**review** (part passes, part does not; split needed), **domain-to-move-out**, **per-system-connector-to-remove**.
+The same classes are the data of `ModuleCharterGateTest`.
+
+| Module | Class | Reason |
+|---|---|---|
+| sangam-bom, sangam-core, sangam-persistence, sangam-feel, sangam-engine, sangam-assembly | keep | engine, contracts, FEEL/DMN, schema: the workflow product |
+| sangam-security, sangam-security-bridge | keep | seats, delegation, maker-checker, deny-wins authz: workflow authority missing in Operaton |
+| sangam-flowable-ports | keep | Flowable strengths on Operaton (charter b by definition) |
+| sangam-rest-core, sangam-rest, sangam-host-conformance, sangam-server | keep | API, adapters, assembly, conformance kit |
+| sangam-config | keep | profile hierarchy, master data, document-type catalogue: process configuration as data |
+| sangam-case | keep | case file, meetings, references: case management |
+| sangam-modeller, sangam-ops, sangam-onboarding | keep | modelling, migration, operations, tenant onboarding |
+| sangam-cell, sangam-control-plane, sangam-gateway, sangam-rollup, sangam-kube, sangam-backup, deploy/operator | keep | scale and operations |
+| sdks/java, sdks/java-spring-boot, sangam-spring-boot-starter, sangam-quarkus-extension, tools/sangam-cli, tools/sangam-script-worker | keep | hosts and clients |
+| sangam-esign, sangam-pdf-validator, sangam-ocr-sidecar | generic-capability | document signing / validation / OCR inside a workflow step; optional add-ons |
+| sangam-ai | generic-capability | provider-neutral agent/LLM step port (provider adapters to review) |
+| sangam-integration | review | outbox, inbox, idempotency, reconciliation = generic patterns (keep); `connector/gov/*` (Aadhaar, DigiLocker, DLT SMS, eSign connector, PFMS file, IfmsJitConnector, payment gateway, bank feed) = per-system, remove |
+| sangam-packs | review | pack runtime, delegates, data-pack loader = keep; department packs (ifms-*, gov.*, sector packs) = consumer data, move out (B-06) |
+| sangam-channels | review | conversation, messenger, inbound-mail channels = generic; SAP OData, SAP RFC, ServiceNow factories = per-system, remove (generic REST pattern instead) |
+| sangam-compliance | review | Indian DPDP / CERT-In / IT Act = one jurisdiction: generic consent and retention hooks keep, the Indian rule content goes to a jurisdiction pack |
+| sangam-registry | review | numbering and registers = generic workflow need; instruments, parties, assets, custody = domain, move out |
+| sangam-connectors-health | per-system-connector-to-remove | FHIR, X12, Da Vinci PAS, CDS Hooks adapters: sector connectors |
+| sangam-ledger | domain-to-move-out | fund-control ledger = budget / money domain |
+| sangam-billing | domain-to-move-out | tariffs, invoices, collection, receipts = billing domain |
+| sangam-programme | domain-to-move-out | programmes, targets, indicators, returns = programme domain |
+| sangam-resources | domain-to-move-out | booking, allotment, queue/token, rostering = resources domain |
+| sangam-geo | domain-to-move-out | geometry, jurisdiction layers, GIS = geo domain |
+| sangam-field | domain-to-move-out | inspection, offline capture, dispatch = field domain |
+| connectors/sangam-connector-ifms | per-system-connector-to-remove | IFMS budget/bill connector (SD-659 step 4 took it out of core; the charter takes it out of Sangam) |
+
+## 8. Extraction plan (SD-666; nothing is deleted or moved until the owner decides)
+
+**How a module leaves.** (1) Freeze: no new features; it stays on the `ModuleCharterGateTest` ratchet. (2) Cut every
+Sangam dependency on it behind an existing port or a generic pattern. (3) Publish it once as a consumer-owned
+artifact (same packages, the consumer's repo and groupId) so consumers keep running. (4) Remove it from the Sangam
+reactor and the ratchet. One commit per step, each revertable on its own.
+
+**What replaces the IFMS connector.** A data-configured REST-call step (method, URL template from profile, body
+mapping, idempotency key from the case, outcome mapping to COMPLETED / BUSINESS_FAILURE / UNKNOWN, read-back for an
+unknown outcome) plus message in/out (the `sangam.ifms.paymentConfirmed` wake-up is already a message correlation in
+pack data) and an external task for anything IFMS prefers to run itself. The IFMS mapping (cde-bill 2.3.0 fields,
+reservation version, document-dsc envelope, authz decide on behalf of a seat) becomes IFMS-owned pack data, or an
+IFMS external-task worker. The live IFMS route uses reserve, mirror, sign, submit, billStatus, payment and actual:
+each maps to one REST-call or external-task definition. Prerequisite and first gap check: the generic REST-call step
+must carry the idempotency key, outcome mapping and read-back (INFERRED mostly present in the sangam-integration
+connector framework; to verify).
+
+**Per module** (dependants found so far; a `mvn dependency:tree` and pack-reference sweep is step 1 of each move):
+
+| Module | Depends on it | Replacement in Sangam | Consumer home |
+|---|---|---|---|
+| connectors/sangam-connector-ifms | sangam-server (runtime), ifms-bill pack (`ifms.*` connector ids) | REST-call / external-task definitions in pack data | IFMS repo (B-07) |
+| sangam-ledger | packs calling `ledger.encumber/release/consume` (ifms-bill Sangam-ledger route, gem-purchase, works, p1-bill-payment); demo bill cases parked on Sangam ledger funds (data-set step 3a: ALLOCATE + DISTRIBUTE) | the same steps as REST calls to the consumer's budget service | IFMS budget module; other consumers' own |
+| sangam-billing | billing packs (tariffs, receipts, refunds) | REST-call / message steps | consumer billing systems |
+| sangam-programme | programme / returns packs | REST-call steps; indicator rules stay DMN | consumer |
+| sangam-resources | roster / booking / token packs, the SD-645 roster fix, possibly PHED rostering | external task / REST-call | consumer (PHED if it uses rosters) |
+| sangam-geo, sangam-field | field-inspection packs, geofence checks | external task + generic document/evidence slots | consumer |
+| sangam-integration `connector/gov` | gov packs (DigiLocker, eSign, DLT SMS, PFMS) | generic REST / message patterns; eSign step stays via sangam-esign | consumer adapters |
+| sangam-channels SAP / ServiceNow | config types sap-odata, sap-rfc, servicenow | generic REST-call | consumer adapters |
+| sangam-connectors-health | health sector packs | generic REST-call with FHIR payload as data | health consumer |
+
+**What the live demo (D:\oneifms-local) depends on.** The Jaipur data set's bill cases use the Sangam-ledger route
+(3a funds and `ledger.*` steps); the IFMS-owned bills use the `ifms.*` connector ids. Removing sangam-ledger or the
+IFMS connector breaks those cases until the IFMS budget and bill services answer the generic REST steps. Order:
+(1) build and prove the generic REST-call step against the IFMS simulator; (2) switch the ifms-bill pack to it behind
+a profile setting, old path kept; (3) run the demo data set on both paths; (4) switch the demo profile; (5) remove the
+connector; (6) the same for the ledger. **PHED** runs its own Sangam instance: it must say which of resources, geo,
+field and registry its packs use before those leave (a question to the PHED session; no PHED file is read).
+
+**Rollback.** Each step reverts with its commit. Consumer artifacts keep the package names, so a consumer can pin the
+last Sangam version that still shipped the module. No table is dropped by a move; schema removal is a separate,
+owner-approved step after the consumers have migrated.
+
 ## 6. Change log
 
 - 0.1 (2026-11-26): first version; SD-660 governing rule added at the master's request.
+- 0.2 (2026-11-27): SD-666 charter at the top; module classification (section 7); extraction plan (section 8).

@@ -10,47 +10,49 @@ status: LIVE (append a row for every lesson and every outer-layer workaround)
 
 # Sangam Core Learning Register
 
+Charter (SD-666): every row also answers the charter test; any "no" sends the item to the consumer.
+
 Rule (SD-660): every outer-layer workaround gets a row. The question "is this a generic scenario?" is answered; if yes, it is promoted to a generic core capability with tests. The core-neutrality gate enforces that nothing department-specific enters core.
 
 Seed: Sangam commits since 2026-10-01 touching core modules (git log over sangam-engine, -core, -config, -rest-core, -security, -server: 556 commits on this branch; 263 counted earlier on a narrower path set), grouped into lessons, plus PHED feedback (EV-M-1302).
 
-| # | Problem / error / alert | Core rule / test / guard | Commit or decision | Source | Generic? | Outer-layer workaround -> promoted to core? |
-|---|---|---|---|---|---|---|
-| L-01 | Role step offered to a role pool when no seat resolved | 422 SEAT_UNRESOLVED, refusal audited (AUTH_DENIED) | 167720a8e, 3b1b23a13 | IFMS | yes | n/a (core from start) |
-| L-02 | Seat refused by token seats claim not audited | AUTH_DENIED like every refusal | d04813047, bb18f4cdc | IFMS | yes | n/a |
-| L-03 | API token offered a seat | GET /me offers API token no seat | cc52830ac, 0d31a41ff | IFMS | yes | n/a |
-| L-04 | Delegation after valid-to still acted | DELEGATION_EXPIRED timer, refusal | d3c2a7ef1, aa4edd987 | IFMS | yes | n/a |
-| L-05 | Seat resolved at fixed 12:00, not action instant; ancestor units ignored | PacksSeatDirectory resolves at action instant, walks ancestors | cb6902788, 6953e325f | IFMS | yes | n/a |
-| L-06 | SoD exceptions written on GET | GET never writes (server test); red proof reverted | 16e73c4a3, 609db57b5, d1bffc1d7 | IFMS | yes | n/a |
-| L-07 | Four-eyes counted per batch, not per decision | one four-eyes decision per deployment; forced four-eyes MIGRATE | 76c4611d9, e7e2cacaf, 64ac7d7a4 | IFMS | yes | n/a |
-| L-08 | Provisional activation could stick | confirm-by, four-eyes confirm, auto revert sweep, tenant-scoped | a0819a06f, afb34fd2b | IFMS | yes | n/a |
-| L-09 | Scope resolution silently fell back | resolution.failClosed -> SCOPE_UNRESOLVED | e364fed04 | IFMS | yes | n/a |
-| L-10 | Every 409 stored as idempotent result | only If-Match precondition 409 stored | 721a0980a, 6df1d7639, c98973db5 | IFMS | yes | n/a |
-| L-11 | Migration audit failure lost batch ids | PARTIAL + MIGRATION_AUDIT_FAILED | c13260436 | IFMS | yes | n/a |
-| L-12 | Packs deployed without tenant list outside h2 | start-up refused without sangam.packs.tenants | fb0837417 | IFMS | yes | n/a |
-| L-13 | Policy change bypassed four-eyes over API | four-eyes policy-change queue | 4cc5893b4, efdfbc99f | IFMS | yes | n/a |
-| L-14 | Unregistered payee accepted | refused fail-closed, audited with reason | 6bf83ac27, 323e372fe | IFMS | yes | n/a |
-| L-15 | Externally validated party id not trusted | profile setting, fail-closed; bank idInput refused | 9beb945f5, 8007ab321 | IFMS | yes | yes (generic profile setting) |
-| L-16 | Secret store open without security module | fails closed when security module absent | 9073d9b3d, df4d4209d | IFMS | yes | n/a |
-| L-17 | Task section list and count disagreed | list uses the count predicate; unknown section 400 | 9b88f7ef5, 166784c51 | IFMS | yes | n/a |
-| L-18 | Oracle concurrent claim / relay double-send | skip-locked claim, relay fences | EV-M-1300 group | IFMS | yes | n/a |
-| L-19 | Domain words leaking into core | SL-104 domain neutrality, HostFrameworkBoundaryTest | EV-M-1300 | IFMS | yes | extended by core-neutrality gate (SD-660) |
-| L-20 | Connector type switch in ChannelRuntimeBinder (case IfmsBudget.TYPE) | connector SPI + registry, unknown type fail-closed | SD-659 step 3 (67c37ed9b) | IFMS | yes | yes: generic SPI in core, done |
-| L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer (connectors/sangam-connector-ifms) |
-| L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | yes: format (docs/design/SANGAM-PACK-FORMAT.md) + DataPackDirectory loader (sangam.packs.data-dirs), generator optional; packs not yet moved (B-06) |
-| L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending |
-| L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted (pack calls, lifecycle switch, connector pass/release ops, 2 hold forms); actual kept for the IFMS-owned route |
-| L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | see step 7 note |
-| L-26 | Service-to-service auth needed | auth mode (client credentials / mTLS) as config | EV-M-1302 | PHED | yes | backlog B-01 |
-| L-27 | Deployer rights global | per-tenant deployer role | EV-M-1302 | PHED | yes | see step 7 note |
-| L-28 | External identity groups | external identity source + group-name prefix per tenant | EV-M-1302 | PHED | yes | backlog B-02 |
-| L-29 | Four-eyes coded per process | core four-eyes guard (initiator != approver) configured per process | EV-M-1302 | PHED | yes | see step 7 note |
-| L-30 | Pack deploy needs code/build | pack (BPMN+DMN+group map+menu) as versioned data via REST | EV-M-1302 | PHED | yes | pending (step 6) |
-| L-31 | Escalation/delegation timers in code | timers as pack data | EV-M-1302 | PHED | yes | backlog B-03 |
-| L-32 | No release artifact for consumers | versioned release artifact with changelog | EV-M-1302 | PHED | yes | backlog B-04 |
-| L-33 | Consumers cannot test their integration | embeddable contract-test kit | EV-M-1302 | PHED | yes | backlog B-05 |
-| L-35 | Merged branches pushed classes past M-098 ceilings; base already red on SL-104/SG-37/SPDX from the IFMS connector inside channels | integration branch runs the core guards; plug-in moved out | SD-659 step 1, 4 | IFMS | yes (process) | yes: guards are the enforcement |
-| L-34 | Same lane changes IFMS and Sangam together; many unmerged branches | branch discipline, integration branch, neutrality gate | EV-M-1299, SD-659 step 1-2 | IFMS | yes (process) | pending |
+| # | Problem / error / alert | Core rule / test / guard | Commit or decision | Source | Generic? | Outer-layer workaround -> promoted to core? | Charter test (a workflow / b missing in Operaton-Flowable / c generic / d consumer-free) |
+|---|---|---|---|---|---|---|---|
+| L-01 | Role step offered to a role pool when no seat resolved | 422 SEAT_UNRESOLVED, refusal audited (AUTH_DENIED) | 167720a8e, 3b1b23a13 | IFMS | yes | n/a (core from start) | a y, b y, c y, d y |
+| L-02 | Seat refused by token seats claim not audited | AUTH_DENIED like every refusal | d04813047, bb18f4cdc | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-03 | API token offered a seat | GET /me offers API token no seat | cc52830ac, 0d31a41ff | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-04 | Delegation after valid-to still acted | DELEGATION_EXPIRED timer, refusal | d3c2a7ef1, aa4edd987 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-05 | Seat resolved at fixed 12:00, not action instant; ancestor units ignored | PacksSeatDirectory resolves at action instant, walks ancestors | cb6902788, 6953e325f | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-06 | SoD exceptions written on GET | GET never writes (server test); red proof reverted | 16e73c4a3, 609db57b5, d1bffc1d7 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-07 | Four-eyes counted per batch, not per decision | one four-eyes decision per deployment; forced four-eyes MIGRATE | 76c4611d9, e7e2cacaf, 64ac7d7a4 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-08 | Provisional activation could stick | confirm-by, four-eyes confirm, auto revert sweep, tenant-scoped | a0819a06f, afb34fd2b | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-09 | Scope resolution silently fell back | resolution.failClosed -> SCOPE_UNRESOLVED | e364fed04 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-10 | Every 409 stored as idempotent result | only If-Match precondition 409 stored | 721a0980a, 6df1d7639, c98973db5 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-11 | Migration audit failure lost batch ids | PARTIAL + MIGRATION_AUDIT_FAILED | c13260436 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-12 | Packs deployed without tenant list outside h2 | start-up refused without sangam.packs.tenants | fb0837417 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-13 | Policy change bypassed four-eyes over API | four-eyes policy-change queue | 4cc5893b4, efdfbc99f | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-14 | Unregistered payee accepted | refused fail-closed, audited with reason | 6bf83ac27, 323e372fe | IFMS | yes | n/a | a y, b y, c y, d y (payee check as a generic refusal); the payee register itself is consumer domain |
+| L-15 | Externally validated party id not trusted | profile setting, fail-closed; bank idInput refused | 9beb945f5, 8007ab321 | IFMS | yes | yes (generic profile setting) | a y, b y, c y, d y |
+| L-16 | Secret store open without security module | fails closed when security module absent | 9073d9b3d, df4d4209d | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-17 | Task section list and count disagreed | list uses the count predicate; unknown section 400 | 9b88f7ef5, 166784c51 | IFMS | yes | n/a | a y, b y, c y, d y |
+| L-18 | Oracle concurrent claim / relay double-send | skip-locked claim, relay fences | EV-M-1300 group | IFMS | yes | n/a | a y, b y (Operaton has no skip-locked fences), c y, d y |
+| L-19 | Domain words leaking into core | SL-104 domain neutrality, HostFrameworkBoundaryTest | EV-M-1300 | IFMS | yes | extended by core-neutrality gate (SD-660) | a y, b y, c y, d y |
+| L-20 | Connector type switch in ChannelRuntimeBinder (case IfmsBudget.TYPE) | connector SPI + registry, unknown type fail-closed | SD-659 step 3 (67c37ed9b) | IFMS | yes | yes: generic SPI in core, done | a y, b y, c y, d y |
+| L-21 | IfmsBudget (718 lines) inside sangam-channels | own plug-in module connectors/sangam-connector-ifms | SD-659 step 4 | IFMS | no (system-specific) | no: stays outer layer (connectors/sangam-connector-ifms) | a n, d n -> consumer (SD-666: remove from Sangam, B-07) |
+| L-22 | Process change = Python generator change (gov_ifms.py) | packs as versioned data; generator optional authoring tool | SD-659 step 6 | IFMS | yes | yes: format (docs/design/SANGAM-PACK-FORMAT.md) + DataPackDirectory loader (sangam.packs.data-dirs), generator optional; packs not yet moved (B-06) | a y, b y, c y, d y |
+| L-23 | Department packs in the Sangam repo/build | packs module outside core build | SD-659 step 6 | IFMS, PHED | yes | pending | a y, b y, c y, d y |
+| L-24 | Treasury pass/release in Sangam dead after SD-655 | removed; pass happens in IFMS | SD-655, SD-659 step 5 | IFMS | no | no: deleted (pack calls, lifecycle switch, connector pass/release ops, 2 hold forms); actual kept for the IFMS-owned route | a n -> deleted |
+| L-25 | PHED own instance failed "Unable to start web server" after Liquibase, cause unclear | start-up self-check naming the failing component | EV-M-1302 | PHED | yes | see step 7 note | a y, b y, c y, d y |
+| L-26 | Service-to-service auth needed | auth mode (client credentials / mTLS) as config | EV-M-1302 | PHED | yes | backlog B-01 | a y, b y, c y, d y |
+| L-27 | Deployer rights global | per-tenant deployer role | EV-M-1302 | PHED | yes | see step 7 note | a y, b y, c y, d y |
+| L-28 | External identity groups | external identity source + group-name prefix per tenant | EV-M-1302 | PHED | yes | backlog B-02 | a y, b y, c y, d y |
+| L-29 | Four-eyes coded per process | core four-eyes guard (initiator != approver) configured per process | EV-M-1302 | PHED | yes | see step 7 note | a y, b y, c y, d y |
+| L-30 | Pack deploy needs code/build | pack (BPMN+DMN+group map+menu) as versioned data via REST | EV-M-1302 | PHED | yes | pending (step 6) | a y, b y, c y, d y |
+| L-31 | Escalation/delegation timers in code | timers as pack data | EV-M-1302 | PHED | yes | backlog B-03 | a y, b y, c y, d y |
+| L-32 | No release artifact for consumers | versioned release artifact with changelog | EV-M-1302 | PHED | yes | backlog B-04 | a y, b y, c y, d y |
+| L-33 | Consumers cannot test their integration | embeddable contract-test kit | EV-M-1302 | PHED | yes | backlog B-05 | a y, b y, c y, d y |
+| L-35 | Merged branches pushed classes past M-098 ceilings; base already red on SL-104/SG-37/SPDX from the IFMS connector inside channels | integration branch runs the core guards; plug-in moved out | SD-659 step 1, 4 | IFMS | yes (process) | yes: guards are the enforcement | a y, b y, c y, d y |
+| L-34 | Same lane changes IFMS and Sangam together; many unmerged branches | branch discipline, integration branch, neutrality gate | EV-M-1299, SD-659 step 1-2 | IFMS | yes (process) | pending | a y, b y, c y, d y |
 
 ## Step 7 notes (2026-11-27)
 
