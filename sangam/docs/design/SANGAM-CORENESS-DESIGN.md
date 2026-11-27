@@ -173,3 +173,5 @@ owner-approved step after the consumers have migrated.
 
 - 0.1 (2026-11-26): first version; SD-660 governing rule added at the master's request.
 - 0.2 (2026-11-27): SD-666 charter at the top; module classification (section 7); extraction plan (section 8).
+
+- 0.3 (2026-11-27): extraction plan note: SD-669 F6 (ledger REST accepts undefined stages/periods) goes with sangam-ledger to the consumer; validation only if the module stays.
