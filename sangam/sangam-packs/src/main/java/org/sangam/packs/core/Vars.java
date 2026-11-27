@@ -298,7 +298,8 @@ public final class Vars {
     }
 
     private static Object canonicalVar(Object v) {
-        return v instanceof Double || v instanceof Float ? decimal(v) : v; // decision 138 refusal kept
+        // decision 138: every non-integer number goes through decimal(), which refuses binary floating point
+        return v instanceof Number && !(v instanceof Integer || v instanceof Long) ? decimal(v) : v;
     }
 
     public static Map<String, Object> payloadOf(VariableScope s, List<String> names) {

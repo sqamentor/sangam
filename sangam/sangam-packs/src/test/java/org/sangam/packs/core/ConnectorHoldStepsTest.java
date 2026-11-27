@@ -92,6 +92,7 @@ class ConnectorHoldStepsTest {
     @AfterAll
     static void close() {
         engine.close();
+        engine = null;
         PackRuntime.reset();
     }
 
