@@ -29,11 +29,16 @@ public final class UsageMetrics {
         Map<String, Long> bytesByTenant();
     }
 
+    /** The tenant without a tenant id; mapped in Java, never in SQL (SD-684, L-44). */
+    static final String NO_TENANT = "-";
+
+    // SD-684 (L-44): group by the raw column and map NULL to NO_TENANT in Java. COALESCE(TENANT_ID_,'-') mixed the
+    // engine's NVARCHAR2 column with a VARCHAR literal on Oracle (ORA-12704), so the roll-up failed there.
     private static final Map<String, String> QUERIES = Map.of(
-            "process_instances", "SELECT COALESCE(TENANT_ID_,'-'), COUNT(*) FROM ACT_HI_PROCINST WHERE START_TIME_ >= ? AND START_TIME_ < ? GROUP BY COALESCE(TENANT_ID_,'-')",
-            "tasks", "SELECT COALESCE(TENANT_ID_,'-'), COUNT(*) FROM ACT_HI_TASKINST WHERE START_TIME_ >= ? AND START_TIME_ < ? GROUP BY COALESCE(TENANT_ID_,'-')",
-            "decisions", "SELECT COALESCE(TENANT_ID_,'-'), COUNT(*) FROM ACT_HI_DECINST WHERE EVAL_TIME_ >= ? AND EVAL_TIME_ < ? GROUP BY COALESCE(TENANT_ID_,'-')",
-            "active_users", "SELECT COALESCE(TENANT_ID_,'-'), COUNT(DISTINCT ASSIGNEE_) FROM ACT_HI_TASKINST WHERE ASSIGNEE_ IS NOT NULL AND START_TIME_ >= ? AND START_TIME_ < ? GROUP BY COALESCE(TENANT_ID_,'-')");
+            "process_instances", "SELECT TENANT_ID_, COUNT(*) FROM ACT_HI_PROCINST WHERE START_TIME_ >= ? AND START_TIME_ < ? GROUP BY TENANT_ID_",
+            "tasks", "SELECT TENANT_ID_, COUNT(*) FROM ACT_HI_TASKINST WHERE START_TIME_ >= ? AND START_TIME_ < ? GROUP BY TENANT_ID_",
+            "decisions", "SELECT TENANT_ID_, COUNT(*) FROM ACT_HI_DECINST WHERE EVAL_TIME_ >= ? AND EVAL_TIME_ < ? GROUP BY TENANT_ID_",
+            "active_users", "SELECT TENANT_ID_, COUNT(DISTINCT ASSIGNEE_) FROM ACT_HI_TASKINST WHERE ASSIGNEE_ IS NOT NULL AND START_TIME_ >= ? AND START_TIME_ < ? GROUP BY TENANT_ID_");
 
     private final Transactions tx;
     private final StorageProbe storage;
@@ -52,7 +57,7 @@ public final class UsageMetrics {
             int n = 0;
             for (Map.Entry<String, String> q : QUERIES.entrySet()) {
                 Map<String, Long> rows = new LinkedHashMap<>();
-                Jdbc.query(c, q.getValue(), rs -> rows.put(rs.getString(1), rs.getLong(2)), from, to);
+                Jdbc.query(c, q.getValue(), rs -> rows.merge(tenantOrNone(rs.getString(1)), rs.getLong(2), Long::sum), from, to);
                 n += insert(c, d, q.getKey(), rows);
             }
             if (storage != null) {
@@ -60,6 +65,11 @@ public final class UsageMetrics {
             }
             return n;
         });
+    }
+
+    /** NULL is the no-tenant bucket, exactly as COALESCE did. */
+    static String tenantOrNone(String tenantId) {
+        return tenantId == null ? NO_TENANT : tenantId;
     }
 
     private static int insert(Connection c, String day, String metric, Map<String, Long> rows) {
