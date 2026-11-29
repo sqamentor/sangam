@@ -40,7 +40,9 @@ import org.sangam.core.layer.SqlPredicate;
 import org.sangam.integration.sim.dlt.DltSmsSimulator;
 import org.sangam.integration.sim.esign.EsignSimulator;
 import org.sangam.ports.adhoc.AdHocSubProcessService;
+import org.sangam.rest.support.TxSupport;
 import org.springframework.beans.factory.annotation.Autowired;
+import javax.sql.DataSource;
 
 /**
  * Port of spike E16-b ({@code spike/experiments-gov-b/.../E16PatternsTest}): government process patterns GP-21 to
@@ -54,6 +56,9 @@ class E16bPatternsIT extends GovBSupport {
 
     @Autowired
     AdHocSubProcessService adHoc;
+
+    @Autowired
+    DataSource dataSource;
 
     // ------------------------------------------------------------------------------------------------ GP-21
 
@@ -815,6 +820,14 @@ class E16bPatternsIT extends GovBSupport {
     // ------------------------------------------------------------------------------------------------ GP-39
 
     /**
+     * Inbox size for GP-39. The spike used 10,000 (PostgreSQL scale). On Oracle the 10,000 starts took 673 s and, with
+     * the other 19 scenarios and container start, the class no longer fits the 25-minute run cap (EV-M-1406, L-45:
+     * killed at 25 min inside GP-39). 2,000 keeps every assertion meaningful (about 133 candidate tasks for 20 seats, of
+     * which 50 are denied); the scale/perf claim at 10,000 stays with the E2/perf lane, not this functional test.
+     */
+    static final int GP39_INBOX_TASKS = 2_000;
+
+    /**
      * Spike: {@code spike.layer.AuthorizationPolicy} with its own DDL. Sangam's replacement is the same policy in
      * sangam-core ({@code org.sangam.core.layer.AuthorizationPolicy}) over the product {@code AUTH_EFFECTIVE} table
      * created by Liquibase; grants and denies go through its {@code grant}/{@code deny} calls.
@@ -825,7 +838,7 @@ class E16bPatternsIT extends GovBSupport {
             String big = tn("big-dept");
             deploy("big-dept", "gp39-inbox.bpmn");
             deploy("other-dept", "gp39-inbox.bpmn");
-            int n = 10_000;
+            int n = GP39_INBOX_TASKS;
             int seats = 300;
             long t = System.nanoTime();
             long retries = parallel(n, i -> start("big-dept", "gp39Dak", "DAK-" + i,
@@ -835,7 +848,8 @@ class E16bPatternsIT extends GovBSupport {
             ctx.detail("createTasksMs", ms(t));
             ctx.detail("startRetries", retries);
 
-            Dialect d = Dialect.POSTGRESQL;
+            // L-45: the dialect of the database the test runs on (the product resolver), never a hard-coded one
+            Dialect d = TxSupport.detectDialect(dataSource);
             AuthorizationPolicy policy = new AuthorizationPolicy(d, "TASK",
                     new AuthorizationPolicy.ResourceColumns("TENANT_ID_", "ID_"));
             Set<String> groups20 = new LinkedHashSet<>();
@@ -921,7 +935,7 @@ class E16bPatternsIT extends GovBSupport {
     private List<String> vi4List(AuthorizationPolicy policy, AuthorizationPolicy.Principal p) {
         List<Object> params = new ArrayList<>();
         String sql = "SELECT t.ID_, t.NAME_, t.CREATE_TIME_" + inboxWhere(policy, p, params)
-                + " ORDER BY t.CREATE_TIME_ DESC, t.ID_ DESC LIMIT 50";
+                + " ORDER BY t.CREATE_TIME_ DESC, t.ID_ DESC OFFSET 0 ROWS FETCH NEXT 50 ROWS ONLY";
         return adapter.inEngineTransaction(c -> query(c, sql, params, rs -> {
             List<String> ids = new ArrayList<>();
             while (rs.next()) {
