@@ -321,7 +321,8 @@ def bill():
     d = s.setv('bl_defaults', 'Configuration', values='billFormKind=BILL;budgetOwnerPath=budget.owner;'
                'budgetYearPath=budget.financialYear;budgetRetryPath=budget.wait.retryInterval;'
                'budgetEscalatePath=budget.wait.escalateAfter;'
-               'budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter',
+               'budgetBillOwnerPath=budget.ifms.billOwner;budgetPayEscalatePath=budget.wait.paymentEscalateAfter;'
+               'signAskMax=2',
                defaults='billType=CONTINGENT;headOfAccount=2054-00-001-01-00-13;amount=0;'
                'payee=;payeeAccount=;sanctionRef=;ddoCode=DDO-1;ledgerId=BUDGET;'
                'partyId=;ifsc=;docPaymentRail=DEFAULT;'
@@ -421,7 +422,9 @@ def bill():
              ('besc', 'budgetEscalatePath', 'Escalate after (profile)'),
              ('bbill', 'budgetBillOwnerPath', 'Who passes the bill: IFMS treasury (profile; SD-655)'),
              ('bpesc', 'budgetPayEscalatePath', 'Escalate a payment wait after (profile)')]
-    optional_reads = ('bbill', 'bpesc')   # may be unset; the read itself must still complete
+    # EV-M-1413 (owner option A, SL-115): bbill and bpesc may be unset in the profile (profile.value then answers ""),
+    # but a read without a value is not confirmed: it holds like the other settings. bbillValue chooses who passes the
+    # bill (the money route) and bpescValue the payment wait, so neither proceeds on a missing answer.
     entries = []
     for pre, path, label in reads:
         entries.append(checked_query(s, 'bl_' + pre, label, 'config.profile', 'profile.value', path + '>path', pre,
@@ -433,9 +436,7 @@ def bill():
     s.flow(entries[-1][1], cfg)
     s.flow(cfg, unconfirmed_hold(p, s, 'bl_bcfgHold', 'Budget settings not confirmed: check the profile, then check '
                                  'again | बजट सेटिंग की पुष्टि नहीं', '${scrutinySeat}', entries[0][0]),
-           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads
-                       if pre not in optional_reads) +
-           ''.join(f" || {pre}Status != 'COMPLETED'" for pre in optional_reads) +
+           ' || '.join(f"{pre}Status != 'COMPLETED' || {pre}Value == null" for pre, _, _ in reads) +
            " || bfyValue == ''", 'settings not confirmed')
     # the 24-hour (profile budget.wait.escalateAfter) deadline of the wait, from the tenant calendar
     wplan = s.svc('bl_ifmsWaitPlan', 'Budget wait deadline', C['SLA'],
@@ -461,6 +462,10 @@ def bill():
                        "ifmsResReservationId != null", 'reserved')
     s.flow(rnext, 'bl_rail', None, 'Sangam PAO chain', default=True)
     wait = s.egw('bl_ifmsWait', 'Wait for allotment or retry')
+    # EV-M-1413 (owner option A, SL-115): a reservation IFMS did not confirm is asked again on the retry timer
+    # (budget.wait.retryInterval) until the escalation deadline (budget.wait.escalateAfter), then the DDO task holds it
+    s.flow(rg_, wait, "ifmsResStatus != 'COMPLETED' || ifmsResOutcome == null || ifmsResReservationId == null",
+           'reservation not confirmed: ask again')
     s.flow(rg_, wait, None, 'not reserved: wait', default=True)
     allot = s.catch_msg('bl_ifmsAllotted', 'Allotment received', 'sangam.ifms.fundsAllotted')
     retry = s.catch_timer('bl_ifmsRetry', 'Retry (profile budget.wait.retryInterval)',
@@ -500,13 +505,31 @@ def bill():
     mset = s.setv('bl_ifmsBillRef', 'The IFMS bill of this case version', values='ifmsBillId=@ifmsMirIfmsBillId')
     s.flow(mg, mset, "ifmsMirStatus == 'COMPLETED' && ifmsMirOutcome == 'MIRRORED' && ifmsMirIfmsBillId != null",
            'mirrored')
-    s.flow(mg, unconfirmed_hold(p, s, 'bl_ifmsMirHold', 'Bill not mirrored in IFMS: check the bill data, then try again | '
-                                'IFMS में बिल दर्ज नहीं', '${scrutinySeat}', me), None, 'not mirrored', default=True)
+    mhold = unconfirmed_hold(p, s, 'bl_ifmsMirHold', 'Bill not mirrored in IFMS: check the bill data, then try again | '
+                             'IFMS में बिल दर्ज नहीं', '${scrutinySeat}', me)
+    # EV-M-1413 (owner option A, SL-115): a mirror IFMS did not confirm (no answer, or one without the outcome or the
+    # IFMS bill id) is asked again as the reservation is (bl_ifmsWait): the retry timer, bounded by the budget wait
+    # deadline (bl_ifmsWaitPlan); still not confirmed then, it holds for a person. A refusal (FAILED) holds at once.
+    # The mirror key is the case and its version, so asking again never creates a second IFMS bill.
+    mwait = s.egw('bl_ifmsMirWait', 'Ask IFMS again or hold')
+    s.flow(mg, mwait, "ifmsMirStatus != 'FAILED' && (ifmsMirStatus != 'COMPLETED' || ifmsMirOutcome == null || "
+                      "ifmsMirIfmsBillId == null)", 'mirror not confirmed: ask again')
+    magain = s.catch_timer('bl_ifmsMirAgain', 'Ask again (profile budget.wait.retryInterval)',
+                           duration="${empty bretryValue ? 'PT15M' : bretryValue}")
+    mesc = s.catch_timer('bl_ifmsMirEscalate', 'Not confirmed within the budget wait period', date='${ifmsWaitDueAt}')
+    s.flow(mwait, magain)
+    s.flow(mwait, mesc)
+    s.flow(magain, me)
+    s.flow(mesc, mhold)
+    s.flow(mg, mhold, None, 'not mirrored', default=True)
     s.flow(mset, re_)
     sign = s.user('bl_ifmsSign', 'Sign the bill for the treasury | कोषालय हेतु बिल पर हस्ताक्षर करें', '${ddoForwardSeat}',
                   form='ifms-bill/ifms-sign', decision=('ifmsSignDecision', ['sign', 'withdraw']),
                   fields=['billType', 'headOfAccount', 'amount', 'payee', 'signCode*'])
-    s.flow(rnext, sign, "bbillValue == 'IFMS'", 'IFMS treasury passes')
+    # EV-M-1413: the re-asks of an unconfirmed signature are counted from here (and again after a hold)
+    sreset = s.setv('bl_ifmsSignAskReset', 'Start counting the signature re-asks', values='signAskCount=0')
+    s.flow(rnext, sreset, "bbillValue == 'IFMS'", 'IFMS treasury passes')
+    s.flow(sreset, sign)
     sgw = s.xgw('bl_ifmsSignGw')
     s.flow(sign, sgw)
     se, sc = checked_query(s, 'bl_ifmsSig', 'DDO signature (document-dsc)', 'ifms.billSign', 'sign',
@@ -525,11 +548,28 @@ def bill():
                            mode='submit', step='ifmsSubmit')
     s.flow(sg2, ue, "ifmsSigStatus == 'COMPLETED' && ifmsSigOutcome == 'SIGNED' && "
                     "ifmsSigSignatureEnvelopeDocId != null", 'signed')
+    # EV-M-1413 (owner option A, SL-115): a signature IFMS did not confirm (no answer, or one without the outcome or
+    # the envelope) is asked again. The signing code is never kept on the case, so asking again is the DDO signing
+    # again (the existing sign-again step), counted as the tender counts its retenders (signAskMax, a value); still
+    # not confirmed after that, it holds for a person and nothing is submitted. A refusal (FAILED) signs again.
+    sask = s.expr('bl_ifmsSignAsk', 'Count the signature re-ask',
+                  "${execution.setVariable('signAskCount', signAskCount + 1)}")
+    s.flow(sg2, sask, "ifmsSigStatus != 'FAILED' && (ifmsSigStatus != 'COMPLETED' || ifmsSigOutcome == null || "
+                      "ifmsSigSignatureEnvelopeDocId == null)", 'signature not confirmed: ask again')
+    sag = s.xgw('bl_ifmsSignAskGw', 'Ask the DDO to sign again?')
+    s.flow(sask, sag)
+    s.flow(sag, sign, 'signAskCount <= signAskMax', 'sign again')
+    s.flow(sag, unconfirmed_hold(p, s, 'bl_ifmsSigHold', 'Signature not confirmed in IFMS: check, then sign again | '
+                                 'IFMS में हस्ताक्षर की पुष्टि नहीं', '${scrutinySeat}', sreset), None,
+           'still not confirmed: hold', default=True)
     s.flow(sg2, sign, None, 'not signed: sign again', default=True)
     ug = s.xgw('bl_ifmsSubGw', 'Submitted?')
     s.flow(uc, ug)
-    s.flow(ug, unconfirmed_hold(p, s, 'bl_ifmsSubHold', 'Bill not submitted in IFMS: check, then try again | '
-                                'IFMS में बिल प्रस्तुत नहीं', '${scrutinySeat}', ue), None, 'not submitted', default=True)
+    uhold = unconfirmed_hold(p, s, 'bl_ifmsSubHold', 'Bill not submitted in IFMS: check, then try again | '
+                             'IFMS में बिल प्रस्तुत नहीं', '${scrutinySeat}', ue)
+    # EV-M-1413 (owner option A, SL-115): a submission IFMS did not confirm never advances; it holds for a person
+    s.flow(ug, uhold, "ifmsSubStatus != 'COMPLETED' || ifmsSubOutcome == null", 'submission not confirmed: hold')
+    s.flow(ug, uhold, None, 'not submitted', default=True)
     pplan = s.svc('bl_ifmsPayPlan', 'Payment wait deadline', C['SLA'],
                   {'op': 'DEADLINE', 'clock': 'ifmsPayWait', 'spec': '${bpescValue}', 'defaultSpec': 'P3D'})
     s.flow(ug, pplan, "ifmsSubStatus == 'COMPLETED' && ifmsSubOutcome == 'SUBMITTED'", 'submitted')
@@ -565,9 +605,15 @@ def bill():
                            'caseVersion>sourceVersion,ifmsOboUser>onBehalfOfUserId,ifmsOboSeat>seatId,'
                            'ddoCode>seatScopeOrgId,ifmsPayEvidenceId>evidenceId,ifmsVoucherId>voucherId,ifmsBillId',
                            'ifmsBook', ['ifmsBookOutcome'], mode='submit', step='ifmsActual')
+    # EV-M-1413 (owner option A, SL-115): a payment read IFMS did not confirm (no answer, no payment state, or a credit
+    # without its evidence) never books; it holds at the DDO's payment follow-up, which checks again afterwards.
+    # paymentState NONE (nothing paid yet, no evidence) is an answer and keeps waiting.
+    s.flow(rg2, 'bl_ifmsPayPending', "ifmsPayStatus != 'COMPLETED' || ifmsPayPaymentState == null || "
+           "(ifmsPayPaymentState == 'CREDIT_DEEMED' && (ifmsPayEvidenceId == null || ifmsPayEvidenceId == ''))",
+           'payment not confirmed: hold', priority=4)
     s.flow(rg2, ae, "ifmsPayStatus == 'COMPLETED' && ifmsPayPaymentState == 'CREDIT_DEEMED' && "
                     "ifmsPayEvidenceId != null && ifmsPayEvidenceId != '' && ifmsVoucherId != null && "
-                    "ifmsEvidenceId == ifmsPayEvidenceId", 'paid with evidence and voucher', priority=4)
+                    "ifmsEvidenceId == ifmsPayEvidenceId", 'paid with evidence and voucher', priority=5)
     s.flow(rg2, pwait, None, 'not yet: wait', default=True)
     palert = s.notify('bl_ifmsPayAlert', 'Bill not paid in IFMS within the period: tell the DDO', 'ifms-payment-pending',
                       'inapp', 'ddoForwardSeat')
@@ -579,8 +625,11 @@ def bill():
     bg = s.xgw('bl_ifmsBookGw', 'Actual booked?')
     s.flow(ac, bg)
     s.flow(bg, 'bl_close', "ifmsBookStatus == 'COMPLETED' && ifmsBookOutcome != null", 'booked')
-    s.flow(bg, unconfirmed_hold(p, s, 'bl_ifmsBookHold', 'Actual not booked in IFMS: check, then try again | '
-                                'IFMS में वास्तविक व्यय दर्ज नहीं', '${scrutinySeat}', ae), None, 'not booked', default=True)
+    bhold = unconfirmed_hold(p, s, 'bl_ifmsBookHold', 'Actual not booked in IFMS: check, then try again | '
+                             'IFMS में वास्तविक व्यय दर्ज नहीं', '${scrutinySeat}', ae)
+    # EV-M-1413 (owner option A, SL-115): a booking IFMS did not confirm never closes the case; it holds for a person
+    s.flow(bg, bhold, "ifmsBookStatus != 'COMPLETED' || ifmsBookOutcome == null", 'booking not confirmed: hold')
+    s.flow(bg, bhold, None, 'not booked', default=True)
 
     def owner_route(op, sangam_step, next_step):
         """SD-655/SD-659 step 5: pass (and so a treasury return) happens in IFMS, so Sangam never calls IFMS pass or

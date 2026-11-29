@@ -749,17 +749,118 @@ class IfmsPackScenariosTest {
         assertEquals(null, driver.var(bk, "signCode"), r + ": the code is not kept");
     }
 
-    /** SD-657: a mirror that IFMS did not confirm reserves nothing and holds the case for a person. */
+    /** SD-657 / EV-M-1413: a mirror that IFMS did not confirm reserves nothing; it is asked again on the retry timer
+     *  and, still not confirmed at the budget wait deadline, holds the case for a person. */
     @Test
-    void anUnconfirmedMirrorReservesNothing() {
+    void anUnconfirmedMirrorIsAskedAgainThenHoldsAndReservesNothing() {
         Map<String, Object> v = treasuryBill("PAID", CREDITED);
         v.put("sim_ifms_billMirror", "UNKNOWN");
         String bk = start("sangam-ifms-bill", "BL-TRM", v);
-        List<String> done = run(bk, forwarded().stopAt("bl_ifmsMirHold", 1));
+        List<String> done = new ArrayList<>(run(bk, forwarded().stopAt("bl_ifmsMirHold", 1)));
         String r = report(bk, done);
+        assertEquals(1, count(calls(bk), "ifms.billMirror.mirror"), r + ": asked once so far");
+        assertFalse(open(bk).contains("bl_ifmsMirHold"), r + ": not held before asking again");
+        try {
+            driver.advance(java.time.Duration.ofMinutes(16));
+            done.addAll(run(bk, forwarded().stopAt("bl_ifmsMirHold", 1)));
+            r = report(bk, done);
+            assertEquals(2, count(calls(bk), "ifms.billMirror.mirror"), r + ": asked again on the retry timer");
+            assertFalse(open(bk).contains("bl_ifmsMirHold"), r + ": still within the wait period");
+            driver.advance(java.time.Duration.ofHours(25));
+            done.addAll(run(bk, forwarded().stopAt("bl_ifmsMirHold", 1)));
+        } finally {
+            driver.resetClock();
+        }
+        r = report(bk, done);
         assertEquals(1, engine.getTaskService().createTaskQuery().processInstanceId(pid(bk))
-                .taskDefinitionKey("bl_ifmsMirHold").count(), r + ": held");
+                .taskDefinitionKey("bl_ifmsMirHold").count(), r + ": held after the wait period");
         assertEquals(0, count(calls(bk), "ifms.budgetReservation."), r + ": nothing reserved");
+        assertEquals(0, count(calls(bk), "ifms.billSign."), r + ": never signed");
+    }
+
+    /** EV-M-1413: a signature IFMS did not confirm is asked again (the DDO signs again, signAskMax times), then held;
+     *  nothing is submitted. */
+    @Test
+    void anUnconfirmedSignatureIsAskedAgainThenHoldsAndIsNeverSubmitted() {
+        Map<String, Object> v = treasuryBill("PAID", CREDITED);
+        v.put("sim_ifms_billSign", "UNKNOWN");
+        String bk = start("sangam-ifms-bill", "BL-TRSU", v);
+        // the same signing code each time: the call keeps its operation id and payload, so each re-ask is the same
+        // operation asked again (a different code under the same operation id is refused as a payload mismatch)
+        List<String> done = run(bk, signed().at("bl_ifmsSign", 2, "ifmsSignDecision", "sign", "signCode", "123456")
+                .at("bl_ifmsSign", 3, "ifmsSignDecision", "sign", "signCode", "123456").stopAt("bl_ifmsSigHold", 1));
+        String r = report(bk, done);
+        assertEquals(3, done.stream().filter("bl_ifmsSign"::equals).count(), r + ": signed, then asked again twice");
+        assertEquals(3, count(calls(bk), "ifms.billSign.sign"), r);
+        assertEquals(List.of("bl_ifmsSigHold"), open(bk), r + ": held for a person");
+        assertEquals(0, count(calls(bk), "ifms.billSubmit."), r + ": not submitted");
+        assertEquals(null, driver.var(bk, "signCode"), r + ": the code is not kept");
+    }
+
+    /** EV-M-1413: a submission IFMS did not confirm never advances to the payment wait; it holds for a person. */
+    @Test
+    void anUnconfirmedSubmissionHoldsAndNeverWaitsForPayment() {
+        Map<String, Object> v = treasuryBill("PAID", CREDITED);
+        v.put("sim_ifms_billSubmit", "UNKNOWN");
+        String bk = start("sangam-ifms-bill", "BL-TRSB", v);
+        List<String> done = run(bk, signed().stopAt("bl_ifmsSubHold", 1));
+        String r = report(bk, done);
+        assertEquals(List.of("bl_ifmsSubHold"), open(bk), r + ": held");
+        assertEquals(0, count(calls(bk), "ifms.billRead."), r + ": the payment is never awaited");
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing booked");
+    }
+
+    /** EV-M-1413: a credit IFMS reads back without its evidence is not a confirmed payment: the case holds at the
+     *  DDO's payment follow-up and never books the actual. */
+    @Test
+    void aPaymentReadWithoutEvidenceHoldsAndNeverBooks() {
+        String bk = start("sangam-ifms-bill", "BL-TRPE", treasuryBill("PAID", "paymentState=CREDIT_DEEMED;evidenceId="));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsEvidenceId", "EVD-1", "ifmsVoucherId", "VCH-1"));
+        done.addAll(run(bk, signed().stopAt("bl_ifmsPayPending", 1)));
+        String r = report(bk, done);
+        assertEquals(List.of("bl_ifmsPayPending"), open(bk), r + ": held for the DDO");
+        assertEquals(1, count(calls(bk), "ifms.billRead.payment"), r);
+        assertEquals(0, count(calls(bk), "ifms.budgetReservation.actual"), r + ": nothing booked");
+        assertFalse(driver.ended(bk), r);
+    }
+
+    /** EV-M-1413: a booking IFMS did not confirm never closes the case; it holds for a person (no closure step). */
+    @Test
+    void anUnconfirmedBookingHoldsAndNeverCloses() {
+        String bk = start("sangam-ifms-bill", "BL-TRBK", treasuryBill("PAID", CREDITED));
+        List<String> done = new ArrayList<>(run(bk, signed()));
+        // the reservation was confirmed; the actual booking (same connector) now answers without an outcome
+        engine.getRuntimeService().setVariable(pid(bk), "sim_ifms_budgetReservation", "UNKNOWN");
+        correlate(bk, "sangam.ifms.paymentConfirmed", Map.of("ifmsEvidenceId", "EVD-1", "ifmsVoucherId", "VCH-1"));
+        done.addAll(run(bk, signed().stopAt("bl_ifmsBookHold", 1)));
+        String r = report(bk, done);
+        assertEquals(1, count(calls(bk), "ifms.budgetReservation.actual"), r + ": asked once");
+        assertEquals(List.of("bl_ifmsBookHold"), open(bk), r + ": held");
+        assertFalse(driver.ended(bk), r);
+        assertFalse("CLOSED".equals(String.valueOf(driver.var(bk, "caseState"))), r + ": not closed");
+        assertFalse(audit(bk).contains("CASE_CLOSED"), r + ": no closure");
+    }
+
+    /** EV-M-1413: a reservation IFMS did not confirm is asked again on the retry timer, never reaches the treasury,
+     *  and after the escalation period goes to the DDO's pending task. */
+    @Test
+    void anUnconfirmedReservationIsAskedAgainThenHeldForTheDdo() {
+        String bk = start("sangam-ifms-bill", "BL-RSU", ifmsBill(";budget.wait.escalateAfter=PT2H", "UNKNOWN"));
+        List<String> done = new ArrayList<>(run(bk, forwarded().stopAt("bl_ifmsPending", 1)));
+        try {
+            driver.advance(java.time.Duration.ofMinutes(16));
+            done.addAll(run(bk, forwarded().stopAt("bl_ifmsPending", 1)));
+            assertEquals(2, count(calls(bk), "ifms.budgetReservation.reserve"), report(bk, done) + ": asked again");
+            driver.advance(java.time.Duration.ofHours(3));
+            done.addAll(run(bk, forwarded().stopAt("bl_ifmsPending", 1)));
+        } finally {
+            driver.resetClock();
+        }
+        String r = report(bk, done);
+        assertTrue(open(bk).contains("bl_ifmsPending"), r + ": held for the DDO");
+        assertFalse(done.contains("pc_pao"), r + ": never reaches the treasury unreserved");
+        assertEquals(0, count(calls(bk), "ledger."), r);
     }
 
     @Test

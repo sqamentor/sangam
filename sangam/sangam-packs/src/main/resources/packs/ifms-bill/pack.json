@@ -113,6 +113,10 @@
     },
     {
       "kind": "FORM",
+      "path": "packs/ifms-bill/forms/ifmsSigHold.form.json"
+    },
+    {
+      "kind": "FORM",
       "path": "packs/ifms-bill/forms/ifmsSubHold.form.json"
     },
     {
