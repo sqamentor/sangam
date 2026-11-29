@@ -12,7 +12,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
-import java.sql.Array;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -635,35 +634,45 @@ class CrossTenantIsolationIT extends AbstractAcceptanceIT {
         return s == null ? "" : s.length() > 300 ? s.substring(0, 300) + "..." : s;
     }
 
-    /** Tables with a tenant column, as {table -> tenant column}. */
+    /** Tables with a tenant column, as {table -> tenant column} (JDBC metadata: the same on every database). */
     private Map<String, String> tenantTables(Connection c) throws SQLException {
         Map<String, String> out = new TreeMap<>();
-        // pg_catalog, not information_schema: the latter lists only columns the current role may see, and joining
-        // tables to columns by name alone matched same-named tables of other schemas on the search path
-        try (PreparedStatement ps = c.prepareStatement("SELECT quote_ident(n.nspname) || '.' || quote_ident(cl.relname),"
-                + " quote_ident(a.attname) FROM pg_attribute a JOIN pg_class cl ON cl.oid = a.attrelid"
-                + " JOIN pg_namespace n ON n.oid = cl.relnamespace WHERE cl.relkind IN ('r', 'p')"
-                + " AND n.nspname = current_schema() AND a.attnum > 0 AND NOT a.attisdropped"
-                + " AND lower(a.attname) IN ('tenant_id', 'tenant_id_', 'tenant') ORDER BY 1, 2");
-             ResultSet rs = ps.executeQuery()) {
+        java.sql.DatabaseMetaData md = c.getMetaData();
+        String schema = c.getSchema();
+        Set<String> tables = new HashSet<>();
+        try (ResultSet rs = md.getTables(c.getCatalog(), schema, "%", new String[] {"TABLE"})) {
             while (rs.next()) {
-                out.putIfAbsent(rs.getString(1), rs.getString(2));
+                String name = rs.getString("TABLE_NAME");
+                if (!name.startsWith("BIN$")) { // Oracle recycle-bin copies are not live tables
+                    tables.add(name);
+                }
+            }
+        }
+        try (ResultSet rs = md.getColumns(c.getCatalog(), schema, "%", "%")) {
+            while (rs.next()) {
+                String table = rs.getString("TABLE_NAME");
+                String col = rs.getString("COLUMN_NAME");
+                if (tables.contains(table) && Set.of("tenant_id", "tenant_id_", "tenant").contains(col.toLowerCase(Locale.ROOT))) {
+                    out.merge(table, col, (a, b) -> a.compareToIgnoreCase(b) <= 0 ? a : b);
+                }
             }
         }
         return out;
     }
 
-    /** The id-like columns of a table (quoted identifiers). */
+    /** The id-like columns of a table (JDBC metadata). */
     private static List<String> idColumns(Connection c, String table) throws SQLException {
         List<String> idCols = new ArrayList<>();
-        try (PreparedStatement ps = c.prepareStatement("SELECT quote_ident(attname) FROM pg_attribute"
-                + " WHERE attrelid = CAST(? AS regclass) AND attnum > 0 AND NOT attisdropped"
-                + " AND (lower(attname) IN ('id', 'id_', 'key', 'key_', 'code') OR lower(attname) LIKE '%\\_id'"
-                + " OR lower(attname) LIKE '%\\_id\\_') AND lower(attname) NOT LIKE 'tenant%'")) {
-            ps.setString(1, table);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    idCols.add(rs.getString(1));
+        try (ResultSet rs = c.getMetaData().getColumns(c.getCatalog(), c.getSchema(), table, "%")) {
+            while (rs.next()) {
+                String n = rs.getString("COLUMN_NAME");
+                String l = n.toLowerCase(Locale.ROOT);
+                int type = rs.getInt("DATA_TYPE");
+                boolean lob = type == java.sql.Types.CLOB || type == java.sql.Types.BLOB || type == java.sql.Types.NCLOB
+                        || type == java.sql.Types.LONGVARBINARY || type == java.sql.Types.VARBINARY;
+                if (!lob && !l.startsWith("tenant") && (Set.of("id", "id_", "key", "key_", "code").contains(l)
+                        || l.endsWith("_id") || l.endsWith("_id_"))) {
+                    idCols.add(n);
                 }
             }
         }
@@ -686,8 +695,8 @@ class CrossTenantIsolationIT extends AbstractAcceptanceIT {
             for (Map.Entry<String, String> t : tables.entrySet()) {
                 columns.put(t.getKey(), idColumns(c, t.getKey()));
                 for (String col : columns.get(t.getKey())) {
-                    try (PreparedStatement ps = c.prepareStatement("SELECT DISTINCT CAST(" + col + " AS VARCHAR) FROM "
-                            + t.getKey() + " WHERE CAST(" + t.getValue() + " AS VARCHAR) = ? AND " + col + " IS NOT NULL")) {
+                    try (PreparedStatement ps = c.prepareStatement("SELECT DISTINCT " + col + " FROM "
+                            + t.getKey() + " WHERE " + t.getValue() + " = ? AND " + col + " IS NOT NULL")) {
                         ps.setString(1, B);
                         try (ResultSet rs = ps.executeQuery()) {
                             while (rs.next()) {
@@ -703,17 +712,18 @@ class CrossTenantIsolationIT extends AbstractAcceptanceIT {
                 }
             }
             Set<String> shared = new HashSet<>();
-            Array candidates = c.createArrayOf("varchar", all.toArray());
             for (Map.Entry<String, String> t : tables.entrySet()) {
                 for (String col : columns.get(t.getKey())) {
-                    try (PreparedStatement ps = c.prepareStatement("SELECT DISTINCT CAST(" + col + " AS VARCHAR) FROM "
-                            + t.getKey() + " WHERE (" + t.getValue() + " IS NULL OR CAST(" + t.getValue()
-                            + " AS VARCHAR) <> ?) AND CAST(" + col + " AS VARCHAR) = ANY (?)")) {
+                    try (PreparedStatement ps = c.prepareStatement("SELECT DISTINCT " + col + " FROM "
+                            + t.getKey() + " WHERE (" + t.getValue() + " IS NULL OR " + t.getValue()
+                            + " <> ?) AND " + col + " IS NOT NULL")) {
                         ps.setString(1, B);
-                        ps.setArray(2, candidates);
                         try (ResultSet rs = ps.executeQuery()) {
                             while (rs.next()) {
-                                shared.add(rs.getString(1));
+                                String v = rs.getString(1);
+                                if (all.contains(v)) {
+                                    shared.add(v);
+                                }
                             }
                         }
                     }
@@ -758,13 +768,15 @@ class CrossTenantIsolationIT extends AbstractAcceptanceIT {
             for (Map.Entry<String, String> t : tenantTables(c).entrySet()) {
                 Map<String, Integer> counts = new TreeMap<>();
                 Map<String, String> excerpts = new TreeMap<>();
-                try (PreparedStatement ps = c.prepareStatement("SELECT md5(x::text), left(x::text, 400) FROM " + t.getKey()
-                        + " x WHERE CAST(x." + t.getValue() + " AS VARCHAR) = ?")) {
+                try (PreparedStatement ps = c.prepareStatement("SELECT * FROM " + t.getKey() + " WHERE " + t.getValue()
+                        + " = ?")) {
                     ps.setString(1, B);
                     try (ResultSet rs = ps.executeQuery()) {
                         while (rs.next()) {
-                            counts.merge(rs.getString(1), 1, Integer::sum);
-                            excerpts.putIfAbsent(rs.getString(1), rs.getString(2));
+                            String row = rowText(rs);
+                            String digest = org.sangam.core.layer.Hashes.hex(org.sangam.core.layer.Hashes.sha256(row));
+                            counts.merge(digest, 1, Integer::sum);
+                            excerpts.putIfAbsent(digest, row.length() > 400 ? row.substring(0, 400) : row);
                         }
                     }
                 }
@@ -772,6 +784,25 @@ class CrossTenantIsolationIT extends AbstractAcceptanceIT {
             }
         }
         return out;
+    }
+
+    /** The full text of a row, column by column (binary columns as their SHA-256), the same on every database. */
+    private static String rowText(ResultSet rs) throws SQLException {
+        java.sql.ResultSetMetaData m = rs.getMetaData();
+        StringBuilder sb = new StringBuilder("(");
+        for (int i = 1; i <= m.getColumnCount(); i++) {
+            int type = m.getColumnType(i);
+            String v;
+            if (type == java.sql.Types.BLOB || type == java.sql.Types.LONGVARBINARY || type == java.sql.Types.VARBINARY
+                    || type == java.sql.Types.BINARY) {
+                byte[] b = rs.getBytes(i);
+                v = b == null ? null : "sha256:" + org.sangam.core.layer.Hashes.hex(org.sangam.core.layer.Hashes.sha256(b));
+            } else {
+                v = rs.getString(i);
+            }
+            sb.append(i > 1 ? "," : "").append(v == null ? "" : v);
+        }
+        return sb.append(')').toString();
     }
 
     /** Tenant B's snapshot once its own background work (outbox relay, history) has settled. */
