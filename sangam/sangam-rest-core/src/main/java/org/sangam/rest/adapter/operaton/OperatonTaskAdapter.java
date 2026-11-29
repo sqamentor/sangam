@@ -57,8 +57,8 @@ public class OperatonTaskAdapter implements TaskPort {
     static final String INITIATOR_SEAT = "sangamInitiatorSeatId";
     static final String SOD_EXCEPTION = "sangamSodExceptionId";
     static final String REASON_CODE = "sangamReasonCode";
-    static final String NEXT_SEAT = "sangamNextSeatId";
-    static final String NEXT_SEAT_REASON = "sangamNextSeatReason";
+    static final String NEXT_SEAT = org.sangam.core.assignment.NextAssignee.PICK;
+    static final String NEXT_SEAT_REASON = org.sangam.core.assignment.NextAssignee.PICK_REASON;
     static final String RETURN_TARGET_SEAT = "sangamReturnTargetSeatId";
     static final String RETURN_TARGET_LEVEL = "sangamReturnTargetLevel";
 
@@ -582,6 +582,13 @@ public class OperatonTaskAdapter implements TaskPort {
         }
     }
 
+    private volatile NextStepPreview nextStepPreview;
+
+    /** EV-M-1425: binds the next-step preview; completion then refuses a pick off the next step's list early. */
+    public void setNextStepPreview(NextStepPreview nextStepPreview) {
+        this.nextStepPreview = nextStepPreview;
+    }
+
     @Override
     public CompleteTaskResult complete(RequestContext ctx, String taskId, CompleteTaskRequest r) {
         CompleteTaskRequest req = r == null
@@ -605,19 +612,17 @@ public class OperatonTaskAdapter implements TaskPort {
             if (req.reasonCode() != null) {
                 submit.put(REASON_CODE, req.reasonCode());
             }
-            if (req.nextSeatId() != null) {
-                // The model routes the next step to this seat (S07: candidate chosen from the eligible list).
+            if (req.nextSeatId() != null || vars.get(NEXT_SEAT) != null) { // EV-M-1425: null clears a stale pick
                 submit.put(NEXT_SEAT, req.nextSeatId());
-                if (req.nextSeatReason() != null) {
-                    submit.put(NEXT_SEAT_REASON, req.nextSeatReason());
-                }
+                submit.put(NEXT_SEAT_REASON, req.nextSeatReason());
             }
-            submit.put(ACTORS, appendActor(vars.get(ACTORS), ctx.principalId()));
+            submit.put(ACTORS, TaskActors.append(vars.get(ACTORS), ctx.principalId()));
             Map<String, Object> taskLocals = takeTaskLocals(submit);
             Map<String, Object> after = new HashMap<>(vars);
             after.putAll(submit);
             after.putAll(taskLocals);
             requireFormFields(t, after);
+            NextStepPreview.requireEligible(nextStepPreview, t, req.nextSeatId(), after);
             String hashAfter = PayloadHash.hash(after);
             String pi = t.getProcessInstanceId();
             setActingLocals(ctx, taskId, req.payloadHash(), taskLocals);
@@ -630,6 +635,7 @@ public class OperatonTaskAdapter implements TaskPort {
             extra.put("remarks", req.remarks());
             extra.put("reason_code", req.reasonCode());
             extra.put("next_seat_id", req.nextSeatId());
+            extra.put("next_seat_reason", req.nextSeatReason());
             String chain = root(t);
             audit.record(ctx, chain, "TASK_COMPLETED", taskPayload(ctx, t, extra));
             if ("APPROVED".equalsIgnoreCase(req.decision())) {
@@ -661,7 +667,7 @@ public class OperatonTaskAdapter implements TaskPort {
             if (r.reasonCode() != null) {
                 submit.put(REASON_CODE, r.reasonCode());
             }
-            submit.put(ACTORS, appendActor(vars.get(ACTORS), ctx.principalId()));
+            submit.put(ACTORS, TaskActors.append(vars.get(ACTORS), ctx.principalId()));
             String targetActivity = r.targetActivityId();
             if ((targetActivity == null || targetActivity.isBlank())
                     && (r.targetSeatId() != null || r.targetLevel() != null)) {
@@ -856,17 +862,6 @@ public class OperatonTaskAdapter implements TaskPort {
     }
 
     // ------------------------------------------------------------------ mapping
-
-    private static List<String> appendActor(Object existing, String actor) {
-        List<String> list = new ArrayList<>();
-        if (existing instanceof Collection<?> c) {
-            c.forEach(x -> list.add(String.valueOf(x)));
-        }
-        if (!list.contains(actor)) {
-            list.add(actor);
-        }
-        return list;
-    }
 
     private Map<String, String> businessKeys(List<org.operaton.bpm.engine.task.Task> list) {
         Set<String> ids = list.stream().map(org.operaton.bpm.engine.task.Task::getProcessInstanceId)

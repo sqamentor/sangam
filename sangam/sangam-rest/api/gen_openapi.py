@@ -310,7 +310,14 @@ schema("TaskForm", "The task's form for the task UI (SL-37): deployed embedded H
 schema("CompleteTaskRequest", "Decision on a task, bound to the payload hash and case version shown (K4, K9).",
        "payloadHash caseVersion:long decision remarks formVersion variables:map reasonCode nextSeatId nextSeatReason", ["payloadHash"],
        descs={"decision": "APPROVED | REJECTED | FORWARDED | ... (stored as variable sangamDecision)",
-              "payloadHash": "Hex SHA-256 of the material payload; mismatch gives 409 APPROVAL_INVALIDATED"})
+              "payloadHash": "Hex SHA-256 of the material payload; mismatch gives 409 APPROVAL_INVALIDATED",
+              "nextSeatId": "The seat chosen for the next step (EV-M-1425), carried as the variable sangamNextSeatId "
+                            "(pack alias selectedSeat). The next step's resolution rule re-validates it against the "
+                            "list it recomputes at commit and refuses a seat off the list with 422 "
+                            "NEXT_SEAT_NOT_ELIGIBLE (422 SOD_VIOLATION when it is the initiator's seat); when the next "
+                            "step cannot be previewed (GET /tasks/{id}/next-step UNDETERMINED) the step itself "
+                            "validates it. Recorded as next_seat_id on the TASK_COMPLETED audit entry",
+              "nextSeatReason": "Why this seat was chosen; recorded as next_seat_reason on the TASK_COMPLETED audit entry"})
 schema("CompleteTaskResult", "Result of complete/return.", "taskId processInstanceId decision payloadHash instanceEnded:bool nextTaskIds:list:s")
 schema("ReturnTaskRequest", "Return the case to an earlier level (CASE_RETURNED, R43).",
        "reason reasonCode targetActivityId variables:map targetSeatId targetLevel:int payloadHash caseVersion:long", ["reason"])
@@ -554,6 +561,14 @@ schema("BulkCompleteRequest", "Complete several tasks as a batch (D-34); each ta
        "ids:list:s action remarks", ["ids", "action"])
 schema("CandidateSeat", "Eligible seat for the next step, computed on the server and re-validated at commit (S07, R82).",
        "seatId seatName holderName workload:int onLeave:bool outOfHierarchy:bool proposed:bool")
+schema("NextStepCandidates", "The next step's eligible seats from the model's own resolution rule (EV-M-1425).",
+       "status reasonCode stepId whenSeveral candidates:list:CandidateSeat", ["status", "candidates"],
+       enums={"status": ["CHOICE", "FIXED", "UNDETERMINED", "NO_SEAT_RESOLUTION", "NO_NEXT_STEP"],
+              "whenSeveral": ["first", "choice-required"]},
+       descs={"reasonCode": "Why the list is not known (UNDETERMINED: GATEWAY_UNDECIDED, WAIT_STATE_BEFORE_STEP, "
+                            "DATA_NOT_SUBMITTED, RESOLVED_AT_STEP, MODEL_NOT_READABLE) or empty (SEAT_UNRESOLVED)",
+              "stepId": "The model element that resolves the seat",
+              "whenSeveral": "CHOICE only: what the step does with several eligible seats and no pick"})
 schema("FieldChange", "Field-level change of the material payload between versions (CX-2, S09).",
        "field label from:any to:any changedBy changedAt:dt")
 schema("LifecycleEvent", "Task lifecycle event (FC-52).", "at:dt event by seatName actedFor")
@@ -1604,9 +1619,21 @@ op("post", "/tasks/bulk-complete", "bulkCompleteTasks", "Workspace", "Complete s
    "Runs as a batch, one task per transaction; each completion is bound to the task's current payload hash, SoD and power checks apply per task (D-34, VI.4 rule 5, R64).",
    ["R64", "VI.4", "R41", "D-34"], body="BulkCompleteRequest", resp=(202, "Batch"), cmd="task.bulk-complete", perm="task.write")
 op("get", "/tasks/{id}/candidates", "listTaskCandidates", "Workspace", "Eligible seats for the next step",
-   "Candidates computed on the server and re-validated at commit (S07, R82, K5–K7).", ["R82", "IX.5", "K5", "K7"],
+   "Candidates computed on the server. For a completion (action APPROVE, FORWARD, COMPLETE, RESUBMIT or none) "
+   "whose next step has a list (GET /tasks/{id}/next-step status CHOICE or FIXED): exactly the seats the model's "
+   "resolution rule for that step computes, the list a nextSeatId is re-validated against at commit (EV-M-1425). "
+   "Otherwise, and for the other actions, as before: the active seats of the current seat's org unit, filtered by a "
+   "role equal to the action (S07, R82, K5–K7).", ["R82", "IX.5", "K5", "K7"],
    params=TQ + [q("action", enum=["APPROVE", "FORWARD", "RETURN", "SEEK_CLARIFICATION", "REJECT", "REASSIGN", "DELEGATE", "RESUBMIT", "COMPLETE"])],
    resp=(200, "array:CandidateSeat"), perm="task.read", errors=GET_E)
+op("get", "/tasks/{id}/next-step", "getTaskNextStepCandidates", "Workspace", "Who can get the next step",
+   "EV-M-1425. The step after this task, from the model's own resolution rule for it. CHOICE: the actor picks one of "
+   "candidates (nextSeatId); with no pick one candidate is assigned, several follow whenSeveral (first, or "
+   "choice-required refused with 422 NEXT_SEAT_CHOICE_REQUIRED). FIXED: the step resolves exactly these seats. "
+   "UNDETERMINED: not known yet, see reasonCode (GATEWAY_UNDECIDED: decided by data not yet submitted); a pick is then "
+   "validated by the step itself. NO_SEAT_RESOLUTION: the next step has no seat configuration. NO_NEXT_STEP: the "
+   "process ends.", ["R82", "IX.5", "K5", "K7"],
+   params=TQ, resp=(200, "NextStepCandidates"), perm="task.read", errors=GET_E)
 op("get", "/tasks/{id}/diff", "getTaskDiff", "Workspace", "Field diff between case versions",
    "Material-payload field changes between two case versions (CX-2, S09, R43).", ["R43", "CX-2"],
    params=TQ + [q("from", "long", "From case version", required=True), q("to", "long", "To case version", required=True)],

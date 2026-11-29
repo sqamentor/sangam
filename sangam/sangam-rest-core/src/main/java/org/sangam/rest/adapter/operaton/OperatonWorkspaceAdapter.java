@@ -330,11 +330,38 @@ public class OperatonWorkspaceAdapter implements WorkspacePort {
 
     // ------------------------------------------------------------------ task extras
 
+    @Override // EV-M-1425: the next step's seats from the model's resolution rule (the list the commit re-checks)
+    public NextStepCandidates nextStepCandidates(RequestContext ctx, String taskId) {
+        internalDetail(ctx, taskId); // visibility as by get
+        String proposedSeat = proposedSeat(taskId);
+        return new NextStepPreview(repository).candidates(tasks, taskId,
+                s -> candidate(ctx, s, seatName(ctx, s), false, s.equals(proposedSeat)));
+    }
+
+    private String seatName(RequestContext ctx, String seatId) {
+        try {
+            return Objects.requireNonNullElse(admin.seat(ctx, seatId).name(), seatId);
+        } catch (ApiProblem notRegistered) {
+            return seatId;
+        }
+    }
+
+    private String proposedSeat(String taskId) {
+        return Objects.toString(rawVariable(taskId, PROPOSED_SEAT), null);
+    }
+
+    /**
+     * For a completion whose next step has a list (EV-M-1425: CHOICE or FIXED), exactly that list; otherwise, as
+     * before, the active seats of the current seat's org unit (by a role equal to the action), else the task's groups.
+     */
     @Override
     public List<CandidateSeat> candidates(RequestContext ctx, String taskId, String action) {
+        NextStepCandidates next = NextStepPreview.isCompletion(action) ? nextStepCandidates(ctx, taskId) : null;
+        if (next != null && ("CHOICE".equals(next.status()) || "FIXED".equals(next.status()))) {
+            return next.candidates();
+        }
         TaskPort.TaskDetail d = internalDetail(ctx, taskId);
-        Object proposed = rawVariable(taskId, PROPOSED_SEAT);
-        String proposedSeat = proposed == null ? null : String.valueOf(proposed);
+        String proposedSeat = proposedSeat(taskId);
         List<String> currentSeats = d.candidateGroups();
         String orgUnitId = null;
         for (String s : currentSeats) {

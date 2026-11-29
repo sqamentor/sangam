@@ -9568,7 +9568,10 @@ paths:
       tags:
       - Workspace
       summary: Eligible seats for the next step
-      description: Candidates computed on the server and re-validated at commit (S07, R82, K5–K7).
+      description: 'Candidates computed on the server. For a completion (action APPROVE, FORWARD, COMPLETE, RESUBMIT or none) whose next step
+        has a list (GET /tasks/{id}/next-step status CHOICE or FIXED): exactly the seats the model''s resolution rule for that step computes,
+        the list a nextSeatId is re-validated against at commit (EV-M-1425). Otherwise, and for the other actions, as before: the active seats
+        of the current seat''s org unit, filtered by a role equal to the action (S07, R82, K5–K7).'
       parameters:
       - name: id
         in: path
@@ -9604,6 +9607,44 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/CandidateSeat'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '421':
+          $ref: '#/components/responses/MisdirectedRequest'
+  /tasks/{id}/next-step:
+    get:
+      operationId: getTaskNextStepCandidates
+      tags:
+      - Workspace
+      summary: Who can get the next step
+      description: 'EV-M-1425. The step after this task, from the model''s own resolution rule for it. CHOICE: the actor picks one of candidates
+        (nextSeatId); with no pick one candidate is assigned, several follow whenSeveral (first, or choice-required refused with 422 NEXT_SEAT_CHOICE_REQUIRED).
+        FIXED: the step resolves exactly these seats. UNDETERMINED: not known yet, see reasonCode (GATEWAY_UNDECIDED: decided by data not yet
+        submitted); a pick is then validated by the step itself. NO_SEAT_RESOLUTION: the next step has no seat configuration. NO_NEXT_STEP: the
+        process ends.'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      x-sangam-permission: task.read
+      x-sangam-requirements:
+      - R82
+      - IX.5
+      - K5
+      - K7
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextStepCandidates'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -62253,8 +62294,13 @@ components:
           type: string
         nextSeatId:
           type: string
+          description: The seat chosen for the next step (EV-M-1425), carried as the variable sangamNextSeatId (pack alias selectedSeat). The
+            next step's resolution rule re-validates it against the list it recomputes at commit and refuses a seat off the list with 422 NEXT_SEAT_NOT_ELIGIBLE
+            (422 SOD_VIOLATION when it is the initiator's seat); when the next step cannot be previewed (GET /tasks/{id}/next-step UNDETERMINED)
+            the step itself validates it. Recorded as next_seat_id on the TASK_COMPLETED audit entry
         nextSeatReason:
           type: string
+          description: Why this seat was chosen; recorded as next_seat_reason on the TASK_COMPLETED audit entry
       required:
       - payloadHash
     CompleteTaskResult:
@@ -64754,6 +64800,38 @@ components:
           type: boolean
         proposed:
           type: boolean
+    NextStepCandidates:
+      type: object
+      description: The next step's eligible seats from the model's own resolution rule (EV-M-1425).
+      properties:
+        status:
+          type: string
+          enum:
+          - CHOICE
+          - FIXED
+          - UNDETERMINED
+          - NO_SEAT_RESOLUTION
+          - NO_NEXT_STEP
+        reasonCode:
+          type: string
+          description: 'Why the list is not known (UNDETERMINED: GATEWAY_UNDECIDED, WAIT_STATE_BEFORE_STEP, DATA_NOT_SUBMITTED, RESOLVED_AT_STEP,
+            MODEL_NOT_READABLE) or empty (SEAT_UNRESOLVED)'
+        stepId:
+          type: string
+          description: The model element that resolves the seat
+        whenSeveral:
+          type: string
+          enum:
+          - first
+          - choice-required
+          description: 'CHOICE only: what the step does with several eligible seats and no pick'
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/CandidateSeat'
+      required:
+      - status
+      - candidates
     FieldChange:
       type: object
       description: Field-level change of the material payload between versions (CX-2, S09).

@@ -288,6 +288,18 @@ public class SangamRestAutoConfiguration {
      * SoD refusal audit ({@code SOD_VIOLATION_BLOCKED}) commits through the bound {@code DenialAudit} (the server binds
      * one on its {@code sangam-security-audit} leaf pool); without one, the adapter's main-pool fallback.
      */
+    /**
+     * EV-M-1425: the platform default for several eligible seats and no pick, {@code sangam.engine.next-assignee.
+     * when-several} = {@code first} (default) or {@code choice-required}; a step's own {@code whenSeveral} wins.
+     */
+    @Bean
+    public org.springframework.beans.factory.InitializingBean sangamNextAssigneeDefault(
+            org.springframework.core.env.Environment env) {
+        return () -> org.sangam.core.assignment.NextAssignee.setDefaultWhenSeveral(
+                org.sangam.core.assignment.NextAssignee.WhenSeveral.parse(
+                        env.getProperty(org.sangam.core.assignment.NextAssignee.PROPERTY)));
+    }
+
     @Bean
     @ConditionalOnMissingBean
     public TaskPort sangamTaskPort(ProcessEngine engine, TxSupport tx, AuditPort audit, RestProperties props,
@@ -295,6 +307,7 @@ public class SangamRestAutoConfiguration {
             ObjectProvider<org.sangam.rest.adapter.jdbc.DenialAudit> denialAudit) {
         OperatonTaskAdapter adapter = new OperatonTaskAdapter(engine.getTaskService(), engine.getRuntimeService(),
                 engine.getHistoryService(), engine.getFormService(), tx, audit, props);
+        adapter.setNextStepPreview(new org.sangam.rest.adapter.operaton.NextStepPreview(engine.getRepositoryService()));
         // SL-77: required fields of the task's Sangam form are enforced on completion.
         adapter.setFormRequirements(new org.sangam.rest.adapter.operaton.TaskFormRequirements(
                 engine.getRepositoryService()));
