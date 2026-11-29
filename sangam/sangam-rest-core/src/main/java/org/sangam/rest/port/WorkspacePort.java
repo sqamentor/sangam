@@ -92,6 +92,15 @@ public interface WorkspacePort {
                          boolean outOfHierarchy, boolean proposed) {
     }
 
+    /**
+     * EV-M-1425: the next step's eligible seats. {@code candidates} is non-empty only for CHOICE and FIXED; a
+     * {@code nextSeatId} on completion must then be one of them (re-checked at commit). {@code whenSeveral} is
+     * {@code first} or {@code choice-required} for CHOICE.
+     */
+    record NextStepCandidates(String status, String reasonCode, String stepId, String whenSeveral,
+                              List<CandidateSeat> candidates) {
+    }
+
     record FieldChange(String field, String label, Object from, Object to, String changedBy, Instant changedAt) {
     }
 
@@ -133,6 +142,15 @@ public interface WorkspacePort {
     OpsPort.Batch bulkComplete(RequestContext ctx, BulkCompleteRequest request);
 
     List<CandidateSeat> candidates(RequestContext ctx, String taskId, String action);
+
+    /**
+     * EV-M-1425: who can get the step after this task, from the model's own resolution rule for that step
+     * ({@code status} CHOICE / FIXED / UNDETERMINED / NO_SEAT_RESOLUTION / NO_NEXT_STEP, with {@code reasonCode} when
+     * undetermined). The default (a port without a model) says UNDETERMINED / MODEL_NOT_READABLE.
+     */
+    default NextStepCandidates nextStepCandidates(RequestContext ctx, String taskId) {
+        return new NextStepCandidates("UNDETERMINED", "MODEL_NOT_READABLE", null, null, List.of());
+    }
 
     /** Field-level changes of the material payload between two case versions (CX-2, S09). */
     List<FieldChange> diff(RequestContext ctx, String taskId, long fromVersion, long toVersion);

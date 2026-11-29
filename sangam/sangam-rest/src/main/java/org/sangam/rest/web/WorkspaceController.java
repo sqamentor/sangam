@@ -117,6 +117,16 @@ public class WorkspaceController {
         return Lists.ok(workspace.candidates(ctx, id, action));
     }
 
+    /**
+     * EV-M-1425: the next step's eligible seats from the model's own resolution rule (the list the commit re-checks),
+     * or why they cannot be determined yet ({@code status} UNDETERMINED with {@code reasonCode}).
+     */
+    @GetMapping("/tasks/{id}/next-step")
+    public WorkspacePort.NextStepCandidates nextStep(RequestContext ctx, @PathVariable String id) {
+        permissions.require(ctx, Permissions.TASK_READ);
+        return workspace.nextStepCandidates(ctx, id);
+    }
+
     @GetMapping("/tasks/{id}/diff")
     public ResponseEntity<List<WorkspacePort.FieldChange>> diff(RequestContext ctx, @PathVariable String id,
                                                                 @RequestParam long from, @RequestParam long to) {
