@@ -41,7 +41,7 @@ def bank_account_opening():
                         'caseType=ACCOUNT_OPENING;routingDecisionKey=sec-bank-ao-checker;'
                         'powersDecisionKey=sec-bank-ao-powers;executionConnector=cbs.accountOpen;'
                         'executionStep=open-account;reconcileRequired=false;outputTemplate=welcome-kit;'
-                        'appealAllowed=false;vcipSeat=VCIP-OFFICIAL;complianceSeat=AML-COMPLIANCE;'
+                        'appealAllowed=false;vcipSeat=VCIP-OFFICIAL;complianceSeat=AML-COMPLIANCE-BRANCH;'
                         'eddSeat=BRANCH-HEAD')
     cg = s.xgw('ao_consentGw', 'Consent for KYC?')
     s.seq(st, d, cg)
@@ -138,7 +138,7 @@ def bank_account_opening():
         ('OPS-MAKER', 'OPSMAKER', 'OPS-CHECKER', 'Operations maker', 'संचालन निर्माता'),
         ('OPS-CHECKER', 'OPSCHECKER', 'BRANCH-HEAD', 'Operations checker', 'संचालन जाँचकर्ता'),
         ('VCIP-OFFICIAL', 'VCIP', 'BRANCH-HEAD', 'V-CIP official', 'वी-सीआईपी अधिकारी'),
-        ('AML-COMPLIANCE', 'COMPLIANCE', None, 'AML compliance officer', 'धन-शोधन निवारण अनुपालन अधिकारी'),
+        ('AML-COMPLIANCE-BRANCH', 'COMPLIANCE', None, 'AML compliance officer', 'धन-शोधन निवारण अनुपालन अधिकारी'),
         ('BRANCH-HEAD', 'BRANCHHEAD', None, 'Branch head', 'शाखा प्रमुख')], 'bao')
     pk.accept('SEC-BANK-AO-1', 'V-CIP dropped call is rescheduled, not failed', ['SEC-BANK-002'],
               'kycMode = VCIP; CKYCR has no record, PAN valid, screening clear (simulator answers, SL-115)',
@@ -351,12 +351,12 @@ def bank_loan_origination():
     powers(pk, 'sec-bank-loan-powers', [('BRANCHMGR', 1000000, ''), ('ZONALCREDIT', 50000000, ''),
                                         ('CREDITHEAD', 5000000000, '')])
     simple_seeds(pk, 'BRANCH-LO', [
-        ('CREDIT-ANALYST', 'ANALYST', 'BRANCH-MGR', 'Credit analyst', 'ऋण विश्लेषक'),
-        ('LEGAL-OFFICER', 'LEGAL', 'BRANCH-MGR', 'Legal officer', 'विधि अधिकारी'),
-        ('VALUER', 'VALUER', 'BRANCH-MGR', 'Empanelled valuer', 'पैनलबद्ध मूल्यांकक'),
-        ('BRANCH-MGR', 'BRANCHMGR', 'ZONAL-CREDIT', 'Branch manager', 'शाखा प्रबंधक'),
-        ('ZONAL-CREDIT', 'ZONALCREDIT', 'CREDIT-HEAD', 'Zonal credit head', 'क्षेत्रीय ऋण प्रमुख'),
-        ('CREDIT-HEAD', 'CREDITHEAD', None, 'Chief credit officer', 'मुख्य ऋण अधिकारी'),
+        ('CREDIT-ANALYST', 'ANALYST', 'BRANCH-MGR-LO', 'Credit analyst', 'ऋण विश्लेषक'),
+        ('LEGAL-OFFICER', 'LEGAL', 'BRANCH-MGR-LO', 'Legal officer', 'विधि अधिकारी'),
+        ('VALUER', 'VALUER', 'BRANCH-MGR-LO', 'Empanelled valuer', 'पैनलबद्ध मूल्यांकक'),
+        ('BRANCH-MGR-LO', 'BRANCHMGR', 'ZONAL-CREDIT-LO', 'Branch manager', 'शाखा प्रबंधक'),
+        ('ZONAL-CREDIT-LO', 'ZONALCREDIT', 'CREDIT-HEAD-LO', 'Zonal credit head', 'क्षेत्रीय ऋण प्रमुख'),
+        ('CREDIT-HEAD-LO', 'CREDITHEAD', None, 'Chief credit officer', 'मुख्य ऋण अधिकारी'),
         ('CREDIT-COMM-1', 'COMMITTEE', None, 'Credit committee member 1', 'ऋण समिति सदस्य 1'),
         ('CREDIT-COMM-2', 'COMMITTEE', None, 'Credit committee member 2', 'ऋण समिति सदस्य 2'),
         ('CREDIT-COMM-3', 'COMMITTEE', None, 'Credit committee member 3', 'ऋण समिति सदस्य 3')], 'blo')
@@ -469,11 +469,11 @@ def bank_collections():
     simple_seeds(pk, 'COLLECTIONS', [
         ('COLL-AGENT-1', 'AGENT', 'COLL-SUPERVISOR', 'Collection agent 1', 'वसूली एजेंट 1'),
         ('COLL-AGENT-2', 'AGENT', 'COLL-SUPERVISOR', 'Collection agent 2', 'वसूली एजेंट 2'),
-        ('COLL-SUPERVISOR', 'SUPERVISOR', 'BRANCH-MGR', 'Collections supervisor', 'वसूली पर्यवेक्षक'),
-        ('AUTHORISED-OFFICER', 'AO', 'BRANCH-MGR', 'Authorised officer (SARFAESI)', 'प्राधिकृत अधिकारी (सरफेसी)'),
-        ('BRANCH-MGR', 'BRANCHMGR', 'ZONAL-CREDIT', 'Branch manager', 'शाखा प्रबंधक'),
-        ('ZONAL-CREDIT', 'ZONALCREDIT', 'CREDIT-HEAD', 'Zonal credit head', 'क्षेत्रीय ऋण प्रमुख'),
-        ('CREDIT-HEAD', 'CREDITHEAD', None, 'Chief credit officer', 'मुख्य ऋण अधिकारी')], 'bco')
+        ('COLL-SUPERVISOR', 'SUPERVISOR', 'BRANCH-MGR-COLL', 'Collections supervisor', 'वसूली पर्यवेक्षक'),
+        ('AUTHORISED-OFFICER', 'AO', 'BRANCH-MGR-COLL', 'Authorised officer (SARFAESI)', 'प्राधिकृत अधिकारी (सरफेसी)'),
+        ('BRANCH-MGR-COLL', 'BRANCHMGR', 'ZONAL-CREDIT-COLL', 'Branch manager', 'शाखा प्रबंधक'),
+        ('ZONAL-CREDIT-COLL', 'ZONALCREDIT', 'CREDIT-HEAD-COLL', 'Zonal credit head', 'क्षेत्रीय ऋण प्रमुख'),
+        ('CREDIT-HEAD-COLL', 'CREDITHEAD', None, 'Chief credit officer', 'मुख्य ऋण अधिकारी')], 'bco')
 
 
 def bank_loan_closure():
@@ -526,7 +526,7 @@ def bank_loan_closure():
     noc = s.conn('lc_noc', 'Issue NOC', 'docs.noc', 'issue', 'submit', 'loanAccountNo,customerId', 'noc', step='noc')
     s.flow(sat, noc)
     comp = s.user('lc_compute', 'Compute compensation (Rs 5,000 / day, delay attributable) | क्षतिपूर्ति की गणना',
-                  'BRANCH-MGR', form='sec-bank-loan-closure/compensation', decision=None,
+                  'BRANCH-MGR-LC', form='sec-bank-loan-closure/compensation', decision=None,
                   fields=['delayDays*', 'compensationAmount*', 'remarks'], sod=True)
     g2 = s.xgw('lc_compGw', 'Released late?')
     m2 = s.xgw('lc_compMerge')
@@ -540,11 +540,11 @@ def bank_loan_closure():
     s.flow(pg, m2, None, 'not attributable', default=True)
     s.flow(pay, m2)
     s.flow(m2, end_ok(p, s, 'lc_end', 'Closed'))
-    simple_seeds(pk, 'BRANCH-LC', [('DOCS-CUSTODIAN', 'CUSTODIAN', 'BRANCH-MGR', 'Documents custodian', 'दस्तावेज़ अभिरक्षक'),
-                                   ('BRANCH-MGR', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक'),
+    simple_seeds(pk, 'BRANCH-LC', [('DOCS-CUSTODIAN', 'CUSTODIAN', 'BRANCH-MGR-LC', 'Documents custodian', 'दस्तावेज़ अभिरक्षक'),
+                                   ('BRANCH-MGR-LC', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक'),
                                    # SD-561 A: the compensation release sanction routes by the core competent-authority
                                    # table (SO for this amount band); the office holds that seat
-                                   ('BRANCH-LC-SO', 'SO', 'BRANCH-MGR', 'Compensation sanctioning officer', 'क्षतिपूर्ति स्वीकृति अधिकारी')], 'blc')
+                                   ('BRANCH-LC-SO', 'SO', 'BRANCH-MGR-LC', 'Compensation sanctioning officer', 'क्षतिपूर्ति स्वीकृति अधिकारी')], 'blc')
 
 
 def bank_payment():
@@ -568,7 +568,7 @@ def bank_payment():
                         'routingDecisionKey=sec-bank-pay-checker;powersDecisionKey=sec-bank-pay-powers;'
                         'executionConnector=bank.transfer;executionStep=pay;reconcileRequired=true;'
                         'executionPayloadFields=payee,account,ifsc,amount,paymentRail;outputTemplate=payment-advice;'
-                        'appealAllowed=false;complianceSeat=AML-COMPLIANCE')
+                        'appealAllowed=false;complianceSeat=AML-COMPLIANCE-TSY')
     # SL-115: beneficiary validation and screening fail closed (each cleared before its query; no default stands in)
     bve, bv = checked_query(s, 'py_bene', 'Validate beneficiary name', 'bene.validate', 'lookup', 'account,ifsc,payee',
                             'bene', ['beneNameMatch'])
@@ -673,7 +673,7 @@ def bank_payment():
         ('PAY-CHECKER', 'PAYCHECKER', 'PAY-AUTH', 'Payment checker', 'भुगतान जाँचकर्ता'),
         ('PAY-AUTH', 'PAYAUTH', 'TREASURY-HEAD', 'Payment authoriser', 'भुगतान प्राधिकारी'),
         ('TREASURY-HEAD', 'TREASURYHEAD', None, 'Head of treasury operations', 'कोष संचालन प्रमुख'),
-        ('AML-COMPLIANCE', 'COMPLIANCE', None, 'AML compliance officer', 'धन-शोधन निवारण अनुपालन अधिकारी')], 'bpy')
+        ('AML-COMPLIANCE-TSY', 'COMPLIANCE', None, 'AML compliance officer', 'धन-शोधन निवारण अनुपालन अधिकारी')], 'bpy')
     pk.accept('SEC-BANK-PY-1', 'Above-band payment needs two different approvers', ['SEC-BANK-020', 'UP-05'],
               'amount = 3,000,000 by NEFT; beneficiary name matches, screening clear (simulator answers, SL-115)',
               'the checker approves', 'an authoriser task opens; the checker cannot take it',
@@ -696,7 +696,7 @@ def bank_aml():
     st = start_form(p, s, 'am_start', 'Alert raised (TMS or staff referral)', 'sec-bank-aml-str/alert',
                     'AML alert | धन-शोधन चेतावनी', ['customerId*', 'alertType*', 'alertScore', 'description'])
     d = s.setv('am_defaults', 'Configuration', defaults='alertType=STRUCTURING;alertScore=50;l1Seat=AML-L1;'
-               'l2Seat=AML-L2;poSeat=PRINCIPAL-OFFICER;strSla=7D')
+               'l2Seat=AML-L2;poSeat=PRINCIPAL-OFFICER-AML;strSla=7D')
     pr = s.rule('am_prio', 'Alert priority (DMN)', 'sec-bank-aml-priority')
     s.seq(st, d, pr)
     l1e, l1d = s.sla_task('am_l1', 'L1 alert triage | एल1 चेतावनी प्राथमिक जाँच', 'l1Seat', form='sec-bank-aml-str/l1',
@@ -747,7 +747,7 @@ def bank_aml():
     c = pk.proc('sangam-sec-bank-ctr', 'Monthly cash transaction report', '', start={'materialFields': 'period'})
     s = c.root
     t = s.start('ctr_timer', 'First of the month', timer_cycle='0 0 6 1 * ?', initiator=None)
-    d = s.setv('ctr_defaults', 'Configuration', defaults='poSeat=PRINCIPAL-OFFICER')
+    d = s.setv('ctr_defaults', 'Configuration', defaults='poSeat=PRINCIPAL-OFFICER-AML')
     q_ = s.conn('ctr_pull', 'Cash transactions of the month', 'cbs.cashTxns', 'month', 'query', None, 'cash')
     re_, rd = s.sla_task('ctr_review', 'Review CTR (file by the 15th) | सीटीआर की समीक्षा (15 तारीख तक)', 'poSeat',
                          form='sec-bank-aml-str/ctr', decision=None, fields=['remarks'], spec='10D')
@@ -756,8 +756,8 @@ def bank_aml():
     s.flow(rd, sub)
     s.flow(sub, s.end('ctr_end', 'CTR filed'))
     simple_seeds(pk, 'AML-CELL', [('AML-L1', 'L1', 'AML-L2', 'AML analyst L1', 'धन-शोधन विश्लेषक एल1'),
-                                  ('AML-L2', 'L2', 'PRINCIPAL-OFFICER', 'AML investigator L2', 'धन-शोधन अन्वेषक एल2'),
-                                  ('PRINCIPAL-OFFICER', 'PO', None, 'Principal Officer (PMLA)', 'प्रधान अधिकारी (पीएमएलए)')],
+                                  ('AML-L2', 'L2', 'PRINCIPAL-OFFICER-AML', 'AML investigator L2', 'धन-शोधन अन्वेषक एल2'),
+                                  ('PRINCIPAL-OFFICER-AML', 'PO', None, 'Principal Officer (PMLA)', 'प्रधान अधिकारी (पीएमएलए)')],
                  'bam')
 
 
@@ -888,7 +888,7 @@ def bank_cheque():
     n = s.notify('cq_notify', 'Tell the customer the same day', 'cheque-returned', 'sms,email', 'applicantRef')
     r = s.rule('cq_rule', 'Charges and repeated dishonour (DMN)', 'sec-bank-cheque-rules')
     s.seq(st, d, m, n, r)
-    wd = s.user('cq_withdraw', 'Withdraw cheque facility (repeated dishonour) | चेक सुविधा वापस लें', 'BRANCH-MGR',
+    wd = s.user('cq_withdraw', 'Withdraw cheque facility (repeated dishonour) | चेक सुविधा वापस लें', 'BRANCH-MGR-CLR',
                 form='sec-bank-cheque-return/withdraw', decision=None, fields=['remarks*'])
     g, mg = maybe(s, 'cq_rep', 'withdrawChequeBook', wd, wd, 'Repeated dishonour?')
     s.flow(r, g)
@@ -927,8 +927,8 @@ def bank_cheque():
              'dishonour four times in a financial year for 1 crore or more'),
             ([q('FUNDS_INSUFFICIENT'), '-', '-'], ['false', '500'], ''),
             (['-', '-', '-'], ['false', '0'], 'technical reasons: no charge to the customer')])
-    simple_seeds(pk, 'CLEARING', [('PAYEE-DESK', 'PAYEE', 'BRANCH-MGR', 'Payee legal desk', 'आदाता विधि डेस्क'),
-                                  ('BRANCH-MGR', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक')], 'bcq')
+    simple_seeds(pk, 'CLEARING', [('PAYEE-DESK', 'PAYEE', 'BRANCH-MGR-CLR', 'Payee legal desk', 'आदाता विधि डेस्क'),
+                                  ('BRANCH-MGR-CLR', 'BRANCHMGR', None, 'Branch manager', 'शाखा प्रबंधक')], 'bcq')
 
 
 def bank_dispute():
@@ -1136,7 +1136,7 @@ def fin_cyber():
     st = start_form(p, s, 'ci_start', 'Incident detected', 'sec-fin-cyber-incident/raise', 'Cyber incident | साइबर घटना',
                     ['incidentSummary*', 'incidentCategory*', 'priority*', 'personalDataAffected', 'regulatedBy*'])
     d = s.setv('ci_defaults', 'Configuration', defaults='incidentCategory=MALWARE;personalDataAffected=false;'
-               'regulatedBy=RBI;socSeat=SOC-LEAD;cisoSeat=CISO;dpoSeat=DPO')
+               'regulatedBy=RBI;socSeat=SOC-LEAD;cisoSeat=CISO;dpoSeat=DPO-SECOPS')
     r = s.rule('ci_rules', 'Reporting obligations (DMN)', 'sec-fin-incident-reporting')
     fk = s.pgw('ci_fork', 'Contain and report in parallel')
     jn = s.pgw('ci_join', 'All done')
@@ -1191,7 +1191,7 @@ def fin_cyber():
              'RBI / IRDAI: 6 hours; RCA (SYNTHETIC 21 days); DPDP Rules r.7: 72 hours')])
     simple_seeds(pk, 'SECOPS', [('SOC-LEAD', 'SOC', 'CISO', 'SOC lead', 'एसओसी प्रमुख'),
                                 ('CISO', 'CISO', None, 'Chief information security officer', 'मुख्य सूचना सुरक्षा अधिकारी'),
-                                ('DPO', 'DPO', None, 'Data protection officer', 'डेटा संरक्षण अधिकारी')], 'fci')
+                                ('DPO-SECOPS', 'DPO', None, 'Data protection officer', 'डेटा संरक्षण अधिकारी')], 'fci')
 
 
 # ============================================================================================ NBFC / fintech
@@ -1286,8 +1286,8 @@ def nbfc_digital_lending():
     authority(pk, 'sec-nbfc-dl-authority', 'Digital loan authority', [('<= 200000', 'CREDITOFFICER', ''),
                                                                        ('-', 'CREDITHEAD', '')])
     powers(pk, 'sec-nbfc-dl-powers', [('CREDITOFFICER', 200000, ''), ('CREDITHEAD', 50000000, '')])
-    simple_seeds(pk, 'NBFC-CREDIT', [('CREDIT-OFFICER', 'CREDITOFFICER', 'CREDIT-HEAD', 'Credit officer (RE)', 'ऋण अधिकारी'),
-                                     ('CREDIT-HEAD', 'CREDITHEAD', None, 'Head of credit (RE)', 'ऋण प्रमुख')], 'ndl')
+    simple_seeds(pk, 'NBFC-CREDIT', [('CREDIT-OFFICER', 'CREDITOFFICER', 'CREDIT-HEAD-NBFC', 'Credit officer (RE)', 'ऋण अधिकारी'),
+                                     ('CREDIT-HEAD-NBFC', 'CREDITHEAD', None, 'Head of credit (RE)', 'ऋण प्रमुख')], 'ndl')
 
 
 # ============================================================================================ capital markets
@@ -1364,8 +1364,8 @@ def cap_onboarding():
             (['-'], [q('EQUITY,MF,FNO,COMMODITY')], '')])
     authority(pk, 'sec-cap-checker', 'Onboarding checker', [('-', 'COMPLIANCE', '')])
     powers(pk, 'sec-cap-powers', [('COMPLIANCE', 1000000000, '')])
-    simple_seeds(pk, 'BROKER-DP', [('KYC-OFFICER', 'KYC', 'COMPLIANCE-OFFICER', 'KYC officer', 'केवाईसी अधिकारी'),
-                                   ('COMPLIANCE-OFFICER', 'COMPLIANCE', None, 'Compliance officer', 'अनुपालन अधिकारी')], 'cio')
+    simple_seeds(pk, 'BROKER-DP', [('KYC-OFFICER', 'KYC', 'COMPLIANCE-OFFICER-DP', 'KYC officer', 'केवाईसी अधिकारी'),
+                                   ('COMPLIANCE-OFFICER-DP', 'COMPLIANCE', None, 'Compliance officer', 'अनुपालन अधिकारी')], 'cio')
 
 
 # ============================================================================================ insurance
@@ -1491,7 +1491,7 @@ def ins_motor_claim():
                         'powersDecisionKey=sec-ins-claim-powers;sanctionSla=7D;executionConnector=claims.pay;'
                         'executionStep=pay-claim;reconcileRequired=true;executionPayloadFields=policyNo,amount,garageId;'
                         'garageId=REIMBURSEMENT;outputTemplate=settlement-letter;appellateSeat=GRIEVANCE-CELL;'
-                        'handlerSeat=CLAIMS-HANDLER')
+                        'handlerSeat=CLAIMS-HANDLER-MOTOR')
     # SL-115: the cover check fails closed (cleared before the query; no default stands in)
     cve, cv = checked_query(s, 'mc_cover', 'Cover check', 'policy.coverCheck', 'check', 'policyNo,lossDate', 'cover',
                             ['coverActive'])
@@ -1589,12 +1589,12 @@ def ins_motor_claim():
     powers(pk, 'sec-ins-claim-powers', [('CLAIMSMGR', 200000, ''), ('ZONALCLAIMS', 2500000, ''),
                                         ('CLAIMSHEAD', 1000000000, '')])
     simple_seeds(pk, 'CLAIMS-MOTOR', [
-        ('CLAIMS-HANDLER', 'HANDLER', 'CLAIMS-MGR', 'Claims handler', 'दावा संचालक'),
-        ('SIU', 'SIU', 'CLAIMS-HEAD', 'Special investigation unit', 'विशेष जाँच इकाई'),
-        ('TP-LEGAL', 'LEGAL', 'CLAIMS-HEAD', 'Third-party legal desk', 'तृतीय पक्ष विधि डेस्क'),
-        ('CLAIMS-MGR', 'CLAIMSMGR', 'ZONAL-CLAIMS', 'Claims manager', 'दावा प्रबंधक'),
-        ('ZONAL-CLAIMS', 'ZONALCLAIMS', 'CLAIMS-HEAD', 'Zonal claims head', 'क्षेत्रीय दावा प्रमुख'),
-        ('CLAIMS-HEAD', 'CLAIMSHEAD', None, 'Head of claims', 'दावा प्रमुख'),
+        ('CLAIMS-HANDLER-MOTOR', 'HANDLER', 'CLAIMS-MGR-MOTOR', 'Claims handler', 'दावा संचालक'),
+        ('SIU', 'SIU', 'CLAIMS-HEAD-MOTOR', 'Special investigation unit', 'विशेष जाँच इकाई'),
+        ('TP-LEGAL', 'LEGAL', 'CLAIMS-HEAD-MOTOR', 'Third-party legal desk', 'तृतीय पक्ष विधि डेस्क'),
+        ('CLAIMS-MGR-MOTOR', 'CLAIMSMGR', 'ZONAL-CLAIMS', 'Claims manager', 'दावा प्रबंधक'),
+        ('ZONAL-CLAIMS', 'ZONALCLAIMS', 'CLAIMS-HEAD-MOTOR', 'Zonal claims head', 'क्षेत्रीय दावा प्रमुख'),
+        ('CLAIMS-HEAD-MOTOR', 'CLAIMSHEAD', None, 'Head of claims', 'दावा प्रमुख'),
         ('GRIEVANCE-CELL', 'GRIEVANCE', None, 'Grievance cell (review)', 'शिकायत प्रकोष्ठ (पुनर्विचार)')], 'imc')
 
 
@@ -1621,7 +1621,7 @@ def ins_health_cashless():
                         'networkHospital=true;tpaSeat=TPA-DOCTOR;executionConnector=hcx.settle;'
                         'executionStep=settle;verifyApproval=false;reconcileRequired=false;'
                         'executionPayloadFields=policyNo,hospitalId,approvedAmount;approvedAmount=@estimatedCost;'
-                        'appellateSeat=CLAIMS-REVIEW-COMMITTEE')
+                        'appellateSeat=CLAIMS-REVIEW-COMMITTEE-HEALTH')
     tat = s.rule('hc_tat', 'Health claim timelines (DMN)', 'sec-ins-health-tat')
     # SL-115: the cover check fails closed (cleared before the query; no default stands in)
     cve, cv = checked_query(s, 'hc_cover', 'Cover and NHCX eligibility', 'hcx.eligibility', 'eligibility',
@@ -1695,7 +1695,7 @@ def ins_health_cashless():
            [(['-'], [q('1H'), q('3H'), q('15D')], '1 hour / 3 hours (primary); reimbursement 15 days (SYNTHETIC, within the 30-day limit)')])
     simple_seeds(pk, 'TPA', [('TPA-DOCTOR', 'TPADOCTOR', 'TPA-HEAD', 'TPA medical officer', 'टीपीए चिकित्सा अधिकारी'),
                              ('TPA-HEAD', 'TPAHEAD', None, 'Head of health claims', 'स्वास्थ्य दावा प्रमुख'),
-                             ('CLAIMS-REVIEW-COMMITTEE', 'CRC', None, 'Claims review committee', 'दावा समीक्षा समिति')],
+                             ('CLAIMS-REVIEW-COMMITTEE-HEALTH', 'CRC', None, 'Claims review committee', 'दावा समीक्षा समिति')],
                  'ihc')
 
 

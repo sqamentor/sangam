@@ -11,7 +11,7 @@
       "role": "EDMD",
       "office": "HOSPITAL",
       "level": "HEAD_OFFICE",
-      "reportsTo": "REV-CYCLE-MGR",
+      "reportsTo": "REV-CYCLE-MGR-HOSP",
       "name": {
         "en": "Emergency physician",
         "es": "Médico de urgencias"
@@ -22,25 +22,25 @@
       "role": "ACCESS",
       "office": "HOSPITAL",
       "level": "HEAD_OFFICE",
-      "reportsTo": "REV-CYCLE-MGR",
+      "reportsTo": "REV-CYCLE-MGR-HOSP",
       "name": {
         "en": "Patient access",
         "es": "Admisión de pacientes"
       }
     },
     {
-      "id": "FINANCIAL-COUNSELOR",
+      "id": "FINANCIAL-COUNSELOR-HOSP",
       "role": "FINCOUNSEL",
       "office": "HOSPITAL",
       "level": "HEAD_OFFICE",
-      "reportsTo": "REV-CYCLE-MGR",
+      "reportsTo": "REV-CYCLE-MGR-HOSP",
       "name": {
         "en": "Financial counselor",
         "es": "Asesor financiero"
       }
     },
     {
-      "id": "REV-CYCLE-MGR",
+      "id": "REV-CYCLE-MGR-HOSP",
       "role": "RCM",
       "office": "HOSPITAL",
       "level": "HEAD_OFFICE",
@@ -65,14 +65,14 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "FINANCIAL-COUNSELOR",
-      "person": "uel.financial-counselor",
+      "seat": "FINANCIAL-COUNSELOR-HOSP",
+      "person": "uel.financial-counselor-hosp",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
     {
-      "seat": "REV-CYCLE-MGR",
-      "person": "uel.rev-cycle-mgr",
+      "seat": "REV-CYCLE-MGR-HOSP",
+      "person": "uel.rev-cycle-mgr-hosp",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

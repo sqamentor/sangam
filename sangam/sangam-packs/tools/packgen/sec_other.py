@@ -32,7 +32,7 @@ def health_admission():
                     ['patientName*', 'abhaNumber', 'admissionType*', 'payerType*', 'wardType', 'applicantRef'])
     d = s.setv('ad_defaults', 'Configuration',
                defaults='patientName=@customerId;abhaNumber=null;admissionType=EMERGENCY;payerType=SELF;wardType=GENERAL;'
-                        'consentGiven=false;erSeat=ER-DOCTOR;admitSeat=ADMISSION-DESK;doctorSeat=TREATING-DOCTOR;'
+                        'consentGiven=false;erSeat=ER-DOCTOR;admitSeat=ADMISSION-DESK;doctorSeat=TREATING-DOCTOR-HOSP;'
                         'billingSeat=BILLING;applicantRef=@patientName')
     ab = s.conn('ad_abha', 'Verify ABHA', 'abdm.abhaVerify', 'verify', 'query', 'abhaNumber', 'abha')
     g, m = maybe(s, 'ad_abhaOpt', 'abhaNumber != null', ab, ab, 'ABHA given?')
@@ -99,7 +99,7 @@ def health_admission():
     simple_seeds(pk, 'HOSPITAL', [
         ('ER-DOCTOR', 'ERDOCTOR', 'MED-SUPT', 'Emergency physician', 'आपातकालीन चिकित्सक'),
         ('ADMISSION-DESK', 'ADMISSION', 'MED-SUPT', 'Admission desk', 'भर्ती डेस्क'),
-        ('TREATING-DOCTOR', 'DOCTOR', 'MED-SUPT', 'Treating doctor', 'उपचारकर्ता चिकित्सक'),
+        ('TREATING-DOCTOR-HOSP', 'DOCTOR', 'MED-SUPT', 'Treating doctor', 'उपचारकर्ता चिकित्सक'),
         ('BILLING', 'BILLING', 'MED-SUPT', 'Billing', 'बिलिंग'),
         ('MED-SUPT', 'MS', None, 'Medical superintendent', 'चिकित्सा अधीक्षक')], 'had')
 
@@ -121,7 +121,7 @@ def health_abdm_consent():
                     'Request health records | स्वास्थ्य अभिलेख का अनुरोध',
                     ['patientName*', 'abhaNumber*', 'purposeOfUse*', 'hiTypes*', 'consentValidity'])
     d = s.setv('hx_defaults', 'Configuration', defaults='abhaNumber=@customerId;purposeOfUse=CAREMGT;'
-               'hiTypes=DiagnosticReport,Prescription;consentValidity=P30D;clinicianSeat=TREATING-DOCTOR')
+               'hiTypes=DiagnosticReport,Prescription;consentValidity=P30D;clinicianSeat=TREATING-DOCTOR-HIU')
     bg = s.xgw('hx_btgGw', 'Break the glass?')
     s.seq(st, d, bg)
     bt = s.user('hx_btg', 'Emergency access justification | आपातकालीन पहुँच का औचित्य', '${clinicianSeat}',
@@ -169,7 +169,7 @@ def health_abdm_consent():
     s.flow(cv, pj)
     pu = s.conn('hx_purge', 'Purge fetched records', 'records.purge', 'purge', 'submit', 'abhaNumber', 'purge', step='purge')
     s.seq(pj, pu, end_ok(p, s, 'hx_end', 'Consent lifecycle closed'))
-    simple_seeds(pk, 'HIU', [('TREATING-DOCTOR', 'DOCTOR', 'PRIVACY-OFFICER', 'Treating doctor', 'उपचारकर्ता चिकित्सक'),
+    simple_seeds(pk, 'HIU', [('TREATING-DOCTOR-HIU', 'DOCTOR', 'PRIVACY-OFFICER', 'Treating doctor', 'उपचारकर्ता चिकित्सक'),
                              ('PRIVACY-OFFICER', 'PRIVACY', None, 'Privacy officer', 'गोपनीयता अधिकारी')], 'hhx')
 
 
@@ -716,7 +716,7 @@ def mfg_batch_release():
                {'processKey': 'sangam-up18-capa', 'linkType': 'deviation', 'inherit': 'batchNo,productCode'})
     g2, m2 = maybe(s, 'br_devOpt', 'deviationFound', dv, dv, 'Deviation?')
     s.flow(qg, g2, None, 'accept', default=True)
-    qa = s.user('br_qa', 'QA review and release decision | क्यूए समीक्षा एवं निर्गमन निर्णय', 'QA-HEAD',
+    qa = s.user('br_qa', 'QA review and release decision | क्यूए समीक्षा एवं निर्गमन निर्णय', 'QA-HEAD-PLANT',
                 form='sec-mfg-batch-release/qa', decision=('releaseDecision', ['release', 'reject']), fields=['remarks*'],
                 sod=True, bind='release')
     s.flow(m2, qa)
@@ -730,8 +730,8 @@ def mfg_batch_release():
     rj = s.end('br_endRejected', 'Batch rejected')
     s.flow(rg, rj, None, 'reject', default=True)
     s.flow(qg, rj, "qcDecision == 'reject'", 'QC failed')
-    simple_seeds(pk, 'PLANT', [('QC-ANALYST', 'QC', 'QA-HEAD', 'QC analyst', 'गुणवत्ता नियंत्रण विश्लेषक'),
-                               ('QA-HEAD', 'QAHEAD', None, 'Head of quality assurance', 'गुणवत्ता आश्वासन प्रमुख')], 'mbr')
+    simple_seeds(pk, 'PLANT', [('QC-ANALYST', 'QC', 'QA-HEAD-PLANT', 'QC analyst', 'गुणवत्ता नियंत्रण विश्लेषक'),
+                               ('QA-HEAD-PLANT', 'QAHEAD', None, 'Head of quality assurance', 'गुणवत्ता आश्वासन प्रमुख')], 'mbr')
 
 
 # ============================================================================================ education
@@ -899,7 +899,7 @@ def hr_exit():
     st = start_form(p, s, 'hx_start', 'Exit initiated', 'sec-hr-employee-exit/initiate', 'Exit | निकास',
                     ['employeeId*', 'employeeName*', 'exitType*', 'lastWorkingDay', 'qualifyingService'])
     d = s.setv('hx_defaults', 'Configuration',
-               defaults='exitType=RESIGNATION;qualifyingService=3;managerSeat=LINE-MANAGER;hrSeat=HR-PAYROLL;'
+               defaults='exitType=RESIGNATION;qualifyingService=3;managerSeat=LINE-MANAGER-EXIT;hrSeat=HR-PAYROLL;'
                         'executionConnector=bank.transfer;executionStep=fnf;verifyApproval=false;reconcileRequired=false;'
                         'executionPayloadFields=employeeId,fnfAmount;fnfAmount=0;gratuityAmount=0')
     ag = s.xgw('hx_typeGw', 'Resignation?')
@@ -952,7 +952,7 @@ def hr_exit():
            [([q('DEATH'), '-'], [q('2WD'), q('30D'), 'true'], 'death / disablement: no service condition'),
             (['-', '>= 5'], [q('2WD'), q('30D'), 'true'], '5 years (1 year for fixed-term employees, verify)'),
             (['-', '-'], [q('2WD'), q('30D'), 'false'], '')])
-    simple_seeds(pk, 'HR', [('LINE-MANAGER', 'MANAGER', 'HR-PAYROLL', 'Line manager', 'प्रबंधक'),
+    simple_seeds(pk, 'HR', [('LINE-MANAGER-EXIT', 'MANAGER', 'HR-PAYROLL', 'Line manager', 'प्रबंधक'),
                             ('IT-ASSETS', 'IT', 'HR-PAYROLL', 'IT asset desk', 'आईटी परिसंपत्ति डेस्क'),
                             ('FINANCE-DUES', 'FINANCE', 'HR-PAYROLL', 'Finance', 'वित्त'),
                             ('HR-PAYROLL', 'HR', None, 'HR payroll', 'मानव संसाधन वेतन')], 'hex')
@@ -1042,7 +1042,7 @@ def legal_dpdp():
     s = p.root
     st = start_form(p, s, 'dr_start', 'Request received', 'sec-legal-dpdp-rights/request', 'Data principal request | डेटा प्रधान अनुरोध',
                     ['customerId*', 'requestType*', 'description', 'applicantRef'])
-    d = s.setv('dr_defaults', 'Configuration', defaults='requestType=ACCESS;dpoSeat=DPO;applicantRef=@customerId')
+    d = s.setv('dr_defaults', 'Configuration', defaults='requestType=ACCESS;dpoSeat=DPO-PRIVACY;applicantRef=@customerId')
     # SL-115: identity verification fails closed (cleared before the query; no default stands in): no request is acted
     # on for an identity the check did not confirm
     ive, iv = checked_query(s, 'dr_idv', 'Verify identity', 'idv.verify', 'verify', 'customerId', 'id', ['idVerified'])
@@ -1091,7 +1091,7 @@ def legal_dpdp():
     pk.dmn('sec-legal-dpdp-tat', 'Data principal request period (DPDP Rules 2025 r.14; verify per right)', 'FIRST',
            [('Request type', 'requestType', 'string')], [('respondSpec', 'Respond within', 'string')],
            [(['-'], [q('90D')], 'grievance redressal within 90 days')])
-    simple_seeds(pk, 'PRIVACY', [('DPO', 'DPO', 'GRO-PRIVACY', 'Data protection officer', 'डेटा संरक्षण अधिकारी'),
+    simple_seeds(pk, 'PRIVACY', [('DPO-PRIVACY', 'DPO', 'GRO-PRIVACY', 'Data protection officer', 'डेटा संरक्षण अधिकारी'),
                                  ('GRO-PRIVACY', 'GRO', None, 'Grievance officer (privacy)', 'शिकायत अधिकारी (गोपनीयता)')], 'ldr')
 
 

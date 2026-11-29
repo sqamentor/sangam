@@ -11,14 +11,14 @@
       "role": "QA",
       "office": "QA",
       "level": "HEAD_OFFICE",
-      "reportsTo": "QA-HEAD",
+      "reportsTo": "QA-HEAD-CAPA",
       "name": {
         "en": "Quality engineer",
         "hi": "गुणवत्ता अभियंता"
       }
     },
     {
-      "id": "QA-HEAD",
+      "id": "QA-HEAD-CAPA",
       "role": "QAHEAD",
       "office": "QA",
       "level": "HEAD_OFFICE",
@@ -37,8 +37,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "QA-HEAD",
-      "person": "u18.qa-head",
+      "seat": "QA-HEAD-CAPA",
+      "person": "u18.qa-head-capa",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

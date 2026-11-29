@@ -7,11 +7,11 @@
   ],
   "seats": [
     {
-      "id": "CLAIMS-HANDLER",
+      "id": "CLAIMS-HANDLER-MOTOR",
       "role": "HANDLER",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
-      "reportsTo": "CLAIMS-MGR",
+      "reportsTo": "CLAIMS-MGR-MOTOR",
       "name": {
         "en": "Claims handler",
         "hi": "दावा संचालक"
@@ -22,7 +22,7 @@
       "role": "SIU",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
-      "reportsTo": "CLAIMS-HEAD",
+      "reportsTo": "CLAIMS-HEAD-MOTOR",
       "name": {
         "en": "Special investigation unit",
         "hi": "विशेष जाँच इकाई"
@@ -33,14 +33,14 @@
       "role": "LEGAL",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
-      "reportsTo": "CLAIMS-HEAD",
+      "reportsTo": "CLAIMS-HEAD-MOTOR",
       "name": {
         "en": "Third-party legal desk",
         "hi": "तृतीय पक्ष विधि डेस्क"
       }
     },
     {
-      "id": "CLAIMS-MGR",
+      "id": "CLAIMS-MGR-MOTOR",
       "role": "CLAIMSMGR",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
@@ -55,14 +55,14 @@
       "role": "ZONALCLAIMS",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
-      "reportsTo": "CLAIMS-HEAD",
+      "reportsTo": "CLAIMS-HEAD-MOTOR",
       "name": {
         "en": "Zonal claims head",
         "hi": "क्षेत्रीय दावा प्रमुख"
       }
     },
     {
-      "id": "CLAIMS-HEAD",
+      "id": "CLAIMS-HEAD-MOTOR",
       "role": "CLAIMSHEAD",
       "office": "CLAIMS-MOTOR",
       "level": "HEAD_OFFICE",
@@ -86,8 +86,8 @@
   ],
   "holdings": [
     {
-      "seat": "CLAIMS-HANDLER",
-      "person": "imc.claims-handler",
+      "seat": "CLAIMS-HANDLER-MOTOR",
+      "person": "imc.claims-handler-motor",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
@@ -104,8 +104,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "CLAIMS-MGR",
-      "person": "imc.claims-mgr",
+      "seat": "CLAIMS-MGR-MOTOR",
+      "person": "imc.claims-mgr-motor",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
@@ -116,8 +116,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "CLAIMS-HEAD",
-      "person": "imc.claims-head",
+      "seat": "CLAIMS-HEAD-MOTOR",
+      "person": "imc.claims-head-motor",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

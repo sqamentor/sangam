@@ -40,7 +40,7 @@
       }
     },
     {
-      "id": "AML-COMPLIANCE",
+      "id": "AML-COMPLIANCE-BRANCH",
       "role": "COMPLIANCE",
       "office": "BRANCH-001",
       "level": "HEAD_OFFICE",
@@ -82,8 +82,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "AML-COMPLIANCE",
-      "person": "bao.aml-compliance",
+      "seat": "AML-COMPLIANCE-BRANCH",
+      "person": "bao.aml-compliance-branch",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

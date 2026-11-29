@@ -58,7 +58,7 @@ def execution():
                         'reconcileRequired=true;reconcileConnector=bank.statement;'
                         'executionPayloadFields=payee,amount,budgetLine;outputTemplate=payment-advice;'
                         'appealAllowed=false;verifierSeat=VERIFIER;certifierSeat=CERTIFYING-OFFICER;'
-                        'budgetOfficeSeat=BUDGET-OFFICE')
+                        'budgetOfficeSeat=BUDGET-OFFICE-MIN')
     # SL-115: the authority and payee checks fail closed (cleared before every query; no default stands in)
     ae, av = checked_query(s, 'pe_available', 'Available released authority (PFM-034)', 'ledger.available',
                            'available', 'ledgerId,budgetLine,spendingUnit', 'funds', ['fundsAvailable'])
@@ -127,12 +127,12 @@ def execution():
                        'country delegation of commitment powers not verified: deploy the confirmed table as a tenant '
                        'override (INTERNATIONAL-PFM-REQUIREMENTS section 5)')
     simple_seeds(pk, 'MINISTRY', [
-        ('BUDGET-HOLDER', 'BUDGETHOLDER', 'ACCOUNTING-OFFICER', 'Budget holder', 'बजट धारक'),
-        ('COMMITMENT-OFFICER', 'COMMITMENT-OFFICER', 'ACCOUNTING-OFFICER', 'Commitment officer', 'प्रतिबद्धता अधिकारी'),
-        ('ACCOUNTING-OFFICER', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी'),
-        ('VERIFIER', 'VERIFIER', 'ACCOUNTING-OFFICER', 'Receiving and verifying officer', 'सत्यापन अधिकारी'),
-        ('CERTIFYING-OFFICER', 'CERTIFIER', 'ACCOUNTING-OFFICER', 'Certifying officer', 'प्रमाणन अधिकारी'),
-        ('BUDGET-OFFICE', 'BUDGETOFFICE', None, 'Budget office', 'बजट कार्यालय')], 'ipf')
+        ('BUDGET-HOLDER', 'BUDGETHOLDER', 'ACCOUNTING-OFFICER-MIN', 'Budget holder', 'बजट धारक'),
+        ('COMMITMENT-OFFICER', 'COMMITMENT-OFFICER', 'ACCOUNTING-OFFICER-MIN', 'Commitment officer', 'प्रतिबद्धता अधिकारी'),
+        ('ACCOUNTING-OFFICER-MIN', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी'),
+        ('VERIFIER', 'VERIFIER', 'ACCOUNTING-OFFICER-MIN', 'Receiving and verifying officer', 'सत्यापन अधिकारी'),
+        ('CERTIFYING-OFFICER', 'CERTIFIER', 'ACCOUNTING-OFFICER-MIN', 'Certifying officer', 'प्रमाणन अधिकारी'),
+        ('BUDGET-OFFICE-MIN', 'BUDGETOFFICE', None, 'Budget office', 'बजट कार्यालय')], 'ipf')
     pk.accept('PFM-CH-3', 'Commitment within authority is verified, certified and paid by three persons',
               ['PFM-CH-2', 'PFM-CH-3', 'PFM-041'], 'amount = 50,000 with authority available',
               'commitment approved, receipt verified, order certified', 'paid and reconciled; three different persons',
@@ -180,8 +180,8 @@ def breach_case():
                         fields=['spendingUnit*', 'budgetLine*', 'amount*', 'breachKind*', 'breachFacts*'], doc=None))
     d = s.setv('bc_defaults', 'Configuration',
                defaults='spendingUnit=SU-1;budgetLine=GEN-01;amount=0;breachKind=OTHER;'
-                        'investigatorSeat=BREACH-INVESTIGATOR;accountingSeat=ACCOUNTING-OFFICER;'
-                        'budgetOfficeSeat=BUDGET-OFFICE')
+                        'investigatorSeat=BREACH-INVESTIGATOR;accountingSeat=ACCOUNTING-OFFICER-MIN;'
+                        'budgetOfficeSeat=BUDGET-OFFICE-MIN')
     r = s.rule('bc_cfg', 'Breach reporting rule (DMN)', 'intl-pfm-breach-reporting')
     dl = clock(s, 'bc_deadline', 'breachReport', '${breachReportSpec}')
     inv = s.user('bc_investigate', 'Investigate: findings, responsibility and corrective action | जाँच',
@@ -218,9 +218,9 @@ def breach_case():
                    'country breach-reporting authorities and deadline not verified (INTERNATIONAL-PFM-REQUIREMENTS '
                    'PFM-039, section 5)')
     simple_seeds(pk, 'MINISTRY', [
-        ('BREACH-INVESTIGATOR', 'INVESTIGATOR', 'ACCOUNTING-OFFICER', 'Breach investigator', 'उल्लंघन जाँच अधिकारी'),
-        ('ACCOUNTING-OFFICER', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी'),
-        ('BUDGET-OFFICE', 'BUDGETOFFICE', None, 'Budget office', 'बजट कार्यालय')], 'ibc')
+        ('BREACH-INVESTIGATOR', 'INVESTIGATOR', 'ACCOUNTING-OFFICER-MIN', 'Breach investigator', 'उल्लंघन जाँच अधिकारी'),
+        ('ACCOUNTING-OFFICER-MIN', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी'),
+        ('BUDGET-OFFICE-MIN', 'BUDGETOFFICE', None, 'Budget office', 'बजट कार्यालय')], 'ibc')
 
 
 def suspense_ageing():
@@ -241,7 +241,7 @@ def suspense_ageing():
                         fields=['suspenseAccount*', 'suspenseItemRef*', 'amount*', 'postedOn*', 'description'], doc=None))
     d = s.setv('su_defaults', 'Configuration',
                defaults='suspenseAccount=SUSPENSE;suspenseItemRef=@customerId;amount=0;ledgerId=ACCOUNTS;'
-                        'clearingSeat=SUSPENSE-CLERK;accountingSeat=ACCOUNTING-OFFICER')
+                        'clearingSeat=SUSPENSE-CLERK;accountingSeat=ACCOUNTING-OFFICER-TSY')
     r = s.rule('su_cfg', 'Suspense clearance period (DMN)', 'intl-pfm-suspense-ageing')
     ce, cx = s.sla_task('su_clear', 'Clear the suspense item to the correct head | उचंत मद का निपटान', 'clearingSeat',
                         form='gov-intl-pfm-suspense-ageing/clear', decision=('clearDecision', ['cleared', 'proposeWriteOff']),
@@ -278,8 +278,8 @@ def suspense_ageing():
     pk.placeholder('intl-pfm-suspense-ageing', 'SYNTHETIC 30-day clearance period',
                    'country suspense clearance period not verified (INTERNATIONAL-PFM-REQUIREMENTS PFM-051, section 5)')
     simple_seeds(pk, 'TREASURY', [
-        ('SUSPENSE-CLERK', 'SUSPENSECLERK', 'ACCOUNTING-OFFICER', 'Suspense clearing clerk', 'उचंत निपटान लिपिक'),
-        ('ACCOUNTING-OFFICER', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी')], 'isu')
+        ('SUSPENSE-CLERK', 'SUSPENSECLERK', 'ACCOUNTING-OFFICER-TSY', 'Suspense clearing clerk', 'उचंत निपटान लिपिक'),
+        ('ACCOUNTING-OFFICER-TSY', 'ACCOUNTING-OFFICER', None, 'Accounting officer', 'लेखा अधिकारी')], 'isu')
 
 
 def build():

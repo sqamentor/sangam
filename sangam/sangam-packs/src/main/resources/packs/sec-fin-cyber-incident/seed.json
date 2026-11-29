@@ -29,7 +29,7 @@
       }
     },
     {
-      "id": "DPO",
+      "id": "DPO-SECOPS",
       "role": "DPO",
       "office": "SECOPS",
       "level": "HEAD_OFFICE",
@@ -54,8 +54,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "DPO",
-      "person": "fci.dpo",
+      "seat": "DPO-SECOPS",
+      "person": "fci.dpo-secops",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

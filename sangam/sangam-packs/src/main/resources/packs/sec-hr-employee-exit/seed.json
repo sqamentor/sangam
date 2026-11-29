@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "LINE-MANAGER",
+      "id": "LINE-MANAGER-EXIT",
       "role": "MANAGER",
       "office": "HR",
       "level": "HEAD_OFFICE",
@@ -53,8 +53,8 @@
   ],
   "holdings": [
     {
-      "seat": "LINE-MANAGER",
-      "person": "hex.line-manager",
+      "seat": "LINE-MANAGER-EXIT",
+      "person": "hex.line-manager-exit",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

@@ -11,14 +11,14 @@
       "role": "SPENDINGUNIT",
       "office": "MINISTRY",
       "level": "HEAD_OFFICE",
-      "reportsTo": "BUDGET-OFFICE",
+      "reportsTo": "BUDGET-OFFICE-MIN",
       "name": {
         "en": "Spending unit budget officer",
         "hi": "व्यय इकाई बजट अधिकारी"
       }
     },
     {
-      "id": "BUDGET-OFFICE",
+      "id": "BUDGET-OFFICE-MIN",
       "role": "BUDGETOFFICE",
       "office": "MINISTRY",
       "level": "HEAD_OFFICE",
@@ -48,8 +48,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "BUDGET-OFFICE",
-      "person": "ibp.budget-office",
+      "seat": "BUDGET-OFFICE-MIN",
+      "person": "ibp.budget-office-min",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "LEGAL-COUNSEL",
+      "id": "LEGAL-COUNSEL-CLM",
       "role": "COUNSEL",
       "office": "LEGAL-U",
       "level": "HEAD_OFFICE",
@@ -53,8 +53,8 @@
   ],
   "holdings": [
     {
-      "seat": "LEGAL-COUNSEL",
-      "person": "u19.legal-counsel",
+      "seat": "LEGAL-COUNSEL-CLM",
+      "person": "u19.legal-counsel-clm",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

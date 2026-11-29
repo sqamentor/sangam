@@ -11,14 +11,14 @@
       "role": "KYC",
       "office": "BROKER-DP",
       "level": "HEAD_OFFICE",
-      "reportsTo": "COMPLIANCE-OFFICER",
+      "reportsTo": "COMPLIANCE-OFFICER-DP",
       "name": {
         "en": "KYC officer",
         "hi": "केवाईसी अधिकारी"
       }
     },
     {
-      "id": "COMPLIANCE-OFFICER",
+      "id": "COMPLIANCE-OFFICER-DP",
       "role": "COMPLIANCE",
       "office": "BROKER-DP",
       "level": "HEAD_OFFICE",
@@ -37,8 +37,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "COMPLIANCE-OFFICER",
-      "person": "cio.compliance-officer",
+      "seat": "COMPLIANCE-OFFICER-DP",
+      "person": "cio.compliance-officer-dp",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

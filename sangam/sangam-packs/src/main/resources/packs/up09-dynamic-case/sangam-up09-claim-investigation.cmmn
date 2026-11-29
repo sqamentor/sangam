@@ -34,8 +34,8 @@
       <sentry id="u9_s_decided" name="Decided">
         <planItemOnPart id="u9_op2" sourceRef="u9_pi_decide"><standardEvent>complete</standardEvent></planItemOnPart>
       </sentry>
-      <humanTask id="u9_triage" name="Triage claim" operaton:candidateGroups="CLAIMS-HANDLER"/>
-      <humanTask id="u9_investigate" name="Investigation step" operaton:candidateGroups="INVESTIGATOR"/>
+      <humanTask id="u9_triage" name="Triage claim" operaton:candidateGroups="CLAIMS-HANDLER-CASE"/>
+      <humanTask id="u9_investigate" name="Investigation step" operaton:candidateGroups="INVESTIGATOR-CASE"/>
       <humanTask id="u9_expert" name="External expert report" operaton:candidateGroups="EXTERNAL-EXPERT"/>
       <humanTask id="u9_decide" name="Decide claim" operaton:candidateGroups="CLAIMS-MANAGER"/>
       <milestone id="u9_closedMs" name="Claim decided"/>

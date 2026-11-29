@@ -580,3 +580,7 @@ SHIPS['gov.ifms.gia-uc'] = ('1.0.1', '1.0.4')
 # front a check seat held by an earlier actor or shared by two checks (422 SOD_VIOLATION) and more checks than the
 # model's bound (422 CHECKS_OVER_LIMIT).
 SHIPS['gov.p1.bill-payment'] = ('1.0.1', '1.0.4')
+# EV-M-1415 (owner decision A): seat ids that two packs declared with a different role or office are renamed per pack
+# (sector-scoped, e.g. BRANCH-MGR-LO), so the seat loader can refuse a conflicting redefinition. A seed / model change
+# of a held version ships under a new version (decision 390 (2)).
+SHIPS['universal.up09-dynamic-case'] = ('1.0.1', '1.0.2')

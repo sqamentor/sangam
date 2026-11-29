@@ -22,14 +22,14 @@
       "role": "L2",
       "office": "AML-CELL",
       "level": "HEAD_OFFICE",
-      "reportsTo": "PRINCIPAL-OFFICER",
+      "reportsTo": "PRINCIPAL-OFFICER-AML",
       "name": {
         "en": "AML investigator L2",
         "hi": "धन-शोधन अन्वेषक एल2"
       }
     },
     {
-      "id": "PRINCIPAL-OFFICER",
+      "id": "PRINCIPAL-OFFICER-AML",
       "role": "PO",
       "office": "AML-CELL",
       "level": "HEAD_OFFICE",
@@ -54,8 +54,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "PRINCIPAL-OFFICER",
-      "person": "bam.principal-officer",
+      "seat": "PRINCIPAL-OFFICER-AML",
+      "person": "bam.principal-officer-aml",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }
