@@ -597,6 +597,17 @@ class E2AuthorizationIT extends ContractSupport {
         }
     }
 
+    /** COMPILER (production read path): full timing loop, held to the 200 ms p95 budget. */
+    static final int COMPILER_WARMUP = 30;
+    static final int COMPILER_MEASURED = 300;
+    /**
+     * CORE (sangam-core AuthorizationPolicy reference, no production caller, no budget): short loop only
+     * (SD-685, L-46). On Oracle it costs ~3.57 s per query, so 30+300 x 3 queries exceeded the 25-minute lane.
+     * Its correctness is held by the oracle tests e2_1..e2_6; here it is only reported.
+     */
+    static final int CORE_WARMUP = 2;
+    static final int CORE_MEASURED = 10;
+
     @Test
     @Order(7)
     void e2_7_latencyWith300Groups() throws Exception {
@@ -610,10 +621,12 @@ class E2AuthorizationIT extends ContractSupport {
             String page = "SELECT r.ID_, r.NAME_, r.CREATE_TIME_ FROM ACT_RU_TASK r WHERE " + pred.sql()
                     + " ORDER BY r.CREATE_TIME_ DESC, r.ID_" + IsolationPlan.page(dialect(), 50, 0);
             String count = "SELECT count(*) FROM ACT_RU_TASK r WHERE " + pred.sql();
-            Map<String, Object> list = time(() -> query(page, pred).size(), 30, 300);
-            Map<String, Object> cnt = time(() -> query(count, pred).size(), 30, 300);
+            int warm = f == Form.CORE ? CORE_WARMUP : COMPILER_WARMUP;
+            int runs = f == Form.CORE ? CORE_MEASURED : COMPILER_MEASURED;
+            Map<String, Object> list = time(() -> query(page, pred).size(), warm, runs);
+            Map<String, Object> cnt = time(() -> query(count, pred).size(), warm, runs);
             SqlPredicate onRes = predicate(f, big, "RES");
-            Map<String, Object> nat = time(() -> nativeList(onRes, 50).size(), 30, 300);
+            Map<String, Object> nat = time(() -> nativeList(onRes, 50).size(), warm, runs);
             report.append(f).append(": list ").append(list).append(" count ").append(cnt).append(" native ").append(nat).append('\n');
             // The 200 ms budget holds the production read path (PolicyCompiler) only. The CORE form (sangam-core
             // AuthorizationPolicy, the Stage B reference) is not constructed on any production path, so it is held to
