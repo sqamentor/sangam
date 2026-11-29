@@ -177,7 +177,7 @@ public final class PackDeployer {
         if (PackRuntime.seats() instanceof InMemorySeatDirectory mem) {
             for (PackResource r : d.resources(PackResource.Kind.SEED)) {
                 try (InputStream in = pack.open(r.path())) {
-                    mem.load(tenantId, in);
+                    mem.load(tenantId, in, d.id() + " " + d.version() + " (" + r.path() + ")");
                 } catch (IOException e) {
                     throw new UncheckedIOException(e);
                 }

@@ -347,8 +347,8 @@ UP09_CASE = '''<?xml version="1.0" encoding="UTF-8"?>
       <sentry id="u9_s_decided" name="Decided">
         <planItemOnPart id="u9_op2" sourceRef="u9_pi_decide"><standardEvent>complete</standardEvent></planItemOnPart>
       </sentry>
-      <humanTask id="u9_triage" name="Triage claim" operaton:candidateGroups="CLAIMS-HANDLER"/>
-      <humanTask id="u9_investigate" name="Investigation step" operaton:candidateGroups="INVESTIGATOR"/>
+      <humanTask id="u9_triage" name="Triage claim" operaton:candidateGroups="CLAIMS-HANDLER-CASE"/>
+      <humanTask id="u9_investigate" name="Investigation step" operaton:candidateGroups="INVESTIGATOR-CASE"/>
       <humanTask id="u9_expert" name="External expert report" operaton:candidateGroups="EXTERNAL-EXPERT"/>
       <humanTask id="u9_decide" name="Decide claim" operaton:candidateGroups="CLAIMS-MANAGER"/>
       <milestone id="u9_closedMs" name="Claim decided"/>
@@ -364,8 +364,8 @@ def up09():
                'report; decision after triage (R45, R76).', ['R45', 'R76', 'GP-21'], depends=[])
     pk.cmmn('sangam-up09-claim-investigation', UP09_CASE)
     pk.main = ['sangam-up09-claim-investigation']
-    simple_seeds(pk, 'CLAIMS', [('CLAIMS-HANDLER', 'HANDLER', 'CLAIMS-MANAGER', 'Claims handler', 'दावा संचालक'),
-                                ('INVESTIGATOR', 'INVESTIGATOR', 'CLAIMS-MANAGER', 'Investigator', 'अन्वेषक'),
+    simple_seeds(pk, 'CLAIMS', [('CLAIMS-HANDLER-CASE', 'HANDLER', 'CLAIMS-MANAGER', 'Claims handler', 'दावा संचालक'),
+                                ('INVESTIGATOR-CASE', 'INVESTIGATOR', 'CLAIMS-MANAGER', 'Investigator', 'अन्वेषक'),
                                 ('EXTERNAL-EXPERT', 'EXTERNAL', None, 'External expert (portal)', 'बाह्य विशेषज्ञ (पोर्टल)'),
                                 ('CLAIMS-MANAGER', 'MANAGER', None, 'Claims manager', 'दावा प्रबंधक')], 'u9')
 
@@ -629,7 +629,7 @@ def up15():
     c = pk.proc('sangam-up15-recertify', 'UP-15 Recertify one entity', '', start={'materialFields': 'key'})
     s = c.root
     a1 = s.start('u15c_start', 'Entity due', initiator=None)
-    d = s.setv('u15c_defaults', 'Configuration', defaults='reviewerSeat=REVIEWER;recertSla=10WD')
+    d = s.setv('u15c_defaults', 'Configuration', defaults='reviewerSeat=REVIEWER-IAM;recertSla=10WD')
     te, td = s.sla_task('u15c_review', 'Recertify | पुनः प्रमाणित करें', 'reviewerSeat', form='up15-recertification/review',
                         decision=('recertDecision', ['yes', 'no']), fields=['entityId', 'remarks'], spec='${recertSla}',
                         on_breach='DEEMED_REFUSAL', approve='yes', refuse='no')
@@ -640,7 +640,7 @@ def up15():
     s.flow(g, rv, "recertDecision == 'no'", 'revoke (or no answer)')
     s.flow(rv, end_ok(c, s, 'u15c_endRevoked', 'Revoked', outcome='REVOKED'))
     s.flow(g, end_ok(c, s, 'u15c_end', 'Recertified'), None, 'recertified', default=True)
-    simple_seeds(pk, 'IAM', [('REVIEWER', 'REVIEWER', None, 'Access reviewer', 'पहुँच समीक्षक')], 'u15')
+    simple_seeds(pk, 'IAM', [('REVIEWER-IAM', 'REVIEWER', None, 'Access reviewer', 'पहुँच समीक्षक')], 'u15')
 
 
 def up16():
@@ -777,7 +777,7 @@ def up18():
     outcome(s, 'u18_sanGw', 'sanctionOutcome', {'SANCTIONED': imp}, inv)
     s.flow(san, 'u18_sanGw')
     wait = s.catch_timer('u18_wait', 'Effectiveness period', duration='${effectivenessDelay}')
-    chk = s.user('u18_check', 'Effectiveness check | प्रभावशीलता जाँच', 'QA-HEAD', form='up18-capa/effectiveness',
+    chk = s.user('u18_check', 'Effectiveness check | प्रभावशीलता जाँच', 'QA-HEAD-CAPA', form='up18-capa/effectiveness',
                  decision=('effectiveDecision', ['yes', 'no']), fields=['effective', 'remarks'], sod=True)
     s.seq(imp, wait, chk)
     g = s.xgw('u18_gw')
@@ -788,8 +788,8 @@ def up18():
     s.flow(sign, end_ok(p, s, 'u18_end', 'Closed'))
     pk.dmn('up18-approver', 'CAPA approver', 'FIRST', [('Amount', 'amount', 'money')],
            [('competentRole', 'Competent role', 'string')], [(['-'], [q('QAHEAD')], '')])
-    simple_seeds(pk, 'QA', [('QA-LEAD', 'QA', 'QA-HEAD', 'Quality engineer', 'गुणवत्ता अभियंता'),
-                            ('QA-HEAD', 'QAHEAD', None, 'Head of quality', 'गुणवत्ता प्रमुख')], 'u18')
+    simple_seeds(pk, 'QA', [('QA-LEAD', 'QA', 'QA-HEAD-CAPA', 'Quality engineer', 'गुणवत्ता अभियंता'),
+                            ('QA-HEAD-CAPA', 'QAHEAD', None, 'Head of quality', 'गुणवत्ता प्रमुख')], 'u18')
 
 
 def up19():
@@ -805,7 +805,7 @@ def up19():
                         fields=['counterpartyName*', 'description*', 'amount'], doc=None))
     d = s.setv('u19_defaults', 'Configuration', defaults='amount=0;caseType=CONTRACT;routingDecisionKey=up19-signatory;'
                'signatureRequired=true;renewalLead=P60D;contractExpiryAt=null;appealAllowed=false')
-    dr = s.user('u19_draft', 'Draft contract | अनुबंध का प्रारूप', 'LEGAL-COUNSEL', form='up19-contract-lifecycle/draft',
+    dr = s.user('u19_draft', 'Draft contract | अनुबंध का प्रारूप', 'LEGAL-COUNSEL-CLM', form='up19-contract-lifecycle/draft',
                 decision=None, fields=['redline*', 'remarks'])
     rl = s.user('u19_redline', 'Counterparty redline | प्रतिपक्ष संशोधन', 'COUNTERPARTY', form='up19-contract-lifecycle/redline',
                 decision=('redlineDecision', ['accept', 'return']), fields=['redline', 'remarks'])
@@ -823,7 +823,7 @@ def up19():
         s.flow(t, j)
     san = core(s, 'u19_sign', 'Signing authority with signature (core sanction)', 'sanction')
     s.flow(j, san)
-    dates = s.user('u19_dates', 'Record term and expiry | अवधि एवं समाप्ति दर्ज करें', 'LEGAL-COUNSEL',
+    dates = s.user('u19_dates', 'Record term and expiry | अवधि एवं समाप्ति दर्ज करें', 'LEGAL-COUNSEL-CLM',
                    form='up19-contract-lifecycle/term', decision=None, fields=['dueDate*'])
     outcome(s, 'u19_sanGw', 'sanctionOutcome', {'SANCTIONED': dates}, dr)
     s.flow(san, 'u19_sanGw')
@@ -831,7 +831,7 @@ def up19():
     rn = s.svc('u19_renewalDue', 'Renewal notice before expiry', C['SLA'],
                {'op': 'BEFORE', 'clock': 'renewal', 'dateVar': 'contractExpiryAt', 'spec': '${renewalLead}'})
     w = s.catch_timer('u19_renewalWait', 'Renewal notice', date='${renewalDueAt}')
-    rd = s.user('u19_renewal', 'Renewal decision | नवीनीकरण निर्णय', 'LEGAL-COUNSEL', form='up19-contract-lifecycle/renewal',
+    rd = s.user('u19_renewal', 'Renewal decision | नवीनीकरण निर्णय', 'LEGAL-COUNSEL-CLM', form='up19-contract-lifecycle/renewal',
                 decision=('renewalDecision', ['renew', 'terminate']), fields=['remarks'])
     s.seq(dates, ex, rn, w, rd)
     rg = s.xgw('u19_renGw')
@@ -850,7 +850,7 @@ def up19():
     pk.dmn('up19-signatory', 'Signing authority', 'FIRST', [('Amount', 'amount', 'money')],
            [('competentRole', 'Competent role', 'string')],
            [(['<= 1000000'], [q('DS')], ''), (['-'], [q('JS')], '')])
-    simple_seeds(pk, 'LEGAL-U', [('LEGAL-COUNSEL', 'COUNSEL', None, 'Contract counsel', 'अनुबंध अधिवक्ता'),
+    simple_seeds(pk, 'LEGAL-U', [('LEGAL-COUNSEL-CLM', 'COUNSEL', None, 'Contract counsel', 'अनुबंध अधिवक्ता'),
                                  ('COUNTERPARTY', 'EXTERNAL', None, 'Counterparty (portal)', 'प्रतिपक्ष (पोर्टल)'),
                                  ('LEGAL-REVIEW', 'LEGAL', None, 'Legal reviewer', 'विधिक समीक्षक'),
                                  ('FINANCE-REVIEW', 'FINANCE', None, 'Finance reviewer', 'वित्त समीक्षक')], 'u19')

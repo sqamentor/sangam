@@ -29,7 +29,7 @@
       }
     },
     {
-      "id": "CLAIMS-REVIEW-COMMITTEE",
+      "id": "CLAIMS-REVIEW-COMMITTEE-HEALTH",
       "role": "CRC",
       "office": "TPA",
       "level": "HEAD_OFFICE",
@@ -54,8 +54,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "CLAIMS-REVIEW-COMMITTEE",
-      "person": "ihc.claims-review-committee",
+      "seat": "CLAIMS-REVIEW-COMMITTEE-HEALTH",
+      "person": "ihc.claims-review-committee-health",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }

@@ -29,6 +29,17 @@
       }
     },
     {
+      "id": "SO-SUBDIV",
+      "role": "SO",
+      "office": "SUBDIVISION",
+      "level": "HEAD_OFFICE",
+      "reportsTo": "AE-SUBDIV",
+      "name": {
+        "en": "Compensation sanctioning officer",
+        "hi": "क्षतिपूर्ति स्वीकृति अधिकारी"
+      }
+    },
+    {
       "id": "AE-SUBDIV",
       "role": "AE",
       "office": "SUBDIVISION",
@@ -50,6 +61,12 @@
     {
       "seat": "JE-FIELD",
       "person": "uuc.je-field",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "SO-SUBDIV",
+      "person": "uuc.so-subdiv",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
@@ -80,6 +97,13 @@
       "name": {
         "en": "Assistant engineer",
         "hi": "सहायक अभियंता"
+      }
+    },
+    {
+      "code": "SO",
+      "name": {
+        "en": "Compensation sanctioning officer",
+        "hi": "क्षतिपूर्ति स्वीकृति अधिकारी"
       }
     }
   ]

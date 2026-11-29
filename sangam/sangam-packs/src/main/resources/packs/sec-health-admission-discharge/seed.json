@@ -29,7 +29,7 @@
       }
     },
     {
-      "id": "TREATING-DOCTOR",
+      "id": "TREATING-DOCTOR-HOSP",
       "role": "DOCTOR",
       "office": "HOSPITAL",
       "level": "HEAD_OFFICE",
@@ -76,8 +76,8 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "TREATING-DOCTOR",
-      "person": "had.treating-doctor",
+      "seat": "TREATING-DOCTOR-HOSP",
+      "person": "had.treating-doctor-hosp",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

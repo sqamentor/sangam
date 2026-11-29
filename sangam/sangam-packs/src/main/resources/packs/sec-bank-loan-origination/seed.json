@@ -11,7 +11,7 @@
       "role": "ANALYST",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
-      "reportsTo": "BRANCH-MGR",
+      "reportsTo": "BRANCH-MGR-LO",
       "name": {
         "en": "Credit analyst",
         "hi": "ऋण विश्लेषक"
@@ -22,7 +22,7 @@
       "role": "LEGAL",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
-      "reportsTo": "BRANCH-MGR",
+      "reportsTo": "BRANCH-MGR-LO",
       "name": {
         "en": "Legal officer",
         "hi": "विधि अधिकारी"
@@ -33,36 +33,36 @@
       "role": "VALUER",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
-      "reportsTo": "BRANCH-MGR",
+      "reportsTo": "BRANCH-MGR-LO",
       "name": {
         "en": "Empanelled valuer",
         "hi": "पैनलबद्ध मूल्यांकक"
       }
     },
     {
-      "id": "BRANCH-MGR",
+      "id": "BRANCH-MGR-LO",
       "role": "BRANCHMGR",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
-      "reportsTo": "ZONAL-CREDIT",
+      "reportsTo": "ZONAL-CREDIT-LO",
       "name": {
         "en": "Branch manager",
         "hi": "शाखा प्रबंधक"
       }
     },
     {
-      "id": "ZONAL-CREDIT",
+      "id": "ZONAL-CREDIT-LO",
       "role": "ZONALCREDIT",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
-      "reportsTo": "CREDIT-HEAD",
+      "reportsTo": "CREDIT-HEAD-LO",
       "name": {
         "en": "Zonal credit head",
         "hi": "क्षेत्रीय ऋण प्रमुख"
       }
     },
     {
-      "id": "CREDIT-HEAD",
+      "id": "CREDIT-HEAD-LO",
       "role": "CREDITHEAD",
       "office": "BRANCH-LO",
       "level": "HEAD_OFFICE",
@@ -126,20 +126,20 @@
       "from": "2026-01-01"
     },
     {
-      "seat": "BRANCH-MGR",
-      "person": "blo.branch-mgr",
+      "seat": "BRANCH-MGR-LO",
+      "person": "blo.branch-mgr-lo",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
     {
-      "seat": "ZONAL-CREDIT",
-      "person": "blo.zonal-credit",
+      "seat": "ZONAL-CREDIT-LO",
+      "person": "blo.zonal-credit-lo",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
     {
-      "seat": "CREDIT-HEAD",
-      "person": "blo.credit-head",
+      "seat": "CREDIT-HEAD-LO",
+      "person": "blo.credit-head-lo",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

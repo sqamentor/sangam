@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "CLAIMS-HANDLER",
+      "id": "CLAIMS-HANDLER-CASE",
       "role": "HANDLER",
       "office": "CLAIMS",
       "level": "HEAD_OFFICE",
@@ -18,7 +18,7 @@
       }
     },
     {
-      "id": "INVESTIGATOR",
+      "id": "INVESTIGATOR-CASE",
       "role": "INVESTIGATOR",
       "office": "CLAIMS",
       "level": "HEAD_OFFICE",
@@ -53,14 +53,14 @@
   ],
   "holdings": [
     {
-      "seat": "CLAIMS-HANDLER",
-      "person": "u9.claims-handler",
+      "seat": "CLAIMS-HANDLER-CASE",
+      "person": "u9.claims-handler-case",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
     {
-      "seat": "INVESTIGATOR",
-      "person": "u9.investigator",
+      "seat": "INVESTIGATOR-CASE",
+      "person": "u9.investigator-case",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },

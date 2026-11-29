@@ -7,7 +7,7 @@
   ],
   "seats": [
     {
-      "id": "REVIEWER",
+      "id": "REVIEWER-IAM",
       "role": "REVIEWER",
       "office": "IAM",
       "level": "HEAD_OFFICE",
@@ -20,8 +20,8 @@
   ],
   "holdings": [
     {
-      "seat": "REVIEWER",
-      "person": "u15.reviewer",
+      "seat": "REVIEWER-IAM",
+      "person": "u15.reviewer-iam",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     }
