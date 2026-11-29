@@ -218,7 +218,7 @@ class SandboxBillJourneyTest {
     static List<String> run(JsonNode c, String bk, Map<String, String> directives) {
         String stopAt = c.path("stopAt").asText(null);
         engine.getRuntimeService().createProcessInstanceByKey(c.path("process").asText()).businessKey(bk)
-                .setVariables(variables(c, directives)).processDefinitionTenantId(PackTestTenant.ID).execute();
+                .setVariables(PackStartOffice.apply(c.path("process").asText(), variables(c, directives))).processDefinitionTenantId(PackTestTenant.ID).execute();
         FormAnswers answers = new FormAnswers(engine);
         List<String> done = new ArrayList<>();
         for (int round = 0; round < 10; round++) {

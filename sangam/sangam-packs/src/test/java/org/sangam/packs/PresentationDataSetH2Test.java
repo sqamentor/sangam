@@ -167,7 +167,7 @@ class PresentationDataSetH2Test {
             String target = c.path("target").asText();
             String stopAt = c.path("stopAt").asText(null);
             engine.getRuntimeService().createProcessInstanceByKey(c.path("process").asText()).businessKey(bk)
-                    .setVariables(variables(c)).processDefinitionTenantId(PackTestTenant.ID).execute();
+                    .setVariables(PackStartOffice.apply(c.path("process").asText(), variables(c))).processDefinitionTenantId(PackTestTenant.ID).execute();
             FormAnswers answers = new FormAnswers(engine);
             List<String> done = driver.run(bk, (Task t) -> t.getTaskDefinitionKey().equals(stopAt) ? null
                     : answers.answer(t), 150);

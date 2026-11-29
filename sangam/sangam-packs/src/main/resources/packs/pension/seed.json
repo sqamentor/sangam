@@ -18,6 +18,17 @@
       }
     },
     {
+      "id": "PENSION-VERIFIER",
+      "role": "PENSION-VERIFIER",
+      "office": "OFFICE-P",
+      "level": "HEAD_OFFICE",
+      "reportsTo": "HOO-P",
+      "name": {
+        "en": "Service verification officer",
+        "hi": "सेवा सत्यापन अधिकारी"
+      }
+    },
+    {
       "id": "HOO-P",
       "role": "HOO",
       "office": "OFFICE-P",
@@ -55,6 +66,12 @@
     {
       "seat": "PENSION-CLERK",
       "person": "pn.pension-clerk",
+      "basis": "SUBSTANTIVE",
+      "from": "2026-01-01"
+    },
+    {
+      "seat": "PENSION-VERIFIER",
+      "person": "pn.pension-verifier",
       "basis": "SUBSTANTIVE",
       "from": "2026-01-01"
     },
@@ -104,6 +121,13 @@
       "name": {
         "en": "Pay and accounts officer",
         "hi": "वेतन एवं लेखा अधिकारी"
+      }
+    },
+    {
+      "code": "PENSION-VERIFIER",
+      "name": {
+        "en": "Service verification officer",
+        "hi": "सेवा सत्यापन अधिकारी"
       }
     }
   ]
