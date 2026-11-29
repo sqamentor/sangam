@@ -5,7 +5,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.function.Predicate;
 
 import org.sangam.rest.port.PermissionPort;
 import org.sangam.rest.port.RequestContext;
@@ -23,14 +22,25 @@ import org.slf4j.LoggerFactory;
  */
 public final class RoleGrantPermissionPort implements PermissionPort {
 
+    /**
+     * The per-tenant role-grant switch. A type of its own, not {@code java.util.function.Predicate}: a call graph
+     * (CodeQL, GetHandlersNeverWriteTest) resolves a {@code Predicate.test} to every {@code Predicate} lambda, and some
+     * of those write, so every GET handler's permission check reached a write (EV-M-1407, L-47).
+     */
+    @FunctionalInterface
+    public interface TenantSwitch {
+        /** True when role grants are switched on for {@code tenantId}. */
+        boolean on(String tenantId);
+    }
+
     private static final Logger LOG = LoggerFactory.getLogger(RoleGrantPermissionPort.class);
 
     private final PermissionPort delegate;
     private final RoleGrantPort grants;
-    private final Predicate<String> enabled;
+    private final TenantSwitch enabled;
     private final Clock clock;
 
-    public RoleGrantPermissionPort(PermissionPort delegate, RoleGrantPort grants, Predicate<String> enabled,
+    public RoleGrantPermissionPort(PermissionPort delegate, RoleGrantPort grants, TenantSwitch enabled,
                                    Clock clock) {
         this.delegate = java.util.Objects.requireNonNull(delegate, "delegate");
         this.grants = grants;
@@ -70,7 +80,7 @@ public final class RoleGrantPermissionPort implements PermissionPort {
             return Set.of();
         }
         try {
-            if (!enabled.test(ctx.tenantId())) {
+            if (!enabled.on(ctx.tenantId())) {
                 return Set.of();
             }
             Instant now = clock.instant();

@@ -2,7 +2,6 @@
 package org.sangam.rest.config;
 
 import java.time.Clock;
-import java.util.function.Predicate;
 
 import org.sangam.rest.port.PermissionPort;
 import org.sangam.rest.port.RoleGrantPort;
@@ -22,7 +21,7 @@ public final class RoleGrantSettings {
     }
 
     /** True only when the tenant's switch is configured {@code true}. */
-    public static Predicate<String> enabled(Environment env) {
+    public static RoleGrantPermissionPort.TenantSwitch enabled(Environment env) {
         return tenant -> {
             if (env == null) {
                 return false;

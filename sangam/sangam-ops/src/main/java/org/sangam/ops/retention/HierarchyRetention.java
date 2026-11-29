@@ -11,7 +11,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Predicate;
 
 /**
  * Hierarchy-aware history retention: a process tree is one unit. A tree is purgeable when every instance in it has ended, its last end
@@ -23,6 +22,16 @@ import java.util.function.Predicate;
 public final class HierarchyRetention {
 
     public record Tree(String rootId, String tenantId, String definitionKey, Instant lastEnd, List<String> instanceIds) {
+    }
+
+    /**
+     * Whether a root instance is under a legal hold. A type of its own, not {@code java.util.function.Predicate}: a
+     * call graph (CodeQL, GetHandlersNeverWriteTest) resolves {@code Predicate.test} to every {@code Predicate} lambda,
+     * some of which write, so the read-only plan (a GET) reached a write (EV-M-1407, L-47).
+     */
+    @FunctionalInterface
+    public interface Hold {
+        boolean held(String rootId);
     }
 
     @FunctionalInterface
@@ -45,7 +54,7 @@ public final class HierarchyRetention {
     }
 
     /** {@code retentionByKey}: definition key to retention; a root key with no entry is kept. */
-    public List<Tree> plan(String tenantId, Map<String, Duration> retentionByKey, Instant now, Predicate<String> onHold, int limit) {
+    public List<Tree> plan(String tenantId, Map<String, Duration> retentionByKey, Instant now, Hold onHold, int limit) {
         return tx.read(c -> {
             List<Tree> out = new ArrayList<>();
             List<String[]> roots = Jdbc.query(c, "SELECT r.ID_, r.PROC_DEF_KEY_ FROM ACT_HI_PROCINST r WHERE r.TENANT_ID_=? AND r.ID_=r.ROOT_PROC_INST_ID_ AND r.END_TIME_ IS NOT NULL ORDER BY r.END_TIME_",
@@ -55,13 +64,13 @@ public final class HierarchyRetention {
                     break;
                 }
                 Duration keep = retentionByKey.get(root[1]);
-                if (keep == null || onHold.test(root[0])) {
+                if (keep == null || onHold.held(root[0])) {
                     continue;
                 }
                 record Member(String id, Instant end) {
                 }
                 List<Member> tree = Jdbc.query(c, "SELECT ID_, END_TIME_ FROM ACT_HI_PROCINST WHERE ROOT_PROC_INST_ID_=? ORDER BY START_TIME_ DESC", rs -> new Member(rs.getString(1), Jdbc.instant(rs, "END_TIME_")), root[0]);
-                if (tree.stream().anyMatch(m -> m.end() == null || onHold.test(m.id()))) {
+                if (tree.stream().anyMatch(m -> m.end() == null || onHold.held(m.id()))) {
                     continue;
                 }
                 Instant last = tree.stream().map(Member::end).max(Instant::compareTo).orElseThrow();

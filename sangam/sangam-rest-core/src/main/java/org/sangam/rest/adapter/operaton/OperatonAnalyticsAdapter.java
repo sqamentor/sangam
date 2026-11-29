@@ -11,7 +11,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Supplier;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.operaton.bpm.engine.HistoryService;
@@ -73,12 +72,13 @@ public class OperatonAnalyticsAdapter implements AnalyticsPort {
     @Override
     public Summary summary(RequestContext ctx, Range range) {
         Range r = range(range);
-        Supplier<HistoricProcessInstanceQuery> base = () -> instances(ctx, r);
+        // a fresh query per count, called directly: not through a java.util.function.Supplier, which a call graph
+        // (CodeQL, GetHandlersNeverWriteTest) resolves to every Supplier lambda, write lambdas included (EV-M-1407)
         return OperatonSupport.readCall(() -> {
-            long started = base.get().count();
-            long completed = base.get().completed().count();
-            long active = base.get().active().count() + base.get().suspended().count();
-            long cancelled = base.get().externallyTerminated().count() + base.get().internallyTerminated().count();
+            long started = instances(ctx, r).count();
+            long completed = instances(ctx, r).completed().count();
+            long active = instances(ctx, r).active().count() + instances(ctx, r).suspended().count();
+            long cancelled = instances(ctx, r).externallyTerminated().count() + instances(ctx, r).internallyTerminated().count();
             IncidentQuery iq = runtimeService.createIncidentQuery();
             if (ctx.tenantId() != null) {
                 iq.tenantIdIn(ctx.tenantId());
@@ -87,7 +87,7 @@ public class OperatonAnalyticsAdapter implements AnalyticsPort {
                 iq.processDefinitionKeyIn(r.processDefinitionKey());
             }
             long incidents = iq.count();
-            List<Long> durations = base.get().finished().orderByProcessInstanceStartTime().desc().listPage(0, SAMPLE)
+            List<Long> durations = instances(ctx, r).finished().orderByProcessInstanceStartTime().desc().listPage(0, SAMPLE)
                     .stream().map(HistoricProcessInstance::getDurationInMillis).filter(java.util.Objects::nonNull)
                     .sorted().toList();
             return new Summary(r.processDefinitionKey(), r.from(), r.to(), started, completed, active, cancelled,
