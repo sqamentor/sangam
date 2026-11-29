@@ -44,7 +44,7 @@ public final class JdbcRoleGrantAdapter implements RoleGrantPort {
     @Override
     public List<Role> roles(String tenantId) {
         String t = tenant(tenantId);
-        return tx.withConnection(c -> Jdbc.query(c, "SELECT " + ROLE_COLS + " FROM GRANT_ROLE WHERE tenant_id=?"
+        return tx.withReadConnection(c -> Jdbc.query(c, "SELECT " + ROLE_COLS + " FROM GRANT_ROLE WHERE tenant_id=?"
                 + " ORDER BY role_key", JdbcRoleGrantAdapter::role, t));
     }
 
@@ -93,7 +93,7 @@ public final class JdbcRoleGrantAdapter implements RoleGrantPort {
     @Override
     public List<Assignment> assignments(String tenantId) {
         String t = tenant(tenantId);
-        return tx.withConnection(c -> Jdbc.query(c, "SELECT " + ASSIGN_COLS + " FROM GRANT_ASSIGNMENT WHERE tenant_id=?"
+        return tx.withReadConnection(c -> Jdbc.query(c, "SELECT " + ASSIGN_COLS + " FROM GRANT_ASSIGNMENT WHERE tenant_id=?"
                 + " ORDER BY role_key, subject_type, subject_id, assignment_id", JdbcRoleGrantAdapter::assignment, t));
     }
 

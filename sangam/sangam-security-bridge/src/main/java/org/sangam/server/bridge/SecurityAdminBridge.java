@@ -480,13 +480,13 @@ public final class SecurityAdminBridge implements AdminPort {
             throw ApiProblem.badRequest("VALIDATION_FAILED", "status must be one of " + CHANGE_STATUSES)
                     .with("field", "status");
         }
-        var p = run(c -> security.directory().policyChangeRows(c, actor(ctx), s, page.firstResult(), page.size(), cap()));
+        var p = read(c -> security.directory().policyChangeRows(c, actor(ctx), s, page.firstResult(), page.size(), cap()));
         return rest(p, r -> change(ctx.tenantId(), r));
     }
 
     @Override
     public PolicyChange policyChange(RequestContext ctx, String id) {
-        return run(c -> security.directory().policyChange(c, actor(ctx), id)).map(r -> change(ctx.tenantId(), r))
+        return read(c -> security.directory().policyChange(c, actor(ctx), id)).map(r -> change(ctx.tenantId(), r))
                 .orElseThrow(() -> ApiProblem.notFound("policy change", id));
     }
 
@@ -643,6 +643,15 @@ public final class SecurityAdminBridge implements AdminPort {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /** A read on a read-only callback (R9 / GetHandlersNeverWriteTest): never reaches a write lambda. */
+    private <T> T read(org.sangam.core.api.ReadWork<T> work) {
+        try {
+            return tx.withReadConnection(work);
+        } catch (SangamSecurityException e) {
+            throw new ApiProblem(e.httpStatus(), e.code(), e.getMessage());
+        }
+    }
 
     private <T> T run(Function<Connection, T> work) {
         try {
