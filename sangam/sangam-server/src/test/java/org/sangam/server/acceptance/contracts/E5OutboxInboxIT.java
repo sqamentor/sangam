@@ -21,6 +21,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -110,6 +111,20 @@ class E5OutboxInboxIT extends ContractSupport {
         relay = new Relay(dialect(), etx, publishers,
                 new Relay.Config("relay-1", 100, Duration.ofMillis(500), 3, Duration.ofMillis(20), Duration.ofSeconds(1)), audit);
         inbox = new Inbox(dialect(), etx, "inbox-1", Duration.ofSeconds(5), Duration.ofMillis(1), audit);
+    }
+
+    /**
+     * W-12: the inbox tests write rows with this class's raw payload ("documents attached", not the server's envelope)
+     * for run-unique sources whose handler only this class registers. e5_5r and e5_5rs leave theirs BUFFERED (no
+     * instance ever waits for them) with a 24 h TTL, so in the next server context on the same database (Oracle lane:
+     * E17bDomainIT) the server inbox claimed them without the handler and could not decode them. The class removes
+     * every inbox row of its own run-unique tenant.
+     */
+    @AfterAll
+    void removeOwnInboxRows() {
+        inTx(c -> Jdbc.update(c, "DELETE FROM INBOX WHERE tenant_id = ?", T));
+        assertEquals(0L, inTx(c -> Jdbc.one(c, "SELECT count(*) FROM INBOX WHERE tenant_id = ?", rs -> rs.getLong(1), T).orElse(0L)),
+                "no inbox row of this class is left behind");
     }
 
     private String startChecker(String bk) {
