@@ -2,13 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Sangam's own pre-push hook (repository-local core.hooksPath).
 # 1. SG-21: refuse while a source file is hidden by .gitignore.
-# 2. SD-432 "Gate Sangam like IFMS": every ref update needs a recorded, unconsumed approval in the
-#    human's own words for exactly that commit, remote and ref; fast-forward only; hash-chained ledger
-#    under an exclusive lock (tools/governance/push-approval.mjs).
-# 3. SG-34: at push time the stored owner signature is re-verified (ssh-keygen -Y verify; Windows OpenSSH
-#    preferred, so this works when git runs the hook through Git Bash) against the owner-held
-#    ~/.ssh/sangam_allowed_signers, else the allowed_signers committed in the remote's current commit.
+# The owner-signed approval gate (SD-432 / SG-34, tools/governance/push-approval.mjs) was removed on the
+# owner's order SD-664 (2026-11-27), confirmed in chat 2026-11-30 (EV-M-1511). Pushes still require a clean
+# gitleaks scan, CI reported and the owner's approval recorded from chat (SD-562, CLAUDE.md Rule 4).
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
-bash "$root/tools/check-ignored-sources.sh"
-exec node "$root/tools/governance/push-approval.mjs" check "$1" "$2"
+exec bash "$root/tools/check-ignored-sources.sh"
