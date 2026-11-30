@@ -267,6 +267,10 @@ class GetHandlersNeverWriteTest {
             "org.sangam.rest.web.OpsController.deployImpact",
             "9d27e62de: SD-581 impact runs the existing migration dry run per older version, the same route as"
                     + " OpsController.migration already in the 463; the dry run writes nothing durable (option A backlog row)",
+            "org.sangam.rest.web.WorkspaceController.nextStep",
+            "EV-M-1430/1431: after the typed SeatMapper and ReadTransactions.Work cuts its only remaining path is"
+                    + " permissions.require -> SecurityPermissionBridge.allow, the real R6 permission-audit write, same"
+                    + " R6 route as ConfigController.provisional / OpsController.deployImpact",
             "org.sangam.rest.web.AdminController.policyChanges",
             "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
                     + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact",

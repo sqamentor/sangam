@@ -286,9 +286,9 @@ public class OperatonTaskAdapter implements TaskPort {
         this.readTransactions = readTransactions;
     }
 
-    private <T> T reads(java.util.function.Supplier<T> work) {
+    private <T> T reads(ReadTransactions.Work<T> work) {
         ReadTransactions r = readTransactions;
-        return r == null ? work.get() : r.inReadTx(work);
+        return r == null ? work.read() : r.inReadTx(work);
     }
 
     // ------------------------------------------------------------------ TaskDetail extras (UI S08/S09/S10)
