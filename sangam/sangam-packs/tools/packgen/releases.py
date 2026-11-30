@@ -480,6 +480,13 @@ SD637_IFMS_BUDGET = {
 }
 
 
+# EV-M-1429: the works pack declares office DIV-WK-AAFIRST (parent DIV-WK), which works-config rule r0 names; a seed
+# change of a version that may be deployed ships under a new version (decision 390 (4)): 1.0.4.
+EV_M_1429 = {
+    'gov.works': ('1.0.3', '1.0.4'),
+}
+
+
 def version_of(pack_id, declared):
     """The version a pack ships as: NEXT for a BUMPED pack still declaring the RELEASED version, then the SHIPS bump of
     a pack still at its HELD_AT version; else as declared."""
@@ -496,6 +503,9 @@ def version_of(pack_id, declared):
     if v == frm:
         v = to
     frm, to = SD637_IFMS_BUDGET.get(pack_id, (None, None))
+    if v == frm:
+        v = to
+    frm, to = EV_M_1429.get(pack_id, (None, None))
     return to if v == frm else v
 
 

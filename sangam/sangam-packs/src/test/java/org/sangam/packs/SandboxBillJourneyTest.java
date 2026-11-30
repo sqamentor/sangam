@@ -81,6 +81,7 @@ class SandboxBillJourneyTest {
     static ProcessEngine engine;
     static PackDriver driver;
     static JsonNode set;
+    static org.sangam.packs.port.SeatDirectory seeded;
     LoggingAuditSink audit;
     AsDeployed deployed;
 
@@ -135,6 +136,7 @@ class SandboxBillJourneyTest {
         PackTestEngines.configure(cfg);
         engine = cfg.buildProcessEngine();
         new PackDeployer(engine, PackRegistry.discover()).deployAll(PackTestTenant.ID);
+        seeded = PackRuntime.seats();
         driver = new PackDriver(engine).withWorkers();
     }
 
@@ -258,7 +260,7 @@ class SandboxBillJourneyTest {
         audit = new LoggingAuditSink();
         deployed = new AsDeployed();
         driver.resetClock();
-        PackRuntime.install(PackRuntime.ports().withGateway(deployed).withAudit(audit)
+        PackRuntime.install(PackRuntime.ports().withSeats(seeded).withGateway(deployed).withAudit(audit)
                 .withLedgers(new InMemoryLedgerStore()).withBatches(new org.sangam.packs.sim.InMemoryBatchLedger())
                 .withClock(PackDriver.clock()).withProduction(true));
     }
@@ -301,7 +303,7 @@ class SandboxBillJourneyTest {
     @Test
     void theConnectorsEachBillCaseCalls() {
         SimulatorConnectorGateway all = new SimulatorConnectorGateway();
-        PackRuntime.install(PackRuntime.ports().withGateway(all).withAudit(new LoggingAuditSink())
+        PackRuntime.install(PackRuntime.ports().withSeats(seeded).withGateway(all).withAudit(new LoggingAuditSink())
                 .withLedgers(new InMemoryLedgerStore()).withBatches(new org.sangam.packs.sim.InMemoryBatchLedger())
                 .withClock(PackDriver.clock()));
         Map<String, List<String>> seen = new LinkedHashMap<>();

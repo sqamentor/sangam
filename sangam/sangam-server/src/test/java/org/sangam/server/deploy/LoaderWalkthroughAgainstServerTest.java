@@ -80,7 +80,7 @@ class LoaderWalkthroughAgainstServerTest {
             assertEquals(0, money.exit(), "demo_preflight.py money on the sandbox tenant of the fragment:\n" + money.out());
 
             Path data = threeCases();
-            Map<String, String> env = personaEnv(api);
+            Map<String, String> env = personaEnv(api, admin);
 
             // run 1: killed as soon as the second case is started
             String killed = runAndKillAtTheSecondStart(data, env);
@@ -131,6 +131,9 @@ class LoaderWalkthroughAgainstServerTest {
         }
         assertEquals(CASES.size(), kept.size(), "the cases of this test are in the data set");
         ds.set("cases", kept);
+        // the three cases stop at sn_sanction and pay nobody; the payee set-up needs the registry vault service, which
+        // this fragment does not bind (409 STATE), so the payees of the dropped cases are dropped with them
+        ds.remove("payees");
         Path file = dir.resolve("three-cases.json");
         Files.writeString(file, JSON.writeValueAsString(ds), StandardCharsets.UTF_8);
         return file;
@@ -203,12 +206,14 @@ class LoaderWalkthroughAgainstServerTest {
     }
 
     /** One token per persona (its realm roles, as the seed's plan lists them), under the name the loader reads. */
-    private static Map<String, String> personaEnv(String api) throws Exception {
+    private static Map<String, String> personaEnv(String api, String admin) throws Exception {
         PresentationSeedAgainstServerTest.Seed plan = PresentationSeedAgainstServerTest.script(
                 PRESENTATION.resolve("seed_presentation.py"), List.of("--dry-run"), Map.of());
         assertEquals(0, plan.exit(), plan.out());
         Map<String, String> env = new LinkedHashMap<>();
         env.put("SANGAM_API_BASE", api);
+        // load_presentation_data.py refuses to start without the tenant admin token (it deploys and checks as admin)
+        env.put("SANGAM_ADMIN_TOKEN", admin);
         env.put("SANGAM_PRESENTATION_SETTLE_SECONDS", "12");
         Matcher m = Pattern.compile("keycloak \\S+: user (\\S+) roles (\\S+) seats").matcher(plan.out());
         while (m.find()) {

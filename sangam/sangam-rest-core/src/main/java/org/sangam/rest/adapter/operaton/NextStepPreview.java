@@ -88,9 +88,18 @@ public final class NextStepPreview {
         return action == null || NEXT_STEP_ACTIONS.contains(action.toUpperCase(java.util.Locale.ROOT));
     }
 
+    /**
+     * Maps a seat id of the preview to the candidate the port answers with. A dedicated type, not
+     * {@code java.util.function.Function}, so a call-graph scan (L-47, GetHandlersNeverWriteTest) resolves the mapper
+     * to its own implementations instead of to every Function lambda (as EV-M-1407 did with TenantSwitch).
+     */
+    @FunctionalInterface
+    interface SeatMapper {
+        WorkspacePort.CandidateSeat candidate(String seatId);
+    }
+
     /** The preview after the open task {@code taskId}, with its current variables, as the port's answer. */
-    WorkspacePort.NextStepCandidates candidates(TaskService tasks, String taskId,
-                                                java.util.function.Function<String, WorkspacePort.CandidateSeat> seat) {
+    WorkspacePort.NextStepCandidates candidates(TaskService tasks, String taskId, SeatMapper seat) {
         org.operaton.bpm.engine.task.Task t = OperatonSupport.readCall(() -> tasks.createTaskQuery().taskId(taskId)
                 .singleResult());
         if (t == null) {
@@ -101,7 +110,7 @@ public final class NextStepPreview {
                 vars == null ? Map.of() : vars);
         List<WorkspacePort.CandidateSeat> list = new java.util.ArrayList<>();
         for (String s : p.seats()) {
-            list.add(seat.apply(s));
+            list.add(seat.candidate(s));
         }
         return new WorkspacePort.NextStepCandidates(p.status().name(), p.reasonCode(), p.stepId(),
                 p.whenSeveral() == null ? null : p.whenSeveral().wire(), list);

@@ -236,7 +236,13 @@ class GetHandlersNeverWriteTest {
                     + " option A backlog row)",
             "org.sangam.rest.web.OpsController.deployImpact",
             "9d27e62de: SD-581 impact runs the existing migration dry run per older version, the same route as"
-                    + " OpsController.migration already in the 463; the dry run writes nothing durable (option A backlog row)");
+                    + " OpsController.migration already in the 463; the dry run writes nothing durable (option A backlog row)",
+            "org.sangam.rest.web.AdminController.policyChanges",
+            "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
+                    + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact",
+            "org.sangam.rest.web.AdminController.policyChange",
+            "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
+                    + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact");
 
     /** The GET handlers that reach no write; each must stay a GET handler and stay clean. */
     static final Set<String> CLEAN_HANDLERS = Set.of(

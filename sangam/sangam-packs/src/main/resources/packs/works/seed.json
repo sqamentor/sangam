@@ -3,6 +3,10 @@
     {
       "id": "DIV-WK",
       "parent": ""
+    },
+    {
+      "id": "DIV-WK-AAFIRST",
+      "parent": "DIV-WK"
     }
   ],
   "seats": [
