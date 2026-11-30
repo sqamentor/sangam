@@ -1,6 +1,6 @@
 {
   "key": "pension/verify-service",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "pack": "gov.pension",
   "title": {
     "en": "Verify service record",

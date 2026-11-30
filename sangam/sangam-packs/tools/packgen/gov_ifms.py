@@ -1317,6 +1317,7 @@ def gpf_advances():
               ['IFC-171', 'IFC-026', 'IFC-254', 'IFS-NL-002'] + SIDE, connectors=CONFIG_CONNECTORS,
               depends=['sangam.core', 'gov.ifms.pao-chain', 'gov.ifms.bill'])
     p = pk.proc('sangam-ifms-gpf', 'GPF advance / withdrawal', '', start={'materialFields': 'employeeId,gpfAccount,amount,gpfPurpose,payeeAccount,currency,purpose'})
+    p.office_from_posting = True  # EV-M-1501: the subscriber's own request takes his posting's office
     s = p.root
     st = s.start('gp_start', 'Application', form='ifms-gpf/application')
     p.forms.append(dict(key='ifms-gpf/application', name='GPF application | जीपीएफ आवेदन', decision=None,

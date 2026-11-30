@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 
@@ -92,8 +93,22 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     static final List<String> ORG_LEVELS = List.of("HEAD_OFFICE", "REGIONAL_OFFICE", "FIELD_OFFICE");
 
     static final String SETUP = "acc.ifms.setup";
-    /** The employee of the ESS requests: a person acting for himself, on no seat. */
+    /** The employee of the GPF requests: a person acting for himself, on no seat, posted in the GPF pack's office. */
     static final String EMPLOYEE = "E-1001";
+    /** The employee of the leave application, posted in the leave pack's office. */
+    static final String LEAVE_EMPLOYEE = "E-1002";
+    /** The retiring employee of the pension papers, posted in the pension pack's office. */
+    static final String PENSION_EMPLOYEE = "E-1003";
+    /** A person of the department with no current posting (EV-M-1501 negative case). */
+    static final String UNPOSTED = "E-1099";
+    /**
+     * EV-M-1501: each ESS employee's current posting, a seat of role {@link #STAFF} in the office of the pack the
+     * employee's request belongs to (employee -> office). The packs give a self-service case that office.
+     */
+    static final Map<String, String> POSTINGS = Map.of(EMPLOYEE, "PAO-OFFICE", LEAVE_EMPLOYEE, "OFFICE-L",
+            PENSION_EMPLOYEE, "OFFICE-P");
+    /** The role of the employees' own posts; no pack step is routed to it. */
+    static final String STAFF = "STAFF";
     static final String HEAD = "2052-00-090-01";
     /** The bill's own default head of account (gov_ifms.py bl_defaults), which the GPF bill draws on. */
     static final String BILL_HEAD = "2054-00-001-01-00-13";
@@ -231,6 +246,16 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
                 security.postings().post(c, admin, h.path("seat").asText(), person, OrgModel.PostingKind.REGULAR, from,
                         null, SETUP, null);
             }
+            // EV-M-1501: the ESS employees are posted as the department posts its staff, each to a post of his office
+            security.roles().defineRole(c, admin, STAFF, "Staff", List.of());
+            for (Map.Entry<String, String> e : new TreeMap<>(POSTINGS).entrySet()) {
+                String seat = STAFF + "-" + e.getKey();
+                security.seats().createSeat(c, admin, seat, STAFF, e.getValue(), 1, false, null, from);
+                security.persons().provisionJit(c, TENANT, e.getKey(), e.getKey(), null);
+                security.postings().post(c, admin, seat, e.getKey(), OrgModel.PostingKind.REGULAR, from, null, SETUP,
+                        null);
+            }
+            security.persons().provisionJit(c, TENANT, UNPOSTED, UNPOSTED, null);
             return null;
         });
     }
@@ -527,12 +552,24 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
 
     /** Start variables of an ESS request: the employee acts for himself, on no seat. */
     private static Map<String, Object> employee(Object... kv) {
+        return employeeOf(EMPLOYEE, kv);
+    }
+
+    /** Start variables of an ESS request of {@code person}, acting for himself, on no seat, naming no office. */
+    private static Map<String, Object> employeeOf(String person, Object... kv) {
         Map<String, Object> v = new HashMap<>();
         for (int i = 0; i + 1 < kv.length; i += 2) {
             v.put(kv[i].toString(), kv[i + 1]);
         }
-        v.put("initiator", EMPLOYEE);
+        v.put("initiator", person);
         return v;
+    }
+
+    /** The office the case was given (EV-M-1501: the starter's posting), from the case's history. */
+    private String caseOffice(String pid) {
+        HistoricVariableInstance v = engine.getHistoryService().createHistoricVariableInstanceQuery()
+                .processInstanceId(pid).variableName("officeId").singleResult();
+        return v == null ? null : String.valueOf(v.getValue());
     }
 
     // ------------------------------------------------------------------ 1. budget
@@ -622,6 +659,7 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
                 "amount", 5_000_000L, "gpfBalance", 40_000_000L, "qualifyingService", new BigDecimal("12.0"), "employeeId", EMPLOYEE,
                 "payee", "A Subscriber", "payeeAccount", "XXXX1001", "ifsc", "SBIN0000001"));
         assertClosed("GPF advance", r);
+        assertThat(caseOffice(r.pid())).as("EV-M-1501: the office of the subscriber's posting").isEqualTo("PAO-OFFICE");
         assertThat(statement.asked).as("the payment was reconciled against the bank statement").contains(payment);
     }
 
@@ -661,19 +699,42 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     @Test
     void leave() throws Exception {
         // given: the employee's earned-leave account, credited by the pack's own annual credit (GP-48 balance ledger)
-        String credit = start("sangam-leave-credit", bk("LC"), new HashMap<>(Map.of("key", EMPLOYEE)));
+        String credit = start("sangam-leave-credit", bk("LC"), new HashMap<>(Map.of("key", LEAVE_EMPLOYEE)));
         assertThat(engine.getHistoryService().createHistoricProcessInstanceQuery().processInstanceId(credit).singleResult()
-                .getEndTime()).as("annual earned-leave credit for " + EMPLOYEE + " completed").isNotNull();
-        Run r = drive("sangam-leave", bk("LV"), employee("employeeId", EMPLOYEE, "leaveType", "EL",
-                "leaveFrom", date(1), "leaveTo", date(3), "leaveDays", 3));
+                .getEndTime()).as("annual earned-leave credit for " + LEAVE_EMPLOYEE + " completed").isNotNull();
+        Run r = drive("sangam-leave", bk("LV"), employeeOf(LEAVE_EMPLOYEE, "employeeId", LEAVE_EMPLOYEE, "leaveType",
+                "EL", "leaveFrom", date(1), "leaveTo", date(3), "leaveDays", 3));
         assertClosed("leave", r);
+        assertThat(caseOffice(r.pid())).as("EV-M-1501: the office of the employee's posting").isEqualTo("OFFICE-L");
     }
 
     @Test
     void pensionSanctionAndStatus() throws Exception {
-        Run r = drive("sangam-pension-sanction", bk("PEN"), employee("employeeId", EMPLOYEE,
+        Run r = drive("sangam-pension-sanction", bk("PEN"), employeeOf(PENSION_EMPLOYEE, "employeeId", PENSION_EMPLOYEE,
                 "employeeName", "A Pensioner", "retirementDate", date(60), "qualifyingService", new BigDecimal("33.0"), "lastPay", 900_000_000L,
                 "bankAccount", "XXXX5678", "ifsc", "SBIN0000001"));
         assertClosed("pension sanction", r);
+        assertThat(caseOffice(r.pid())).as("EV-M-1501: the office of the employee's posting").isEqualTo("OFFICE-P");
+    }
+
+    /**
+     * EV-M-1501 negative: a self-service request of a person with no current posting names no office and gets none;
+     * nothing is invented, so the first seat step is refused (422 SEAT_UNRESOLVED) and no case exists. The same holds
+     * when the form names a posted employee: the starter's own posting decides, never a form field.
+     */
+    @Test
+    void essWithoutPostingStaysFailClosed() {
+        for (Map<String, Object> vars : List.of(
+                employeeOf(UNPOSTED, "employeeId", UNPOSTED, "leaveType", "EL", "leaveFrom", date(1), "leaveTo",
+                        date(3), "leaveDays", 3),
+                employeeOf(UNPOSTED, "employeeId", LEAVE_EMPLOYEE, "leaveType", "EL", "leaveFrom", date(1), "leaveTo",
+                        date(3), "leaveDays", 3))) {
+            String key = bk("LVX");
+            Throwable t = org.assertj.core.api.Assertions.catchThrowable(() -> start("sangam-leave", key, vars));
+            assertThat(t).as("the start of an unposted employee is refused").isNotNull();
+            assertThat(t.getMessage()).contains("422 SEAT_UNRESOLVED");
+            assertThat(engine.getHistoryService().createHistoricProcessInstanceQuery().processInstanceBusinessKey(key)
+                    .count()).as("no case exists").isZero();
+        }
     }
 }

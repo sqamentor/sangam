@@ -509,6 +509,7 @@ def leave():
                           ('hrms.employees', 'a', '', 'Employees for the annual credit')])
     p = pk.proc('sangam-leave', 'Leave application', '',
                 start={'materialFields': 'employeeId,leaveType,leaveFrom,leaveTo,leaveDays'})
+    p.office_from_posting = True  # EV-M-1501: the employee's own application takes his posting's office
     s = p.root
     st = s.start('lv_start', 'Leave applied', form='leave/application')
     p.forms.append(dict(key='leave/application', name='Leave application | अवकाश आवेदन', decision=None,
