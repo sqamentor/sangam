@@ -724,17 +724,25 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
      */
     @Test
     void essWithoutPostingStaysFailClosed() {
-        for (Map<String, Object> vars : List.of(
-                employeeOf(UNPOSTED, "employeeId", UNPOSTED, "leaveType", "EL", "leaveFrom", date(1), "leaveTo",
-                        date(3), "leaveDays", 3),
-                employeeOf(UNPOSTED, "employeeId", LEAVE_EMPLOYEE, "leaveType", "EL", "leaveFrom", date(1), "leaveTo",
-                        date(3), "leaveDays", 3))) {
-            String key = bk("LVX");
-            Throwable t = org.assertj.core.api.Assertions.catchThrowable(() -> start("sangam-leave", key, vars));
-            assertThat(t).as("the start of an unposted employee is refused").isNotNull();
-            assertThat(t.getMessage()).contains("422 SEAT_UNRESOLVED");
+        // pension papers: no balance gate before the first office-routed seat (HOO), unlike leave, whose unposted
+        // applicant without a credited balance is rejected before any seat step
+        for (String named : List.of(UNPOSTED, PENSION_EMPLOYEE)) {
+            String key = bk("PENX");
+            Map<String, Object> vars = employeeOf(UNPOSTED, "employeeId", named, "employeeName", "No Posting",
+                    "retirementDate", date(60), "qualifyingService", new BigDecimal("33.0"), "lastPay", 900_000_000L,
+                    "bankAccount", "XXXX5679", "ifsc", "SBIN0000001");
+            Throwable t = org.assertj.core.api.Assertions.catchThrowable(
+                    () -> drive("sangam-pension-sanction", key, vars));
+            assertThat(t).as("the case of an unposted starter (form names " + named + ") is refused").isNotNull();
+            assertThat(String.valueOf(t.getMessage())).contains("422 SEAT_UNRESOLVED");
+            // the case itself (its called core blocks share the business key and may end on their own)
             assertThat(engine.getHistoryService().createHistoricProcessInstanceQuery().processInstanceBusinessKey(key)
-                    .count()).as("no case exists").isZero();
+                    .processDefinitionKey("sangam-pension-sanction").finished().count()).as("the case did not close")
+                    .isZero();
+            assertThat(engine.getHistoryService().createHistoricVariableInstanceQuery().variableName("officeId")
+                    .list().stream().filter(v -> key.equals(engine.getHistoryService()
+                            .createHistoricProcessInstanceQuery().processInstanceId(v.getProcessInstanceId())
+                            .singleResult().getBusinessKey())).count()).as("no office was invented").isZero();
         }
     }
 }
