@@ -271,6 +271,26 @@ class GetHandlersNeverWriteTest {
             "EV-M-1430/1431: after the typed SeatMapper and ReadTransactions.Work cuts its only remaining path is"
                     + " permissions.require -> SecurityPermissionBridge.allow, the real R6 permission-audit write, same"
                     + " R6 route as ConfigController.provisional / OpsController.deployImpact",
+            "org.sangam.rest.web.RoleGrantController.roles",
+            "scanner generic-type hole, EV-M-1462: the path JdbcRoleGrantAdapter.roles -> TxSupport.withReadConnection"
+                    + " -> ReadWork.read follows the scan to ProgrammeRestAdapter.lambda$defaulters$0 ->"
+                    + " AuthorizationService.require -> SecurityAuditService.denial. That write belongs to another caller:"
+                    + " the role-grant read hands only its own query lambda (JdbcRoleGrantAdapter.java:47-48), while the"
+                    + " denial audit is the programme defaulters read's own work (ProgrammeRestAdapter.java:392-394,"
+                    + " AuthorizationService.java:95). The dispatch site is the shared ReadWork.read in"
+                    + " EngineTxSupport.java:138 (one call site for every ReadWork caller), so no typed interface per"
+                    + " caller can cut it without replacing the callback read with another transaction form"
+                    + " (a behaviour change)",
+            "org.sangam.rest.web.RoleGrantController.assignments",
+            "scanner generic-type hole, EV-M-1462: the path JdbcRoleGrantAdapter.assignments -> TxSupport.withReadConnection"
+                    + " -> ReadWork.read follows the scan to ProgrammeRestAdapter.lambda$defaulters$0 ->"
+                    + " AuthorizationService.require -> SecurityAuditService.denial. That write belongs to another caller:"
+                    + " the role-grant read hands only its own query lambda (JdbcRoleGrantAdapter.java:96-97), while the"
+                    + " denial audit is the programme defaulters read's own work (ProgrammeRestAdapter.java:392-394,"
+                    + " AuthorizationService.java:95). The dispatch site is the shared ReadWork.read in"
+                    + " EngineTxSupport.java:138 (one call site for every ReadWork caller), so no typed interface per"
+                    + " caller can cut it without replacing the callback read with another transaction form"
+                    + " (a behaviour change)",
             "org.sangam.rest.web.AdminController.policyChanges",
             "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
                     + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact",
