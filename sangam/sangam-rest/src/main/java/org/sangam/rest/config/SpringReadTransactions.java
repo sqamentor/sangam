@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.rest.config;
 
-import java.util.function.Supplier;
 
 import org.sangam.rest.adapter.operaton.ReadTransactions;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -21,7 +20,7 @@ public final class SpringReadTransactions implements ReadTransactions {
     }
 
     @Override
-    public <T> T inReadTx(Supplier<T> work) {
-        return template.execute(status -> work.get());
+    public <T> T inReadTx(ReadTransactions.Work<T> work) {
+        return template.execute(status -> work.read());
     }
 }

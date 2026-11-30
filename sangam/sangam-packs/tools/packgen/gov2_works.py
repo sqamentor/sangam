@@ -227,7 +227,9 @@ def works():
                                 ('SE-WK', 'SE', 'CE-WK', 'Superintending Engineer', 'अधीक्षण अभियंता'),
                                 ('CE-WK', 'CE', 'HOD-WK', 'Chief Engineer', 'मुख्य अभियंता'),
                                 ('HOD-WK', 'HOD', 'SECY-WK', 'Engineer-in-Chief (HoD)', 'प्रमुख अभियंता (विभागाध्यक्ष)'),
-                                ('SECY-WK', 'SECRETARY', None, 'Secretary, PWD', 'सचिव, लोक निर्माण विभाग')], 'wk')
+                                ('SECY-WK', 'SECRETARY', None, 'Secretary, PWD', 'सचिव, लोक निर्माण विभाग')], 'wk',
+                 # works-config rule r0 names this office: declared so a case started there resolves its seats
+                 sub_offices=['DIV-WK-AAFIRST'])
 
 
 # ------------------------------------------------------------------------------------------------ GeM purchase

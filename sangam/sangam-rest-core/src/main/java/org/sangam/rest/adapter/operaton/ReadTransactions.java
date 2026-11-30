@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.rest.adapter.operaton;
 
-import java.util.function.Supplier;
-
 /**
  * One transaction around the engine reads of one request (SG-15). Engine queries outside a transaction each open,
  * use and commit their own; inside this one they join it, so a request with N reads makes one commit instead of N, on
@@ -24,6 +22,15 @@ import java.util.function.Supplier;
  */
 public interface ReadTransactions {
 
+    /**
+     * The read work run inside. A dedicated type, not {@code java.util.function.Supplier}, so a call-graph scan
+     * (L-47, GetHandlersNeverWriteTest) resolves it to the read lambdas handed here only, not to every Supplier lambda.
+     */
+    @FunctionalInterface
+    interface Work<T> {
+        T read();
+    }
+
     /** Joins the current transaction or starts one around {@code work}. */
-    <T> T inReadTx(Supplier<T> work);
+    <T> T inReadTx(Work<T> work);
 }

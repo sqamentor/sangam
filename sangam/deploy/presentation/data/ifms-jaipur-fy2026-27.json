@@ -256,6 +256,7 @@
       "target": "COMPLETED",
       "payment": "SANDBOX",
       "variables": {
+        "officeId": "PAO-OFFICE",
         "employeeId": "RJE-260105",
         "gpfAccount": "RJ/GPF/JPR/90417",
         "gpfPurpose": "ADVANCE",
@@ -276,6 +277,7 @@
       "target": "RUNNING",
       "stopAt": "sn_sanction",
       "variables": {
+        "officeId": "PAO-OFFICE",
         "employeeId": "RJE-260102",
         "gpfAccount": "RJ/GPF/JPR/90533",
         "gpfPurpose": "ADVANCE",
@@ -296,6 +298,7 @@
       "target": "COMPLETED",
       "payment": "SANDBOX",
       "variables": {
+        "officeId": "PAO-OFFICE",
         "headOfAccount": "7610-00-202-01-00-55",
         "ddoCode": "JPR-DDO-0420",
         "employeeId": "RJE-260103",
@@ -317,6 +320,7 @@
       "target": "RUNNING",
       "stopAt": "sn_sanction",
       "variables": {
+        "officeId": "PAO-OFFICE",
         "headOfAccount": "7610-00-202-01-00-55",
         "ddoCode": "JPR-DDO-0420",
         "employeeId": "RJE-260104",

@@ -12,8 +12,9 @@ from procurement import PROFILE_CONNECTOR, procurement_mode, procurement_mode_ta
 SIDE = ['GP-14', 'VI.5']
 
 
-def simple_seeds(pk, office, seats, prefix):
-    pk.seeds(offices=[{'id': office, 'parent': ''}],
+def simple_seeds(pk, office, seats, prefix, sub_offices=()):
+    """sub_offices: further office ids under `office` (no seats of their own), e.g. one a DMN rule row names."""
+    pk.seeds(offices=[{'id': office, 'parent': ''}] + [{'id': o, 'parent': office} for o in sub_offices],
              seats=[{'id': sid, 'role': role, 'office': office, 'reportsTo': up, 'name': {'en': en, 'hi': hi}}
                     for sid, role, up, en, hi in seats],
              holdings=[{'seat': sid, 'person': prefix + '.' + sid.lower(), 'basis': 'SUBSTANTIVE', 'from': '2026-01-01'}

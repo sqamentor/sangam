@@ -64,6 +64,33 @@ class OfficeSeatFailClosedAgainstServerTest {
     static final String OFFICER_B = "fc.so.b";
     static final String INITIATOR = "fc.initiator";
     static final List<String> SO = List.of("SO", "sangam-user");
+    /**
+     * The REST start step's process. {@value #KEY} is {@code isStartableInTasklist="false"} (decision 402 (10)), so
+     * {@code POST /process-instances} refuses it with 422 PROCESS_NOT_STARTABLE whatever the seat; the step needs a
+     * process a person may start. This test-only process, deployed through the deployments API, is startable in the
+     * tasklist and has the same shape as the core sanction's seat step: the pack start listener (IX.5 rule 7), then
+     * {@code SeatResolutionDelegate} op ROLE for role SO, then the {@code sn_sanction} task on the resolved seat.
+     */
+    static final String REST_KEY = "fc-office-seat-rest-start";
+    static final String REST_BPMN = """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:operaton="http://operaton.org/schema/1.0/bpmn"
+                         id="defs_fc_rest_start" targetNamespace="http://sangam.org/test">
+              <process id="%1$s" name="Office seat check: REST start" isExecutable="true" operaton:historyTimeToLive="1"
+                       operaton:isStartableInTasklist="true">
+                <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>test.office-seat-fc</operaton:string></operaton:field><operaton:field name="packVersion"><operaton:string>1.0.0</operaton:string></operaton:field></operaton:executionListener></extensionElements>
+                <startEvent id="rs_start"/>
+                <sequenceFlow id="rs_f1" sourceRef="rs_start" targetRef="rs_role"/>
+                <serviceTask id="rs_role" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>competentRole=SO</operaton:string></operaton:field></extensionElements></serviceTask>
+                <sequenceFlow id="rs_f2" sourceRef="rs_role" targetRef="rs_seat"/>
+                <serviceTask id="rs_seat" operaton:class="org.sangam.packs.core.SeatResolutionDelegate"><extensionElements><operaton:field name="op"><operaton:string>ROLE</operaton:string></operaton:field><operaton:field name="roleVar"><operaton:string>competentRole</operaton:string></operaton:field><operaton:field name="targetVar"><operaton:string>sanctionSeat</operaton:string></operaton:field></extensionElements></serviceTask>
+                <sequenceFlow id="rs_f3" sourceRef="rs_seat" targetRef="sn_sanction"/>
+                <userTask id="sn_sanction" name="Sanction / approval" operaton:candidateGroups="${sanctionSeat}"/>
+                <sequenceFlow id="rs_f4" sourceRef="sn_sanction" targetRef="rs_end"/>
+                <endEvent id="rs_end"/>
+              </process>
+            </definitions>
+            """.formatted(REST_KEY);
 
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final HttpClient HTTP = HttpClient.newHttpClient();
@@ -124,6 +151,9 @@ class OfficeSeatFailClosedAgainstServerTest {
             packs.select(TENANT, Set.of("sangam.core"));
             Map<String, String> deployed = packs.deploy(TENANT);
             fact("given", "core pack deployed for " + TENANT + ": " + deployed.keySet());
+            HttpResponse<String> rest = deploy(REST_KEY + ".bpmn", REST_BPMN);
+            fact("given", "POST /deployments " + REST_KEY + ": " + rest.statusCode() + " " + code(rest));
+            ok(rest);
             String today = LocalDate.now(ZoneOffset.UTC).toString();
             ok(send("PUT", "/admin/org-levels", admin, Map.of(), Map.of("tenantId", TENANT, "levels", List.of("OFFICE"))));
             // P-6 Step 2: the offices and seats are made the way the product makes them, through the admin API now
@@ -171,7 +201,7 @@ class OfficeSeatFailClosedAgainstServerTest {
             String label = "rest-start-starter-seat";
             String bk = "FC/" + label + "/" + java.util.UUID.randomUUID().toString().substring(0, 8);
             HttpResponse<String> r = send("POST", "/process-instances", token(INITIATOR, SO), Map.of("X-Sangam-Seat", CLERK_A),
-                    map("key", KEY, "businessKey", bk, "variables", Map.of("amount", 5000, "caseType", "GENERAL")));
+                    map("key", REST_KEY, "businessKey", bk, "variables", Map.of("amount", 5000, "caseType", "GENERAL")));
             fact(label, "POST /process-instances with X-Sangam-Seat " + CLERK_A + ": " + r.statusCode() + " " + code(r));
             check(label, r.statusCode() / 100 == 2, "the REST start is accepted: " + r.statusCode() + " " + r.body());
             if (r.statusCode() / 100 != 2) {
@@ -346,6 +376,20 @@ class OfficeSeatFailClosedAgainstServerTest {
                         .method(method, HttpRequest.BodyPublishers.ofString(body == null ? "{}" : JSON.writeValueAsString(body)));
             }
             return HTTP.send(b.build(), HttpResponse.BodyHandlers.ofString());
+        }
+
+        /** {@code POST /deployments} (multipart, one file) as a model deployer (deployment.write is that group's). */
+        private HttpResponse<String> deploy(String file, String content) throws Exception {
+            String boundary = "fc-" + java.util.UUID.randomUUID();
+            String crlf = "\r\n";
+            String body = "--" + boundary + crlf + "Content-Disposition: form-data; name=\"files\"; filename=\"" + file + "\"" + crlf
+                    + "Content-Type: application/xml" + crlf + crlf + content + crlf + "--" + boundary + "--" + crlf;
+            HttpRequest req = HttpRequest.newBuilder(URI.create(api + "/deployments?name=" + REST_KEY))
+                    .header("Authorization", "Bearer " + token("fc.deployer", List.of("sangam-model-deployer", "sangam-user")))
+                    .header("Idempotency-Key", java.util.UUID.randomUUID().toString())
+                    .header("Content-Type", "multipart/form-data; boundary=" + boundary)
+                    .POST(HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8)).build();
+            return HTTP.send(req, HttpResponse.BodyHandlers.ofString());
         }
 
         private static String code(HttpResponse<String> r) {

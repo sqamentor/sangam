@@ -150,7 +150,37 @@ class GiaFundsThroughEveryStageAgainstServerTest {
         Outcome out = new Outcome(String.valueOf(variable(engine, pi.getId(), "fundsStatus")), variable(engine, pi.getId(), "fundsAvailable"),
                 variable(engine, pi.getId(), "fundsReasonCode"), decided, new TreeSet<>(reached), List.copyOf(incidents));
         if (engine.getRuntimeService().createProcessInstanceQuery().processInstanceId(pi.getId()).count() > 0) {
+            // the job executor may still hold one of the case's jobs (an async continuation after the funds point);
+            // deleting under it races that job's commit (OptimisticLockingException). Suspend first, so no further job
+            // of the case is acquired, then wait until the one in flight is released, then delete.
+            engine.getRuntimeService().suspendProcessInstanceById(pi.getId());
+            awaitNoLockedJob(engine, pi.getId());
             engine.getRuntimeService().deleteProcessInstance(pi.getId(), "L-2 funds check of the test", true, true);
+        }
+        return out;
+    }
+
+    /** Waits (at most 60 s) until no job of the instance is locked by the job executor; fails naming the locked jobs. */
+    private static void awaitNoLockedJob(ProcessEngine engine, String instance) throws InterruptedException {
+        long until = System.currentTimeMillis() + 60_000;
+        List<String> locked = lockedJobs(engine, instance);
+        while (!locked.isEmpty() && System.currentTimeMillis() < until) {
+            Thread.sleep(200);
+            locked = lockedJobs(engine, instance);
+        }
+        if (!locked.isEmpty()) {
+            throw new AssertionError("jobs of the suspended instance " + instance + " still locked by the job executor after 60 s, "
+                    + "so it is not deleted: " + locked);
+        }
+    }
+
+    private static List<String> lockedJobs(ProcessEngine engine, String instance) {
+        List<String> out = new ArrayList<>();
+        for (org.operaton.bpm.engine.runtime.Job j : engine.getManagementService().createJobQuery().processInstanceId(instance).list()) {
+            if (j instanceof org.operaton.bpm.engine.impl.persistence.entity.JobEntity e && e.getLockOwner() != null
+                    && e.getLockExpirationTime() != null && e.getLockExpirationTime().getTime() > System.currentTimeMillis()) {
+                out.add(j.getId() + " (owner " + e.getLockOwner() + ", until " + e.getLockExpirationTime() + ")");
+            }
         }
         return out;
     }

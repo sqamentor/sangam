@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.server.arch;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -115,6 +116,15 @@ class GetHandlersNeverWriteTest {
 
         private Set<M> computeTargets(M call) {
             Set<M> out = new HashSet<>();
+            if ("<init>".equals(call.name())) {
+                // EV-M-1448: a constructor call (invokespecial) is not virtually dispatched; it runs the owner's own
+                // constructor only, never a subtype's (every constructor calls Object.<init>, which would otherwise
+                // fan out to every no-arg constructor scanned)
+                if (declared.contains(call)) {
+                    out.add(call);
+                }
+                return out;
+            }
             for (String sup : allSupertypes(call.owner())) {
                 M m = new M(sup, call.name(), call.desc());
                 if (declared.contains(m)) {
@@ -130,6 +140,26 @@ class GetHandlersNeverWriteTest {
             }
             return out;
         }
+    }
+
+    /** EV-M-1448: a constructor call resolves to its own class only; it does not fan out to subtypes' constructors. */
+    @Test
+    void aConstructorCallDoesNotFanOutToOtherConstructors() {
+        Model m = new Model();
+        m.superOf.put("p/Child", "java/lang/Object");
+        m.subtype("p/Child", "java/lang/Object");
+        m.superOf.put("p/Other", "p/Base");
+        m.subtype("p/Other", "p/Base");
+        M object = new M("java/lang/Object", "<init>", "()V");
+        M base = new M("p/Base", "<init>", "()V");
+        M child = new M("p/Child", "<init>", "()V");
+        M other = new M("p/Other", "<init>", "()V");
+        M run = new M("p/Base", "run", "()V");
+        M runOther = new M("p/Other", "run", "()V");
+        m.declared.addAll(List.of(object, base, child, other, run, runOther));
+        assertEquals(Set.of(object), m.targets(object), "Object.<init> runs Object's constructor only");
+        assertEquals(Set.of(base), m.targets(base), "Base.<init> does not reach Other.<init>");
+        assertEquals(Set.of(run, runOther), m.targets(run), "an ordinary virtual call still reaches overrides");
     }
 
     @Test
@@ -171,6 +201,7 @@ class GetHandlersNeverWriteTest {
         }
         Set<String> bad = new TreeSet<>();
         Set<String> flagged = new TreeSet<>();
+        Map<String, List<M>> paths = new HashMap<>();
         for (M src : model.sources) {
             // a mapping on an interface method reaches the implementations
             M hit = next.containsKey(src) ? src
@@ -181,9 +212,14 @@ class GetHandlersNeverWriteTest {
                 if (!hit.equals(src)) {
                     path.add(src.toString());
                 }
+                List<M> hops = new ArrayList<>();
+                if (!hit.equals(src)) {
+                    hops.add(src);
+                }
                 M m = hit;
                 for (int i = 0; i < 40; i++) {
                     path.add(m.toString());
+                    hops.add(m);
                     M n = next.get(m);
                     if (n.equals(m)) {
                         break;
@@ -191,6 +227,7 @@ class GetHandlersNeverWriteTest {
                     m = n;
                 }
                 bad.add(String.join("\n      -> ", path));
+                paths.put(src.toString(), hops);
             }
         }
         StringBuilder msg = new StringBuilder(bad.size() + " of " + model.sources.size()
@@ -214,7 +251,75 @@ class GetHandlersNeverWriteTest {
         }
         long counted = flagged.stream().filter(h -> !ACCEPTED_AFTER_RATCHET.containsKey(h)).count();
         violations.addAll(ratchetViolations((int) counted, flagged, sourceNames, RECORDED_FLAGGED, CLEAN_HANDLERS));
+        if (!violations.isEmpty()) {
+            // EV-M-1462 guard: name every generic functional-interface hop on the counted paths, so a new hole shows
+            // up as an actionable line (where to put a typed interface) instead of only a higher count
+            List<String> holes = new ArrayList<>();
+            for (String h : new TreeSet<>(paths.keySet())) {
+                if (!ACCEPTED_AFTER_RATCHET.containsKey(h)) {
+                    genericHoles(model, paths.get(h)).forEach(x -> holes.add(h + ": " + x));
+                }
+            }
+            violations.add(holes.size() + " generic-type hole(s) on the counted paths (EV-M-1462):");
+            holes.stream().limit(60).forEach(x -> violations.add("  " + x));
+        }
         assertTrue(violations.isEmpty(), String.join("\n", violations) + "\n" + msg);
+    }
+
+    /**
+     * EV-M-1462 guard: the hops of {@code path} where the scan crossed a call of a functional interface (Supplier,
+     * Function, Predicate, ReadWork, ...) that it cannot resolve to one target, into a lambda or method reference that
+     * some other caller hands in. Each is a generic-type hole: the path may not be real, and a dedicated typed
+     * interface at that call cuts it. Empty when every hop of the path resolves to one target.
+     */
+    static List<String> genericHoles(Model model, List<M> path) {
+        List<String> out = new ArrayList<>();
+        for (int i = 0; i + 1 < path.size(); i++) {
+            M from = path.get(i);
+            M to = path.get(i + 1);
+            for (M call : model.calls.getOrDefault(from, Set.of())) {
+                Set<M> targets = model.targets(call);
+                if (targets.size() > 1 && targets.contains(to) && isLambdaOf(model, call, to)) {
+                    out.add(from + " calls " + call + " (" + targets.size() + " targets); the scan follows it into "
+                            + to + ", handed in elsewhere: give that call a dedicated typed interface");
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static boolean isLambdaOf(Model model, M call, M target) {
+        for (String t : model.allSubtypes(call.owner())) {
+            if (model.lambdaImpls.getOrDefault(t + "." + call.name(), Set.of()).contains(target)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** EV-M-1462: the guard names a planted Supplier hole, and is silent once the hole is gone. */
+    @Test
+    void theGuardNamesAGenericTypeHoleAndIsSilentWithoutIt() {
+        M handler = new M("p/Controller", "get", "()V");
+        M supplierGet = new M("java/util/function/Supplier", "get", "()Ljava/lang/Object;");
+        M readLambda = new M("p/Controller", "lambda$get$0", "()Ljava/lang/Object;");
+        M writeLambda = new M("p/Writer", "lambda$write$0", "()Ljava/lang/Object;");
+
+        Model planted = new Model();
+        planted.declared.addAll(List.of(handler, readLambda, writeLambda));
+        planted.calls.put(handler, Set.of(supplierGet));
+        planted.lambdaImpls.put("java/util/function/Supplier.get", new HashSet<>(Set.of(readLambda, writeLambda)));
+        List<String> named = genericHoles(planted, List.of(handler, writeLambda));
+        assertEquals(1, named.size(), "the planted hole is named: " + named);
+        assertTrue(named.get(0).contains("java.util.function.Supplier.get") && named.get(0).contains("p.Writer"),
+                named.get(0));
+
+        Model removed = new Model();
+        removed.declared.addAll(List.of(handler, readLambda));
+        removed.calls.put(handler, Set.of(supplierGet));
+        removed.lambdaImpls.put("java/util/function/Supplier.get", new HashSet<>(Set.of(readLambda)));
+        assertEquals(List.of(), genericHoles(removed, List.of(handler, readLambda)), "one target: no hole");
     }
 
     /**
@@ -236,7 +341,37 @@ class GetHandlersNeverWriteTest {
                     + " option A backlog row)",
             "org.sangam.rest.web.OpsController.deployImpact",
             "9d27e62de: SD-581 impact runs the existing migration dry run per older version, the same route as"
-                    + " OpsController.migration already in the 463; the dry run writes nothing durable (option A backlog row)");
+                    + " OpsController.migration already in the 463; the dry run writes nothing durable (option A backlog row)",
+            "org.sangam.rest.web.WorkspaceController.nextStep",
+            "EV-M-1430/1431: after the typed SeatMapper and ReadTransactions.Work cuts its only remaining path is"
+                    + " permissions.require -> SecurityPermissionBridge.allow, the real R6 permission-audit write, same"
+                    + " R6 route as ConfigController.provisional / OpsController.deployImpact",
+            "org.sangam.rest.web.RoleGrantController.roles",
+            "scanner generic-type hole, EV-M-1462: the path JdbcRoleGrantAdapter.roles -> TxSupport.withReadConnection"
+                    + " -> ReadWork.read follows the scan to ProgrammeRestAdapter.lambda$defaulters$0 ->"
+                    + " AuthorizationService.require -> SecurityAuditService.denial. That write belongs to another caller:"
+                    + " the role-grant read hands only its own query lambda (JdbcRoleGrantAdapter.java:47-48), while the"
+                    + " denial audit is the programme defaulters read's own work (ProgrammeRestAdapter.java:392-394,"
+                    + " AuthorizationService.java:95). The dispatch site is the shared ReadWork.read in"
+                    + " EngineTxSupport.java:138 (one call site for every ReadWork caller), so no typed interface per"
+                    + " caller can cut it without replacing the callback read with another transaction form"
+                    + " (a behaviour change)",
+            "org.sangam.rest.web.RoleGrantController.assignments",
+            "scanner generic-type hole, EV-M-1462: the path JdbcRoleGrantAdapter.assignments -> TxSupport.withReadConnection"
+                    + " -> ReadWork.read follows the scan to ProgrammeRestAdapter.lambda$defaulters$0 ->"
+                    + " AuthorizationService.require -> SecurityAuditService.denial. That write belongs to another caller:"
+                    + " the role-grant read hands only its own query lambda (JdbcRoleGrantAdapter.java:96-97), while the"
+                    + " denial audit is the programme defaulters read's own work (ProgrammeRestAdapter.java:392-394,"
+                    + " AuthorizationService.java:95). The dispatch site is the shared ReadWork.read in"
+                    + " EngineTxSupport.java:138 (one call site for every ReadWork caller), so no typed interface per"
+                    + " caller can cut it without replacing the callback read with another transaction form"
+                    + " (a behaviour change)",
+            "org.sangam.rest.web.AdminController.policyChanges",
+            "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
+                    + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact",
+            "org.sangam.rest.web.AdminController.policyChange",
+            "EV-M-1431 (owner option A): real R6 permission-audit write via SecurityPermissionBridge.allow (intended"
+                    + " audit of admin reads), same R6 route as ConfigController.provisional / OpsController.deployImpact");
 
     /** The GET handlers that reach no write; each must stay a GET handler and stay clean. */
     static final Set<String> CLEAN_HANDLERS = Set.of(

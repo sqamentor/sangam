@@ -10,7 +10,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 
 /**
  * Nearest-N over any located items (field units, offices, depots, facilities). The item source is the caller's
@@ -34,11 +33,21 @@ public final class Nearest {
     }
 
     /**
+     * An extra condition a candidate must meet. A dedicated type, not {@code java.util.function.Predicate}, so a
+     * call-graph scan (L-47, GetHandlersNeverWriteTest) resolves it to its own implementations only, not to every
+     * Predicate lambda.
+     */
+    @FunctionalInterface
+    public interface Filter {
+        boolean accepts(Located candidate);
+    }
+
+    /**
      * @param requiredTags all must be present on a candidate (empty = no filter)
      * @param maxMeters    0 or negative = unbounded
      */
     public static List<Ranked> rank(GeoPoint origin, Collection<Located> candidates, Set<String> requiredTags, int n,
-                                    double maxMeters, Predicate<Located> extraFilter) {
+                                    double maxMeters, Filter extraFilter) {
         List<Ranked> out = new ArrayList<>();
         for (Located c : candidates) {
             if (c.position() == null) {
@@ -47,7 +56,7 @@ public final class Nearest {
             if (requiredTags != null && !requiredTags.isEmpty() && !c.tags().containsAll(requiredTags)) {
                 continue;
             }
-            if (extraFilter != null && !extraFilter.test(c)) {
+            if (extraFilter != null && !extraFilter.accepts(c)) {
                 continue;
             }
             double d = GeoMath.haversineMeters(origin, c.position());
