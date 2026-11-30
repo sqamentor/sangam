@@ -224,16 +224,42 @@ public final class OnboardingBridges {
         }
     }
 
-    /** Per-tenant deployment on the cell engine. */
+    /**
+     * Per-tenant deployment on the cell engine. The deploy step runs in a job of the onboarding operator's tenant, so
+     * the deployments it creates in the tenant being onboarded go through the audited provisioning identity
+     * {@link #PROVISIONING_IDENTITY} (EV-M-1502, {@link org.sangam.engine.deploy.TenantScopedCreation#provisioning}):
+     * deployments into exactly that tenant, only while {@link #deploy} / {@link #deployDecisionOverrides} run, each one
+     * recorded as {@code ONBOARDING_PROVISIONING_DEPLOYMENT} on the tenant's onboarding audit chain.
+     */
     public static final class Packs implements OnboardingPorts.PackInstallPort {
+        /** The provisioning identity of onboarding's deploy step (EV-M-1502). */
+        public static final String PROVISIONING_IDENTITY = "system:onboarding-provisioning";
+
         private final ProcessEngine engine;
         private final PackDeployer deployer;
         private final PacksTenantDeployer tenantDeployer;
+        private final org.sangam.rest.port.AuditPort audit;
 
-        public Packs(ProcessEngine engine, PackDeployer deployer, PacksTenantDeployer tenantDeployer) {
+        public Packs(ProcessEngine engine, PackDeployer deployer, PacksTenantDeployer tenantDeployer,
+                     org.sangam.rest.port.AuditPort audit) {
             this.engine = engine;
             this.deployer = deployer;
             this.tenantDeployer = tenantDeployer;
+            this.audit = Objects.requireNonNull(audit, "audit");
+        }
+
+        /** Runs {@code work} as the provisioning identity for {@code tenant}, each deployment audited. */
+        private <T> T provisioning(String tenant, String step, java.util.function.Supplier<T> work) {
+            return org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONING_IDENTITY, tenant, use -> {
+                Map<String, Object> p = new LinkedHashMap<>();
+                p.put("identity", use.identity());
+                p.put("tenant", use.tenant());
+                p.put("element", use.element());
+                p.put("callerTenants", use.callerTenants());
+                p.put("step", step);
+                audit.record(RequestContext.system(tenant, "onboarding"), "onb:" + tenant,
+                        "ONBOARDING_PROVISIONING_DEPLOYMENT", p);
+            }, work);
         }
 
         @Override
@@ -258,7 +284,7 @@ public final class OnboardingBridges {
         @Override
         public Map<String, String> deploy(String tenant, List<String> ids) {
             Map<String, String> out = new LinkedHashMap<>();
-            for (PackDeployer.Result r : deployer.deploy(ids, tenant)) {
+            for (PackDeployer.Result r : provisioning(tenant, "PACKS", () -> deployer.deploy(ids, tenant))) {
                 out.put(r.packId() + "@" + r.version(), r.deploymentId());
             }
             return out;
@@ -269,7 +295,7 @@ public final class OnboardingBridges {
             var b = engine.getRepositoryService().createDeployment().name("onboarding-overrides:" + tenant)
                     .tenantId(tenant).enableDuplicateFiltering(false);
             dmn.forEach((key, xml) -> b.addString(key + ".dmn", xml));
-            return b.deploy().getId();
+            return provisioning(tenant, "PACKS", () -> b.deploy().getId());
         }
 
         @Override

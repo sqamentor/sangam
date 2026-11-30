@@ -128,7 +128,7 @@ public class OnboardingWiring {
         return new OnboardingService.Ports(new OnboardingBridges.Tenants(security, tx),
                 new OnboardingBridges.Placement(env.getProperty("sangam.onboarding.control-plane.url"),
                         env.getProperty("sangam.onboarding.control-plane.token"), env.getProperty("sangam.cell.id")),
-                new OnboardingBridges.Packs(engine, deployer, tenantDeployer),
+                new OnboardingBridges.Packs(engine, deployer, tenantDeployer, audit),
                 new OnboardingBridges.Connectors(connectors, bindings,
                         () -> IntegrationWiring.simulatorFallback(
                                 env.getProperty("sangam.packs.simulator-fallback", Boolean.class), env)),
