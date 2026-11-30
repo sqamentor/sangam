@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.server.arch;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -115,6 +116,15 @@ class GetHandlersNeverWriteTest {
 
         private Set<M> computeTargets(M call) {
             Set<M> out = new HashSet<>();
+            if ("<init>".equals(call.name())) {
+                // EV-M-1448: a constructor call (invokespecial) is not virtually dispatched; it runs the owner's own
+                // constructor only, never a subtype's (every constructor calls Object.<init>, which would otherwise
+                // fan out to every no-arg constructor scanned)
+                if (declared.contains(call)) {
+                    out.add(call);
+                }
+                return out;
+            }
             for (String sup : allSupertypes(call.owner())) {
                 M m = new M(sup, call.name(), call.desc());
                 if (declared.contains(m)) {
@@ -130,6 +140,26 @@ class GetHandlersNeverWriteTest {
             }
             return out;
         }
+    }
+
+    /** EV-M-1448: a constructor call resolves to its own class only; it does not fan out to subtypes' constructors. */
+    @Test
+    void aConstructorCallDoesNotFanOutToOtherConstructors() {
+        Model m = new Model();
+        m.superOf.put("p/Child", "java/lang/Object");
+        m.subtype("p/Child", "java/lang/Object");
+        m.superOf.put("p/Other", "p/Base");
+        m.subtype("p/Other", "p/Base");
+        M object = new M("java/lang/Object", "<init>", "()V");
+        M base = new M("p/Base", "<init>", "()V");
+        M child = new M("p/Child", "<init>", "()V");
+        M other = new M("p/Other", "<init>", "()V");
+        M run = new M("p/Base", "run", "()V");
+        M runOther = new M("p/Other", "run", "()V");
+        m.declared.addAll(List.of(object, base, child, other, run, runOther));
+        assertEquals(Set.of(object), m.targets(object), "Object.<init> runs Object's constructor only");
+        assertEquals(Set.of(base), m.targets(base), "Base.<init> does not reach Other.<init>");
+        assertEquals(Set.of(run, runOther), m.targets(run), "an ordinary virtual call still reaches overrides");
     }
 
     @Test
