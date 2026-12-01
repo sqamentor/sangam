@@ -123,8 +123,8 @@ class E5OutboxInboxIT extends ContractSupport {
     @AfterAll
     void removeOwnInboxRows() {
         inTx(c -> Jdbc.update(c, "DELETE FROM INBOX WHERE tenant_id = ?", T));
-        assertEquals(0L, inTx(c -> Jdbc.one(c, "SELECT count(*) FROM INBOX WHERE tenant_id = ?", rs -> rs.getLong(1), T).orElse(0L)),
-                "no inbox row of this class is left behind");
+        long left = inTx(c -> Jdbc.one(c, "SELECT count(*) FROM INBOX WHERE tenant_id = ?", rs -> rs.getLong(1), T).orElse(0L));
+        assertEquals(0L, left, "no inbox row of this class is left behind");
     }
 
     private String startChecker(String bk) {
