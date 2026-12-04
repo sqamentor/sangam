@@ -93,7 +93,11 @@ RUNS = {
                     batchRounds={'1': ['ITEM-00001', 'ITEM-00002', 'ITEM-00003', 'ITEM-00004', 'ITEM-00005'],
                                  '2': ['ITEM-00002', 'ITEM-00004']})),
     ('gov.ifms.bill', 'BL-1'): dict(expect=dict(audit=['CASE_REJECTED'], notAudit=['CASE_APPROVED'], ended=True)),
-    ('gov.ifms.pao-chain', 'PC-1'): dict(expect=dict(tasks=['pc_pao', 'pc_second'], ended=True)),
+    # EV-M-1518: an unconfirmed count is refused, so the scenario's chain answer (two signatures for 12 lakh at
+    # band 10 lakh) is the confirmed count the signature gateway reads after the PAO's bound pass
+    ('gov.ifms.pao-chain', 'PC-1'): dict(
+        steps=[{'at': 'pc_pao', 'action': 'set', 'vars': {'chainSignatures': 2, 'chainStatus': 'COMPLETED'}}],
+        expect=dict(tasks=['pc_pao', 'pc_second'], ended=True, vars={'paoOutcome': 'PASSED'})),
     ('gov.p1.bill-payment', 'AC-01'): dict(expect=dict(tasks=['sc_scrutiny', 'sn_sanction'],
                                                        audit=['RULE_EVALUATED', 'APPROVAL_RECORDED', 'CASE_RECONCILED'])),
     # the amount changes while the approved payload waits for its signature (sn_sign is asynchronous): the payment

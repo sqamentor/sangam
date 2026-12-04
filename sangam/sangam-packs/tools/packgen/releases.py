@@ -497,6 +497,19 @@ EV_M_1501 = {
 }
 
 
+# EV-M-1521 (owner decision; EV-M-1518): the PAO chain passes only on the bound decision passBill and refuses an
+# unconfirmed signature count; the bill pins the chain's version tag, and gia-uc / loans-advances pin the bill's
+# (gpf already ships 1.0.8 from EV-M-1501, not yet deployable, so its pin change rides on it).
+EV_M_1521 = {
+    'gov.ifms.pao-chain': ('1.0.4', '1.0.5'),
+    'gov.ifms.bill': ('1.0.7', '1.0.8'),
+    'gov.ifms.gia-uc': ('1.0.6', '1.0.7'),
+    'gov.ifms.loans-advances': ('1.0.6', '1.0.7'),
+    # EV-M-1519 (owner decision): account opening takes the office of the starter's posting
+    'sec.bank.account-opening': ('1.0.3', '1.0.4'),
+}
+
+
 def version_of(pack_id, declared):
     """The version a pack ships as: NEXT for a BUMPED pack still declaring the RELEASED version, then the SHIPS bump of
     a pack still at its HELD_AT version; else as declared."""
@@ -519,6 +532,9 @@ def version_of(pack_id, declared):
     if v == frm:
         v = to
     frm, to = EV_M_1501.get(pack_id, (None, None))
+    if v == frm:
+        v = to
+    frm, to = EV_M_1521.get(pack_id, (None, None))
     return to if v == frm else v
 
 

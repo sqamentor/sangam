@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/contingency-fund",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Contingency Fund withdrawal",

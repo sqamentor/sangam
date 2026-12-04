@@ -1,6 +1,6 @@
 {
   "key": "sec-bank-account-opening/correct",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "pack": "sec.bank.account-opening",
   "title": {
     "en": "Correct application details",

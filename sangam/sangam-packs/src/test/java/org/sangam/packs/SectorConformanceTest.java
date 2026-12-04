@@ -123,8 +123,12 @@ class SectorConformanceTest {
 
     @Test
     void ifmsCentralPaoBillChain() {
+        // EV-M-1518: the simulator confirms no signature count without a chain id, so the chain refuses the bill after
+        // the PAO's pass instead of guessing a second signature
         Run r = conform("gov.ifms.pao-chain", "sangam-ifms-pao-chain", answers());
-        assertEquals(List.of("pc_distribute", "pc_dealing", "pc_aao", "pc_pao", "pc_second"), r.done());
+        assertEquals(List.of("pc_distribute", "pc_dealing", "pc_aao", "pc_pao"), r.done());
+        assertEquals("REFUSED", String.valueOf(driver.var(r.bk(), "paoOutcome")));
+        assertEquals("SIGNATURE_COUNT_UNCONFIRMED", String.valueOf(driver.var(r.bk(), "paoRefusal")));
     }
 
     @Test

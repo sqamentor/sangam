@@ -465,6 +465,27 @@ class IfmsPackScenariosTest {
     }
 
     /**
+     * EV-M-1521 (owner decision; FMEA PAO-1): a PAO decision that binds no approval is refused, never passed. "pass"
+     * (the old default) and an unknown value end the chain REFUSED; the bill goes to the DDO's revision, the payment
+     * step never runs, and nothing loops back through the chain. The DDO withdraws: nothing is consumed.
+     */
+    @Test
+    void paoDecisionThatBindsNoApprovalIsRefusedAndNeverPaid() {
+        for (String decision : List.of("pass", "approve-anything")) {
+            String bk = start("sangam-ifms-bill", "BL-NB", bill());
+            List<String> done = run(bk, new Script().at("pc_pao", 1, "paoDecision", decision)
+                    .at("bl_revise", 1, "reviseDecision", "withdraw", "remarks", "Withdrawn"));
+            String r = decision + ": " + report(bk, done);
+            assertEquals(1, count(done, "pc_pao"), r + ": the chain ran once, no invalidated-payment loop");
+            assertTrue(done.contains("bl_revise"), r + ": the refused bill goes back to the DDO");
+            assertEquals("REFUSED", String.valueOf(driver.var(bk, "paoOutcome")), r);
+            assertEquals("PAO_DECISION_NOT_BOUND", String.valueOf(driver.var(bk, "paoRefusal")), r);
+            assertEquals(0, count(calls(bk), "ledger.consume."), r + ": nothing paid");
+            assertFalse(audit(bk).contains("APPROVAL_RECORDED"), r + ": no approval bound");
+        }
+    }
+
+    /**
      * IFT-6: a pack sub-process of the same case (bill -> PAO chain) must not re-create the case. After the resubmitted
      * bill went through the chain twice, the bill keeps its own caseVersion, packId and packVersion, the case is created
      * once, and every audit row carries the bill's package.

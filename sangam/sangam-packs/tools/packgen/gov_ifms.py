@@ -195,7 +195,9 @@ def pao_chain():
     st = s.start('pc_start', 'Bill received', initiator=None)
     d = s.setv('pc_defaults', 'Configuration', defaults='tokenSeries=TOKEN;tokenless=false;billDistributorSeat=BD-1;'
                'dealingSeat=DH-1;aaoSeat=AAO-1;paoSeat=PAO-1;secondSignatorySeat=SS-1;amount=0;'
-               'paoDecision=pass;tokenNo=;billType=GENERIC')
+               'tokenNo=;billType=GENERIC')
+    # EV-M-1521 (owner decision): no default PAO decision. A pass is only the bound decision passBill (its approval
+    # is what core execution checks before money moves); any other or unknown value is refused, never passed.
     tok = s.conn('pc_token', 'Token number (series TOKEN)', 'config.series', 'series.next', 'submit',
                  'tokenSeries>series,ddoCode>unit', 'token', step='token')
     # the chain is the bill type's approval chain (documentType.get -> docApprovalChain, passed in by the bill);
@@ -227,12 +229,22 @@ def pao_chain():
     s.flow(g, out_ret, "paoDecision == 'returnBill'", 'return (PAO only)')
     s.seq(memo, out_obj)
     sg = s.xgw('pc_sigGw', 'Second signatory needed?')
-    s.flow(g, sg, None, 'pass', default=True)
+    s.flow(g, sg, "paoDecision == 'passBill'", 'pass')
+    refused = s.setv('pc_refused', 'Outcome: refused (no bound PAO decision)',
+                     values='paoOutcome=REFUSED;paoRefusal=PAO_DECISION_NOT_BOUND')
+    s.flow(g, refused, None, 'other or unknown decision: refused', default=True)
+    s.flow(refused, s.end('pc_endRefused', 'Refused: no bound PAO decision'))
     e5, x5 = task(s, 'pc_second', 'Second signature (DSC) | द्वितीय हस्ताक्षर (डीएससी)', 'secondSignatorySeat',
                   'ifms-pao-chain/second', ('secondDecision', ['signed', 'returnBill']), ['dscSerial', 'remarks'], '1WD', sod=True)
     passed = s.setv('pc_passed', 'Outcome: passed', values='paoOutcome=PASSED')
     sig_unconfirmed, two = check_conditions([('chain', ['chainSignatures'])], 'chainSignatures >= 2')
-    s.flow(sg, e5, sig_unconfirmed, 'count not confirmed: second signature')
+    # EV-M-1518 (owner decision): a signature count that is not confirmed (no chain.signatures answer) fails closed
+    # with a clear refusal instead of guessing the chain's depth. It is decided after the PAO's bound pass, so every
+    # end of the chain lies behind the PAO (MoneyPathGuard, owner decision A1); the bill goes back to the DDO.
+    sig_refused = s.setv('pc_sigsRefused', 'Outcome: refused (signature count not confirmed)',
+                         values='paoOutcome=REFUSED;paoRefusal=SIGNATURE_COUNT_UNCONFIRMED')
+    s.flow(sg, sig_refused, sig_unconfirmed, 'count not confirmed: refused')
+    s.flow(sig_refused, s.end('pc_endSigRefused', 'Refused: signature count not confirmed'))
     s.flow(sg, e5, two, 'two signatures')
     s.flow(sg, passed, None, 'one signature', default=True)
     g5 = s.xgw('pc_secGw')

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- PAO / treasury pre-check. Generated layout; edit freely in the Sangam modeller. -->
-<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:operaton="http://operaton.org/schema/1.0/bpmn" xmlns:sangam="http://sangam.org/schema/1.0/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs_ifms_pao_chain" targetNamespace="http://sangam.org/packs" exporter="sangam-packs" exporterVersion="1.0.4">
-  <process id="sangam-ifms-pao-chain" name="PAO / treasury pre-check" isExecutable="true" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.4" operaton:isStartableInTasklist="false">
-    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.pao-chain</operaton:string></operaton:field><operaton:field name="packVersion"><operaton:string>1.0.4</operaton:string></operaton:field><operaton:field name="materialFields"><operaton:string>billType,amount,tokenNo,payeeAccount,currency,purpose</operaton:string></operaton:field></operaton:executionListener></extensionElements>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:operaton="http://operaton.org/schema/1.0/bpmn" xmlns:sangam="http://sangam.org/schema/1.0/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs_ifms_pao_chain" targetNamespace="http://sangam.org/packs" exporter="sangam-packs" exporterVersion="1.0.5">
+  <process id="sangam-ifms-pao-chain" name="PAO / treasury pre-check" isExecutable="true" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.5" operaton:isStartableInTasklist="false">
+    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.pao-chain</operaton:string></operaton:field><operaton:field name="packVersion"><operaton:string>1.0.5</operaton:string></operaton:field><operaton:field name="materialFields"><operaton:string>billType,amount,tokenNo,payeeAccount,currency,purpose</operaton:string></operaton:field></operaton:executionListener></extensionElements>
     <startEvent id="pc_start" name="Bill received"></startEvent>
-    <serviceTask id="pc_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="defaults"><operaton:string>tokenSeries=TOKEN;tokenless=false;billDistributorSeat=BD-1;dealingSeat=DH-1;aaoSeat=AAO-1;paoSeat=PAO-1;secondSignatorySeat=SS-1;amount=0;paoDecision=pass;tokenNo=;billType=GENERIC</operaton:string></operaton:field></extensionElements></serviceTask>
+    <serviceTask id="pc_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="defaults"><operaton:string>tokenSeries=TOKEN;tokenless=false;billDistributorSeat=BD-1;dealingSeat=DH-1;aaoSeat=AAO-1;paoSeat=PAO-1;secondSignatorySeat=SS-1;amount=0;tokenNo=;billType=GENERIC</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="pc_token" name="Token number (series TOKEN)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.series</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>series.next</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>submit</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>tokenSeries&gt;series,ddoCode&gt;unit</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>token</operaton:string></operaton:field><operaton:field name="step"><operaton:string>token</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="pc_sigs_clear" name="Clear the previous check result" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>chainSignatures=null</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="pc_sigs" name="Signatures required (chain template)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connector"><operaton:string>config.documentType</operaton:string></operaton:field><operaton:field name="operation"><operaton:string>chain.signatures</operaton:string></operaton:field><operaton:field name="mode"><operaton:string>query</operaton:string></operaton:field><operaton:field name="inputs"><operaton:string>docApprovalChain&gt;chainId,amount</operaton:string></operaton:field><operaton:field name="resultPrefix"><operaton:string>chain</operaton:string></operaton:field></extensionElements></serviceTask>
@@ -40,17 +40,21 @@
     <serviceTask id="pc_memo" name="Objection memo (rule cited)" operaton:class="org.sangam.packs.core.DocumentDelegate"><extensionElements><operaton:field name="template"><operaton:string>objection-memo</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="pc_returned" name="Outcome: returned" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>paoOutcome=RETURNED</operaton:string></operaton:field></extensionElements></serviceTask>
     <serviceTask id="pc_objected" name="Outcome: objection" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>paoOutcome=OBJECTED</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="pc_paoGw" name="PAO decision?" default="ifms_pao_chain_f45"></exclusiveGateway>
-    <exclusiveGateway id="pc_sigGw" name="Second signatory needed?" default="ifms_pao_chain_f56"></exclusiveGateway>
+    <exclusiveGateway id="pc_paoGw" name="PAO decision?" default="ifms_pao_chain_f46"></exclusiveGateway>
+    <exclusiveGateway id="pc_sigGw" name="Second signatory needed?" default="ifms_pao_chain_f59"></exclusiveGateway>
+    <serviceTask id="pc_refused" name="Outcome: refused (no bound PAO decision)" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>paoOutcome=REFUSED;paoRefusal=PAO_DECISION_NOT_BOUND</operaton:string></operaton:field></extensionElements></serviceTask>
+    <endEvent id="pc_endRefused" name="Refused: no bound PAO decision"></endEvent>
     <serviceTask id="pc_second_slaPlan" name="Start SLA clock" operaton:class="org.sangam.packs.core.SlaDelegate"><extensionElements><operaton:field name="op"><operaton:string>PLAN</operaton:string></operaton:field><operaton:field name="clock"><operaton:string>pc_second</operaton:string></operaton:field><operaton:field name="defaultSpec"><operaton:string>1WD</operaton:string></operaton:field></extensionElements></serviceTask>
     <userTask id="pc_second" name="Second signature (DSC)" operaton:candidateGroups="${secondSignatorySeat}" operaton:formKey="sangam:ifms-pao-chain/second" operaton:dueDate="${pc_secondDueAt}"><extensionElements><operaton:taskListener event="complete" class="org.sangam.packs.core.SodGuardListener"></operaton:taskListener><operaton:taskListener event="complete" class="org.sangam.packs.core.ActorRecorderListener"><operaton:field name="decisionVar"><operaton:string>secondDecision</operaton:string></operaton:field></operaton:taskListener></extensionElements></userTask>
     <serviceTask id="pc_second_warnNotify" name="SLA warning" operaton:class="org.sangam.packs.core.SlaDelegate"><extensionElements><operaton:field name="op"><operaton:string>WARN</operaton:string></operaton:field><operaton:field name="clock"><operaton:string>pc_second</operaton:string></operaton:field><operaton:field name="seatVar"><operaton:string>secondSignatorySeat</operaton:string></operaton:field></extensionElements></serviceTask>
     <endEvent id="pc_second_warnEnd" name="Warned"></endEvent>
     <serviceTask id="pc_second_breachAct" name="Escalate or deem" operaton:class="org.sangam.packs.core.SlaDelegate"><extensionElements><operaton:field name="op"><operaton:string>BREACH</operaton:string></operaton:field><operaton:field name="clock"><operaton:string>pc_second</operaton:string></operaton:field><operaton:field name="onBreach"><operaton:string>ESCALATE</operaton:string></operaton:field><operaton:field name="seatVar"><operaton:string>secondSignatorySeat</operaton:string></operaton:field><operaton:field name="decisionVar"><operaton:string>secondDecision</operaton:string></operaton:field><operaton:field name="approveValue"><operaton:string>approve</operaton:string></operaton:field><operaton:field name="refuseValue"><operaton:string>reject</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="pc_second_breachGw" name="Deemed?" default="ifms_pao_chain_f51"></exclusiveGateway>
+    <exclusiveGateway id="pc_second_breachGw" name="Deemed?" default="ifms_pao_chain_f53"></exclusiveGateway>
     <exclusiveGateway id="pc_second_done" name=""></exclusiveGateway>
     <serviceTask id="pc_passed" name="Outcome: passed" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>paoOutcome=PASSED</operaton:string></operaton:field></extensionElements></serviceTask>
-    <exclusiveGateway id="pc_secGw" name="" default="ifms_pao_chain_f59"></exclusiveGateway>
+    <serviceTask id="pc_sigsRefused" name="Outcome: refused (signature count not confirmed)" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>paoOutcome=REFUSED;paoRefusal=SIGNATURE_COUNT_UNCONFIRMED</operaton:string></operaton:field></extensionElements></serviceTask>
+    <endEvent id="pc_endSigRefused" name="Refused: signature count not confirmed"></endEvent>
+    <exclusiveGateway id="pc_secGw" name="" default="ifms_pao_chain_f62"></exclusiveGateway>
     <endEvent id="pc_end" name="Chain complete"></endEvent>
     <endEvent id="pc_endObj" name="Objected"></endEvent>
     <endEvent id="pc_endRet" name="Returned"></endEvent>
@@ -107,24 +111,27 @@
     <sequenceFlow id="ifms_pao_chain_f42" name="object" sourceRef="pc_paoGw" targetRef="pc_memo"><conditionExpression xsi:type="tFormalExpression">${paoDecision == 'object'}</conditionExpression></sequenceFlow>
     <sequenceFlow id="ifms_pao_chain_f43" name="return (PAO only)" sourceRef="pc_paoGw" targetRef="pc_returned"><conditionExpression xsi:type="tFormalExpression">${paoDecision == 'returnBill'}</conditionExpression></sequenceFlow>
     <sequenceFlow id="ifms_pao_chain_f44" sourceRef="pc_memo" targetRef="pc_objected"/>
-    <sequenceFlow id="ifms_pao_chain_f45" name="pass" sourceRef="pc_paoGw" targetRef="pc_sigGw"/>
-    <sequenceFlow id="ifms_pao_chain_f46" sourceRef="pc_second_warn" targetRef="pc_second_warnNotify"/>
-    <sequenceFlow id="ifms_pao_chain_f47" sourceRef="pc_second_warnNotify" targetRef="pc_second_warnEnd"/>
-    <sequenceFlow id="ifms_pao_chain_f48" sourceRef="pc_second_breach" targetRef="pc_second_breachAct"/>
-    <sequenceFlow id="ifms_pao_chain_f49" sourceRef="pc_second_breachAct" targetRef="pc_second_breachGw"/>
-    <sequenceFlow id="ifms_pao_chain_f50" name="deemed" sourceRef="pc_second_breachGw" targetRef="pc_second_done"><conditionExpression xsi:type="tFormalExpression">${slaAction == 'DEEMED'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_pao_chain_f51" name="escalated" sourceRef="pc_second_breachGw" targetRef="pc_second_slaPlan"/>
-    <sequenceFlow id="ifms_pao_chain_f52" sourceRef="pc_second_slaPlan" targetRef="pc_second"/>
-    <sequenceFlow id="ifms_pao_chain_f53" sourceRef="pc_second" targetRef="pc_second_done"/>
-    <sequenceFlow id="ifms_pao_chain_f54" name="count not confirmed: second signature" sourceRef="pc_sigGw" targetRef="pc_second_slaPlan"><conditionExpression xsi:type="tFormalExpression">${chainStatus != 'COMPLETED' || chainSignatures == null}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_pao_chain_f55" name="two signatures" sourceRef="pc_sigGw" targetRef="pc_second_slaPlan"><conditionExpression xsi:type="tFormalExpression">${chainStatus == 'COMPLETED' &amp;&amp; chainSignatures != null &amp;&amp; (chainSignatures &gt;= 2)}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_pao_chain_f56" name="one signature" sourceRef="pc_sigGw" targetRef="pc_passed"/>
-    <sequenceFlow id="ifms_pao_chain_f57" sourceRef="pc_second_done" targetRef="pc_secGw"/>
-    <sequenceFlow id="ifms_pao_chain_f58" name="signed" sourceRef="pc_secGw" targetRef="pc_passed"><conditionExpression xsi:type="tFormalExpression">${secondDecision == 'signed'}</conditionExpression></sequenceFlow>
-    <sequenceFlow id="ifms_pao_chain_f59" name="returned" sourceRef="pc_secGw" targetRef="pc_returned"/>
-    <sequenceFlow id="ifms_pao_chain_f60" sourceRef="pc_passed" targetRef="pc_end"/>
-    <sequenceFlow id="ifms_pao_chain_f61" sourceRef="pc_objected" targetRef="pc_endObj"/>
-    <sequenceFlow id="ifms_pao_chain_f62" sourceRef="pc_returned" targetRef="pc_endRet"/>
+    <sequenceFlow id="ifms_pao_chain_f45" name="pass" sourceRef="pc_paoGw" targetRef="pc_sigGw"><conditionExpression xsi:type="tFormalExpression">${paoDecision == 'passBill'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_pao_chain_f46" name="other or unknown decision: refused" sourceRef="pc_paoGw" targetRef="pc_refused"/>
+    <sequenceFlow id="ifms_pao_chain_f47" sourceRef="pc_refused" targetRef="pc_endRefused"/>
+    <sequenceFlow id="ifms_pao_chain_f48" sourceRef="pc_second_warn" targetRef="pc_second_warnNotify"/>
+    <sequenceFlow id="ifms_pao_chain_f49" sourceRef="pc_second_warnNotify" targetRef="pc_second_warnEnd"/>
+    <sequenceFlow id="ifms_pao_chain_f50" sourceRef="pc_second_breach" targetRef="pc_second_breachAct"/>
+    <sequenceFlow id="ifms_pao_chain_f51" sourceRef="pc_second_breachAct" targetRef="pc_second_breachGw"/>
+    <sequenceFlow id="ifms_pao_chain_f52" name="deemed" sourceRef="pc_second_breachGw" targetRef="pc_second_done"><conditionExpression xsi:type="tFormalExpression">${slaAction == 'DEEMED'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_pao_chain_f53" name="escalated" sourceRef="pc_second_breachGw" targetRef="pc_second_slaPlan"/>
+    <sequenceFlow id="ifms_pao_chain_f54" sourceRef="pc_second_slaPlan" targetRef="pc_second"/>
+    <sequenceFlow id="ifms_pao_chain_f55" sourceRef="pc_second" targetRef="pc_second_done"/>
+    <sequenceFlow id="ifms_pao_chain_f56" name="count not confirmed: refused" sourceRef="pc_sigGw" targetRef="pc_sigsRefused"><conditionExpression xsi:type="tFormalExpression">${chainStatus != 'COMPLETED' || chainSignatures == null}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_pao_chain_f57" sourceRef="pc_sigsRefused" targetRef="pc_endSigRefused"/>
+    <sequenceFlow id="ifms_pao_chain_f58" name="two signatures" sourceRef="pc_sigGw" targetRef="pc_second_slaPlan"><conditionExpression xsi:type="tFormalExpression">${chainStatus == 'COMPLETED' &amp;&amp; chainSignatures != null &amp;&amp; (chainSignatures &gt;= 2)}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_pao_chain_f59" name="one signature" sourceRef="pc_sigGw" targetRef="pc_passed"/>
+    <sequenceFlow id="ifms_pao_chain_f60" sourceRef="pc_second_done" targetRef="pc_secGw"/>
+    <sequenceFlow id="ifms_pao_chain_f61" name="signed" sourceRef="pc_secGw" targetRef="pc_passed"><conditionExpression xsi:type="tFormalExpression">${secondDecision == 'signed'}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="ifms_pao_chain_f62" name="returned" sourceRef="pc_secGw" targetRef="pc_returned"/>
+    <sequenceFlow id="ifms_pao_chain_f63" sourceRef="pc_passed" targetRef="pc_end"/>
+    <sequenceFlow id="ifms_pao_chain_f64" sourceRef="pc_objected" targetRef="pc_endObj"/>
+    <sequenceFlow id="ifms_pao_chain_f65" sourceRef="pc_returned" targetRef="pc_endRet"/>
   </process>
   <bpmndi:BPMNDiagram id="ifms_pao_chain_diagram">
     <bpmndi:BPMNPlane id="ifms_pao_chain_plane" bpmnElement="sangam-ifms-pao-chain">
@@ -161,23 +168,27 @@
       <bpmndi:BPMNShape id="pc_pao_breachAct_di" bpmnElement="pc_pao_breachAct"><dc:Bounds x="3650" y="155" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_pao_breachGw_di" bpmnElement="pc_pao_breachGw"><dc:Bounds x="3840" y="170" width="50" height="50"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_pao_done_di" bpmnElement="pc_pao_done"><dc:Bounds x="3675" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_memo_di" bpmnElement="pc_memo"><dc:Bounds x="3980" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_returned_di" bpmnElement="pc_returned"><dc:Bounds x="5135" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_objected_di" bpmnElement="pc_objected"><dc:Bounds x="4145" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_memo_di" bpmnElement="pc_memo"><dc:Bounds x="3980" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_returned_di" bpmnElement="pc_returned"><dc:Bounds x="5135" y="30" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_objected_di" bpmnElement="pc_objected"><dc:Bounds x="4145" y="405" width="100" height="80"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_paoGw_di" bpmnElement="pc_paoGw"><dc:Bounds x="3840" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_sigGw_di" bpmnElement="pc_sigGw"><dc:Bounds x="4005" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_slaPlan_di" bpmnElement="pc_second_slaPlan"><dc:Bounds x="4145" y="30" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_di" bpmnElement="pc_second"><dc:Bounds x="4310" y="30" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_warnNotify_di" bpmnElement="pc_second_warnNotify"><dc:Bounds x="4475" y="155" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_warnEnd_di" bpmnElement="pc_second_warnEnd"><dc:Bounds x="4672" y="177" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_breachAct_di" bpmnElement="pc_second_breachAct"><dc:Bounds x="4475" y="30" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_breachGw_di" bpmnElement="pc_second_breachGw"><dc:Bounds x="4665" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_done_di" bpmnElement="pc_second_done"><dc:Bounds x="4830" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_passed_di" bpmnElement="pc_passed"><dc:Bounds x="5135" y="30" width="100" height="80"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_secGw_di" bpmnElement="pc_secGw"><dc:Bounds x="4995" y="45" width="50" height="50"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_end_di" bpmnElement="pc_end"><dc:Bounds x="5332" y="52" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_endObj_di" bpmnElement="pc_endObj"><dc:Bounds x="4342" y="177" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_endRet_di" bpmnElement="pc_endRet"><dc:Bounds x="5332" y="177" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_sigGw_di" bpmnElement="pc_sigGw"><dc:Bounds x="4005" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_refused_di" bpmnElement="pc_refused"><dc:Bounds x="3980" y="30" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_endRefused_di" bpmnElement="pc_endRefused"><dc:Bounds x="4177" y="52" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_slaPlan_di" bpmnElement="pc_second_slaPlan"><dc:Bounds x="4145" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_di" bpmnElement="pc_second"><dc:Bounds x="4310" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_warnNotify_di" bpmnElement="pc_second_warnNotify"><dc:Bounds x="4475" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_warnEnd_di" bpmnElement="pc_second_warnEnd"><dc:Bounds x="4672" y="302" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_breachAct_di" bpmnElement="pc_second_breachAct"><dc:Bounds x="4475" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_breachGw_di" bpmnElement="pc_second_breachGw"><dc:Bounds x="4665" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_done_di" bpmnElement="pc_second_done"><dc:Bounds x="4830" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_passed_di" bpmnElement="pc_passed"><dc:Bounds x="5135" y="155" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_sigsRefused_di" bpmnElement="pc_sigsRefused"><dc:Bounds x="4145" y="280" width="100" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_endSigRefused_di" bpmnElement="pc_endSigRefused"><dc:Bounds x="4342" y="302" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_secGw_di" bpmnElement="pc_secGw"><dc:Bounds x="4995" y="170" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_end_di" bpmnElement="pc_end"><dc:Bounds x="5332" y="177" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_endObj_di" bpmnElement="pc_endObj"><dc:Bounds x="4342" y="427" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_endRet_di" bpmnElement="pc_endRet"><dc:Bounds x="5332" y="52" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_distribute_warn_di" bpmnElement="pc_distribute_warn"><dc:Bounds x="1018" y="92" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_distribute_breach_di" bpmnElement="pc_distribute_breach"><dc:Bounds x="1048" y="92" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_dealing_warn_di" bpmnElement="pc_dealing_warn"><dc:Bounds x="1843" y="92" width="36" height="36"/></bpmndi:BPMNShape>
@@ -186,8 +197,8 @@
       <bpmndi:BPMNShape id="pc_aao_breach_di" bpmnElement="pc_aao_breach"><dc:Bounds x="2698" y="92" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_pao_warn_di" bpmnElement="pc_pao_warn"><dc:Bounds x="3493" y="92" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="pc_pao_breach_di" bpmnElement="pc_pao_breach"><dc:Bounds x="3523" y="92" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_warn_di" bpmnElement="pc_second_warn"><dc:Bounds x="4318" y="92" width="36" height="36"/></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="pc_second_breach_di" bpmnElement="pc_second_breach"><dc:Bounds x="4348" y="92" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_warn_di" bpmnElement="pc_second_warn"><dc:Bounds x="4318" y="217" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pc_second_breach_di" bpmnElement="pc_second_breach"><dc:Bounds x="4348" y="217" width="36" height="36"/></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="ifms_pao_chain_f1_di" bpmnElement="ifms_pao_chain_f1"><di:waypoint x="615" y="70"/><di:waypoint x="680" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_pao_chain_f2_di" bpmnElement="ifms_pao_chain_f2"><di:waypoint x="88" y="70"/><di:waypoint x="185" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_pao_chain_f3_di" bpmnElement="ifms_pao_chain_f3"><di:waypoint x="285" y="70"/><di:waypoint x="350" y="70"/></bpmndi:BPMNEdge>
@@ -228,27 +239,30 @@
       <bpmndi:BPMNEdge id="ifms_pao_chain_f39_di" bpmnElement="ifms_pao_chain_f39"><di:waypoint x="2405" y="70"/><di:waypoint x="2495" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_pao_chain_f40_di" bpmnElement="ifms_pao_chain_f40"><di:waypoint x="3230" y="70"/><di:waypoint x="3320" y="70"/></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="ifms_pao_chain_f41_di" bpmnElement="ifms_pao_chain_f41"><di:waypoint x="3725" y="70"/><di:waypoint x="3840" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f42_di" bpmnElement="ifms_pao_chain_f42"><di:waypoint x="3890" y="70"/><di:waypoint x="3935" y="70"/><di:waypoint x="3935" y="195"/><di:waypoint x="3980" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f43_di" bpmnElement="ifms_pao_chain_f43"><di:waypoint x="3890" y="70"/><di:waypoint x="4512" y="70"/><di:waypoint x="4512" y="195"/><di:waypoint x="5135" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f44_di" bpmnElement="ifms_pao_chain_f44"><di:waypoint x="4080" y="195"/><di:waypoint x="4145" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f45_di" bpmnElement="ifms_pao_chain_f45"><di:waypoint x="3890" y="70"/><di:waypoint x="4005" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f46_di" bpmnElement="ifms_pao_chain_f46"><di:waypoint x="4336" y="128"/><di:waypoint x="4336" y="195"/><di:waypoint x="4475" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f47_di" bpmnElement="ifms_pao_chain_f47"><di:waypoint x="4575" y="195"/><di:waypoint x="4672" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f48_di" bpmnElement="ifms_pao_chain_f48"><di:waypoint x="4366" y="128"/><di:waypoint x="4366" y="70"/><di:waypoint x="4475" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f49_di" bpmnElement="ifms_pao_chain_f49"><di:waypoint x="4575" y="70"/><di:waypoint x="4665" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f50_di" bpmnElement="ifms_pao_chain_f50"><di:waypoint x="4715" y="70"/><di:waypoint x="4830" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f51_di" bpmnElement="ifms_pao_chain_f51"><di:waypoint x="4690" y="95"/><di:waypoint x="4690" y="135"/><di:waypoint x="4195" y="135"/><di:waypoint x="4195" y="110"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f52_di" bpmnElement="ifms_pao_chain_f52"><di:waypoint x="4245" y="70"/><di:waypoint x="4310" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f53_di" bpmnElement="ifms_pao_chain_f53"><di:waypoint x="4410" y="70"/><di:waypoint x="4830" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f54_di" bpmnElement="ifms_pao_chain_f54"><di:waypoint x="4055" y="70"/><di:waypoint x="4145" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f55_di" bpmnElement="ifms_pao_chain_f55"><di:waypoint x="4055" y="70"/><di:waypoint x="4145" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f56_di" bpmnElement="ifms_pao_chain_f56"><di:waypoint x="4055" y="70"/><di:waypoint x="5135" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f57_di" bpmnElement="ifms_pao_chain_f57"><di:waypoint x="4880" y="70"/><di:waypoint x="4995" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f58_di" bpmnElement="ifms_pao_chain_f58"><di:waypoint x="5045" y="70"/><di:waypoint x="5135" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f59_di" bpmnElement="ifms_pao_chain_f59"><di:waypoint x="5045" y="70"/><di:waypoint x="5090" y="70"/><di:waypoint x="5090" y="195"/><di:waypoint x="5135" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f60_di" bpmnElement="ifms_pao_chain_f60"><di:waypoint x="5235" y="70"/><di:waypoint x="5332" y="70"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f61_di" bpmnElement="ifms_pao_chain_f61"><di:waypoint x="4245" y="195"/><di:waypoint x="4342" y="195"/></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="ifms_pao_chain_f62_di" bpmnElement="ifms_pao_chain_f62"><di:waypoint x="5235" y="195"/><di:waypoint x="5332" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f42_di" bpmnElement="ifms_pao_chain_f42"><di:waypoint x="3890" y="70"/><di:waypoint x="3935" y="70"/><di:waypoint x="3935" y="320"/><di:waypoint x="3980" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f43_di" bpmnElement="ifms_pao_chain_f43"><di:waypoint x="3890" y="70"/><di:waypoint x="5135" y="70"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f44_di" bpmnElement="ifms_pao_chain_f44"><di:waypoint x="4080" y="320"/><di:waypoint x="4112" y="320"/><di:waypoint x="4112" y="445"/><di:waypoint x="4145" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f45_di" bpmnElement="ifms_pao_chain_f45"><di:waypoint x="3890" y="70"/><di:waypoint x="3947" y="70"/><di:waypoint x="3947" y="195"/><di:waypoint x="4005" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f46_di" bpmnElement="ifms_pao_chain_f46"><di:waypoint x="3890" y="70"/><di:waypoint x="3980" y="70"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f47_di" bpmnElement="ifms_pao_chain_f47"><di:waypoint x="4080" y="70"/><di:waypoint x="4177" y="70"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f48_di" bpmnElement="ifms_pao_chain_f48"><di:waypoint x="4336" y="253"/><di:waypoint x="4336" y="320"/><di:waypoint x="4475" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f49_di" bpmnElement="ifms_pao_chain_f49"><di:waypoint x="4575" y="320"/><di:waypoint x="4672" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f50_di" bpmnElement="ifms_pao_chain_f50"><di:waypoint x="4366" y="253"/><di:waypoint x="4366" y="195"/><di:waypoint x="4475" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f51_di" bpmnElement="ifms_pao_chain_f51"><di:waypoint x="4575" y="195"/><di:waypoint x="4665" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f52_di" bpmnElement="ifms_pao_chain_f52"><di:waypoint x="4715" y="195"/><di:waypoint x="4830" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f53_di" bpmnElement="ifms_pao_chain_f53"><di:waypoint x="4690" y="220"/><di:waypoint x="4690" y="274"/><di:waypoint x="4195" y="274"/><di:waypoint x="4195" y="235"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f54_di" bpmnElement="ifms_pao_chain_f54"><di:waypoint x="4245" y="195"/><di:waypoint x="4310" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f55_di" bpmnElement="ifms_pao_chain_f55"><di:waypoint x="4410" y="195"/><di:waypoint x="4830" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f56_di" bpmnElement="ifms_pao_chain_f56"><di:waypoint x="4055" y="195"/><di:waypoint x="4100" y="195"/><di:waypoint x="4100" y="320"/><di:waypoint x="4145" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f57_di" bpmnElement="ifms_pao_chain_f57"><di:waypoint x="4245" y="320"/><di:waypoint x="4342" y="320"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f58_di" bpmnElement="ifms_pao_chain_f58"><di:waypoint x="4055" y="195"/><di:waypoint x="4145" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f59_di" bpmnElement="ifms_pao_chain_f59"><di:waypoint x="4055" y="195"/><di:waypoint x="5135" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f60_di" bpmnElement="ifms_pao_chain_f60"><di:waypoint x="4880" y="195"/><di:waypoint x="4995" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f61_di" bpmnElement="ifms_pao_chain_f61"><di:waypoint x="5045" y="195"/><di:waypoint x="5135" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f62_di" bpmnElement="ifms_pao_chain_f62"><di:waypoint x="5045" y="195"/><di:waypoint x="5090" y="195"/><di:waypoint x="5090" y="70"/><di:waypoint x="5135" y="70"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f63_di" bpmnElement="ifms_pao_chain_f63"><di:waypoint x="5235" y="195"/><di:waypoint x="5332" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f64_di" bpmnElement="ifms_pao_chain_f64"><di:waypoint x="4245" y="445"/><di:waypoint x="4342" y="445"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ifms_pao_chain_f65_di" bpmnElement="ifms_pao_chain_f65"><di:waypoint x="5235" y="70"/><di:waypoint x="5332" y="70"/></bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </definitions>

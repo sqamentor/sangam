@@ -293,6 +293,7 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     private void registerPayee() {
         registerPayee("A Subscriber", "XXXX1001");
         registerPayee(LATE_PAYEE, "XXXX1002");
+        registerPayee("C Subscriber", "XXXX1003"); // gpfWithoutSignatureCountIsRefusedAndNeverPaid
     }
 
     /** The subscriber of gpfAdvanceStatementLate: the bill's duplicate check flags a second claim of one payee. */
@@ -313,11 +314,14 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     // ------------------------------------------------------------------ driver
 
     /** Approving answers of the generic core blocks and the IFMS pack tasks (the packs' own vocabulary). */
-    static final Map<String, Object> APPROVE = Map.of(
-            "scrutinyDecision", "accept", "sanctionDecision", "approve", "recDecision", "recommend",
-            "faDecision", "faConcur", "referralDecision", "faConcur", "objDecision", "accept",
-            "serviceVerdict", "verified", "lifeDecision", "proceed", "remarks", "Seen; in order.",
-            "joiningReport", "Rejoined duty on the due date.");
+    static final Map<String, Object> APPROVE = Map.ofEntries(
+            Map.entry("scrutinyDecision", "accept"), Map.entry("sanctionDecision", "approve"),
+            Map.entry("recDecision", "recommend"), Map.entry("faDecision", "faConcur"),
+            Map.entry("referralDecision", "faConcur"), Map.entry("objDecision", "accept"),
+            Map.entry("serviceVerdict", "verified"), Map.entry("lifeDecision", "proceed"),
+            Map.entry("remarks", "Seen; in order."), Map.entry("joiningReport", "Rejoined duty on the due date."),
+            // EV-M-1521: the PAO's pass is the bound decision passBill (the pack's own vocabulary), never a default
+            Map.entry("paoDecision", "passBill"));
 
     /** External events delivered when a case waits for them (never cancellation or withdrawal). */
     static final Set<String> MESSAGES = Set.of("sangam.ifms.appropriationVoted");
@@ -341,6 +345,11 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     }
 
     private Run drive(String key, String bk, Map<String, Object> vars) throws Exception {
+        return drive(key, bk, vars, null);
+    }
+
+    /** As {@link #drive(String, String, Map)}, stopping (task left open, recorded in steps) when {@code stopAt} opens. */
+    private Run drive(String key, String bk, Map<String, Object> vars, String stopAt) throws Exception {
         String pid = start(key, bk, vars);
         List<String> steps = new ArrayList<>();
         List<String> seats = new ArrayList<>();
@@ -355,6 +364,10 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
             boolean moved = runJobs(bk);
             List<Task> tasks = engine.getTaskService().createTaskQuery().tenantIdIn(TENANT)
                     .processInstanceBusinessKeyLike(bk + "%").list();
+            if (stopAt != null && tasks.stream().anyMatch(t -> stopAt.equals(t.getTaskDefinitionKey()))) {
+                steps.add(stopAt);
+                break;
+            }
             for (Task t : tasks) {
                 String seat = engine.getTaskService().getIdentityLinksForTask(t.getId()).stream()
                         .map(IdentityLink::getGroupId).filter(java.util.Objects::nonNull).findFirst().orElse("none");
@@ -644,6 +657,57 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
     @Autowired
     org.sangam.integration.packs.PackConnectorBindings packBindings;
 
+    /**
+     * EV-M-1518 (owner decision): the signature count of the PAO chain (pack connector {@code config.documentType},
+     * operation {@code chain.signatures}) from a small source the test controls, bound for this tenant only; production
+     * binds it per deployment. Every other {@code config.documentType} operation goes on to the platform's connector.
+     * {@code answer} null = no count (the chain must refuse the bill).
+     */
+    static final class ChainSignaturesSource implements org.sangam.core.integration.SangamConnector {
+        static final String ID = "it-chain-signatures";
+        final org.sangam.core.integration.SangamConnector platform;
+        volatile Integer answer = 1;
+        final List<String> asked = new java.util.concurrent.CopyOnWriteArrayList<>();
+
+        ChainSignaturesSource(org.sangam.core.integration.SangamConnector platform) {
+            this.platform = platform;
+        }
+
+        @Override
+        public org.sangam.core.integration.ConnectorDescriptor descriptor() {
+            var d = platform.descriptor();
+            return new org.sangam.core.integration.ConnectorDescriptor(ID, "test", d.capabilityClass(), d.operations(),
+                    org.sangam.core.integration.ConnectorProfile.LIVE);
+        }
+
+        @Override
+        public org.sangam.core.integration.ConnectorResult invoke(org.sangam.core.integration.ConnectorRequest request) {
+            if (!"chain.signatures".equals(request.operation())) {
+                return platform.invoke(request);
+            }
+            asked.add(request.businessKey());
+            Integer n = answer;
+            return n == null
+                    ? org.sangam.core.integration.ConnectorResult.BusinessFailure.of("CHAIN_UNKNOWN", "no count for this chain")
+                    : org.sangam.core.integration.ConnectorResult.Success.of(Map.of("signatures", n), "CHAIN-" + n);
+        }
+    }
+
+    private ChainSignaturesSource chainSignatures;
+
+    /** Binds {@link ChainSignaturesSource} for this tenant once; its answer is reset to one signature for each test. */
+    @BeforeEach
+    void bindChainSignatures() {
+        if (chainSignatures == null) {
+            String platformId = packBindings.binding(TENANT, "config.documentType").orElseThrow().connectorId();
+            chainSignatures = new ChainSignaturesSource(connectors.require(TENANT, platformId));
+            connectors.register(TENANT, chainSignatures);
+            packBindings.bindForTenant(TENANT, "config.documentType", ChainSignaturesSource.ID, null);
+        }
+        chainSignatures.answer = 1;
+        chainSignatures.asked.clear();
+    }
+
     @Test
     void gpfAdvance() throws Exception {
         // reconcileRequired stays (designed behaviour): the payment closes when the bank statement shows it. The
@@ -661,6 +725,38 @@ class IfmsPacksIT extends AbstractAcceptanceIT {
         assertClosed("GPF advance", r);
         assertThat(caseOffice(r.pid())).as("EV-M-1501: the office of the subscriber's posting").isEqualTo("PAO-OFFICE");
         assertThat(statement.asked).as("the payment was reconciled against the bank statement").contains(payment);
+    }
+
+    /**
+     * EV-M-1518 (owner decision; FMEA PAO-2): with no confirmed signature count the PAO chain refuses the bill after the
+     * PAO's pass; the bill goes back to the DDO (left open here), the payment step never runs and the chain is not
+     * re-entered.
+     */
+    @Test
+    void gpfWithoutSignatureCountIsRefusedAndNeverPaid() throws Exception {
+        chainSignatures.answer = null;
+        String gpf = bk("GPFN");
+        Map<String, Object> vars = employee("gpfAccount", "GPF-125", "gpfPurpose", "ADVANCE",
+                "amount", 5_000_000L, "gpfBalance", 40_000_000L, "qualifyingService", new BigDecimal("12.0"), "employeeId", EMPLOYEE,
+                "payee", "C Subscriber", "payeeAccount", "XXXX1003", "ifsc", "SBIN0000001");
+        Run r = drive("sangam-ifms-gpf", gpf, vars, "bl_revise");
+        String pid = r.pid();
+        List<String> steps = r.steps();
+        assertThat(steps).as("refused once, back to the DDO: " + steps).contains("bl_revise").doesNotContain("pc_second");
+        assertThat(steps.stream().filter("pc_pao"::equals).count()).as("the chain ran once: " + steps).isEqualTo(1);
+        assertThat(chainSignatures.asked).as("the count was asked once, the chain not re-entered").hasSize(1);
+        assertThat(engine.getHistoryService().createHistoricActivityInstanceQuery().processInstanceId(pid).list())
+                .as("sanity: the case ran").isNotEmpty();
+        for (var bill : engine.getHistoryService().createHistoricProcessInstanceQuery().tenantIdIn(TENANT)
+                .processInstanceBusinessKey(gpf).processDefinitionKey("sangam-ifms-bill").list()) {
+            assertThat(engine.getHistoryService().createHistoricActivityInstanceQuery().processInstanceId(bill.getId())
+                    .activityId("bl_pay").count()).as("the payment step never ran").isZero();
+        }
+        assertThat(engine.getHistoryService().createHistoricVariableInstanceQuery().variableName("paoRefusal")
+                .processInstanceIdIn(engine.getHistoryService().createHistoricProcessInstanceQuery().tenantIdIn(TENANT)
+                        .processInstanceBusinessKey(gpf).processDefinitionKey("sangam-ifms-bill").list().stream()
+                        .map(h -> h.getId()).toArray(String[]::new)).list())
+                .extracting(v -> v.getValue()).contains("SIGNATURE_COUNT_UNCONFIRMED");
     }
 
     /**

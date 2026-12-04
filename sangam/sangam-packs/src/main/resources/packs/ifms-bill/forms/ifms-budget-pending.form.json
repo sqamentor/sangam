@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/ifms-budget-pending",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Budget not reserved in IFMS: try again or withdraw",

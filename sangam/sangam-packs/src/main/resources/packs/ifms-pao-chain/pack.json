@@ -1,6 +1,6 @@
 {
   "id": "gov.ifms.pao-chain",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "name": {
     "en": "Pay and accounts office pre-check chain",
     "hi": "वेतन एवं लेखा कार्यालय पूर्व-जाँच शृंखला"
@@ -112,12 +112,25 @@
       },
       "expectState": null,
       "run": {
+        "steps": [
+          {
+            "at": "pc_pao",
+            "action": "set",
+            "vars": {
+              "chainSignatures": 2,
+              "chainStatus": "COMPLETED"
+            }
+          }
+        ],
         "expect": {
           "tasks": [
             "pc_pao",
             "pc_second"
           ],
-          "ended": true
+          "ended": true,
+          "vars": {
+            "paoOutcome": "PASSED"
+          }
         }
       }
     }

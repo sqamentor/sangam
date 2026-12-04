@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/bcfgHold",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Budget settings not confirmed: check the profile, then check again",

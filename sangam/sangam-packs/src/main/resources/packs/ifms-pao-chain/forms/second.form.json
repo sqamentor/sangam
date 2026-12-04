@@ -1,6 +1,6 @@
 {
   "key": "ifms-pao-chain/second",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "pack": "gov.ifms.pao-chain",
   "title": {
     "en": "Second signature (DSC)",

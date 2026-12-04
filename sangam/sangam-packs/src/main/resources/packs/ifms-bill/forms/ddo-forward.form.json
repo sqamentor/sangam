@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/ddo-forward",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Approve and forward the bill to the treasury",

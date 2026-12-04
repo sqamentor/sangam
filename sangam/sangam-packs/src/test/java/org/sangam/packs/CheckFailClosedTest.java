@@ -289,15 +289,33 @@ class CheckFailClosedTest {
     }
 
     @Test
-    void unconfirmedBidsCountHoldsTheTenderAndUnconfirmedSignatureCountNeedsTheSecondSignature() throws Exception {
+    void unconfirmedBidsCountHoldsTheTenderAndUnconfirmedSignatureCountIsRefused() throws Exception {
         String tender = model("tender", "sangam-tender");
         assertTrue(flow(tender, "td_bidsGw", "td_bidsUnconfirmed", "eprocBidsCount == null"), "tender hold");
         assertTrue(flow(tender, "td_bidsUnconfirmed", "td_bids_clear", ""), "the officer's hold re-checks the count");
         assertFalse(tender.contains("eprocBidsCount=1"), "no default bid count");
         String chain = model("ifms-pao-chain", "sangam-ifms-pao-chain");
-        assertTrue(flow(chain, "pc_sigGw", "pc_second_slaPlan", "chainSignatures == null"),
-                "an unconfirmed signature count requires the second signature, never one");
+        assertTrue(flow(chain, "pc_sigGw", "pc_sigsRefused", "chainSignatures == null"),
+                "an unconfirmed signature count is refused (EV-M-1518), never one signature");
         assertTrue(chain.contains("<operaton:string>chainSignatures=null</operaton:string>"), "count cleared first");
+    }
+
+    /** EV-M-1521 / EV-M-1518 (owner decisions): the PAO chain fails closed at the PAO and signature gateways. */
+    @Test
+    void paoChainRefusesAnUnconfirmedCountAndAnUnboundDecision() throws Exception {
+        String chain = model("ifms-pao-chain", "sangam-ifms-pao-chain");
+        assertTrue(flow(chain, "pc_sigGw", "pc_sigsRefused", "chainSignatures == null"),
+                "an unconfirmed signature count is refused, after the PAO's bound pass");
+        assertFalse(flow(chain, "pc_sigGw", "pc_second_slaPlan", "chainSignatures == null"), "not guessed as two");
+        assertTrue(chain.contains("paoOutcome=REFUSED;paoRefusal=SIGNATURE_COUNT_UNCONFIRMED"), "clear refusal");
+        assertTrue(flow(chain, "pc_paoGw", "pc_sigGw", "paoDecision == 'passBill'"), "only the bound decision passes");
+        assertTrue(chain.contains("paoOutcome=REFUSED;paoRefusal=PAO_DECISION_NOT_BOUND"), "other values refused");
+        java.util.regex.Matcher d = java.util.regex.Pattern.compile("<exclusiveGateway id=\"pc_paoGw\"[^>]*default=\"([^\"]+)\"")
+                .matcher(chain);
+        assertTrue(d.find(), "pc_paoGw has a default flow");
+        assertTrue(chain.contains("id=\"" + d.group(1) + "\" name=\"other or unknown decision: refused\" sourceRef=\"pc_paoGw\" targetRef=\"pc_refused\""),
+                "the default flow refuses, it never passes");
+        assertFalse(chain.contains("paoDecision=pass"), "no default PAO decision");
     }
 
     // ------------------------------------------------------------------ a human exception path, no rejection

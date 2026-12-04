@@ -30,6 +30,9 @@ def bank_account_opening():
                 ('ckycr.upload', 'a', '', 'CKYCR upload of the KYC record')])
     p = pk.proc('sangam-sec-bank-account-opening', 'Account opening with KYC', '',
                 start={'materialFields': 'customerName,pan,accountType,kycMode'})
+    # EV-M-1519 (owner decision): the case takes the office of the starting officer's current posting (generic
+    # PostingOfficeListener, pack only); an officer with no posting leaves no office, and seat resolution fails closed
+    p.office_from_posting = True
     s = p.root
     st = start_form(p, s, 'ao_start', 'Application received', 'sec-bank-account-opening/application',
                     'Account opening application | खाता खोलने का आवेदन',

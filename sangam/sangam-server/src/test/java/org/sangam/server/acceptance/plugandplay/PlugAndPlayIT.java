@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.sangam.server.acceptance.AbstractAcceptanceIT;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
@@ -37,6 +38,11 @@ class PlugAndPlayIT extends AbstractAcceptanceIT {
 
     @LocalServerPort
     int port;
+
+    @Autowired
+    javax.sql.DataSource dataSource;
+    @Autowired
+    org.sangam.security.SangamSecurity security;
 
     /** AT-6: the example plugin, built and signed for this run with its own trusted key (no manual install step). */
     @org.springframework.test.context.DynamicPropertySource
@@ -115,6 +121,9 @@ class PlugAndPlayIT extends AbstractAcceptanceIT {
             return;
         }
         String tenant = s.at("/request/tenant/id").asText();
+        if (biz.has("starterPosting")) {
+            postStarter(tenant, "acc-pnp-officer", biz.path("starterPosting"));
+        }
         AccHttp t = AccHttp.local(port, bearer(tenant, "acc-pnp-officer", ADMIN_GROUPS));
         String key = "AT-" + UUID.randomUUID();
         Map<String, Object> start = new LinkedHashMap<>();
@@ -162,6 +171,26 @@ class PlugAndPlayIT extends AbstractAcceptanceIT {
         }
         throw new AssertionError("process " + pid + " did not finish");
     }
+    /**
+     * EV-M-1519: the scenario's starting officer is posted, as the organisation posts its staff, to a post of the
+     * scenario's office (a seat of the scenario's role, created for him); a case he starts takes that office.
+     */
+    private void postStarter(String tenant, String person, JsonNode posting) throws Exception {
+        org.sangam.core.security.SecurityIdentity admin = org.sangam.core.security.SecurityIdentity.system(tenant, "acc-pnp")
+                .withGroupsAndRoles(java.util.Set.of(), java.util.Set.of("system",
+                        org.sangam.security.admin.TenantAdminService.PLATFORM_ADMIN_ROLE));
+        String seat = "AT-STARTER-" + RUN;
+        java.time.Instant from = java.time.Instant.now().minus(java.time.Duration.ofDays(1));
+        org.sangam.core.layer.Transactions.of(dataSource).inTransaction(c -> {
+            security.seats().createSeat(c, admin, seat, posting.path("role").asText(), posting.path("office").asText(), 1,
+                    false, null, from);
+            security.persons().provisionJit(c, tenant, person, person, null);
+            security.postings().post(c, admin, seat, person, org.sangam.security.org.OrgModel.PostingKind.REGULAR, from,
+                    null, "acc-pnp", null);
+            return null;
+        });
+    }
+
     private void simple(String id) throws Exception {
         JsonNode s = scenario(id);
         onboard(s.path("request"));

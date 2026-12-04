@@ -221,4 +221,17 @@ class PostingOfficeTest {
         assertEquals(before, engine.getRuntimeService().createProcessInstanceQuery().processDefinitionKey("postingOffice")
                 .count());
     }
+
+    /** EV-M-1501 / EV-M-1519: the packs that take the office of the starter's posting declare the listener first. */
+    @Test
+    void theSelfServiceAndAccountOpeningStartsDeclareTheListener() throws Exception {
+        for (String model : List.of("ifms-gpf/sangam-ifms-gpf.bpmn", "leave/sangam-leave.bpmn",
+                "pension/sangam-pension-sanction.bpmn", "sec-bank-account-opening/sangam-sec-bank-account-opening.bpmn")) {
+            try (java.io.InputStream in = PostingOfficeTest.class.getResourceAsStream("/packs/" + model)) {
+                assertTrue(in != null, model + " on the class path");
+                String xml = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                assertTrue(xml.contains("class=\"org.sangam.packs.core.PostingOfficeListener\""), model);
+            }
+        }
+    }
 }

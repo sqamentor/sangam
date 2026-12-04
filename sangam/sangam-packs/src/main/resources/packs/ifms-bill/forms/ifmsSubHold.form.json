@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/ifmsSubHold",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Bill not submitted in IFMS: check, then try again",

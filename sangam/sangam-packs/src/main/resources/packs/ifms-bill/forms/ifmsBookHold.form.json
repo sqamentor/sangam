@@ -1,6 +1,6 @@
 {
   "key": "ifms-bill/ifmsBookHold",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "pack": "gov.ifms.bill",
   "title": {
     "en": "Actual not booked in IFMS: check, then try again",
