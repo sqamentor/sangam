@@ -161,7 +161,13 @@ public final class HttpRestConnector implements SangamConnector {
     }
 
     private Map<String, String> headers(ConnectorRequest r) {
-        Map<String, String> h = new LinkedHashMap<>(config.defaultHeaders());
+        Map<String, String> h = new LinkedHashMap<>();
+        // SL-18: a default header value that is a secret reference (secret://...) is read from the secret port at call time, so static service
+        // tokens for an edge access gate (for example a client-id / client-secret header pair) never sit in config.
+        for (Map.Entry<String, String> e : config.defaultHeaders().entrySet()) {
+            String v = e.getValue();
+            h.put(e.getKey(), secrets.require(v));
+        }
         for (Map.Entry<String, Object> e : r.map("headers").entrySet()) {
             h.put(e.getKey(), String.valueOf(e.getValue()));
         }

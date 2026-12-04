@@ -3,6 +3,9 @@
 server:
   port: ${SANGAM_PORT:8080}
   shutdown: graceful
+  # SL-18: Spring's own X-Forwarded-*/Forwarded handling is off; TrustedProxyFilter honours those headers only from
+  # sangam.http.trusted-proxies.
+  forward-headers-strategy: none
   error:
     include-stacktrace: never
 
@@ -37,6 +40,8 @@ spring:
 
 operaton:
   bpm:
+    # (same fix as the main tree, other workstream) class-path auto-deployment off on every profile
+    auto-deployment-enabled: false
     # VI.4: Operaton's built-in authorization has no deny-wins; Sangam's product authorization is used instead
     authorization:
       enabled: false
@@ -65,6 +70,11 @@ operaton:
     # Operaton REST API stays at /engine-rest, behind Sangam authentication (SecurityConfig)
 
 sangam:
+  http:
+    # SL-18: CIDRs of the reverse proxies / edge in front of the server (comma list). Empty = trust no forwarding header.
+    trusted-proxies: ${SANGAM_TRUSTED_PROXIES:}
+    # Client-IP headers in priority order, read only from a trusted proxy (an edge's connecting-IP header may be added).
+    client-ip-headers: ${SANGAM_CLIENT_IP_HEADERS:X-Forwarded-For}
   # Module wiring (config/*Wiring); false = the sangam-rest defaults stay active for that module.
   modules:
     engine:
