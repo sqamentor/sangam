@@ -4,3 +4,12 @@
 {"lane": "r9-secjava", "branch": "ci/r9-secjava-daccf7f7-4deba8", "commit": "4deba8f7536f1e2fab669f57702eccba85428c4e", "head": "daccf7f7b0e83fb1d578e8124cedbb6dad4ed458", "at": "2026-11-17T15:33:05.333120+00:00"}
 {"lane": "r9-secjava", "branch": "ci/r9-secjava-daccf7f7-4deba8", "commit": "4deba8f7536f1e2fab669f57702eccba85428c4e", "run_id": "44115619005", "at": "2026-11-17T15:33:17.304937+00:00"}
 {"run_id": "44115619005", "conclusion": "success", "reports": "D:\\sgw\\r9-secjava\\ci-reports\\gh-44115619005", "at": "2026-11-17T15:55:07.430596+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-9cb37709-3d9d2d", "commit": "3d9d2d256236c0dc0a657b5625a424704707a07c", "head": "9cb377093f1d450a3fe3cb3e098c2891805ae149", "at": "2026-11-19T04:10:39.361426+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-9cb37709-3d9d2d", "commit": "3d9d2d256236c0dc0a657b5625a424704707a07c", "run_id": "44456498308", "at": "2026-11-19T04:10:46.164575+00:00"}
+{"run_id": "44456498308", "conclusion": "failure", "reports": "D:\\sgw\\r9-secjava\\ci-reports\\gh-44456498308", "at": "2026-11-19T04:20:51.124770+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-471ba7ca-c001f7", "commit": "c001f7f9ae401dde29a5010ca8df2891f33bb2d6", "head": "471ba7ca0406578d3c7bc943bd0060dda13c80ac", "at": "2026-11-19T05:37:30.184686+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-471ba7ca-c001f7", "commit": "c001f7f9ae401dde29a5010ca8df2891f33bb2d6", "run_id": "44466448351", "at": "2026-11-19T05:37:43.651341+00:00"}
+{"run_id": "44466448351", "conclusion": "failure", "reports": "D:\\sgw\\r9-secjava\\ci-reports\\gh-44466448351", "at": "2026-11-19T06:01:33.271893+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-6638ed2f-ba2eaa", "commit": "ba2eaa429d24ca8f2f66e21c2b539082761ffd85", "head": "6638ed2fb13469a7dd4ec321dffc73001185a660", "at": "2026-11-19T06:49:02.941026+00:00"}
+{"lane": "r9-csrf", "branch": "ci/r9-csrf-6638ed2f-ba2eaa", "commit": "ba2eaa429d24ca8f2f66e21c2b539082761ffd85", "run_id": "44474941467", "at": "2026-11-19T06:49:10.280399+00:00"}
+{"run_id": "44474941467", "conclusion": "failure", "reports": "D:\\sgw\\r9-secjava\\ci-reports\\gh-44474941467", "at": "2026-11-19T07:21:39.528974+00:00"}
