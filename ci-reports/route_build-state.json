@@ -1,0 +1,24 @@
+{"lane": "arch-juris", "branch": "ci/arch-juris-c5581284-3452c5", "commit": "3452c56714ba10f6c65b8a45547e25cf40f21b06", "head": "c5581284eb271dda9c1429c9f905cfd272127a33", "at": "2026-11-18T04:10:52.273908+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-c5581284-3452c5", "commit": "3452c56714ba10f6c65b8a45547e25cf40f21b06", "run_id": "44235518873", "at": "2026-11-18T04:11:11.487166+00:00"}
+{"run_id": "44235518873", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44235518873", "at": "2026-11-18T04:18:35.750190+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-edcaaa37-88ac89", "commit": "88ac89e39362cb9b52aa75b841c8cdab843bfc94", "head": "edcaaa3752a2f0d2ffe105b80ab261e387ad74b5", "at": "2026-11-18T04:25:50.458055+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-edcaaa37-88ac89", "commit": "88ac89e39362cb9b52aa75b841c8cdab843bfc94", "run_id": "44237265301", "at": "2026-11-18T04:25:54.667759+00:00"}
+{"run_id": "44237265301", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44237265301", "at": "2026-11-18T04:34:15.631863+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-af5b12aa-5bdcc1", "commit": "5bdcc1bec8797e73ff3ee725a8a6c66bd00d3607", "head": "af5b12aa458f8e0aa2fccdfc260d8b593ec9d1a0", "at": "2026-11-18T12:40:01.590137+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-af5b12aa-5bdcc1", "commit": "5bdcc1bec8797e73ff3ee725a8a6c66bd00d3607", "run_id": "44306099268", "at": "2026-11-18T12:40:11.830778+00:00"}
+{"run_id": "44306099268", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44306099268", "at": "2026-11-18T12:53:08.334439+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-32c36b6e-8220c7", "commit": "8220c7c7e81b6e6e429820de25a83ead8a8c2504", "head": "32c36b6ecec16371268eb827a244cabd95be6a9c", "at": "2026-11-18T13:19:40.783208+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-32c36b6e-8220c7", "commit": "8220c7c7e81b6e6e429820de25a83ead8a8c2504", "run_id": "44312576763", "at": "2026-11-18T13:19:50.835385+00:00"}
+{"run_id": "44312576763", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44312576763", "at": "2026-11-18T13:47:42.298828+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-b0cf8b84-5bd644", "commit": "5bd644313939978b1730565e4688080308d944bf", "head": "b0cf8b8458065a91e2a527187e56645f5b791c29", "at": "2026-11-18T14:25:36.092550+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-b0cf8b84-5bd644", "commit": "5bd644313939978b1730565e4688080308d944bf", "run_id": "44324115264", "at": "2026-11-18T14:25:47.220834+00:00"}
+{"run_id": "44324115264", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44324115264", "at": "2026-11-18T14:55:54.164552+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-707fabd9-8cf73e", "commit": "8cf73e1168c3e9e67491d37b06ff32b682bcd703", "head": "707fabd9f165ee616edec71835c80940b52fa081", "at": "2026-11-18T15:36:59.739642+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-707fabd9-8cf73e", "commit": "8cf73e1168c3e9e67491d37b06ff32b682bcd703", "run_id": "44337697787", "at": "2026-11-18T15:37:07.929365+00:00"}
+{"run_id": "44337697787", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44337697787", "at": "2026-11-18T16:00:41.656614+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-19642b1e-d80fc0", "commit": "d80fc0f52a3203aa56c7b8ecf7d957e3f85c749f", "head": "19642b1e9e4167f73a04df37a7cc71c7b7ef7b7a", "at": "2026-11-18T16:37:06.275561+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-19642b1e-d80fc0", "commit": "d80fc0f52a3203aa56c7b8ecf7d957e3f85c749f", "run_id": "44349304777", "at": "2026-11-18T16:37:15.046007+00:00"}
+{"run_id": "44349304777", "conclusion": "failure", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44349304777", "at": "2026-11-18T17:04:16.435551+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-045f746b-e585c7", "commit": "e585c7e31470d5951fefbbb0f1e102bb2ebf209b", "head": "045f746b268c5a463da5e467e03472baf8eec362", "at": "2026-11-18T17:34:00.294929+00:00"}
+{"lane": "arch-juris", "branch": "ci/arch-juris-045f746b-e585c7", "commit": "e585c7e31470d5951fefbbb0f1e102bb2ebf209b", "run_id": "44360100237", "at": "2026-11-18T17:34:11.364340+00:00"}
+{"run_id": "44360100237", "conclusion": "success", "reports": "D:\\sgw\\arch-juris\\ci-reports\\gh-44360100237", "at": "2026-11-18T17:59:45.555917+00:00"}
