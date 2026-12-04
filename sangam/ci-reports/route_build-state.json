@@ -1,0 +1,3 @@
+{"lane": "dmn-hold", "branch": "ci/dmn-hold-7105c059-3120cf", "commit": "3120cfb4888380216ad0316cd3aabaa4f0f9c63d", "head": "7105c0591757d7f63852aeef7d82124a0990dc7d", "at": "2026-11-18T04:56:14.908751+00:00"}
+{"lane": "dmn-hold", "branch": "ci/dmn-hold-7105c059-3120cf", "commit": "3120cfb4888380216ad0316cd3aabaa4f0f9c63d", "run_id": "44240732284", "at": "2026-11-18T04:56:22.830689+00:00"}
+{"run_id": "44240732284", "conclusion": "failure", "reports": "D:\\sgw\\dmn-hold\\sangam\\ci-reports\\gh-44240732284", "at": "2026-11-18T05:03:12.258117+00:00"}
