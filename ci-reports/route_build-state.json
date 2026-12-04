@@ -1,0 +1,6 @@
+{"lane": "r10-seqpar-i1", "branch": "ci/r10-seqpar-i1-840c0442-ba5e70", "commit": "ba5e7077b1f67cecb7de2ec31212b37804616164", "head": "840c0442327558060820be35f266abbbd842dd2f", "at": "2026-11-17T19:46:47.769552+00:00"}
+{"lane": "r10-seqpar-i1", "branch": "ci/r10-seqpar-i1-840c0442-ba5e70", "commit": "ba5e7077b1f67cecb7de2ec31212b37804616164", "run_id": "44162251150", "at": "2026-11-17T19:46:53.115123+00:00"}
+{"run_id": "44162251150", "conclusion": "failure", "reports": "D:\\sgw\\r10-seqpar\\ci-reports\\gh-44162251150", "at": "2026-11-17T20:07:21.045069+00:00"}
+{"lane": "r10-seqpar-i1", "branch": "ci/r10-seqpar-i1-f7083505-ca2c21", "commit": "ca2c21b07185d4a8c3c85ced99ec9317a90d6787", "head": "f70835056f430b6dc2360426ee4b511b78268ae1", "at": "2026-11-17T20:09:32.418223+00:00"}
+{"lane": "r10-seqpar-i1", "branch": "ci/r10-seqpar-i1-f7083505-ca2c21", "commit": "ca2c21b07185d4a8c3c85ced99ec9317a90d6787", "run_id": "44166295927", "at": "2026-11-17T20:09:40.239458+00:00"}
+{"run_id": "44166295927", "conclusion": "success", "reports": "D:\\sgw\\r10-seqpar\\ci-reports\\gh-44166295927", "at": "2026-11-17T20:39:57.615052+00:00"}
