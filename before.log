@@ -1,0 +1,264 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Users/Lokendra%20Singh/.m2/wrapper/dists/apache-maven-3.9.9-bin/33b4b2b4/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/Lokendra%20Singh/.m2/wrapper/dists/apache-maven-3.9.9-bin/33b4b2b4/apache-maven-3.9.9/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Sangam                                                             [pom]
+[INFO] Sangam core (engine-neutral contracts and product-layer primitives) [jar]
+[INFO] Liquibase changelogs and dialect SQL for product tables (4 Tier-1 DBs + H2) [jar]
+[INFO] Sangam FEEL and DMN policies (ADR-D-26: exact numbers, strict evaluation, strict null input, DMN 1.6) [jar]
+[INFO] Government and universal workflow packs                            [jar]
+[INFO] Operaton process-engine plugins (fencing, L2, DST guard, expiry, MySQL, history) [jar]
+[INFO] Flowable strengths ported onto Operaton                            [jar]
+[INFO] Outbox, inbox, idempotency, reconciliation, connectors             [jar]
+[INFO] 
+[INFO] -----------------< io.github.sqamentor:sangam-parent >------------------
+[INFO] Building Sangam 0.1.0-SNAPSHOT                                     [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] ------------------< io.github.sqamentor:sangam-core >-------------------
+[INFO] Building Sangam core (engine-neutral contracts and product-layer primitives) 0.1.0-SNAPSHOT [2/8]
+[INFO]   from sangam-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-core ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-core\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 102 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-core ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-core\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 56 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-core ---
+[INFO] 
+[INFO] ---------------< io.github.sqamentor:sangam-persistence >---------------
+[INFO] Building Liquibase changelogs and dialect SQL for product tables (4 Tier-1 DBs + H2) 0.1.0-SNAPSHOT [3/8]
+[INFO]   from sangam-persistence\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-persistence ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-persistence ---
+[INFO] Copying 16 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-persistence ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-persistence ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-persistence\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-persistence ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-persistence ---
+[INFO] 
+[INFO] ------------------< io.github.sqamentor:sangam-feel >-------------------
+[INFO] Building Sangam FEEL and DMN policies (ADR-D-26: exact numbers, strict evaluation, strict null input, DMN 1.6) 0.1.0-SNAPSHOT [4/8]
+[INFO]   from sangam-feel\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-feel ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-feel ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-feel\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-feel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-feel ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-feel\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-feel ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-feel ---
+[INFO] 
+[INFO] ------------------< io.github.sqamentor:sangam-packs >------------------
+[INFO] Building Government and universal workflow packs 0.1.0-SNAPSHOT    [5/8]
+[INFO]   from sangam-packs\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-packs ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-packs ---
+[INFO] Copying 1466 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-packs ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 91 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/main/java/org/sangam/packs/spi/ManifestPack.java: Some input files use or override a deprecated API.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/main/java/org/sangam/packs/spi/ManifestPack.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-packs ---
+[INFO] Copying 14 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-packs ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 88 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/test/java/org/sangam/packs/PackAcceptanceTest.java: D:\sgw\r9-sidecar\sangam\sangam-packs\src\test\java\org\sangam\packs\PackAcceptanceTest.java uses or overrides a deprecated API.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/test/java/org/sangam/packs/PackAcceptanceTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/test/java/org/sangam/packs/PackAcceptanceTest.java: D:\sgw\r9-sidecar\sangam\sangam-packs\src\test\java\org\sangam\packs\PackAcceptanceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-packs/src/test/java/org/sangam/packs/PackAcceptanceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-packs ---
+[INFO] 
+[INFO] -----------------< io.github.sqamentor:sangam-engine >------------------
+[INFO] Building Operaton process-engine plugins (fencing, L2, DST guard, expiry, MySQL, history) 0.1.0-SNAPSHOT [6/8]
+[INFO]   from sangam-engine\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-engine ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-engine ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-engine ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 118 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-engine ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-engine\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-engine ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 95 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-engine/src/test/java/org/sangam/engine/trace/TracingCommandInterceptorTest.java: D:\sgw\r9-sidecar\sangam\sangam-engine\src\test\java\org\sangam\engine\trace\TracingCommandInterceptorTest.java uses unchecked or unsafe operations.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-engine/src/test/java/org/sangam/engine/trace/TracingCommandInterceptorTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-engine ---
+[INFO] 
+[INFO] -------------< io.github.sqamentor:sangam-flowable-ports >--------------
+[INFO] Building Flowable strengths ported onto Operaton 0.1.0-SNAPSHOT    [7/8]
+[INFO]   from sangam-flowable-ports\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-flowable-ports ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-flowable-ports ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-flowable-ports\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-flowable-ports ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 98 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-flowable-ports/src/main/java/org/sangam/ports/cmmn/PortsCmmnTransformListener.java: Some input files use or override a deprecated API.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-flowable-ports/src/main/java/org/sangam/ports/cmmn/PortsCmmnTransformListener.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-flowable-ports ---
+[INFO] skip non existing resourceDirectory D:\sgw\r9-sidecar\sangam\sangam-flowable-ports\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-flowable-ports ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 75 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-flowable-ports ---
+[INFO] 
+[INFO] ---------------< io.github.sqamentor:sangam-integration >---------------
+[INFO] Building Outbox, inbox, idempotency, reconciliation, connectors 0.1.0-SNAPSHOT [8/8]
+[INFO]   from sangam-integration\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.1:enforce (sangam-banned-dependencies) @ sangam-integration ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sangam-integration ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ sangam-integration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 260 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-integration/src/main/java/org/sangam/integration/broker/RedisWakeupTransport.java: Some input files use or override a deprecated API.
+[INFO] /D:/sgw/r9-sidecar/sangam/sangam-integration/src/main/java/org/sangam/integration/broker/RedisWakeupTransport.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-integration ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ sangam-integration ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 89 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ sangam-integration ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.sangam.integration.sidecar.SidecarAuthTest
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.205 s <<< FAILURE! -- in org.sangam.integration.sidecar.SidecarAuthTest
+[ERROR] org.sangam.integration.sidecar.SidecarAuthTest.theNotReadyReasonNeverNamesTheTokenFile -- Time elapsed: 1.807 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: the token file C:\Users\LOKEND~2\AppData\Local\Temp\junit-4709557441909251788\secret-tokens-file cannot be read (NoSuchFileException) ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:69)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:41)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:255)
+	at org.sangam.integration.sidecar.SidecarAuthTest.theNotReadyReasonNeverNamesTheTokenFile(SidecarAuthTest.java:105)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   SidecarAuthTest.theNotReadyReasonNeverNamesTheTokenFile:105 the token file C:\Users\LOKEND~2\AppData\Local\Temp\junit-4709557441909251788\secret-tokens-file cannot be read (NoSuchFileException) ==> expected: <false> but was: <true>
+[INFO] 
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Sangam 0.1.0-SNAPSHOT:
+[INFO] 
+[INFO] Sangam ............................................. SUCCESS [  1.431 s]
+[INFO] Sangam core (engine-neutral contracts and product-layer primitives) SUCCESS [ 36.163 s]
+[INFO] Liquibase changelogs and dialect SQL for product tables (4 Tier-1 DBs + H2) SUCCESS [  5.207 s]
+[INFO] Sangam FEEL and DMN policies (ADR-D-26: exact numbers, strict evaluation, strict null input, DMN 1.6) SUCCESS [  4.678 s]
+[INFO] Government and universal workflow packs ............ SUCCESS [ 30.850 s]
+[INFO] Operaton process-engine plugins (fencing, L2, DST guard, expiry, MySQL, history) SUCCESS [ 36.781 s]
+[INFO] Flowable strengths ported onto Operaton ............ SUCCESS [ 29.230 s]
+[INFO] Outbox, inbox, idempotency, reconciliation, connectors FAILURE [01:13 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  03:41 min
+[INFO] Finished at: 2026-11-17T22:43:32+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project sangam-integration: There are test failures.
+[ERROR] 
+[ERROR] See D:\sgw\r9-sidecar\sangam\sangam-integration\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :sangam-integration
