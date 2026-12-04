@@ -1,0 +1,5 @@
+{"lane": "ci-maven-zip", "branch": "ci/ci-maven-zip-28137d41-fbe807", "commit": "fbe80728632ae46d452f31ce71ee1fd16757008b", "head": "28137d41bd92667ded7d625cf3167a26ee2ea33e", "at": "2026-11-19T09:04:52.489289+00:00"}
+{"lane": "ci-maven-zip", "branch": "ci/ci-maven-zip-28137d41-fbe807", "commit": "fbe80728632ae46d452f31ce71ee1fd16757008b", "run_id": "44493122674", "at": "2026-11-19T09:04:56.588501+00:00"}
+{"lane": "ci-maven-zip", "branch": "ci/ci-maven-zip-b7443c18-5d5b3d", "commit": "5d5b3d0b4500746c377a779a3c065beb7d9b5819", "head": "b7443c1872cd8bad14be35ec3ccc9709c9437d8d", "at": "2026-11-19T09:39:18.969693+00:00"}
+{"lane": "ci-maven-zip", "branch": "ci/ci-maven-zip-b7443c18-5d5b3d", "commit": "5d5b3d0b4500746c377a779a3c065beb7d9b5819", "run_id": "44498412338", "at": "2026-11-19T09:39:31.697768+00:00"}
+{"run_id": "44498412338", "conclusion": "failure", "reports": "D:\\sgw\\ci-maven-zip\\ci-reports\\gh-44498412338", "at": "2026-11-19T10:20:14.592845+00:00"}
