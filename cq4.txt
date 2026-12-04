@@ -1,0 +1,8 @@
+replaced 1
+sangam/deploy/licence/decision-register.json: 423 shipped component versions
+ sangam/deploy/licence/decision-register.json | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+-  "pkg:maven/org.checkerframework/checker-qual@3.41.0": {
++  "pkg:maven/org.checkerframework/checker-qual@3.55.1": {
++    "control-plane",
++    "rollup",

@@ -1,0 +1,3 @@
+{"lane": "p6-step2", "branch": "ci/p6-step2-cb690278-b7c592", "commit": "b7c59276dc240dd1c66845a35e2be2b2b7d59bf2", "head": "cb6902788ce30cf2e51ce172d4ebcc0ca4b9e57a", "at": "2026-11-21T09:07:37.158351+00:00"}
+{"lane": "p6-step2", "branch": "ci/p6-step2-cb690278-b7c592", "commit": "b7c59276dc240dd1c66845a35e2be2b2b7d59bf2", "run_id": "44888077401", "at": "2026-11-21T09:07:48.448490+00:00"}
+{"run_id": "44888077401", "conclusion": "failure", "reports": "D:\\sgw\\p6-step2-evidence\\ci-red1\\gh-44888077401", "at": "2026-11-21T09:22:05.593527+00:00"}

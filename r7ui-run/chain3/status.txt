@@ -1,0 +1,8 @@
+2026-11-16T13:59:30.7119729+05:30 WAITING E resources default models after and before fix
+2026-11-16T15:17:50.2187705+05:30 LOCK HELD E resources default models after and before fix
+2026-11-16T15:18:04.1164948+05:30 after-resources.log EXIT 0
+2026-11-16T15:18:04.4251029+05:30 REVERTED resources (2 files)
+2026-11-16T15:18:19.7345322+05:30 proof-resources.log EXIT 1
+2026-11-16T15:18:19.8012276+05:30 RESTORED resources
+2026-11-16T15:18:19.9851427+05:30 RELEASED E resources default models after and before fix
+2026-11-16T15:18:19.9859356+05:30 CHAIN DONE

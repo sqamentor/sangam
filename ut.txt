@@ -1,0 +1,27 @@
+...................F
+======================================================================
+FAIL: test_the_register_ships_one_client_per_broker_family (test_broker_clients.OneClientPerBroker.test_the_register_ships_one_client_per_broker_family)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\sgw\up-l1l2\sangam\deploy\licence\test_broker_clients.py", line 53, in test_the_register_ships_one_client_per_broker_family
+    self.assertEqual([], violations(register))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ["nats: nats has 2 clients ['pkg:maven/io.[50 chars]0']"]
+
+Second list contains 1 additional elements.
+First extra element 0:
+"nats: nats has 2 clients ['pkg:maven/io.nats/jnats@2.26.4', 'pkg:maven/io.nats/jnats@2.27.0']"
+
+- []
++ ["nats: nats has 2 clients ['pkg:maven/io.nats/jnats@2.26.4', "
++  "'pkg:maven/io.nats/jnats@2.27.0']"]
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.220s
+
+FAILED (failures=1)
+register check server (register scope server): PASS, 0 finding(s)
+::error title=register check server::pkg:maven/org.example/zzz@1.0: NOT IN REGISTER (new or changed component; add a register row with evidence)
+register check server (register scope server): FAIL, 1 finding(s)
+::error title=register check BLOCKED::cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmpjhj4r5s1\s.json: Expecting value: line 1 column 1 (char 0)
+::error title=register check BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmperwk91gg\s.json is not a CycloneDX SBOM

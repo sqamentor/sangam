@@ -1,0 +1,4 @@
+== TEST-org.sangam.server.deploy.ProductionStartupFailFastTest.xml
+<error message="Error creating bean with name &apos;sangamSharedDeploymentBridge&apos; defined in class path resource [org/sangam/server/config/SharedDeploymentWiring.class]: Failed to instantiate [org.sangam.server.bridge.SharedDeploymentBridge]: Factory method &ap
+<failure message="expected &apos;sangam.ledger.gl-connector must be set in production&apos; in:&#10;ApplicationContextException: Unable to start web server&#10;WebServerException: Unable to start embedded Tomcat&#10;BeanCreationException: Error creating bean with name
+<failure message="expected &apos;KEY_SHARED_ACROSS_PURPOSES&apos; in:&#10;ApplicationContextException: Unable to start web server&#10;WebServerException: Unable to start embedded Tomcat&#10;BeanCreationException: Error creating bean with name &apos;sangamSharedIsolati

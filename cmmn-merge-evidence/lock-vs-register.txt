@@ -1,0 +1,2 @@
+prod packages 120 missing 0 [] not-accepted []
+ui-only rows not in prod lock 4 ['pkg:npm/%40babel/runtime@7.29.13', 'pkg:npm/%40fontsource/noto-sans-devanagari@5.1.0', 'pkg:npm/%40fontsource/noto-sans@5.1.0', 'pkg:npm/js-tokens@4.0.0']

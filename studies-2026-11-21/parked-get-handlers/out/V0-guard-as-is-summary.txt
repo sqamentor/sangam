@@ -1,0 +1,63 @@
+V0-guard-as-is: 463 of 470 GET handlers reach a write (guard's own count = distinct path strings); failing sources (by method) = 463; passing = 7
+test-class sources: 0
+-- sink callers ending the reported paths (count of handlers):
+  347  org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+  102  org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+  4  org.sangam.core.layer.Jdbc.update
+  2  org.sangam.engine.OperatonEngineAdapter.leaseOf
+  2  org.sangam.ops.secrets.SecretAdmin.lambda$resolver$7
+  2  org.sangam.server.acceptance.resilience.T08PoisonOutboxIT.state
+  1  org.sangam.field.sync.SyncService.pull
+  1  org.sangam.security.oidc.JdbcReplayGuard.firstUse
+  1  org.sangam.server.acceptance.gov.GovCSupport.archive
+  1  org.sangam.server.config.AiWiring.lambda$identityOf$3
+-- hops shared by >= 3 reported paths (count of handlers):
+  347  org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+  315  org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+  248  org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+  102  org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+  68  org.sangam.registry.rest.RegistryRestSupport.rtx
+  67  org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+  40  org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+  40  org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+  28  org.sangam.rest.adapter.operaton.OperatonSupport.call
+  24  org.sangam.rest.port.PermissionPort.require
+  24  org.sangam.server.bridge.SecurityPermissionBridge.gate
+  24  org.sangam.server.bridge.SecurityPermissionBridge.has
+  18  org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+  18  org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+  16  org.sangam.rest.support.TxSupport.withConnection
+  16  org.sangam.server.bridge.PortsErrors.call
+  12  org.sangam.rest.compliance.ComplianceApiImpl.rtx
+  10  org.sangam.server.bridge.SecurityAdminBridge.run
+  8  org.sangam.rest.adapter.operaton.OperatonSupport.page
+  7  org.sangam.rest.support.DocumentStore.all
+  7  org.sangam.rest.support.DocumentStore.list
+  7  org.sangam.server.web.ScimController.guarded
+  5  org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+  4  org.sangam.config.store.JdbcConfigStore.inTx
+  4  org.sangam.core.layer.Jdbc.update
+  4  org.sangam.rest.adapter.operaton.OperatonTaskAdapter.reads
+  4  org.sangam.rest.modules.ops.BulkController.call
+  4  org.sangam.rest.support.BusinessDates.clock
+  4  org.sangam.rest.support.BusinessDates.today
+  4  org.sangam.rest.support.DocumentStore.get
+  4  org.sangam.server.config.NotificationSentWiringH2Test.<init>
+  3  org.sangam.geo.GeoService.feature
+  3  org.sangam.rest.adapter.jdbc.DocMap$View.<init>
+  3  org.sangam.rest.adapter.jdbc.DocMap.in
+  3  org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.load
+  3  org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.traces
+  3  org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.instanceOf
+  3  org.sangam.rest.adapter.operaton.OperatonTaskAdapter.requireVisible
+  3  org.sangam.rest.support.BusinessDates.orToday
+  3  org.sangam.server.bridge.ExecutorPartitionBridge.call
+  3  org.sangam.server.bridge.PortsDocumentBridge.list
+-- passing handlers:
+PASS GET /api/v1/openapi.yaml  org.sangam.server.web.OpenApiController.openApi (OpenApiController.java:23)
+PASS ANY(RequestMapping) ${server.error.path:${error.path:/error}}  org.sangam.server.web.ProblemErrorController.error (ProblemErrorController.java:55)
+PASS GET /api/v1/plugins/ui  org.sangam.server.web.UiPluginController.list (UiPluginController.java:34)
+PASS GET /api/v1/plugins/ui/{id}/assets/{*path}  org.sangam.server.web.UiPluginController.asset (UiPluginController.java:48)
+PASS GET /api/v1/compliance/jurisdiction  org.sangam.rest.compliance.ComplianceController.jurisdiction (ComplianceController.java:553)
+PASS GET /cds-services  org.sangam.rest.modules.connectorshealth.HealthHooksFallbackController.cdsDiscovery (HealthHooksFallbackController.java:39)
+PASS GET /api/v1/me/capabilities  org.sangam.rest.web.InstalledModulesController.capabilities (InstalledModulesController.java:50)

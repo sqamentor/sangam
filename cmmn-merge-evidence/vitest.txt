@@ -1,0 +1,1490 @@
+
+ RUN  v5.1.1 D:/sgw/cmmn-merge/sangam/sangam-ui
+
+ ❯ src/app/menuGuard.test.ts (34 tests | 1 failed) 3036ms
+   ❯ every route against its menu entry, per server group (5)
+     × writes the table (src/app/__snapshots__/route-menu-table.md) 2022ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/app/menuGuard.test.ts > every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md)
+Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+    342|       '',
+    343|     ];
+    344|     await expect(lines.join('\n')).toMatchFileSnapshot('./__snapshots_…
+       |     ^
+    345|   });
+    346| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 74 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/admin/Admin.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/operaton-parity.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/m047-ops-audit-portal.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/ops/Ops.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/ops/OpsMisc.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/ui-parity-2.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/modeller/Modeller.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/w2c-screens.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/explicitPrimitives.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/m047-core-flows.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/aiOcr.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/cmmn/cmmnModel.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/lib/decimal.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/embed/embed.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/TaskDscSign.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/modeller/DataAndPages.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/operationRefPicker.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/complianceScreens.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/tokenWalk.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/dsc/DscCertificates.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/auth/SeatContextGuard.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/auth/AuthProvider.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/auth/SignIn.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/modeller/RecordCreate.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/TeamTaskLists.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/frame.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/api/sse.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/testClock.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/templatePanels.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/ops/OpsErrors.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/i18n/format.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/cmmn/CmmnEditor.xss.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/App.verify.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/auth/idle.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/lease.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/api/uiDemoRegressions.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/auth/AuthProvider.renew.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/admin/AdminErrors.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/audit/SandboxSimulatedTimeline.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/inboxAmount.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/presence.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/modeller/ModelCompare.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/api/d393Batch1.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/teams/TeamsTab.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/teams/teams.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/teams/main.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/cmmn/CmmnEditor.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/SlotUpload.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/auth/AuthProvider.callback.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/savedFilters.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/DscSigner.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/teams/idle.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/App.landing.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/modeller/ModellerErrors.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/fieldTemplateCheck.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/BpmnDiagram.watermark.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/a11y.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/lib/recordOperation.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/lib/trace.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/components/BpmnDiagram.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/inboxTeamList.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/modules/actionPrefill.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/api/downloadPost.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/inboxPriorityDue.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/api/packFormsFormJs.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/basePath.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/App.environmentLabel.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/LogoutPrompt.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/plugins/host.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/TeamWorkload.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/installed.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/App.basePath.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/app/SandboxBadge.test.tsx.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files D:/sgw/cmmn-merge/sangam/sangam-ui/src/areas/tasklist/inboxSort.test.ts.
+ ❯ node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:94
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/vitest/dist/chunks/index.ER9afepi.js:6037:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/undici/index.js:56:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+  Snapshots  1 failed
+ Test Files  1 failed | 39 passed (40)
+      Tests  1 failed | 332 passed (333)
+     Errors  74 errors
+   Start at  03:43:46
+   Duration  135.51s (transform 61%, import 21%, tests 15%, setup 2%, worker 2%)
+
+    Isolate  40 workers spawned · ~2.19s startup each (spawn + environment, per file)
+             at least ~10.33s faster with isolate: false — reuses workers across files instead of one per file
+
+vitest exit=1

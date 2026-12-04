@@ -1,0 +1,10 @@
+.github/workflows/db-matrix.yml True
+sangam/deploy/airgap/images.txt True
+sangam/deploy/compose/docker-compose.backup-console.yml True
+sangam/deploy/compose/docker-compose.cells.yml True
+sangam/deploy/compose/docker-compose.yml True
+sangam/deploy/docker/server.Dockerfile True
+sangam/deploy/docker/ui.Dockerfile True
+sangam/deploy/presentation/Dockerfile True
+sangam/deploy/helm/sangam/values.yaml True
+sangam/tools/ci/ci_plan.py True

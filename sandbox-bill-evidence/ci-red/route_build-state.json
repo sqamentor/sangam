@@ -1,0 +1,3 @@
+{"lane": "sandbox-bill", "branch": "ci/sandbox-bill-1500f23b-b372de", "commit": "b372de504ab895f36e08e3d1050370786a2eca90", "head": "1500f23b7edfa957709f257ac29fb4801b05757c", "at": "2026-11-21T01:53:18.917045+00:00"}
+{"lane": "sandbox-bill", "branch": "ci/sandbox-bill-1500f23b-b372de", "commit": "b372de504ab895f36e08e3d1050370786a2eca90", "run_id": "44852782004", "at": "2026-11-21T01:53:27.141250+00:00"}
+{"run_id": "44852782004", "conclusion": "failure", "reports": "D:\\sgw\\sandbox-bill-evidence\\ci-red\\gh-44852782004", "at": "2026-11-21T02:08:48.066501+00:00"}

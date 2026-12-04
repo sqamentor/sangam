@@ -1,0 +1,32 @@
+PACKS-TENANT E-25: the demo fragment deploys the packs of GOI.FIN at start-up; the docs say what the code does
+
+Root cause of "no pack for GOI.FIN" on the live demo (PacksOfBootstrapTenantAgainstServerTest, commit b989848d):
+FirstAdminBootstrap creates the tenant in sangam-security directly, so no tenant hook runs, and the only other
+ways to packs are onboarding (a platform operation; the demo has no platform issuer) and the two start-up
+settings, which the fragment did not carry. Under the fragment's postgres profile sangam.packs.deploy-on-start
+defaults to false.
+
+Fragment (deploy/demo/sangam-compose-fragment.yml, sangam-server environment, 8 added lines, none changed):
+  SANGAM_PACKS_DEPLOY_ON_START: "true"
+  SANGAM_PACKS_TENANTS: GOI.FIN
+with a comment block. No SANGAM_CONNECTORS_* line is touched. Needs no new image: the packs code is the same
+in the image that is live.
+
+Docs corrected to the code ("deploy-on-start is h2 only" was wrong: it is a setting whose default is true only
+under profile h2): docs/IFMS-INTEGRATION-GUIDE.md 7.2 item 2, docs/INTEGRATION-GUIDE.md section 10 Deployment,
+docs/PLUG-AND-PLAY.md Packs row, sangam-server/README.md Packs (deployment, per-tenant provisioning, first-admins
+tenant); deploy/demo/README.md gets the section "Workflow packs of GOI.FIN" with the read-only check.
+
+Tests: the read-only check is the two commands of deploy/demo/README.md (GET /deployments?page=0&size=500 holds
+one "name":"pack:<id>@<version>" per shipped pack, 0 as deployed; GET /process-definitions?key=sangam-ifms-bill);
+the tenant data snapshot leaves out quota windows (a rate counter of the running server); the per-case stop
+line names each connector step whose committed outcome is not COMPLETED, with the connector id the instance's
+own deployed model gives its result prefix (executionConnector for the core execution step).
+
+Green, local H2, before the last stop-line change (D:\sgw\packs-tenant-evidence\green-1.log): 10 tests, 0
+failures (PacksOfBootstrapTenantAgainstServerTest 5 of 5, DemoComposeFragmentStartupTest 3 of 3,
+DemoLoaderSequenceAgainstServerTest 2 of 2). Restart from the fragment on the live-like state: 149 of 149 packs
+for GOI.FIN, 219 process definitions, tenant data unchanged; a further start: the same 149 deployments and 23
+open instances on their definitions.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

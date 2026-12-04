@@ -1,0 +1,260 @@
+Maven dependencies (cache writer)	Set up job	﻿2026-11-19T06:42:02.6162525Z Current runner version: '2.338.2'
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6180967Z ##[group]Runner Image Provisioner
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6181693Z Hosted Compute Agent
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6182112Z Version: 20261103.629
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6182632Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6183182Z Build Date: 2026-11-03T17:26:59Z
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6183853Z Worker ID: {1130ac55-f2f8-4ba5-8af4-56e52b22086b}
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6184395Z Region: us-east-1
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6184797Z Cloud: AWS
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6185179Z ##[endgroup]
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6186238Z ##[group]Operating System
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6186659Z Ubuntu
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6187059Z 24.04.5
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6187429Z LTS
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6187802Z ##[endgroup]
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6188219Z ##[group]Runner Image
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6188655Z Image: ubuntu-24.04
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6189083Z Version: 20261111.127.1
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6190101Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261111.127/images/ubuntu/Ubuntu2404-Readme.md
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6191455Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261111.127
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6192184Z ##[endgroup]
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6193011Z ##[group]GITHUB_TOKEN Permissions
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6195120Z Contents: read
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6195623Z Metadata: read
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6196040Z ##[endgroup]
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6197747Z Secret source: Actions
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6198382Z Cache mode: write
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6198959Z Prepare workflow directory
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6476288Z Prepare all required actions
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.6511973Z Getting action download info
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:02.8379494Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:04.4116191Z Download action repository 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+Maven dependencies (cache writer)	Set up job	2026-11-19T06:42:04.7987470Z Complete job name: Maven dependencies (cache writer)
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T06:42:04.8740549Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8742119Z with:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8742950Z   repository: sqamentor/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8750065Z   token: ***
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8750882Z   ssh-strict: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8751685Z   ssh-user: git
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8752465Z   persist-credentials: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8753334Z   clean: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8754126Z   sparse-checkout-cone-mode: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8755029Z   fetch-depth: 1
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8755846Z   fetch-tags: false
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8756623Z   show-progress: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8757438Z   lfs: false
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8758198Z   submodules: false
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8758994Z   set-safe-directory: true
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8760090Z   allow-unsafe-pr-checkout: false
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8761201Z env:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8761978Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8762760Z   TZ: UTC
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:04.8763479Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.2380073Z Syncing repository: sqamentor/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.2381516Z ##[group]Getting Git version info
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.2381880Z Working directory is '/home/runner/work/sangam/sangam'
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.2382584Z [command]/usr/bin/git version
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4315206Z git version 2.56.1
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4331343Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4338234Z Temporarily overriding HOME='/home/runner/work/_temp/0fb98b97-f5e5-4307-a312-28ef09a34fae' before making global git config changes
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4339262Z Adding repository directory to the temporary git global config as a safe directory
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4342937Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4788023Z Deleting the contents of '/home/runner/work/sangam/sangam'
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4790800Z ##[group]Determining repository object format
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4792103Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4792635Z ##[group]Initializing the repository
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4796429Z [command]/usr/bin/git init /home/runner/work/sangam/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4901801Z hint: Using 'master' as the name for the initial branch. This default branch name
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4902839Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4903303Z hint: to use in all of your new repositories, which will suppress this warning,
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4903683Z hint: call:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4903912Z hint:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4904214Z hint: 	git config --global init.defaultBranch <name>
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4904595Z hint:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4904987Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4905402Z hint: 'development'. The just-created branch can be renamed via this command:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4905744Z hint:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4906002Z hint: 	git branch -m <name>
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4906221Z hint:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4906525Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4912766Z Initialized empty Git repository in /home/runner/work/sangam/sangam/.git/
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4919995Z [command]/usr/bin/git remote add origin https://github.com/sqamentor/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4960106Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4960566Z ##[group]Disabling automatic garbage collection
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4962406Z [command]/usr/bin/git config --local gc.auto 0
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4985657Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4986096Z ##[group]Setting up auth
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4986413Z Removing SSH command configuration
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.4989302Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.5017235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.7828200Z Removing HTTP extra header
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.7834405Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.7860008Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8010370Z Removing includeIf entries pointing to credentials config files
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8014406Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8041647Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8190724Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8216665Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git.path /home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8238056Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8259342Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8281997Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8302844Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8303278Z ##[group]Fetching the repository
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:06.8308290Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +48f6aa33d7e946b3b086bf3fd4fabbf8e4621114:refs/remotes/origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7271211Z From https://github.com/sqamentor/sangam
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7271907Z  * [new ref]         48f6aa33d7e946b3b086bf3fd4fabbf8e4621114 -> origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7280296Z [command]/usr/bin/git branch --list --remote origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7315584Z   origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7322807Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7340990Z 48f6aa33d7e946b3b086bf3fd4fabbf8e4621114
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7342995Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7343418Z ##[group]Determining the checkout info
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7347029Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7347368Z [command]/usr/bin/git sparse-checkout disable
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7401245Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7422292Z ##[group]Checking out the ref
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:09.7425195Z [command]/usr/bin/git checkout --progress --force -B ci/oracle-skiplocked-fence-b086d829-48f6aa refs/remotes/origin/ci/oracle-skiplocked-fence-b086d829-48f6aa
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:10.1280265Z Switched to a new branch 'ci/oracle-skiplocked-fence-b086d829-48f6aa'
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:10.1287107Z branch 'ci/oracle-skiplocked-fence-b086d829-48f6aa' set up to track 'origin/ci/oracle-skiplocked-fence-b086d829-48f6aa'.
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:10.1298626Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:10.1340287Z [command]/usr/bin/git log -1 --format=%H
+Maven dependencies (cache writer)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:42:10.1361579Z 48f6aa33d7e946b3b086bf3fd4fabbf8e4621114
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T06:42:10.1601278Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1601580Z with:
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1601751Z   distribution: temurin
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1601944Z   java-version: 25.0.5+8
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1602136Z   java-package: jdk
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1602313Z   check-latest: false
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1602531Z   force-download: false
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1602736Z   set-default: true
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1602906Z   server-id: github
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1603108Z   mvn-repositories-include-central: true
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1603354Z   mvn-repositories-prioritize-central: true
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1603589Z   overwrite-settings: true
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1603786Z   cache-read-only: false
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1604081Z   job-status: success
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606012Z   token: ***
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606188Z   show-download-progress: false
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606391Z   problem-matcher: false
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606587Z env:
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606747Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1606957Z   TZ: UTC
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.1607109Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.2151724Z ##[group]Installed distributions
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3638429Z Resolved Java 25.0.5+8 from tool-cache
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3638858Z Setting Java 25.0.5+8 as the default
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3644661Z 
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3644968Z Java configuration:
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3645367Z   Distribution: temurin
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3645713Z   Version: 25.0.5+8
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3646052Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3646314Z 
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3646664Z ##[endgroup]
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3673504Z Creating settings.xml with server-id: github
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3679197Z Creating toolchains.xml for JDK version 25.0.5+8 from temurin
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3683011Z Writing to /home/runner/.m2/settings.xml
+Maven dependencies (cache writer)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T06:42:10.3697372Z Writing to /home/runner/.m2/toolchains.xml
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	﻿2026-11-19T06:42:10.3908852Z Prepare all required actions
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.3910684Z Getting action download info
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.4497778Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7274836Z ##[group]Run ./.github/actions/maven-cache
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7275079Z with:
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7275238Z   save: true
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7275499Z env:
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7275657Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7275826Z   TZ: UTC
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7276061Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7276428Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7276711Z ##[endgroup]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:10.7320996Z ##[start-action display=Maven cache (writer);id=__self.__actions_cache]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2108935Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2109220Z with:
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2110045Z   path: ~/.m2/repository
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	!~/.m2/repository/org/sangam
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	!~/.m2/repository/io/github/sqamentor
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	!~/.m2/repository/**/*.lastUpdated
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	!~/.m2/repository/**/resolver-status.properties
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	~/.cache/sangam-maven-dist
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2110844Z   key: sangam-maven-v2-Linux-4d7566e7886eed3ef0aa1dbe1e147d1efea1b7a25edb87f49c3236b26334db72
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2111228Z   restore-keys: sangam-maven-v2-Linux-
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2111464Z   enableCrossOsArchive: false
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2111670Z   fail-on-cache-miss: false
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2111861Z   lookup-only: false
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2112036Z   save-always: false
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2112205Z env:
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2112361Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2112524Z   TZ: UTC
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2112753Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2113115Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.2113392Z ##[endgroup]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3582745Z Cache not found for input keys: sangam-maven-v2-Linux-4d7566e7886eed3ef0aa1dbe1e147d1efea1b7a25edb87f49c3236b26334db72, sangam-maven-v2-Linux-
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3652966Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=633]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3655671Z ##[start-action display=Maven cache (restore only);id=__self.__actions_cache_2]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3663926Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3665825Z ##[start-action display=Verified Maven distribution (from the cache);id=__self.__run]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3695330Z ##[group]Run bash "$GITHUB_ACTION_PATH/maven-dist.sh"
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.3695732Z ^[[36;1mbash "$GITHUB_ACTION_PATH/maven-dist.sh"^[[0m
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6854375Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6854687Z env:
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6854863Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6855036Z   TZ: UTC
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6855273Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6855692Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6855977Z ##[endgroup]
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.6978956Z maven distribution: cache miss, fetching apache-maven-3.9.9-bin.zip once
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:42:11.7335403Z ##[warning]https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip answered HTTP 429 (attempt 1), Retry-After none; waiting 60s
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:43:11.7947851Z ##[warning]https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip answered HTTP 429 (attempt 2), Retry-After none; waiting 120s
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:45:11.8297963Z ##[warning]https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip answered HTTP 429 (attempt 3), Retry-After none; waiting 180s
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:48:11.8633732Z ##[warning]https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip answered HTTP 429 (attempt 4), Retry-After none; waiting 240s
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:52:11.8981221Z ##[error]https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip still HTTP 429 after 5 attempts
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:52:11.8986058Z ##[error]Process completed with exit code 1.
+Maven dependencies (cache writer)	Run ./.github/actions/maven-cache	2026-11-19T06:52:11.8992949Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=600532]
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	﻿2026-11-19T06:52:11.9047227Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/actions/maven-cache/fetch-count.sh"
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9047727Z ^[[36;1mbash "$GITHUB_WORKSPACE/.github/actions/maven-cache/fetch-count.sh"^[[0m
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9074259Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9074594Z env:
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9074818Z   MAVEN_ARGS: -B -ntp
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9075406Z   TZ: UTC
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9075729Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9076136Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9076532Z ##[endgroup]
+Maven dependencies (cache writer)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T06:52:11.9127365Z maven fetch count: no restore marker (maven-cache action not run)
+Maven dependencies (cache writer)	Post Run ./.github/actions/maven-cache	﻿2026-11-19T06:52:11.9192100Z Post job cleanup.
+Maven dependencies (cache writer)	Post Run ./.github/actions/maven-cache	2026-11-19T06:52:11.9195492Z ##[start-action display=Maven cache (writer);id=__d5a1903f-62ed-427e-82ab-907cabbc4ccc.__actions_cache]
+Maven dependencies (cache writer)	Post Run ./.github/actions/maven-cache	2026-11-19T06:52:11.9197640Z ##[end-action id=__d5a1903f-62ed-427e-82ab-907cabbc4ccc.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+Maven dependencies (cache writer)	Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T06:52:11.9270745Z Post job cleanup.
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T06:52:11.9928124Z Post job cleanup.
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0604057Z [command]/usr/bin/git version
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0629763Z git version 2.56.1
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0652594Z Temporarily overriding HOME='/home/runner/work/_temp/3cfc0038-1987-49d4-97f7-22afa25187e7' before making global git config changes
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0653652Z Adding repository directory to the temporary git global config as a safe directory
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0656620Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0675843Z Removing SSH command configuration
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0680235Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0702225Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0863587Z Removing HTTP extra header
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0866567Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.0888425Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1066078Z Removing includeIf entries pointing to credentials config files
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1066779Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1086465Z includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1087193Z includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1088142Z includeif.gitdir:/github/workspace/.git.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1088716Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1091809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1106298Z /home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1113761Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a09561ad\-9be5\-4905\-b2ff\-5606bef989e9\.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1143448Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1160773Z /home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1167830Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a09561ad\-9be5\-4905\-b2ff\-5606bef989e9\.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1190292Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1216586Z /github/runner_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1224609Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a09561ad\-9be5\-4905\-b2ff\-5606bef989e9\.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1250745Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1279197Z /github/runner_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1288155Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a09561ad\-9be5\-4905\-b2ff\-5606bef989e9\.config
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1312534Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Maven dependencies (cache writer)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T06:52:12.1487099Z Removing credentials config '/home/runner/work/_temp/git-credentials-a09561ad-9be5-4905-b2ff-5606bef989e9.config'
+Maven dependencies (cache writer)	Complete job	﻿2026-11-19T06:52:12.1590959Z Cleaning up orphan processes

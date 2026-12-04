@@ -1,0 +1,4 @@
+./sangam-server/target/surefire-reports/TEST-org.sangam.server.DecisionCitationGuardTest.xml
+./sangam-server/target/surefire-reports/TEST-org.sangam.server.deploy.HelmWave3DeployKeysTraceTest.xml
+failure message="1 citation(s) do not resolve:&#10;sangam-feel/src/main/java/org/sangam/feel/DecisionTableRules.java:163 FC-54: bare id; write ADR-FC-54 (SANGAM.md) or FLOWABLE-INTO-OPERATON FC-54 ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+failure message="compose uses the same pinned image ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;

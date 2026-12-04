@@ -1,0 +1,435 @@
+only moneyMovement: 0
+missing in generated: ['org\\sangam\\packs\\sim\\demo-answers.properties', 'packs\\sec-ecom-order-to-cash\\forms\\commission-amount.form.json', 'packs\\sec-edu-admission\\forms\\refund-amount.form.json', 'packs\\sec-edu-admission\\forms\\refund-review.form.json', 'packs\\sec-hr-payroll\\sangam-sec-hr-salary-payment.bpmn', 'packs\\sec-ins-proposal-underwriting\\forms\\free-look-refund.form.json', 'packs\\tender\\sangam-tender-emd-refund.bpmn', 'packs\\up14-three-way-match\\forms\\payable-amount.form.json', 'profiles\\intl.idx', 'profiles\\layers.yaml', 'profiles\\profiles.idx', 'profiles\\README.md', 'profiles\\in\\GOI.yaml', 'profiles\\in\\IN.yaml', 'profiles\\in\\dmn\\AN\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\AN\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\AP\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\AP\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\AR\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\AR\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\AS\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\AS\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\BR\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\BR\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\CH\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\CH\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\CT\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\CT\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\DH\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\DH\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\DL\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\DL\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\GA\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\GA\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\GJ\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\GJ\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\GOI\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\GOI\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\HP\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\HP\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\HR\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\HR\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\JH\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\JH\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\JK\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\JK\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\KA\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\KA\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\KL\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\KL\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\LA\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\LA\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\LD\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\LD\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\MH\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\MH\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\ML\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\ML\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\MN\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\MN\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\MP\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\MP\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\MZ\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\MZ\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\NL\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\NL\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\OD\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\OD\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\PB\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\PB\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\PY\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\PY\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\RJ\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\RJ\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\SK\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\SK\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\TG\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\TG\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\TN\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\TN\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\TR\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\TR\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\UK\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\UK\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\UP\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\UP\\ifms-procurement-mode.dmn', 'profiles\\in\\dmn\\WB\\ifms-financial-powers.dmn', 'profiles\\in\\dmn\\WB\\ifms-procurement-mode.dmn', 'profiles\\in\\goi\\GOI.DAE.yaml', 'profiles\\in\\goi\\GOI.DEFENCE.DRDO.yaml', 'profiles\\in\\goi\\GOI.DEFENCE.yaml', 'profiles\\in\\goi\\GOI.MEA.yaml', 'profiles\\in\\goi\\GOI.MHA.yaml', 'profiles\\in\\goi\\GOI.POSTS.yaml', 'profiles\\in\\goi\\GOI.RAILWAYS.yaml', 'profiles\\in\\goi\\GOI.REVENUE.yaml', 'profiles\\in\\goi\\GOI.SPACE.yaml', 'profiles\\in\\goi\\GOI.TELECOM.yaml', 'profiles\\in\\presets\\IN-PRESET-GENERAL.yaml', 'profiles\\in\\presets\\IN-PRESET-NE-HIMALAYAN.yaml', 'profiles\\in\\presets\\IN-PRESET-UNION.yaml', 'profiles\\in\\presets\\IN-PRESET-UT-LEG.yaml', 'profiles\\in\\presets\\IN-PRESET-UT-NOLEG.yaml', 'profiles\\in\\seeds\\hoa-major-heads.csv', 'profiles\\in\\seeds\\hoa-minor-heads.csv', 'profiles\\in\\seeds\\hoa-standard-minor-heads.csv', 'profiles\\in\\seeds\\hoa-sub-major-heads.csv', 'profiles\\in\\seeds\\object-heads.csv', 'profiles\\in\\states\\AN.yaml', 'profiles\\in\\states\\AP.yaml', 'profiles\\in\\states\\AR.yaml', 'profiles\\in\\states\\AS.yaml', 'profiles\\in\\states\\BR.yaml', 'profiles\\in\\states\\CH.yaml', 'profiles\\in\\states\\CT.yaml', 'profiles\\in\\states\\DH.yaml', 'profiles\\in\\states\\DL.yaml', 'profiles\\in\\states\\GA.yaml', 'profiles\\in\\states\\GJ.yaml', 'profiles\\in\\states\\HP.yaml', 'profiles\\in\\states\\HR.yaml', 'profiles\\in\\states\\JH.yaml', 'profiles\\in\\states\\JK.yaml', 'profiles\\in\\states\\KA.yaml', 'profiles\\in\\states\\KL.yaml', 'profiles\\in\\states\\LA.yaml', 'profiles\\in\\states\\LD.yaml', 'profiles\\in\\states\\MH.yaml', 'profiles\\in\\states\\ML.yaml', 'profiles\\in\\states\\MN.yaml', 'profiles\\in\\states\\MP.yaml', 'profiles\\in\\states\\MZ.yaml', 'profiles\\in\\states\\NL.yaml', 'profiles\\in\\states\\OD.yaml', 'profiles\\in\\states\\PB.yaml', 'profiles\\in\\states\\PY.yaml', 'profiles\\in\\states\\RJ.yaml', 'profiles\\in\\states\\SK.yaml', 'profiles\\in\\states\\TG.yaml', 'profiles\\in\\states\\TN.yaml', 'profiles\\in\\states\\TR.yaml', 'profiles\\in\\states\\UK.yaml', 'profiles\\in\\states\\UP.yaml', 'profiles\\in\\states\\WB.yaml', 'profiles\\intl\\INTL-PFM.yaml', 'profiles\\intl\\INTL.yaml', 'profiles\\intl\\countries\\BGD.yaml', 'profiles\\intl\\countries\\BRA.yaml', 'profiles\\intl\\countries\\GBR.yaml', 'profiles\\intl\\countries\\IDN.yaml', 'profiles\\intl\\countries\\KEN.yaml', 'profiles\\intl\\countries\\PHL.yaml', 'profiles\\intl\\countries\\USA.yaml', 'profiles\\intl\\seeds\\cofog.csv', 'profiles\\intl\\seeds\\gfsm-2014-economic.csv', 'profiles\\regime\\REGIME-ALLOTMENT-NCA.yaml', 'profiles\\regime\\REGIME-CIVIL-LAW-EMPENHO.yaml', 'profiles\\regime\\REGIME-DIPA-TREASURY-OFFICE.yaml', 'profiles\\regime\\REGIME-PRESIDENTIAL-APPORTIONMENT.yaml', 'profiles\\regime\\REGIME-WESTMINSTER-SUPPLY.yaml', 'profiles\\us\\US.yaml']
+== packs\dbt-batch\pack.json 9
+    +    "db_retry_bsanction": {
+    +      "monetary": true,
+    +      "currency": "INR",
+== packs\dbt-batch\sangam-dbt-batch.bpmn 14
+    -    <sequenceFlow id="dbt_batch_f3" sourceRef="db_load" targetRef="db_sanctionPrepareGw"/>
+    +    <sequenceFlow id="dbt_batch_f3" sourceRef="db_load" targetRef="db_seal"/>
+    -    <sequenceFlow id="dbt_batch_f19" name="resend" sourceRef="db_retryGw" targetRef="db_fanOut"><conditionExpression xsi:type="tFormalExpression">${retryCount &gt; 0}</conditionExpression></sequenceFlow>
+== packs\dbt-batch\sangam-dbt-beneficiary-payment.bpmn 16
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.dbt.batch</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.dbt.batch</operaton:string></operaton:field><operaton:f
+    -    <endEvent id="dp_endFailed" name="Failed, corrected for resend"><extensionElements><operaton:executionListener event="end" class="org.sangam.packs.core.BatchItemOutcomeListener"><operaton:field name="outcome"><opera
+== packs\gem-purchase\sangam-gem-purchase.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.gem-purchase</operaton:string></operaton:field><operato
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.gem-purchase</operaton:string></operaton:field><operato
+== packs\gov-intl-pfm-execution\sangam-intl-pfm-execution.bpmn 4
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.intl.pfm-execution</operaton:string></operaton:field><o
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.intl.pfm-execution</operaton:string></operaton:field><o
+    -    <callActivity id="pe_commit" name="Commitment approver (core sanction, delegation DMN)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><exten
+== packs\gov-intl-pfm-execution\forms\request.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\ifms-bill\sangam-ifms-bill-advance.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-cddo.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-classified.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-contingency-fund.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-contingent.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-establishment-pay.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-grant.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-nil-bill.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-personal-claim.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-provident-fund.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-refund.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-retirement.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill-vendor.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\sangam-ifms-bill.bpmn 23
+    +  <error id="err_APPROVAL_INVALIDATED" name="APPROVAL_INVALIDATED" errorCode="APPROVAL_INVALIDATED"/>
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.bill</operaton:string></operaton:field><operaton:f
+== packs\ifms-bill\overrides\HP\ifms-rail-connector.dmn 2
+    -  <decision id="ifms-rail-connector" name="Payment rail to connector (Himachal Pradesh)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.6">
+    +  <decision id="ifms-rail-connector" name="Payment rail to connector (Himachal Pradesh)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.5">
+== packs\ifms-bill\overrides\SK\ifms-rail-connector.dmn 2
+    -  <decision id="ifms-rail-connector" name="Payment rail to connector (Sikkim)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.6">
+    +  <decision id="ifms-rail-connector" name="Payment rail to connector (Sikkim)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.5">
+== packs\ifms-gia-uc\sangam-ifms-gia-release.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.gia-uc</operaton:string></operaton:field><operaton
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.gia-uc</operaton:string></operaton:field><operaton
+== packs\ifms-gpf\sangam-ifms-gpf.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.gpf</operaton:string></operaton:field><operaton:fi
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.gpf</operaton:string></operaton:field><operaton:fi
+== packs\ifms-loans-advances\sangam-ifms-advance.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.loans-advances</operaton:string></operaton:field><
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.loans-advances</operaton:string></operaton:field><
+== packs\ifms-pao-chain\sangam-ifms-pao-chain.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.pao-chain</operaton:string></operaton:field><opera
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.pao-chain</operaton:string></operaton:field><opera
+    -    <userTask id="pc_pao" name="PAO pass, object or return" operaton:candidateGroups="${paoSeat}" operaton:formKey="sangam:ifms-pao-chain/pao" operaton:dueDate="${pc_paoDueAt}"><extensionElements><operaton:taskListener 
+== packs\ifms-receipts\pack.json 22
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\ifms-receipts\sangam-ifms-receipt.bpmn 13
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.receipts</operaton:string></operaton:field><operat
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.receipts</operaton:string></operaton:field><operat
+    +    <callActivity id="rc_refund_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionT
+== packs\ifms-receipts\forms\resolve.form.json 11
+    +    },
+    +    {
+    +      "id": "refundAmount",
+== packs\ifms-sna-sparsh\sangam-ifms-sna-sparsh-release.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.sna-sparsh</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.ifms.sna-sparsh</operaton:string></operaton:field><oper
+    -    <userTask id="ss_pao" name="PAO pre-check and pass" operaton:candidateGroups="${paoSeat}" operaton:formKey="sangam:ifms-sna-sparsh/pao" operaton:dueDate="${ss_paoDueAt}"><extensionElements><operaton:taskListener eve
+== packs\land-acquisition\pack.json 6
+    +    "la_bsanction": {
+    +      "monetary": true,
+    +      "currency": "INR",
+== packs\land-acquisition\sangam-land-acquisition.bpmn 10
+    -    <sequenceFlow id="land_acquisition_f44" sourceRef="la_awardees" targetRef="la_open"/>
+    +    <sequenceFlow id="land_acquisition_f44" sourceRef="la_awardees" targetRef="la_seal"/>
+    +      <serviceTask id="la_seal" name="Seal the batch items (count, total, fingerprints; owner decision E1)" operaton:class="org.sangam.packs.core.BatchDelegate"><extensionElements><operaton:field name="op"><operaton:str
+== packs\land-acquisition\sangam-land-compensation-payment.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.land-acquisition</operaton:string></operaton:field><ope
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.land-acquisition</operaton:string></operaton:field><ope
+    -    <sequenceFlow id="land_compensation_paymen_f2" sourceRef="lp_defaults" targetRef="lp_pay"/>
+== packs\leave\overrides\state-b\leave-routing.dmn 2
+    -  <decision id="leave-routing" name="Leave routing (State B override)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.4">
+    +  <decision id="leave-routing" name="Leave routing (State B override)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.3">
+== packs\p1-bill-payment\sangam-p1-bill-payment.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.p1.bill-payment</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.p1.bill-payment</operaton:string></operaton:field><oper
+    -    <callActivity id="p1_sanction" name="Approver by amount band (core)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><opera
+== packs\p1-bill-payment\forms\bill-draft.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\p1-bill-payment\forms\revise.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\p3-grant-sanction\pack.json 6
+    +    "p3_instSanction": {
+    +      "monetary": true,
+    +      "currency": "INR",
+== packs\p3-grant-sanction\sangam-p3-grant-application.bpmn 19
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.p3.grant-sanction</operaton:string></operaton:field><op
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.p3.grant-sanction</operaton:string></operaton:field><op
+    -    <serviceTask id="p3_amount" name="Entitlement is the sanction amount" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>amount=@entitlement
+== packs\pension\pack.json 6
+    +    "pm_bsanction": {
+    +      "monetary": true,
+    +      "currency": "INR",
+== packs\pension\sangam-pension-monthly.bpmn 10
+    -    <sequenceFlow id="pension_monthly_f9" sourceRef="pm_load" targetRef="pm_open"/>
+    +    <sequenceFlow id="pension_monthly_f9" sourceRef="pm_load" targetRef="pm_seal"/>
+    +      <serviceTask id="pm_seal" name="Seal the batch items (count, total, fingerprints; owner decision E1)" operaton:class="org.sangam.packs.core.BatchDelegate"><extensionElements><operaton:field name="op"><operaton:str
+== packs\pension\sangam-pension-payment.bpmn 8
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.pension</operaton:string></operaton:field><operaton:fie
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.pension</operaton:string></operaton:field><operaton:fie
+    -    <sequenceFlow id="pension_payment_f4" name="valid" sourceRef="pp_lifeGw" targetRef="pp_pay"/>
+== packs\sec-bank-emandate\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-bank-emandate\sangam-sec-bank-emandate-debit.bpmn 21
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.emandate</operaton:string></operaton:field><operat
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.emandate</operaton:string></operaton:field><operat
+    +    <serviceTask id="ed_mandateMax" name="Registered mandate amount is the cap" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="values"><operaton:string>mandateMax=@a
+== packs\sec-bank-emandate\sangam-sec-bank-emandate.bpmn 2
+    -    <serviceTask id="em_spawn" name="Start the debit as a linked case" operaton:class="org.sangam.packs.core.LinkedInstanceDelegate"><extensionElements><operaton:field name="processKey"><operaton:string>sangam-sec-bank-
+    +    <serviceTask id="em_spawn" name="Start the debit as a linked case" operaton:class="org.sangam.packs.core.LinkedInstanceDelegate"><extensionElements><operaton:field name="processKey"><operaton:string>sangam-sec-bank-
+== packs\sec-bank-emandate\forms\register.form.json 18
+    +      }
+    +    },
+    +    {
+== packs\sec-bank-inoperative-deposits\pack.json 36
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-bank-inoperative-deposits\sangam-sec-bank-dea-claim.bpmn 15
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.inoperative-deposits</operaton:string></operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.inoperative-deposits</operaton:string></operaton:f
+    +    <callActivity id="dc_credit_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionT
+== packs\sec-bank-inoperative-deposits\sangam-sec-bank-dormancy-account.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.inoperative-deposits</operaton:string></operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.inoperative-deposits</operaton:string></operaton:f
+    -    <sequenceFlow id="sec_bank_dormancy_accoun_f15" name="approve" sourceRef="da_apGw" targetRef="da_transfer"><conditionExpression xsi:type="tFormalExpression">${deaDecision == 'approve'}</conditionExpression></sequenc
+== packs\sec-bank-inoperative-deposits\sangam-sec-bank-dormancy-review.bpmn 10
+    -    <sequenceFlow id="sec_bank_dormancy_review_f9" sourceRef="dv_load" targetRef="dv_open"/>
+    +    <sequenceFlow id="sec_bank_dormancy_review_f9" sourceRef="dv_load" targetRef="dv_seal"/>
+    +      <serviceTask id="dv_seal" name="Seal the batch items (count, total, fingerprints; owner decision E1)" operaton:class="org.sangam.packs.core.BatchDelegate"><extensionElements><operaton:field name="op"><operaton:str
+== packs\sec-bank-inoperative-deposits\forms\claim.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-bank-inoperative-deposits\forms\verify.form.json 11
+    +    },
+    +    {
+    +      "id": "payableAmount",
+== packs\sec-bank-loan-closure\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-bank-loan-closure\sangam-sec-bank-loan-closure.bpmn 13
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.loan-closure</operaton:string></operaton:field><op
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.loan-closure</operaton:string></operaton:field><op
+    +    <callActivity id="lc_pay_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag=
+== packs\sec-bank-loan-origination\pack.json 1
+    +      "moneyMovementReason": "owner decision M3: books the loan account in the LMS (a repayment schedule); no money moves",
+== packs\sec-bank-loan-origination\sangam-sec-bank-loan-origination.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.loan-origination</operaton:string></operaton:field
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.loan-origination</operaton:string></operaton:field
+    -    <callActivity id="lo_committee" name="Credit committee (core committee)" calledElement="sangam-core-committee" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><
+== packs\sec-bank-payment-dual-auth\pack.json 8
+    +    "py_authoriser": {
+    +      "monetary": true,
+    +      "currency": "INR",
+== packs\sec-bank-payment-dual-auth\sangam-sec-bank-payment.bpmn 19
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.payment-dual-auth</operaton:string></operaton:fiel
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.payment-dual-auth</operaton:string></operaton:fiel
+    -    <callActivity id="py_checker" name="Checker (core sanction)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in b
+== packs\sec-bank-payment-dual-auth\forms\correct.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-bank-payment-dual-auth\forms\initiate.form.json 18
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-bank-txn-dispute\pack.json 29
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-bank-txn-dispute\sangam-sec-bank-txn-dispute.bpmn 26
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.txn-dispute</operaton:string></operaton:field><ope
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.bank.txn-dispute</operaton:string></operaton:field><ope
+    +    <callActivity id="dp_reversal_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersio
+== packs\sec-bank-txn-dispute\forms\reverse.form.json 11
+    +    },
+    +    {
+    +      "id": "compensationAmount",
+== packs\sec-cap-corporate-action\pack.json 28
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-cap-corporate-action\sangam-sec-cap-dividend-holder.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.cap.corporate-action</operaton:string></operaton:field>
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.cap.corporate-action</operaton:string></operaton:field>
+    -    <sequenceFlow id="sec_cap_dividend_holder_f2" sourceRef="ch_defaults" targetRef="ch_pay"/>
+== packs\sec-cap-corporate-action\sangam-sec-cap-dividend.bpmn 23
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.cap.corporate-action</operaton:string></operaton:field>
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.cap.corporate-action</operaton:string></operaton:field>
+    +    <callActivity id="cd_unpaid_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionT
+== packs\sec-cap-corporate-action\forms\declare.form.json 9
+    +    },
+    +    {
+    +      "id": "unpaidDividendPartyId",
+== packs\sec-cap-corporate-action\forms\review.form.json 11
+    +    },
+    +    {
+    +      "id": "unpaidAmount",
+== packs\sec-cap-ipo-allotment\pack.json 1
+    +      "moneyMovementReason": "owner decision M3: credits securities (shares) to demat accounts; no money moves",
+== packs\sec-cap-ipo-allotment\sangam-sec-cap-ipo.bpmn 1
+    +
+== packs\sec-ecom-gst-tcs\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-ecom-gst-tcs\sangam-sec-ecom-gst-tcs.bpmn 18
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.gst-tcs</operaton:string></operaton:field><operato
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.gst-tcs</operaton:string></operaton:field><operato
+    +    <callActivity id="gt_deposit_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersion
+== packs\sec-ecom-order-to-cash\pack.json 40
+    +    },
+    +    {
+    +      "kind": "FORM",
+== packs\sec-ecom-order-to-cash\sangam-sec-ecom-order.bpmn 50
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.order-to-cash</operaton:string></operaton:field><o
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.order-to-cash</operaton:string></operaton:field><o
+    -    <serviceTask id="eo_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="defaults"><operaton:string>sellerId=SELLER-1;paymentMode=PREPAI
+== packs\sec-ecom-return-refund\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-ecom-return-refund\sangam-sec-ecom-return.bpmn 13
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.return-refund</operaton:string></operaton:field><o
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ecom.return-refund</operaton:string></operaton:field><o
+    +    <callActivity id="er_refund_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionT
+== packs\sec-ecom-return-refund\forms\request.form.json 9
+    +    },
+    +    {
+    +      "id": "originalPaymentRef",
+== packs\sec-edu-admission\pack.json 40
+    +    },
+    +    {
+    +      "kind": "FORM",
+== packs\sec-edu-admission\sangam-sec-edu-admission.bpmn 22
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.edu.admission</operaton:string></operaton:field><operat
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.edu.admission</operaton:string></operaton:field><operat
+    -    <callActivity id="ed_fee" name="Collect fee (core execution)" calledElement="sangam-core-execution" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in
+== packs\sec-edu-examination\pack.json 9
+    -  ]
+    +  ],
+    +  "money": {
+== packs\sec-edu-scholarship\sangam-sec-edu-scholarship.bpmn 4
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.edu.scholarship</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.edu.scholarship</operaton:string></operaton:field><oper
+    -    <callActivity id="sc_l2" name="District / state verification and sanction (L2, core sanction)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"
+== packs\sec-edu-scholarship\forms\apply.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-hr-employee-exit\pack.json 25
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-hr-employee-exit\sangam-sec-hr-exit.bpmn 24
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.hr.employee-exit</operaton:string></operaton:field><ope
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.hr.employee-exit</operaton:string></operaton:field><ope
+    +    <callActivity id="hx_pay_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag=
+== packs\sec-hr-payroll\pack.json 16
+    +    },
+    +    {
+    +      "kind": "BPMN",
+== packs\sec-hr-payroll\sangam-sec-hr-payroll.bpmn 46
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.hr.payroll</operaton:string></operaton:field><operaton:
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.hr.payroll</operaton:string></operaton:field><operaton:
+    -    <serviceTask id="pr_defaults" name="Configuration" operaton:class="org.sangam.packs.core.SetVariablesDelegate"><extensionElements><operaton:field name="defaults"><operaton:string>period=CURRENT;caseType=PAYROLL;rout
+== packs\sec-ins-death-claim\sangam-sec-ins-death-claim.bpmn 4
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.death-claim</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.death-claim</operaton:string></operaton:field><oper
+    -    <callActivity id="dc_sanction" name="Settlement sanction (core sanction)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><
+== packs\sec-ins-death-claim\forms\intimation.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-ins-health-claim\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-ins-health-claim\sangam-sec-ins-health-claim.bpmn 15
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.health-claim</operaton:string></operaton:field><ope
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.health-claim</operaton:string></operaton:field><ope
+    +    <callActivity id="hc_settle_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionT
+== packs\sec-ins-health-claim\forms\assess.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-ins-motor-claim\sangam-sec-ins-motor-claim.bpmn 4
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.motor-claim</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.motor-claim</operaton:string></operaton:field><oper
+    -    <callActivity id="mc_sanction" name="Settlement sanction (core sanction, 7 days)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionEl
+== packs\sec-ins-motor-claim\forms\assess.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\sec-ins-proposal-underwriting\pack.json 27
+    +      "kind": "FORM",
+    +      "path": "packs/sec-ins-proposal-underwriting/forms/free-look-refund.form.json"
+    +    },
+== packs\sec-ins-proposal-underwriting\sangam-sec-ins-proposal.bpmn 23
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.proposal-underwriting</operaton:string></operaton:f
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.ins.proposal-underwriting</operaton:string></operaton:f
+    -    <callActivity id="ip_premium" name="Collect premium once (core execution)" calledElement="sangam-core-execution" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements
+== packs\sec-ins-reinsurance\pack.json 1
+    +      "moneyMovementReason": "owner decision M3: records a cession in the reinsurance register; no money moves",
+== packs\sec-ins-reinsurance\sangam-sec-ins-reinsurance.bpmn 1
+    +
+== packs\sec-nbfc-digital-lending\pack.json 1
+    +      "moneyMovementReason": "owner decision M3: books the loan account in the LMS (a repayment schedule); no money moves",
+== packs\sec-nbfc-digital-lending\sangam-sec-nbfc-digital-loan.bpmn 4
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.nbfc.digital-lending</operaton:string></operaton:field>
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.nbfc.digital-lending</operaton:string></operaton:field>
+    -    <callActivity id="dl_sanction" name="Credit officer of the RE sanctions (core sanction)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><exte
+== packs\sec-scm-procure-to-pay\pack.json 7
+    +    },
+    +    "pp_paySanction": {
+    +      "monetary": true,
+== packs\sec-scm-procure-to-pay\sangam-sec-scm-p2p.bpmn 18
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.scm.procure-to-pay</operaton:string></operaton:field><o
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.scm.procure-to-pay</operaton:string></operaton:field><o
+    +    <serviceTask id="pp_payable" name="Payable: accepted quantity at the awarded price (decision 139 policy)" operaton:class="org.sangam.packs.core.MoneyCalculationDelegate"><extensionElements><operaton:field name="resu
+== packs\sec-scm-procure-to-pay\forms\requisition.form.json 9
+    +      "id": "payeePartyId",
+    +      "type": "string",
+    +      "required": false,
+== packs\sec-scm-procure-to-pay\forms\rfq.form.json 9
+    +      }
+    +    },
+    +    {
+== packs\sec-util-new-connection\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\sec-util-new-connection\sangam-sec-util-connection.bpmn 13
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.util.new-connection</operaton:string></operaton:field><
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>sec.util.new-connection</operaton:string></operaton:field><
+    +    <callActivity id="uc_comp_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag
+== packs\sec-util-new-connection\forms\apply.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\tender\pack.json 11
+    +    },
+    +    {
+    +      "kind": "BPMN",
+== packs\tender\sangam-tender.bpmn 31
+    -    <serviceTask id="td_refundEmd" name="Refund EMD (compensation)" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true" isForCompensation="true"><extensionElements><operaton:field na
+    -    <intermediateThrowEvent id="td_compensate" name="Refund all EMDs"><compensateEventDefinition/></intermediateThrowEvent>
+    -    <serviceTask id="td_emdUnsuccessful" name="Refund EMD of unsuccessful bidders" operaton:class="org.sangam.packs.core.ConnectorCallDelegate" operaton:asyncBefore="true"><extensionElements><operaton:field name="connec
+== packs\up02-saga\sangam-up02-saga.bpmn 6
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up02-saga</operaton:string></operaton:field><oper
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up02-saga</operaton:string></operaton:field><oper
+    -    <callActivity id="u2_charge" name="Charge (core execution)" calledElement="sangam-core-execution" operaton:calledElementBinding="versionTag" operaton:calledElementVersionTag="1.0.3"><extensionElements><operaton:in b
+== packs\up13-returns-refunds\pack.json 19
+    +    },
+    +    {
+    +      "kind": "OTHER",
+== packs\up13-returns-refunds\sangam-up13-returns.bpmn 13
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up13-returns-refunds</operaton:string></operaton:
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up13-returns-refunds</operaton:string></operaton:
+    +    <callActivity id="u13_refund_sanction" name="Approve release of money (core sanction, owner decision A1)" calledElement="sangam-core-sanction" operaton:calledElementBinding="versionTag" operaton:calledElementVersion
+== packs\up13-returns-refunds\forms\request.form.json 9
+    +    },
+    +    {
+    +      "id": "originalPaymentRef",
+== packs\up14-three-way-match\pack.json 24
+    +    },
+    +    {
+    +      "kind": "FORM",
+== packs\up14-three-way-match\sangam-up14-three-way-match.bpmn 20
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up14-three-way-match</operaton:string></operaton:
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>universal.up14-three-way-match</operaton:string></operaton:
+    +    <serviceTask id="u14_payable" name="Payable: invoiced quantity at the invoice price, exact (owner rule C4)" operaton:class="org.sangam.packs.core.MoneyCalculationDelegate"><extensionElements><operaton:field name="re
+== packs\up14-three-way-match\forms\invoice.form.json 9
+    +    },
+    +    {
+    +      "id": "payeePartyId",
+== packs\works\sangam-works-project.bpmn 2
+    -    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.works</operaton:string></operaton:field><operaton:field
+    +    <extensionElements><operaton:executionListener event="start" class="org.sangam.packs.core.PackStartListener"><operaton:field name="packId"><operaton:string>gov.works</operaton:string></operaton:field><operaton:field
+== packs\works\overrides\state-b\works-config.dmn 2
+    -  <decision id="works-config" name="Works pack configuration (State B: AA before TS)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.3">
+    +  <decision id="works-config" name="Works pack configuration (State B: AA before TS)" operaton:historyTimeToLive="3650" operaton:versionTag="1.0.2">

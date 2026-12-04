@@ -1,0 +1,71 @@
+deploy/compose/docker-compose.backup-console.yml:38:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+deploy/compose/docker-compose.cells.yml:17:  image: ${SANGAM_REGISTRY:-sangam}/sangam-server:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.cells.yml:47:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+deploy/compose/docker-compose.cells.yml:83:    image: ${SANGAM_REGISTRY:-sangam}/sangam-control-plane:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.cells.yml:103:    image: ${SANGAM_REGISTRY:-sangam}/sangam-gateway:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.cells.yml:118:    image: ${SANGAM_REGISTRY:-sangam}/sangam-rollup:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.cells.yml:142:    image: ${SANGAM_REGISTRY:-sangam}/sangam-rollup:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.cells.yml:161:    image: curlimages/curl:8.15.0
+deploy/compose/docker-compose.scale.yml:46:    image: ${SANGAM_REGISTRY:-sangam}/sangam-control-plane:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.scale.yml:70:    image: ${SANGAM_REGISTRY:-sangam}/sangam-gateway:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.scale.yml:90:    image: ${SANGAM_REGISTRY:-sangam}/sangam-rollup:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:33:  image: ${SANGAM_REGISTRY:-sangam}/sangam-server:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:168:  image: ${SANGAM_REGISTRY:-sangam}/sangam-simulators:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:180:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+deploy/compose/docker-compose.yml:217:    image: gvenzl/oracle-free:23-slim-faststart@sha256:f5ff19033860d662c821cb04eb10483fa94f14f78eae252d054291ea07028093
+deploy/compose/docker-compose.yml:230:    image: gvenzl/oracle-free:23-slim-faststart@sha256:f5ff19033860d662c821cb04eb10483fa94f14f78eae252d054291ea07028093
+deploy/compose/docker-compose.yml:262:    image: mcr.microsoft.com/mssql/server:2022-latest@sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f
+deploy/compose/docker-compose.yml:287:    image: mcr.microsoft.com/mssql/server:2022-latest@sha256:4525e3efac9f3e241cb003bb2ff2a82818b502f37e12049d788b1a9fa7e13b7f
+deploy/compose/docker-compose.yml:305:    image: mysql:8.4@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902
+deploy/compose/docker-compose.yml:398:    image: ${SANGAM_REGISTRY:-sangam}/sangam-ui:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:429:    image: clamav/clamav:1.4.3
+deploy/compose/docker-compose.yml:447:    image: ${SANGAM_SIDECAR_INIT_IMAGE:-eclipse-temurin:25.0.5_8-jre-noble@sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c}
+deploy/compose/docker-compose.yml:462:    image: ${SANGAM_REGISTRY:-sangam}/sangam-pdf-validator:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:489:    image: ${SANGAM_REGISTRY:-sangam}/sangam-ocr:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:522:    image: ${SANGAM_REGISTRY:-sangam}/sangam-script-worker:${SANGAM_VERSION:-dev}
+deploy/compose/docker-compose.yml:549:    image: quay.io/keycloak/keycloak:26.3.3@sha256:6a7217a100bd3e5de4063a27a538ef999a3c5a88c4b4ec0ffc0a642aee7b2597
+deploy/compose/docker-compose.yml:570:    image: quay.io/keycloak/keycloak:26.3.3@sha256:6a7217a100bd3e5de4063a27a538ef999a3c5a88c4b4ec0ffc0a642aee7b2597
+deploy/compose/docker-compose.yml:592:    image: otel/opentelemetry-collector-contrib:0.131.1@sha256:c06aa6d7833e9a2b81c6c394d67e40ae9864edec8dca8a8e8552df1316c96d9b
+deploy/compose/docker-compose.yml:603:    image: jaegertracing/jaeger:2.9.0@sha256:e128b9adbb29c7146ac0b43e26be9dec794fee3478f2f05c4ef7a5b14ddba9a4
+deploy/compose/docker-compose.yml:610:    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+deploy/compose/docker-compose.yml:625:    image: grafana/grafana-oss:12.1.1
+deploy/docker/ocr.Dockerfile:41:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS jars
+deploy/docker/ocr.Dockerfile:55:FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3 AS runtime
+deploy/docker/pdf-validator.Dockerfile:37:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS jars
+deploy/docker/pdf-validator.Dockerfile:54:FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3 AS runtime
+deploy/docker/scale.Dockerfile:11:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+deploy/docker/scale.Dockerfile:22:FROM eclipse-temurin:25.0.5_8-jre-noble@sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c AS runtime
+deploy/docker/script-worker.Dockerfile:17:# Escape tests inside the image:
+deploy/docker/script-worker.Dockerfile:48:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS jars
+deploy/docker/script-worker.Dockerfile:61:FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3 AS nsjail
+deploy/docker/script-worker.Dockerfile:86:FROM node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1 AS node
+deploy/docker/script-worker.Dockerfile:89:FROM eclipse-temurin:26.0.2.1_1-jre-noble@sha256:adfd44c114916dc79fa9a24087fbac34252096edb9892d1c2d9d82db3f8947b3 AS runtime
+deploy/docker/script-worker.Dockerfile:134:FROM runtime AS test
+deploy/docker/script-worker.Dockerfile:140:FROM runtime
+deploy/docker/sdk-worker-native.Dockerfile:16:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS jars
+deploy/docker/sdk-worker-native.Dockerfile:30:FROM ghcr.io/graalvm/native-image-community:25.0.2@sha256:0d936f32bb8acb5bc60c41b33e05f064d7a6aaf36b726538296c54949bd4a3c0 AS native
+deploy/docker/sdk-worker-native.Dockerfile:38:FROM gcr.io/distroless/base-debian12:nonroot@sha256:7f0c72cd138b442ae0deeb69c08b1acf5525439ba251a49ad93c320a061567e5 AS runtime
+deploy/docker/server-test-mode.Dockerfile:20:ARG SERVER_IMAGE=sangam-server:dev
+deploy/docker/server-test-mode.Dockerfile:21:FROM ${SERVER_IMAGE}
+deploy/docker/server.Dockerfile:49:ARG JRE_IMAGE=eclipse-temurin:25.0.1_8-jre-noble@sha256:ecbdcdbfae44ee61794a8ad36042b6b8e3c3124e5e9c171c3630fcd5ab856e33
+deploy/docker/server.Dockerfile:50:ARG DISTROLESS_IMAGE=gcr.io/distroless/java25-debian13:nonroot@sha256:1c4ced761d17961c900cba60c33c8c3c46edbdadaa9d5ef9806eb5a6824fd406
+deploy/docker/server.Dockerfile:58:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+deploy/docker/server.Dockerfile:116:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS prebuilt
+deploy/docker/server.Dockerfile:123:FROM ${JAR_SOURCE} AS jar
+deploy/docker/server.Dockerfile:128:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS layout
+deploy/docker/server.Dockerfile:148:FROM ${JRE_IMAGE} AS runtime
+deploy/docker/server.Dockerfile:178:FROM ${DISTROLESS_IMAGE} AS runtime-distroless
+deploy/docker/server.Dockerfile:202:FROM runtime
+deploy/docker/simulators.Dockerfile:25:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+deploy/docker/simulators.Dockerfile:36:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS prebuilt
+deploy/docker/simulators.Dockerfile:40:FROM ${JAR_SOURCE} AS jar
+deploy/docker/simulators.Dockerfile:42:FROM eclipse-temurin:25.0.5_8-jre-noble@sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c AS runtime
+deploy/docker/ui.Dockerfile:4:# Sangam UI image: the Vite build of sangam-ui served by unprivileged nginx (uid 101, port 8080).
+deploy/docker/ui.Dockerfile:21:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS build
+deploy/docker/ui.Dockerfile:40:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS prebuilt
+deploy/docker/ui.Dockerfile:43:FROM ${DIST_SOURCE} AS dist
+deploy/docker/ui.Dockerfile:45:FROM nginxinc/nginx-unprivileged:1.28.0-alpine3.21@sha256:c97ff0bf7cbae369953c6da1232ec14ad9f971d66360c5698db0856a4cd657a0 AS runtime
+deploy/presentation/Dockerfile:20:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS build
+deploy/presentation/Dockerfile:33:FROM nginxinc/nginx-unprivileged:1.28.0-alpine3.21@sha256:c97ff0bf7cbae369953c6da1232ec14ad9f971d66360c5698db0856a4cd657a0 AS runtime
+deploy/operator/Dockerfile:10:FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+deploy/operator/Dockerfile:18:FROM eclipse-temurin:25.0.5_8-jre-noble@sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c AS runtime

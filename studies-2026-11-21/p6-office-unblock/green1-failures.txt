@@ -1,0 +1,144 @@
+173: [ERROR] org.sangam.packs.AllPacksSmokeTest.everyStartableProcessReachesAWaitState -- Time elapsed: 72.08 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: 
+234: [ERROR] org.sangam.packs.BankPaymentConcurrenceTest.checkerCannotTakeTheAuthoriserStep -- Time elapsed: 0.131 s <<< ERROR!
+    java.lang.IllegalStateException: job 3260 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+318: [ERROR] org.sangam.packs.BankPaymentConcurrenceTest.concurrenceAboveEveryAuthoriserBandIsRefusedAndAudited -- Time elapsed: 0.199 s <<< ERROR!
+    java.lang.IllegalStateException: job 3260 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+402: [ERROR] org.sangam.packs.BankPaymentConcurrenceTest.checkerConcurrenceAtTheAuthoriserBandCeilingIsAllowed -- Time elapsed: 0.289 s <<< ERROR!
+    java.lang.IllegalStateException: job 3260 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+488: [ERROR] org.sangam.packs.BankPaymentConcurrenceTest.checkerConcurrenceAtTheTopBandCeilingIsAllowed -- Time elapsed: 0.235 s <<< ERROR!
+    java.lang.IllegalStateException: job 6147 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+574: [ERROR] org.sangam.packs.BankPaymentConcurrenceTest.oneMinorUnitAboveTheAuthoriserBandRoutesToTheCoveringBand -- Time elapsed: 0.177 s <<< ERROR!
+    java.lang.IllegalStateException: job 6147 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+668: [ERROR] org.sangam.packs.ChangeAdoptionTest.runningCaseKeepsItsProfileBinding -- Time elapsed: 0.302 s <<< ERROR!
+    java.lang.IllegalStateException: job 3678 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+752: [ERROR] org.sangam.packs.ChangeAdoptionTest.newRuleVersionAndApprovalLevelApplyToNewCasesOnly -- Time elapsed: 0.284 s <<< ERROR!
+    java.lang.IllegalStateException: job 3678 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+838: [ERROR] org.sangam.packs.CheckFailClosedTest.accountOpeningWithConfirmedChecksPassesTheGates -- Time elapsed: 0.277 s <<< ERROR!
+    java.lang.IllegalStateException: job 16033 failed: 422 SEAT_UNRESOLVED: no seat of role OPSCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+923: [ERROR] org.sangam.packs.CheckFailClosedTest.pfmAuthorityCheckFailedIsRejectedWithoutACommitment -- Time elapsed: 0.150 s <<< ERROR!
+    java.lang.IllegalStateException: job 16033 failed: 422 SEAT_UNRESOLVED: no seat of role OPSCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1063: [ERROR] org.sangam.packs.DepartmentClassLookupTest.aScientificDepartmentBuysSmallValuesDirectOrOnGemL1 -- Time elapsed: 0.452 s <<< ERROR!
+    java.lang.IllegalStateException: job 9106 failed: 422 SEAT_UNRESOLVED: no seat of role DS serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1145: [ERROR] org.sangam.packs.DepartmentClassLookupTest.theProfileIsAskedForTheFixedPathOnly -- Time elapsed: 0.116 s <<< ERROR!
+    java.lang.IllegalStateException: job 10013 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1227: [ERROR] org.sangam.packs.DepartmentClassLookupTest.theTenderTakesTheModeOfItsValueAndTheProfileClass -- Time elapsed: 0.114 s <<< ERROR!
+    java.lang.IllegalStateException: job 10013 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1309: [ERROR] org.sangam.packs.DepartmentClassLookupTest.aProfileWithoutTheValueRefusesTheGemPurchaseBeforeTheBudgetCheck -- Time elapsed: 0.094 s <<< ERROR!
+    java.lang.IllegalStateException: job 10013 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1394: [ERROR] org.sangam.packs.DepartmentClassLookupTest.aProfileWithoutTheValueRefusesTheTenderEvenWithASpoofedStartVariable -- Time elapsed: 0.072 s <<< ERROR!
+    java.lang.IllegalStateException: job 10900 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1479: [ERROR] org.sangam.packs.DepartmentClassLookupTest.theGemPurchaseRoutesOnTheProfileMode -- Time elapsed: 0.076 s <<< ERROR!
+    java.lang.IllegalStateException: job 10900 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1561: [ERROR] org.sangam.packs.DepartmentClassLookupTest.aFailedProfileReadRefusesTheTender -- Time elapsed: 0.099 s <<< ERROR!
+    java.lang.IllegalStateException: job 10900 failed: 422 SEAT_UNRESOLVED: no seat of role SE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1646: [ERROR] org.sangam.packs.DepartmentClassLookupTest.aValueThatIsNotABooleanRefusesTheTender -- Time elapsed: 0.666 s <<< ERROR!
+    java.lang.IllegalStateException: job 9106 failed: 422 SEAT_UNRESOLVED: no seat of role DS serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1741: [ERROR] org.sangam.packs.FundsCheckFailClosedTest.reappropriationWithExactSavingsPassesTheGate -- Time elapsed: 0.235 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+1881: [ERROR] org.sangam.packs.IfmsPackScenariosTest.grantInAidReleaseIsSanctionedPaidAndClosed -- Time elapsed: 0.138 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2017: [ERROR] org.sangam.packs.IfmsPackScenariosTest.gpfReturnGoesToReworkAtThePreparerAndRejectionStaysTerminal -- Time elapsed: 0.023 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2096: [ERROR] org.sangam.packs.IfmsPackScenariosTest.gpfReturnWithoutAReasonGoesBackToTheAuthority -- Time elapsed: 0.023 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2175: [ERROR] org.sangam.packs.IfmsPackScenariosTest.schemeAppraisalIsApprovedByTheLadderAuthorityAndCloses -- Time elapsed: 0.122 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2311: [ERROR] org.sangam.packs.IfmsPackScenariosTest.supplementaryDemandIsConcurredByFinanceAndClosed -- Time elapsed: 0.258 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2405: [ERROR] org.sangam.packs.IfmsPackScenariosTest.employeeAdvanceIsSanctionedPaidAndClosed -- Time elapsed: 0.022 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2484: [ERROR] org.sangam.packs.IfmsPackScenariosTest.gpfWithdrawnByTheApplicantBeforeSanction -- Time elapsed: 0.103 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2563: [ERROR] org.sangam.packs.IfmsPackScenariosTest.surrenderOfSavingsIsWithdrawnUpTheStagesAndCloses -- Time elapsed: 0.147 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2723: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[13] -- Time elapsed: 0.083 s <<< ERROR!
+    java.lang.IllegalStateException: job 60812 failed: 422 SEAT_UNRESOLVED: no seat of role DWO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2808: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[14] -- Time elapsed: 0.159 s <<< ERROR!
+    java.lang.IllegalStateException: job 60812 failed: 422 SEAT_UNRESOLVED: no seat of role DWO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2893: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[15] -- Time elapsed: 0.201 s <<< ERROR!
+    java.lang.IllegalStateException: job 60812 failed: 422 SEAT_UNRESOLVED: no seat of role DWO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+2978: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[16] -- Time elapsed: 0.046 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role JS serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3058: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[17] -- Time elapsed: 0.018 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role JS serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3138: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[21] -- Time elapsed: 0.229 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role COMMITMENT-OFFICER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3274: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[22] -- Time elapsed: 0.222 s <<< ERROR!
+    java.lang.IllegalStateException: job 74168 failed: 422 SEAT_UNRESOLVED: no seat of role OPSCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3359: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[23] -- Time elapsed: 0.103 s <<< ERROR!
+    java.lang.IllegalStateException: job 74168 failed: 422 SEAT_UNRESOLVED: no seat of role OPSCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3444: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[24] -- Time elapsed: 0.119 s <<< ERROR!
+    java.lang.IllegalStateException: job 74168 failed: 422 SEAT_UNRESOLVED: no seat of role OPSCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3529: [ERROR] org.sangam.packs.PackAcceptanceTest.everyCheckableScenarioPasses()[25] -- Time elapsed: 0.123 s <<< ERROR!
+    java.lang.IllegalStateException: job 77058 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+3616: [ERROR] org.sangam.packs.PackBusinessCalendarTest.tenantHolidayMovesThePackDueDate -- Time elapsed: 0.300 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4198: [ERROR] org.sangam.packs.PilotScenarioTest.compensationCreditWaitsForTheFirstBill -- Time elapsed: 0.347 s <<< ERROR!
+    java.lang.IllegalStateException: job 3922 failed: 422 SEAT_UNRESOLVED: no seat of role SO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4369: [ERROR] org.sangam.packs.PilotScenarioTest.worksOrderOfSanctionsIsPackConfiguration -- Time elapsed: 0.063 s <<< ERROR!
+    java.lang.IllegalStateException: job 3922 failed: 422 SEAT_UNRESOLVED: no seat of role SO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4541: [ERROR] org.sangam.packs.PilotScenarioTest.laterRemittancePostsIdempotentlyAndExceptionsQueue -- Time elapsed: 0.080 s <<< ERROR!
+    java.lang.IllegalStateException: job 3922 failed: 422 SEAT_UNRESOLVED: no seat of role SO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4719: [ERROR] org.sangam.packs.PresentationDataSetH2Test.everyCaseOfTheDataSetReachesItsDeclaredState -- Time elapsed: 2.683 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4822: [ERROR] org.sangam.packs.SectorConformanceTest.statePensionSanction -- Time elapsed: 0.372 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+4958: [ERROR] org.sangam.packs.SectorConformanceTest.bankPaymentAboveBandNeedsCheckerAndAuthoriser -- Time elapsed: 0.206 s <<< ERROR!
+    java.lang.IllegalStateException: job 9766 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5043: [ERROR] org.sangam.packs.SectorConformanceTest.healthIndiaAdmissionToDischarge -- Time elapsed: 0.116 s <<< ERROR!
+    java.lang.IllegalStateException: job 9766 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5128: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsBudgetFormulationThroughSecretaryApproval -- Time elapsed: 0.239 s <<< ERROR!
+    java.lang.IllegalStateException: job 9766 failed: 422 SEAT_UNRESOLVED: no seat of role PAYCHECKER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5213: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsGrantInAidReleaseHasNoMonetaryCeiling -- Time elapsed: 0.209 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5349: [ERROR] org.sangam.packs.SectorConformanceTest.usHealthBusinessAssociateAgreement -- Time elapsed: 0.159 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5359: [ERROR] org.sangam.packs.SectorConformanceTest.manufacturingBatchRelease -- Time elapsed: 0.235 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5369: [ERROR] org.sangam.packs.SectorConformanceTest.worldwidePfmCommitmentVerifiedCertifiedAndPaid -- Time elapsed: 0.174 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role COMMITMENT-OFFICER serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5505: [ERROR] org.sangam.packs.SectorConformanceTest.stateGrantSanctionDbtInstalments -- Time elapsed: 5.121 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5515: [ERROR] org.sangam.packs.SectorConformanceTest.capitalMarketInvestorOnboarding -- Time elapsed: 0.222 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role COMPLIANCE serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5651: [ERROR] org.sangam.packs.SectorConformanceTest.stateFileMovementEOffice -- Time elapsed: 1.160 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5661: [ERROR] org.sangam.packs.SectorConformanceTest.stateTreasuryBillPaymentWithPayment -- Time elapsed: 1.054 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5671: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsEmployeeAdvanceByTheHeadOfOffice -- Time elapsed: 0.019 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5750: [ERROR] org.sangam.packs.SectorConformanceTest.longCaseActorLogBeyondTheEngineStringColumn -- Time elapsed: 1.756 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+5760: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsSupplementaryThroughApproval -- Time elapsed: 0.282 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5849: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsSchemeAppraisalWithinTheSecretaryBand -- Time elapsed: 0.124 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+5985: [ERROR] org.sangam.packs.SectorConformanceTest.bankLoanOrigination -- Time elapsed: 0.185 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role BRANCHMGR serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6121: [ERROR] org.sangam.packs.SectorConformanceTest.dpdpDataPrincipalRequest -- Time elapsed: 0.203 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+6131: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsReappropriationByTheChiefAccountingAuthority -- Time elapsed: 0.217 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6267: [ERROR] org.sangam.packs.SectorConformanceTest.stateRightToPublicServices -- Time elapsed: 0.011 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role TEHSILDAR serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6346: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsGpfWithdrawalByTheHeadOfOffice -- Time elapsed: 0.054 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role HOO serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6425: [ERROR] org.sangam.packs.SectorConformanceTest.usHealthHipaaRightOfAccess -- Time elapsed: 0.305 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+6435: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsSurrenderOfSavings -- Time elapsed: 0.099 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CAA serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6571: [ERROR] org.sangam.packs.SectorConformanceTest.insuranceDeathClaim -- Time elapsed: 0.135 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CLAIMSMGR serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6707: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsBudgetDistributionEnteredByTheDealingHandApprovedByThePayAndAccountsOfficer -- Time elapsed: 0.865 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+6717: [ERROR] org.sangam.packs.SectorConformanceTest.ifmsMonthlyAccounts -- Time elapsed: 0.516 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+6727: [ERROR] org.sangam.packs.SectorConformanceTest.insuranceMotorClaim -- Time elapsed: 0.367 s <<< ERROR!
+    org.operaton.bpm.engine.ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role CLAIMSMGR serves the case (it names no officeId) and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)
+6863: [ERROR] org.sangam.packs.SectorConformanceTest.euGdprErasureWithinOneMonthAndRecipientsNotified -- Time elapsed: 0.295 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: incidents ==> expected: <0> but was: <1>
+6885: [ERROR] org.sangam.packs.StartCatalogueStartFormTest.everyCatalogueProcessStartsFromItsStartForm -- Time elapsed: 12.80 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: 
+10896: [ERROR] org.sangam.server.deploy.OfficeSeatFailClosedAgainstServerTest.aRoleStepWithoutAResolvableSeatIsOfferedToNobody -- Time elapsed: 60.26 s <<< FAILURE!
+    org.opentest4j.AssertionFailedError: H2: 1 finding(s): with-office: the case starts (ProcessEngineException: 422 SEAT_UNRESOLVED: no seat of role SO serves office FC-OFFICE-A and the pack names no fallbackSeat (IX.5 rules 1 and 2, J-P1-E07)) ==> expected: <true> but was: <false>

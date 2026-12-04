@@ -1,0 +1,6 @@
+after EXIT 1
+saved 48 files
+before: bpmn differing from HEAD = 0
+before EXIT 1
+restored: bpmn differing from HEAD = 48
+suites EXIT 1

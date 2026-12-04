@@ -1,0 +1,17 @@
+Merge feat/round10-cmmn (543212b4) into int/cmmn-merge (owner: merge everything into main)
+
+CMMN P-4 maxInstanceCount, P-5 case external tasks and case migration, C1 CaseFileItem,
+C2 PlanningService.applicable, PARTIAL profile status, cmmn-moddle 5.0.0.
+
+Conflicts:
+- sangam-ui/package.json: main's versions (React 19.3.1, bpmn-js 18.33.0, diagram-js 15.30.0,
+  dmn-js 18.0.3, form-js 2.2.0, i18next 27.1.5) plus cmmn-moddle 5.0.0.
+- sangam-ui/package-lock.json: main's lock, regenerated with npm install --package-lock-only;
+  adds cmmn-moddle 5.0.0 and its nested min-dash 3.8.1, moddle 4.1.0, moddle-xml 7.5.0, saxen 8.1.2.
+- deploy/licence/decision-register.json: main's rows plus the five rows the resolved lock needs
+  (cmmn-moddle 5.0.0, min-dash 3.8.1, moddle 4.1.0, moddle-xml 7.5.0, saxen 8.1.2, all MIT, ui);
+  component-event 0.2.1, moddle 5.0.4/6.2.3 and moddle-xml 9.0.6 are not in the lock and stay out.
+Database baselines: generate_changelogs.py re-run, output identical to the merge; changesets
+0048-01..03 unique in all five dialects.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

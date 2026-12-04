@@ -1,0 +1,31 @@
+PACKS-TENANT E-25, fail-first: the fragment must deploy the packs of the tenant FirstAdminBootstrap creates
+
+PacksOfBootstrapTenantAgainstServerTest (server started from the demo fragment's env names, production mode,
+H2 file database across restarts; facts are printed as 'PACKS-TENANT | <fact> | <value>'):
+- as deployed (the fragment without pack settings, the postgres default deploy-on-start=false): GOI.FIN is
+  CREATED, 0 of 149 packs, chain sec:GOI.FIN has no PACKS_DEPLOYED, POST /process-instances is 404; no call
+  open to a tenant administrator deploys a pack (activate and PUT status ACTIVE: 409 ACTIVATION_BLOCKED;
+  /packs/installed and /onboarding: 403 platform only; a deploy transition of an unknown package: 404);
+- the two settings bind as environment names: SANGAM_PACKS_DEPLOY_ON_START (also SANGAM_PACKS_DEPLOYONSTART)
+  and SANGAM_PACKS_TENANTS; a tenant that is not listed gets nothing, a listed id that is no tenant gets the
+  packs all the same;
+- a fresh database with both settings: the start that creates the tenant deploys its 149 packs (the pack
+  runner runs before FirstAdminBootstrap), a second start leaves every deployment as it was;
+- FAIL-FIRST theFragmentCarriesThePackSettingsOfItsFirstAdminsTenant: the fragment carries both settings as
+  quoted literals, the tenant list equal to SANGAM_SECURITY_FIRSTADMINS_TENANT;
+- FAIL-FIRST liveLike (H2 here, PostgreSQL in PresentationSeedOnLaneDatabaseIT): starts 1 and 2 as deployed
+  (steps 2c, 3a, 3b), start 3 a restart from the fragment: the settings come from the fragment's environment,
+  149 of 149 packs for GOI.FIN, tenant data unchanged, one PACKS_DEPLOYED, the read-only check through
+  GET /deployments, steps 3b and 4a; start 4: the same deployments, definitions and open instances.
+DemoComposeFragmentStartupTest: start(...) overload on an edited environment (a name the fragment lacks, or
+without one it has); Keys.value takes the two pack settings from the fragment itself.
+DemoLoaderSequenceAgainstServerTest: one 'DEMO-SEQUENCE | stop | INFO' line per case (activities, open tasks
+and seats, incidents and failed jobs, the connector ids their messages cite), register E-25 point 4.
+PresentationSeedOnLaneDatabaseIT: runs liveLike on the lane's PostgreSQL under the fragment's own profiles
+(start 3 no longer passes the pack settings on the command line).
+
+Red on the fragment of 6fa1f830, local H2 (D:\sgw\packs-tenant-evidence\red-1.log): 8 tests, 2 failures
+(the two FAIL-FIRST tests; PacksOfBootstrapTenantAgainstServerTest 5 tests, 2 failures;
+DemoComposeFragmentStartupTest 3 of 3).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

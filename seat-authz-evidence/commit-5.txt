@@ -1,0 +1,26 @@
+SEAT-AUTHZ E-24 follow-up 1: /me offers the seats held now, the acted-for seat's tasks are listed, a refused seat is audited, the UI recovers
+
+Server:
+- GET /me seats: OperatonWorkspaceAdapter.myAssignments takes the caller's own holdings from a new hook
+  (setOwnHoldings); sangam-server binds OwnSeatHoldings = PostingService.seatsOf at database time for the
+  request's resolved person, the rule the seat context is checked with. Root cause of the empty list: the
+  source was the administrators' posting directory (READ on POSTING), whose refusal became an empty list
+  (and one AUTH_DENIED per /me). With the hook bound the acted-for holder's name is not asked there.
+- Acted-for seat: RequestContext.effectiveSeatId() (acted-for seat when named, else the seat) is the seat
+  whose tasks are listed and open to the caller: OperatonTaskAdapter.listPage / isCandidate,
+  OperatonWorkspaceAdapter.involved and the MY_SEAT count; setActingLocals uses the same method.
+- SecurityIdentityFilter refuses a named seat that is not held itself (SeatHoldings.require, 403
+  SEAT_NOT_HELD on every route of the chain) and writes AUTH_DENIED (action, seat, reason, policy version)
+  on the denial chain of sec:<tenant> (SANGAM.md X.2.3 identity events, CX-1, J-P1-E05).
+UI:
+- client.ts reports a 403 SEAT_NOT_HELD to a handler; GET /me never names a seat.
+- NEW SeatContextGuard (mounted in main.tsx around App): reads /me again, drops the refused seat, shows
+  seat.notHeld (en, hi); no sign-out. AuthProvider.tsx, SignIn.tsx, SignedOutNotice.tsx and TeamsApp.tsx
+  are not touched; en.json gets one key after seat.actingFor.
+Tests: the AUTH_DENIED check counts only events with reason SEAT_NOT_HELD (a missing permission is an
+AUTH_DENIED too); the UI test asserts the notice by its text and that GET /me names no seat.
+
+Local: SeatHeaderAuthorizationAgainstServerTest 19 of 19, DemoLoaderSequenceAgainstServerTest 2 of 2 (8 of 8
+personas offered their seat), ArchitectureGuardTest 10 of 10; sangam-ui lint ok, vitest 101 files, 1788 tests.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

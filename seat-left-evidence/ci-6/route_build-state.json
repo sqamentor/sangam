@@ -1,0 +1,3 @@
+{"lane": "seat-left", "branch": "ci/seat-left-166784c5-9efaf2", "commit": "9efaf2a2e78da7d7b3340dfd05ac345a8769bb25", "head": "166784c518a81cdeed5ec74042a1910273a718c9", "at": "2026-11-21T06:51:22.019736+00:00"}
+{"lane": "seat-left", "branch": "ci/seat-left-166784c5-9efaf2", "commit": "9efaf2a2e78da7d7b3340dfd05ac345a8769bb25", "run_id": "44877510784", "at": "2026-11-21T06:51:38.309767+00:00"}
+{"run_id": "44877510784", "conclusion": "failure", "reports": "D:\\sgw\\seat-left-evidence\\ci-6\\gh-44877510784", "at": "2026-11-21T07:07:29.206629+00:00"}

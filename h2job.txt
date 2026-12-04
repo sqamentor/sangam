@@ -1,0 +1,473 @@
+Build + unit tests (H2)	Set up job	﻿2026-11-19T04:38:09.6909291Z Current runner version: '2.338.2'
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6935240Z ##[group]Runner Image Provisioner
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6936113Z Hosted Compute Agent
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6936820Z Version: 20261103.629
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6937497Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6938257Z Build Date: 2026-11-03T17:26:59Z
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6939394Z Worker ID: {088502f5-ef01-447c-9355-89742a6c1928}
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6940434Z Region: northcentralus
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6941119Z Cloud: Azure
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6941724Z ##[endgroup]
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6943216Z ##[group]Operating System
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6943954Z Ubuntu
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6944493Z 24.04.5
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6945030Z LTS
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6945613Z ##[endgroup]
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6946208Z ##[group]Runner Image
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6946877Z Image: ubuntu-24.04
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6947496Z Version: 20261111.370.1
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6948582Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261111.370/images/ubuntu/Ubuntu2404-Readme.md
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6950681Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261111.370
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6951745Z ##[endgroup]
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6952880Z ##[group]GITHUB_TOKEN Permissions
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6955106Z Contents: read
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6955747Z Metadata: read
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6956331Z ##[endgroup]
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6958458Z Secret source: Actions
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6959469Z Cache mode: write
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.6960786Z Prepare workflow directory
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.7545078Z Prepare all required actions
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.7616128Z Getting action download info
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:09.9784523Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:10.0818747Z Download action repository 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:10.6317870Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Build + unit tests (H2)	Set up job	2026-11-19T04:38:10.8554444Z Complete job name: Build + unit tests (H2)
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T04:38:10.9605946Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9607824Z with:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9609046Z   repository: sqamentor/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9620845Z   token: ***
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9621751Z   ssh-strict: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9622757Z   ssh-user: git
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9623626Z   persist-credentials: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9624594Z   clean: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9625457Z   sparse-checkout-cone-mode: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9626478Z   fetch-depth: 1
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9627305Z   fetch-tags: false
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9628171Z   show-progress: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9629037Z   lfs: false
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9629842Z   submodules: false
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9630910Z   set-safe-directory: true
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9631950Z   allow-unsafe-pr-checkout: false
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9633484Z env:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9634309Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9635172Z   TZ: UTC
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:10.9635913Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2049909Z Syncing repository: sqamentor/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2053932Z ##[group]Getting Git version info
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2055599Z Working directory is '/home/runner/work/sangam/sangam'
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2058207Z [command]/usr/bin/git version
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2115387Z git version 2.56.1
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2146585Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2155355Z Temporarily overriding HOME='/home/runner/work/_temp/e4c1fb9c-7dc3-41a0-b203-58f3d57c44d8' before making global git config changes
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2160412Z Adding repository directory to the temporary git global config as a safe directory
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2164217Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2212961Z Deleting the contents of '/home/runner/work/sangam/sangam'
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2216155Z ##[group]Determining repository object format
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2218657Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2221144Z ##[group]Initializing the repository
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2223262Z [command]/usr/bin/git init /home/runner/work/sangam/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2343806Z hint: Using 'master' as the name for the initial branch. This default branch name
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2348602Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2353463Z hint: to use in all of your new repositories, which will suppress this warning,
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2355858Z hint: call:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2356985Z hint:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2358415Z hint: 	git config --global init.defaultBranch <name>
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2360540Z hint:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2362309Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2365322Z hint: 'development'. The just-created branch can be renamed via this command:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2367753Z hint:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2368927Z hint: 	git branch -m <name>
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2372272Z hint:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2374317Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2377704Z Initialized empty Git repository in /home/runner/work/sangam/sangam/.git/
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2383394Z [command]/usr/bin/git remote add origin https://github.com/sqamentor/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2466420Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2467868Z ##[group]Disabling automatic garbage collection
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2469135Z [command]/usr/bin/git config --local gc.auto 0
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2528378Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2531063Z ##[group]Setting up auth
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2532650Z Removing SSH command configuration
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2535143Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2576750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2972123Z Removing HTTP extra header
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.2979280Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3032993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3280946Z Removing includeIf entries pointing to credentials config files
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3285858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3333235Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3585415Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3637330Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git.path /home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3681477Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3725871Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3770557Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3812032Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3813430Z ##[group]Fetching the repository
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:11.3819174Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6149e7ca2a69db67030a53ac34e7caf5a0b9e63b:refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1495673Z From https://github.com/sqamentor/sangam
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1496867Z  * [new ref]         6149e7ca2a69db67030a53ac34e7caf5a0b9e63b -> origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1506005Z [command]/usr/bin/git branch --list --remote origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1553316Z   origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1562423Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1598987Z 6149e7ca2a69db67030a53ac34e7caf5a0b9e63b
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1603830Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1604469Z ##[group]Determining the checkout info
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1605436Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1608473Z [command]/usr/bin/git sparse-checkout disable
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1674968Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1718769Z ##[group]Checking out the ref
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.1723536Z [command]/usr/bin/git checkout --progress --force -B ci/dmn-money-hold-961c9cc2-6149e7 refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.8576408Z Switched to a new branch 'ci/dmn-money-hold-961c9cc2-6149e7'
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.8601242Z branch 'ci/dmn-money-hold-961c9cc2-6149e7' set up to track 'origin/ci/dmn-money-hold-961c9cc2-6149e7'.
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.8603450Z ##[endgroup]
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.8673937Z [command]/usr/bin/git log -1 --format=%H
+Build + unit tests (H2)	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:14.8713749Z 6149e7ca2a69db67030a53ac34e7caf5a0b9e63b
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T04:38:14.9158519Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9158963Z with:
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9159172Z   distribution: temurin
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9159403Z   java-version: 25.0.5+8
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9159635Z   java-package: jdk
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9159866Z   check-latest: false
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9160308Z   force-download: false
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9160535Z   set-default: true
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9160740Z   server-id: github
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9160974Z   mvn-repositories-include-central: true
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9161289Z   mvn-repositories-prioritize-central: true
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9161608Z   overwrite-settings: true
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9161881Z   cache-read-only: false
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9162105Z   job-status: success
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9164803Z   token: ***
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9165028Z   show-download-progress: false
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9165297Z   problem-matcher: false
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9165520Z env:
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9165726Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9165976Z   TZ: UTC
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:14.9166157Z ##[endgroup]
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.0003452Z ##[group]Installed distributions
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1323456Z Resolved Java 25.0.5+8 from tool-cache
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1324075Z Setting Java 25.0.5+8 as the default
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1332493Z 
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1332709Z Java configuration:
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1333155Z   Distribution: temurin
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1333567Z   Version: 25.0.5+8
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1334122Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1334629Z 
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1335125Z ##[endgroup]
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1360095Z Creating settings.xml with server-id: github
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1366736Z Creating toolchains.xml for JDK version 25.0.5+8 from temurin
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1369721Z Writing to /home/runner/.m2/settings.xml
+Build + unit tests (H2)	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:38:15.1380892Z Writing to /home/runner/.m2/toolchains.xml
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	﻿2026-11-19T04:38:15.1644145Z Prepare all required actions
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.1645000Z Getting action download info
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.2452094Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3711089Z ##[group]Run ./.github/actions/maven-cache
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3711660Z with:
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3711862Z   save: false
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3712060Z env:
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3712256Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3712475Z   TZ: UTC
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3712779Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3713269Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3713647Z ##[endgroup]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3772799Z ##[start-action display=Maven cache (writer);id=__self.__actions_cache]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3779400Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:15.3781872Z ##[start-action display=Maven cache (restore only);id=__self.__actions_cache_2]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3359966Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3360926Z with:
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3361531Z   path: ~/.m2/repository
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	!~/.m2/repository/org/sangam
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	!~/.m2/repository/**/*.lastUpdated
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	!~/.m2/repository/**/resolver-status.properties
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	~/.cache/sangam-maven-dist
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3362452Z   key: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3362965Z   restore-keys: sangam-maven-v1-Linux-
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3363259Z   enableCrossOsArchive: false
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3363511Z   fail-on-cache-miss: false
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3363744Z   lookup-only: false
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3363945Z env:
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3364130Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3364336Z   TZ: UTC
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3364626Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3365102Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.3365499Z ##[endgroup]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:16.5713713Z Cache hit for: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:17.6931719Z Received 155189248 of 477654449 (32.5%), 148.0 MBs/sec
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:18.6925303Z Received 402653184 of 477654449 (84.3%), 192.0 MBs/sec
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:19.0121296Z Received 477654449 of 477654449 (100.0%), 196.6 MBs/sec
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:19.0122402Z Cache Size: ~456 MB (477654449 B)
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:19.0210856Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e432332b-f822-4d1e-aeae-ae54b96718c5/cache.tzst -P -C /home/runner/work/sangam/sangam --use-compress-program unzstd
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.0994892Z Cache restored successfully
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1348674Z Cache restored from key: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1556635Z ##[end-action id=__self.__actions_cache_2;outcome=success;conclusion=success;duration_ms=4777]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1559669Z ##[start-action display=Verified Maven distribution (from the cache);id=__self.__run]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1616100Z ##[group]Run bash "$GITHUB_ACTION_PATH/maven-dist.sh"
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1616553Z ^[[36;1mbash "$GITHUB_ACTION_PATH/maven-dist.sh"^[[0m
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1640662Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1641047Z env:
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1641251Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1641478Z   TZ: UTC
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1641785Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1642309Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1642720Z ##[endgroup]
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:20.1859630Z maven distribution: cache hit (apache-maven-3.9.9-bin.zip, SHA-256 verified), nothing fetched from repo.maven.apache.org
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.4806224Z WARNING: A restricted method in java.lang.System has been called
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.4812270Z WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.9/47f98a8c/lib/jansi-2.4.1.jar)
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.4813354Z WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.4814237Z WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.4814620Z 
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.7999657Z maven repository: 866 jars restored
+Build + unit tests (H2)	Run ./.github/actions/maven-cache	2026-11-19T04:38:22.8016555Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=2645]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	﻿2026-11-19T04:38:22.8055397Z ##[group]Run set -euo pipefail
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8055763Z ^[[36;1mset -euo pipefail^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8056222Z ^[[36;1mmapfile -t args < <(python3 -I tools/ci/ci_plan.py --modules "$IN_MODULES" --dbs "$IN_DBS" \^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8056836Z ^[[36;1m  --chunks "$IN_CHUNKS" --ui "$IN_UI" --file ../ci-lane.json --print-build-args)^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8057477Z ^[[36;1m[ "${#args[@]}" -gt 0 ] || { echo "ci_plan refused the selection (see its message above); nothing built"; exit 2; }^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8057971Z ^[[36;1mecho "mvnw ${args[*]}"^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8058250Z ^[[36;1mbash ./mvnw $MAVEN_ARGS "${args[@]}"^[[0m
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8078380Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8078725Z env:
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8078921Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8079143Z   TZ: UTC
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8079446Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8080178Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8080781Z   MVNW_REPOURL: file:///home/runner/.cache/sangam-maven-dist
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8081106Z   IN_MODULES: 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8081300Z   IN_DBS: 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8081482Z   IN_CHUNKS: 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8081677Z   IN_UI: 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8081862Z ##[endgroup]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:22.8421292Z mvnw verify -Duser.timezone=UTC
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.0349828Z WARNING: A restricted method in java.lang.System has been called
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.0354724Z WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.9/47f98a8c/lib/jansi-2.4.1.jar)
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.0356601Z WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.0357758Z WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.0358511Z 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.8255738Z WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.8257250Z WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.9/47f98a8c/lib/guava-33.2.1-jre.jar)
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.8258568Z WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:23.8259489Z WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.0430982Z [INFO] Scanning for projects...
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6171694Z [INFO] ------------------------------------------------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6172761Z [INFO] Reactor Build Order:
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6173600Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6176501Z [INFO] Sangam BOM                                                         [pom]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6177601Z [INFO] Sangam                                                             [pom]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6201071Z [INFO] Sangam core (engine-neutral contracts and product-layer primitives) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6204153Z [INFO] Liquibase changelogs and dialect SQL for product tables (4 Tier-1 DBs + H2) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6205650Z [INFO] Sangam FEEL and DMN policies (ADR-D-26: exact numbers, strict evaluation, strict null input, DMN 1.6) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6207015Z [INFO] Government and universal workflow packs                            [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6208228Z [INFO] Operaton process-engine plugins (fencing, L2, DST guard, expiry, MySQL, history) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6209936Z [INFO] Flowable strengths ported onto Operaton                            [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6211400Z [INFO] Outbox, inbox, idempotency, reconciliation, connectors             [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6212586Z [INFO] Authorization (deny-wins), OIDC, seats, delegation, maker-checker  [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6214104Z [INFO] Sangam operations: migrators, usage metrics, global search, outlier analysis, index, variables, secrets, sequences, retention [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6216022Z [INFO] Sangam assembly layer and host SPI (plain Java)                    [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6217126Z [INFO] Sangam eSign and DSC signing (optional, Bouncy Castle)             [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6218226Z [INFO] Sangam PDF validator service (veraPDF)                             [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6219281Z [INFO] Sangam OCR sidecar (Tesseract)                                     [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6220739Z [INFO] Generic health connectors: FHIR R4, SMART Backend Services, X12 005010, Da Vinci PAS, CDS Hooks [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6222048Z [INFO] Sangam Kubernetes REST client                                      [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6223137Z [INFO] Sangam backup console                                              [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6224281Z [INFO] Sangam config (profile hierarchy, master data, document-type catalogue, locale) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6225772Z [INFO] Sangam modeller back ends: landscape, templates, edit leases, token walk, mocks, bulk tests, actions, catalogue [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6227181Z [INFO] Sangam service ports and default adapters (plain Java)             [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6228296Z [INFO] Sangam security bridges for the service ports (plain Java)         [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6229414Z [INFO] Sangam ledger (generic limit / fund-control ledger)                [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6230975Z [INFO] Sangam registry (registered-object kernel: numbering, registers, instruments, parties, assets, custody) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6232471Z [INFO] Sangam billing (tariffs, invoices, collection, receipts, refunds, penalties) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6233696Z [INFO] Sangam resources (booking, allotment, queue/token, rostering)      [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6234823Z [INFO] Sangam case file, meetings and references                          [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6235909Z [INFO] Sangam programmes, targets, indicators and returns                 [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6237062Z [INFO] Sangam geo (geometry, jurisdiction layers, geofences, GIS connectors) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6238205Z [INFO] Sangam field (inspection, offline capture, evidence, dispatch)     [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6239432Z [INFO] Sangam AI: provider-neutral LLM port, agent runtime, RAG, MCP, A2A, reviewed drafts [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6241031Z [INFO] Indian data-protection and cyber-security compliance (DPDP, CERT-In, IT Act) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6242713Z [INFO] Sangam channels: conversations, bots, messenger adapters, inbound mail and polled channels; SAP and ServiceNow connectors [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6244390Z [INFO] Sangam REST API (OpenAPI 3.1)                                      [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6245563Z [INFO] Sangam host conformance and cross-host equivalence kit             [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6246961Z [INFO] Sangam onboarding (plug-and-play tenant onboarding, pack resolution, readiness, bundles) [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6248401Z [INFO] Sangam cell-side scale ports (SCALE)                               [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6249601Z [INFO] Sangam server (Spring Boot assembly)                               [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6250980Z [INFO] Sangam Java SDK                                                    [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6252129Z [INFO] Sangam Java SDK - Spring Boot adapter                              [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6253265Z [INFO] Sangam control plane (SCALE)                                       [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6254371Z [INFO] Sangam gateway (SCALE routing edge)                                [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6255835Z [INFO] Sangam national roll-up (SCALE)                                    [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6257021Z [INFO] Sangam command-line tool                                           [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6258170Z [INFO] Sangam script worker (ADR-D-8)                                     [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6259634Z [INFO] Sangam Kubernetes operator                                         [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6261039Z [INFO] Sangam Spring Boot starter (embedded mode)                         [jar]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6305932Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6314657Z [INFO] -------------------< io.github.sqamentor:sangam-bom >-------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6315823Z [INFO] Building Sangam BOM 0.1.0-SNAPSHOT                                [1/47]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6316700Z [INFO]   from sangam-bom/pom.xml
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6318758Z [INFO] --------------------------------[ pom ]---------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6321543Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6324549Z [INFO] -----------------< io.github.sqamentor:sangam-parent >------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6329054Z [INFO] Building Sangam 0.1.0-SNAPSHOT                                    [2/47]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6329938Z [INFO]   from pom.xml
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6334727Z [INFO] --------------------------------[ pom ]---------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6821177Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:25.6831515Z [INFO] --- enforcer:3.6.3:enforce (sangam-banned-dependencies) @ sangam-parent ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0225430Z [INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0226659Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0228761Z [INFO] ------------------< io.github.sqamentor:sangam-core >-------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0230363Z [INFO] Building Sangam core (engine-neutral contracts and product-layer primitives) 0.1.0-SNAPSHOT [3/47]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0231568Z [INFO]   from sangam-core/pom.xml
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.0232391Z [INFO] --------------------------------[ jar ]---------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.1151016Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.1152116Z [INFO] --- enforcer:3.6.3:enforce (sangam-banned-dependencies) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.1410234Z [INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.1411466Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.1412285Z [INFO] --- resources:3.3.1:resources (default-resources) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.2241562Z [INFO] skip non existing resourceDirectory /home/runner/work/sangam/sangam/sangam/sangam-core/src/main/resources
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.2260825Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.2270858Z [INFO] --- compiler:3.16.0:compile (default-compile) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.4421054Z [INFO] Recompiling the module because of changed source code.
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:26.4572065Z [INFO] Compiling 103 source files with javac [debug parameters release 21] to target/classes
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.0567832Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.0572787Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.0625299Z [INFO] skip non existing resourceDirectory /home/runner/work/sangam/sangam/sangam/sangam-core/src/test/resources
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.0642594Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.0644362Z [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.1551256Z [INFO] Recompiling the module because of changed dependency.
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:31.1555097Z [INFO] Compiling 57 source files with javac [debug parameters release 21] to target/test-classes
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:33.0795424Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:33.0800846Z [INFO] --- surefire:3.6.1:test (default-test) @ sangam-core ---
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:33.2771505Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:33.2773375Z [WARNING] The system property user.timezone is configured twice! The property appears in <argLine/> and any of <systemPropertyVariables/>, <systemProperties/> or user property.
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2068834Z [WARNING] The POM for org.apache.maven.surefire:surefire-junit-platform:jar:3.6.1 is missing, no dependency information available
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2206684Z [INFO] ------------------------------------------------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2209711Z [INFO] Reactor Summary for Sangam 0.1.0-SNAPSHOT:
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2211019Z [INFO] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2277293Z [INFO] Sangam BOM ......................................... SUCCESS [  0.001 s]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2278760Z [INFO] Sangam ............................................. SUCCESS [  0.389 s]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2280600Z [INFO] Sangam core (engine-neutral contracts and product-layer primitives) FAILURE [  9.199 s]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2282707Z [INFO] Liquibase changelogs and dialect SQL for product tables (4 Tier-1 DBs + H2) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2284814Z [INFO] Sangam FEEL and DMN policies (ADR-D-26: exact numbers, strict evaluation, strict null input, DMN 1.6) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2286543Z [INFO] Government and universal workflow packs ............ SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2287765Z [INFO] Operaton process-engine plugins (fencing, L2, DST guard, expiry, MySQL, history) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2289194Z [INFO] Flowable strengths ported onto Operaton ............ SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2299483Z [INFO] Outbox, inbox, idempotency, reconciliation, connectors SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2300981Z [INFO] Authorization (deny-wins), OIDC, seats, delegation, maker-checker SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2302548Z [INFO] Sangam operations: migrators, usage metrics, global search, outlier analysis, index, variables, secrets, sequences, retention SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2304039Z [INFO] Sangam assembly layer and host SPI (plain Java) .... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2305106Z [INFO] Sangam eSign and DSC signing (optional, Bouncy Castle) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2306145Z [INFO] Sangam PDF validator service (veraPDF) ............. SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2307206Z [INFO] Sangam OCR sidecar (Tesseract) ..................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2308356Z [INFO] Generic health connectors: FHIR R4, SMART Backend Services, X12 005010, Da Vinci PAS, CDS Hooks SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2309562Z [INFO] Sangam Kubernetes REST client ...................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2310819Z [INFO] Sangam backup console .............................. SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2311884Z [INFO] Sangam config (profile hierarchy, master data, document-type catalogue, locale) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2313302Z [INFO] Sangam modeller back ends: landscape, templates, edit leases, token walk, mocks, bulk tests, actions, catalogue SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2314847Z [INFO] Sangam service ports and default adapters (plain Java) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2315923Z [INFO] Sangam security bridges for the service ports (plain Java) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2316920Z [INFO] Sangam ledger (generic limit / fund-control ledger)  SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2318488Z [INFO] Sangam registry (registered-object kernel: numbering, registers, instruments, parties, assets, custody) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2319933Z [INFO] Sangam billing (tariffs, invoices, collection, receipts, refunds, penalties) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2321416Z [INFO] Sangam resources (booking, allotment, queue/token, rostering) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2322455Z [INFO] Sangam case file, meetings and references .......... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2323443Z [INFO] Sangam programmes, targets, indicators and returns . SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2324500Z [INFO] Sangam geo (geometry, jurisdiction layers, geofences, GIS connectors) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2325636Z [INFO] Sangam field (inspection, offline capture, evidence, dispatch) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2326859Z [INFO] Sangam AI: provider-neutral LLM port, agent runtime, RAG, MCP, A2A, reviewed drafts SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2328169Z [INFO] Indian data-protection and cyber-security compliance (DPDP, CERT-In, IT Act) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2330372Z [INFO] Sangam channels: conversations, bots, messenger adapters, inbound mail and polled channels; SAP and ServiceNow connectors SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2331871Z [INFO] Sangam REST API (OpenAPI 3.1) ...................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2332997Z [INFO] Sangam host conformance and cross-host equivalence kit SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2334305Z [INFO] Sangam onboarding (plug-and-play tenant onboarding, pack resolution, readiness, bundles) SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2335849Z [INFO] Sangam cell-side scale ports (SCALE) ............... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2336849Z [INFO] Sangam server (Spring Boot assembly) ............... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2337829Z [INFO] Sangam Java SDK .................................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2338795Z [INFO] Sangam Java SDK - Spring Boot adapter .............. SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2339772Z [INFO] Sangam control plane (SCALE) ....................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2341091Z [INFO] Sangam gateway (SCALE routing edge) ................ SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2342141Z [INFO] Sangam national roll-up (SCALE) .................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2343089Z [INFO] Sangam command-line tool ........................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2344017Z [INFO] Sangam script worker (ADR-D-8) ..................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2344944Z [INFO] Sangam Kubernetes operator ......................... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2345885Z [INFO] Sangam Spring Boot starter (embedded mode) ......... SKIPPED
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2346840Z [INFO] ------------------------------------------------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2347647Z [INFO] BUILD FAILURE
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2348355Z [INFO] ------------------------------------------------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2349222Z [INFO] Total time:  10.235 s
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2349891Z [INFO] Finished at: 2026-11-19T04:38:35Z
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2350993Z [INFO] ------------------------------------------------------------------------
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2353341Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project sangam-core: The following artifacts could not be resolved: org.apache.maven.surefire:surefire-junit-platform:jar:3.6.1 (absent): Could not find artifact org.apache.maven.surefire:surefire-junit-platform:jar:3.6.1 in central (https://repo.maven.apache.org/maven2) -> [Help 1]
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2355031Z [ERROR] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2355669Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2356840Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2357366Z [ERROR] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2357920Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2358714Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2359295Z [ERROR] 
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2359890Z [ERROR] After correcting the problems, you can resume the build with the command
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2361135Z [ERROR]   mvn <args> -rf :sangam-core
+Build + unit tests (H2)	Maven verify (unit tests on H2)	2026-11-19T04:38:35.2810808Z ##[error]Process completed with exit code 1.
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	﻿2026-11-19T04:38:35.2861487Z ##[group]Run bash "$GITHUB_WORKSPACE/.github/actions/maven-cache/fetch-count.sh"
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2862077Z ^[[36;1mbash "$GITHUB_WORKSPACE/.github/actions/maven-cache/fetch-count.sh"^[[0m
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2882538Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2882893Z env:
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2883093Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2883310Z   TZ: UTC
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2883620Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2884113Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2884563Z   MVNW_REPOURL: file:///home/runner/.cache/sangam-maven-dist
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.2884892Z ##[endgroup]
+Build + unit tests (H2)	Maven fetch count (Maven Central 429 evidence)	2026-11-19T04:38:35.3459754Z maven fetch count: 0 jar/pom files fetched from remote repositories in this job
+Build + unit tests (H2)	Reports	﻿2026-11-19T04:38:35.3534579Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3535024Z with:
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3535222Z   name: build-reports
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3535578Z   path: sangam/**/target/surefire-reports/
+Build + unit tests (H2)	Reports	sangam/**/target/failsafe-reports/
+Build + unit tests (H2)	Reports	
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3535987Z   if-no-files-found: error
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3536228Z   retention-days: 14
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3536444Z   compression-level: 6
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3536660Z   overwrite: false
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3536872Z   include-hidden-files: false
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3537111Z   archive: true
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3537301Z env:
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3537485Z   MAVEN_ARGS: -B -ntp
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3537689Z   TZ: UTC
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3537988Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3538467Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-8/x64
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3538929Z   MVNW_REPOURL: file:///home/runner/.cache/sangam-maven-dist
+Build + unit tests (H2)	Reports	2026-11-19T04:38:35.3539281Z ##[endgroup]
+Build + unit tests (H2)	Reports	2026-11-19T04:38:36.4875141Z ##[error]No files were found with the provided path: sangam/**/target/surefire-reports/
+Build + unit tests (H2)	Reports	sangam/**/target/failsafe-reports/. No artifacts will be uploaded.
+Build + unit tests (H2)	Post Run ./.github/actions/maven-cache	﻿2026-11-19T04:38:36.5072166Z Post job cleanup.
+Build + unit tests (H2)	Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T04:38:36.5175181Z Post job cleanup.
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T04:38:36.6068147Z Post job cleanup.
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7000426Z [command]/usr/bin/git version
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7050872Z git version 2.56.1
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7089560Z Temporarily overriding HOME='/home/runner/work/_temp/c6f6d8d2-6bd3-4c2d-ba07-0bdd10c36409' before making global git config changes
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7091019Z Adding repository directory to the temporary git global config as a safe directory
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7096025Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7137099Z Removing SSH command configuration
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7145058Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7203702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7500234Z Removing HTTP extra header
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7506342Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7552896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7851518Z Removing includeIf entries pointing to credentials config files
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7861267Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7910992Z includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7922113Z includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7923691Z includeif.gitdir:/github/workspace/.git.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7925619Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7928008Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7971309Z /home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.7978320Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8258fa39\-38f3\-4376\-9dd0\-a390ebba59f4\.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8040863Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8127877Z /home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8140334Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8258fa39\-38f3\-4376\-9dd0\-a390ebba59f4\.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8192896Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8230887Z /github/runner_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8239602Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8258fa39\-38f3\-4376\-9dd0\-a390ebba59f4\.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8291083Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8331336Z /github/runner_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8339281Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8258fa39\-38f3\-4376\-9dd0\-a390ebba59f4\.config
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8396335Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Build + unit tests (H2)	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:38:36.8691040Z Removing credentials config '/home/runner/work/_temp/git-credentials-8258fa39-38f3-4376-9dd0-a390ebba59f4.config'
+Build + unit tests (H2)	Complete job	﻿2026-11-19T04:38:36.8856336Z Cleaning up orphan processes

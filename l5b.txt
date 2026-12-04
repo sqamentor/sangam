@@ -1,0 +1,68 @@
+./sangam/deploy/licence/ci-tool-pins.json
+.github/workflows/ci-build.yml-203-          $RL record --check image-scan-trivy --ledger-dir "$LEDGER" --status NOT-RUN \
+.github/workflows/ci-build.yml-204-            --reason "report-only on pull requests (decision 133): trivy step outcome ${{ steps.trivy.outcome }}"
+.github/workflows/ci-build.yml:205:      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+.github/workflows/ci-build.yml-206-        with:
+.github/workflows/ci-build.yml-207-          cosign-release: v2.5.2
+.github/workflows/ci-build.yml-208-      - name: grype 0.121.3 (vendor cosign signature of the checksum file, then SHA-256 pin; CR-11, decision 179)
+.github/workflows/ci-build.yml-209-        run: $FETCH grype --bin "$RUNNER_TEMP/bin"
+.github/workflows/ci-build.yml-210-      - name: Grype image scan (report-only)
+.github/workflows/ci-build.yml-211-        run: |
+.github/workflows/ci-build.yml-212-          for target in runtime runtime-distroless; do
+.github/workflows/ci-build.yml-213-            $RL run --check "image-scan-grype-$target" --report-only --ledger-dir "$LEDGER" --tool-version grype-0.121.3 -- \
+--
+.github/workflows/ci-build.yml-282-          render server-configmap.yaml | grep -q -- 'SANGAM_SECURITY_PRODUCTION: "true"$' || { echo "::error::chart default is not production"; exit 1; }
+.github/workflows/ci-build.yml-283-          echo "server-env ConfigMap: SANGAM_SECURITY_PRODUCTION=true: OK"
+.github/workflows/ci-build.yml:284:      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+.github/workflows/ci-build.yml-285-        with:
+.github/workflows/ci-build.yml-286-          cosign-release: v2.5.2
+.github/workflows/ci-build.yml-287-      - name: kubeconform 0.7.0 (SHA-256 pin only, no vendor signature) and kubescape 4.0.20 (cosign signature, decision 179)
+.github/workflows/ci-build.yml-288-        run: |
+.github/workflows/ci-build.yml-289-          $FETCH kubeconform --bin "$RUNNER_TEMP/bin"
+.github/workflows/ci-build.yml-290-          $FETCH kubescape --bin "$RUNNER_TEMP/bin"
+.github/workflows/ci-build.yml-291-      - name: Validate rendered manifests (kubeconform)
+.github/workflows/ci-build.yml-292-        run: |
+--
+.github/workflows/release.yml-375-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+.github/workflows/release.yml-376-        with: { name: release-dist, path: . }
+.github/workflows/release.yml:377:      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+.github/workflows/release.yml-378-        with:
+.github/workflows/release.yml-379-          cosign-release: v2.5.2
+.github/workflows/release.yml-380-      - name: syft 1.29.0 and grype 0.121.3 (vendor cosign signature, then SHA-256 pin; CR-11, decision 179)
+.github/workflows/release.yml-381-        run: |
+.github/workflows/release.yml-382-          $FETCH syft --bin "$BIN"
+.github/workflows/release.yml-383-          $FETCH grype --bin "$BIN"
+.github/workflows/release.yml-384-      - name: Stage build inputs
+.github/workflows/release.yml-385-        run: |
+--
+.github/workflows/release.yml-752-          done
+.github/workflows/release.yml-753-          python3 -I sangam/deploy/evidence/build_evidence_pack.py "${args[@]}"
+.github/workflows/release.yml:754:      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+.github/workflows/release.yml-755-        if: needs.meta.outputs.push == 'true'
+.github/workflows/release.yml-756-        with:
+.github/workflows/release.yml-757-          cosign-release: v2.5.2
+.github/workflows/release.yml-758-      - name: Sign checksums (keyless)
+.github/workflows/release.yml-759-        if: needs.meta.outputs.push == 'true'
+.github/workflows/release.yml-760-        run: |
+.github/workflows/release.yml-761-          cd "evidence/sangam-evidence-$V"
+.github/workflows/release.yml-762-          cosign sign-blob --yes --bundle SHA256SUMS.sigstore.json SHA256SUMS
+--
+.github/workflows/release.yml-805-          cp standards/STANDARDS-PROFILE.md "dist/sangam-standards-profile-$V.md"
+.github/workflows/release.yml-806-          cp standards/standards-profile.json "dist/sangam-standards-profile-$V.json"
+.github/workflows/release.yml:807:      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
+.github/workflows/release.yml-808-        with:
+.github/workflows/release.yml-809-          cosign-release: v2.5.2
+.github/workflows/release.yml-810-      - name: syft 1.29.0 (vendor cosign signature, then SHA-256 pin, decision 179; save-images.sh writes the bundle image SBOMs)
+.github/workflows/release.yml-811-        run: |
+.github/workflows/release.yml-812-          python3 -I sangam/deploy/licence/fetch_tool.py syft --bin "$RUNNER_TEMP/bin"
+.github/workflows/release.yml-813-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+.github/workflows/release.yml-814-      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
+.github/workflows/release.yml-815-        with: { version: v3.18.4 }
+.github/workflows/ci-build.yml:6:# vendor cosign signature of the checksum file is verified first where the vendor publishes one, decision 179);
+.github/workflows/ci-build.yml:208:      - name: grype 0.121.3 (vendor cosign signature of the checksum file, then SHA-256 pin; CR-11, decision 179)
+.github/workflows/ci-build.yml:287:      - name: kubeconform 0.7.0 (SHA-256 pin only, no vendor signature) and kubescape 4.0.20 (cosign signature, decision 179)
+.github/workflows/release.yml:20:# Tools are pinned: actions by commit SHA (CR-10), syft and grype by SHA-256 after the vendor cosign signature of
+.github/workflows/release.yml:380:      - name: syft 1.29.0 and grype 0.121.3 (vendor cosign signature, then SHA-256 pin; CR-11, decision 179)
+.github/workflows/release.yml:762:          cosign sign-blob --yes --bundle SHA256SUMS.sigstore.json SHA256SUMS
+.github/workflows/release.yml:810:      - name: syft 1.29.0 (vendor cosign signature, then SHA-256 pin, decision 179; save-images.sh writes the bundle image SBOMs)
+.github/workflows/release.yml:846:            Audit evidence pack (R52): `sangam-evidence-*.tar.gz`, start at `INDEX.md`; `SHA256SUMS` is signed with cosign (keyless).

@@ -1,0 +1,46 @@
+
+org.opentest4j.AssertionFailedError: 409 INVALID_STATE must not be replayed ==> Unexpected type, expected: 
+<org.sangam.rest.port.IdempotencyPort.Claimed> but was: <org.sangam.rest.port.IdempotencyPort.Replay>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+[ERROR] org.sangam.rest.adapter.jdbc.IdempotencyOutcomeClassificationH2Test.aStateDependent409IsNotStoredSoTheRetryRuns
+Again(String)[3] -- Time elapsed: 0.060 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 409 ALREADY_ASSIGNED must not be replayed ==> Unexpected type, expected: 
+<org.sangam.rest.port.IdempotencyPort.Claimed> but was: <org.sangam.rest.port.IdempotencyPort.Replay>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+[ERROR] Failures: 
+[ERROR]   IdempotencyOutcomeClassificationH2Test.a409WithAnEmptyOrUnreadableBodyIsNotStored:173 Unexpected type, 
+expected: <org.sangam.rest.port.IdempotencyPort.Claimed> but was: <org.sangam.rest.port.IdempotencyPort.Replay>
+[ERROR]   IdempotencyOutcomeClassificationH2Test.a409WithoutACodeIsNotStored:166 Unexpected type, expected: 
+<org.sangam.rest.port.IdempotencyPort.Claimed> but was: <org.sangam.rest.port.IdempotencyPort.Replay>
+[ERROR]   IdempotencyOutcomeClassificationH2Test.aStateDependent409IsNotStoredSoTheRetryRunsAgain:155 409 
+UNKNOWN_LEVEL must not be replayed ==> Unexpected type, expected: <org.sangam.rest.port.IdempotencyPort.Claimed> but 
+was: <org.sangam.rest.port.IdempotencyPort.Replay>
+[ERROR]   IdempotencyOutcomeClassificationH2Test.aStateDependent409IsNotStoredSoTheRetryRunsAgain:155 409 
+INVALID_STATE must not be replayed ==> Unexpected type, expected: <org.sangam.rest.port.IdempotencyPort.Claimed> but 
+was: <org.sangam.rest.port.IdempotencyPort.Replay>
+[ERROR]   IdempotencyOutcomeClassificationH2Test.aStateDependent409IsNotStoredSoTheRetryRunsAgain:155 409 
+ALREADY_ASSIGNED must not be replayed ==> Unexpected type, expected: <org.sangam.rest.port.IdempotencyPort.Claimed> 
+but was: <org.sangam.rest.port.IdempotencyPort.Replay>
+[ERROR] Tests run: 19, Failures: 5, Errors: 0, Skipped: 0
+[INFO] Sangam service ports and default adapters (plain Java) FAILURE [ 38.175 s]
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project 
+sangam-rest-core: There are test failures.
+[ERROR] 
+[ERROR] See D:\sgw\e28\sangam\sangam-rest-core\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :sangam-rest-core
+
+
+[exited with code 1]

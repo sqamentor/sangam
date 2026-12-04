@@ -1,0 +1,27 @@
+SEAT-AUTHZ E-24: the seat context of a request is accepted only from the seat's holder now (IX.5 rules 1, 4; K7)
+
+Root cause: RequestContexts.from copied X-Sangam-Seat and X-Sangam-Acting-For-Seat into the request
+context as they came; the only comparison was with a token seats claim (PrincipalAttributeFilter), which
+realm oneifms does not issue. Every reader of ctx.seatId() / ctx.actingForSeatId() (task visibility and
+candidate check, seat drafts, pack SoD and power limit by seat, audit attribution) took the caller's word.
+
+Fix, in the one place a request context is built from a request:
+- NEW org.sangam.rest.port.SeatHoldings: the seats (and the acting-for subset) the host resolved for the
+  request, a request attribute next to SangamPrincipal.
+- RequestContexts.from refuses a named seat that is not in it: 403 SEAT_NOT_HELD, before any port or
+  adapter runs; no holdings on the request means no seat (fail closed).
+- SecurityIdentityFilter sets the holdings from the identity it already resolves per request
+  (PostingService.seatsOf at the database time: regular posting and not on leave, else additional charge
+  or leave substitute; ended and future postings give nothing). An API token holds no seat.
+- Security module off (development only, decision 75): PrincipalAttributeFilter asks
+  AdminStoreSeatHoldings (the admin store's assignments in force today) when a request names a seat.
+- The token seats claim still limits X-Sangam-Seat; it never gives a seat.
+No REST shape, table, config key or RequestContext signature changes.
+
+Tests: RequestContextsSeatTest (5), PrincipalAttributeFilterSeatTest (5). In
+SeatHeaderAuthorizationAgainstServerTest: a posting ended during a session is refused on the next
+request of the same token; the holder's completion is read back from the audit API with its seat; the
+seats GET /me offers and the tasks listed for the header pair sangam-ui sends for an acted-for seat are
+printed as facts (SEAT-AUTHZ | ... | INFO).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

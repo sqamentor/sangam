@@ -1,0 +1,2474 @@
+org.sangam.rest.compliance.ComplianceController.breach
+      -> org.sangam.rest.compliance.ComplianceApiImpl.breach
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.consents
+      -> org.sangam.rest.compliance.ComplianceApiImpl.consents
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.contacts
+      -> org.sangam.rest.compliance.ComplianceApiImpl.contacts
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.incident
+      -> org.sangam.rest.compliance.ComplianceApiImpl.incident
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.lawfulRequest
+      -> org.sangam.rest.compliance.ComplianceApiImpl.lawfulRequest
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.legalHolds
+      -> org.sangam.rest.compliance.ComplianceApiImpl.legalHolds
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.notice
+      -> org.sangam.rest.compliance.ComplianceApiImpl.notice
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.privacyPolicy
+      -> org.sangam.rest.compliance.ComplianceApiImpl.privacyPolicy
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.purposes
+      -> org.sangam.rest.compliance.ComplianceApiImpl.purposes
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.rightsRequest
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rightsRequest
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.rightsRequests
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rightsRequestsOf
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.compliance.ComplianceController.verifyLogs
+      -> org.sangam.rest.compliance.ComplianceApiImpl.verifyAudit
+      -> org.sangam.rest.compliance.ComplianceApiImpl.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.approvals
+      -> org.sangam.ai.agent.AgentRuntime.pendingApprovals
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.card
+      -> org.sangam.rest.modules.ai.AiController.server
+      -> org.sangam.server.config.AiWiring.lambda$identityOf$3
+org.sangam.rest.modules.ai.AiController.draft
+      -> org.sangam.ai.draft.DraftService.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.evaluation
+      -> org.sangam.ai.classify.DocumentClassifier.evaluate
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.ocrTranscript
+      -> org.sangam.ai.rag.OcrIngestion.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.ocrTranscripts
+      -> org.sangam.ai.rag.OcrIngestion.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.run
+      -> org.sangam.rest.modules.ai.AiController.visibleRun
+      -> org.sangam.ai.agent.AgentRuntime.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiController.runs
+      -> org.sangam.server.config.AiWiring.lambda$sangamAiApi$6
+      -> org.sangam.server.bridge.AiBindings.runs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.approvals
+      -> org.sangam.ai.agent.AgentRuntime.approvals
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.classifications
+      -> org.sangam.ai.classify.DocumentClassifier.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.drafts
+      -> org.sangam.ai.draft.DraftService.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.knowledgeBases
+      -> org.sangam.ai.rag.KnowledgeBaseService.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.run
+      -> org.sangam.rest.modules.ai.AiUiController.visibleRun
+      -> org.sangam.ai.agent.AgentRuntime.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.runs
+      -> org.sangam.server.config.AiWiring.lambda$sangamAiApi$6
+      -> org.sangam.server.bridge.AiBindings.runs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ai.AiUiController.steps
+      -> org.sangam.ai.agent.AgentRuntime.stepViews
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.billing.BillingController.accounts
+      -> org.sangam.rest.modules.billing.BillingController.read
+      -> org.sangam.rest.modules.config.ModuleConnectors.read
+      -> org.sangam.rest.modules.config.ModuleConnectors.call
+      -> org.sangam.channels.messenger.MessengerConnectors$Base.invoke
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.billing.BillingController.arrears
+      -> org.sangam.rest.modules.billing.BillingController.read
+      -> org.sangam.rest.modules.config.ModuleConnectors.read
+      -> org.sangam.rest.modules.config.ModuleConnectors.call
+      -> org.sangam.channels.messenger.MessengerConnectors$Base.invoke
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.billing.UnverifiedPaymentController.get
+      -> org.sangam.billing.UnverifiedPayments.find
+      -> org.sangam.billing.JdbcUnverifiedPaymentStore.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.billing.UnverifiedPaymentController.list
+      -> org.sangam.billing.UnverifiedPayments.list
+      -> org.sangam.billing.JdbcUnverifiedPaymentStore.query
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.byNumber
+      -> org.sangam.casefile.rest.CaseRestAdapter.byNumber
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.casesOfParty
+      -> org.sangam.casefile.rest.CaseRestAdapter.casesOfParty
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.causeList
+      -> org.sangam.casefile.rest.CaseRestAdapter.causeList
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.configs
+      -> org.sangam.casefile.rest.CaseRestAdapter.configs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.conflicts
+      -> org.sangam.casefile.rest.CaseRestAdapter.conflicts
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.documentContent
+      -> org.sangam.casefile.rest.CaseRestAdapter.openDocument
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.dueBefore
+      -> org.sangam.casefile.rest.CaseRestAdapter.dueBefore
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.duplicates
+      -> org.sangam.casefile.rest.CaseRestAdapter.duplicates
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.get
+      -> org.sangam.casefile.rest.CaseRestAdapter.get
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.list
+      -> org.sangam.casefile.rest.CaseRestAdapter.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.notes
+      -> org.sangam.casefile.rest.CaseRestAdapter.notes
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.partyCandidates
+      -> org.sangam.casefile.rest.CaseRestAdapter.partyCandidates
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.CaseFileController.timeline
+      -> org.sangam.casefile.rest.CaseRestAdapter.timeline
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.actions
+      -> org.sangam.casefile.rest.CaseRestAdapter.actions
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.atrReport
+      -> org.sangam.casefile.rest.CaseRestAdapter.atrReport
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.committee
+      -> org.sangam.casefile.rest.CaseRestAdapter.committee
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.committees
+      -> org.sangam.casefile.rest.CaseRestAdapter.committees
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.meeting
+      -> org.sangam.casefile.rest.CaseRestAdapter.meeting
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.meetings
+      -> org.sangam.casefile.rest.CaseRestAdapter.meetings
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.pendency
+      -> org.sangam.casefile.rest.CaseRestAdapter.pendency
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.MeetingController.quorum
+      -> org.sangam.casefile.rest.CaseRestAdapter.quorum
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.ReferenceController.pendency
+      -> org.sangam.casefile.rest.CaseRestAdapter.pendency
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.ReferenceController.reference
+      -> org.sangam.casefile.rest.CaseRestAdapter.reference
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.cases.ReferenceController.references
+      -> org.sangam.casefile.rest.CaseRestAdapter.references
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelHooksController.weChatVerify
+      -> org.sangam.rest.modules.channels.ChannelHooksController.verifyWeChat
+      -> org.sangam.integration.connector.SecretResolver.require
+      -> org.sangam.ops.secrets.SecretAdmin.lambda$resolver$7
+org.sangam.rest.modules.channels.ChannelHooksController.whatsAppVerify
+      -> org.sangam.integration.connector.SecretResolver.require
+      -> org.sangam.ops.secrets.SecretAdmin.lambda$resolver$7
+org.sangam.rest.modules.channels.ChannelsController.history
+      -> org.sangam.channels.conversation.ConversationService.history
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelsController.list
+      -> org.sangam.channels.conversation.ConversationService.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelsController.optIns
+      -> org.sangam.channels.messenger.OptInRegistry.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelsController.search
+      -> org.sangam.channels.conversation.ConversationService.search
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelsController.status
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.channels.ChannelsController.stream
+      -> org.sangam.channels.conversation.ConversationService.history
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.config.ConfigController.codes
+      -> org.sangam.config.store.JdbcConfigStore.list
+      -> org.sangam.config.store.JdbcConfigStore.inTx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.config.ConfigController.documentTypes
+      -> org.sangam.rest.support.BusinessDates.orToday
+      -> org.sangam.rest.support.BusinessDates.today
+      -> org.sangam.rest.support.BusinessDates.clock
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.config.ConfigController.history
+      -> org.sangam.config.admin.ConfigAdminService.history
+      -> org.sangam.config.store.JdbcConfigStore.history
+      -> org.sangam.config.store.JdbcConfigStore.inTx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.config.ConfigController.resolve
+      -> org.sangam.rest.support.BusinessDates.orToday
+      -> org.sangam.rest.support.BusinessDates.today
+      -> org.sangam.rest.support.BusinessDates.clock
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.config.ConfigController.version
+      -> org.sangam.config.store.JdbcConfigStore.get
+      -> org.sangam.config.store.JdbcConfigStore.inTx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.config.ConfigController.versions
+      -> org.sangam.config.store.JdbcConfigStore.versions
+      -> org.sangam.config.store.JdbcConfigStore.inTx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.connectorshealth.HealthHooksController.cdsDiscovery
+      -> org.sangam.rest.modules.connectorshealth.HealthHooksController.cdsClient
+      -> org.sangam.server.config.HealthConnectorsProperties$CdsService.lambda$clientVerifier$0
+      -> org.sangam.security.spring.ClientJwtVerifier.verify
+      -> org.sangam.security.oidc.JdbcReplayGuard.firstUse
+org.sangam.rest.modules.field.FieldWorkController.assignment
+      -> org.sangam.field.rest.FieldRestService.getAssignment
+      -> org.sangam.field.schedule.AssignmentService.get
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.assignments
+      -> org.sangam.field.rest.FieldRestService.listAssignments
+      -> org.sangam.field.schedule.AssignmentService.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.candidates
+      -> org.sangam.field.rest.FieldRestService.candidates
+      -> org.sangam.field.dispatch.DispatchService.candidates
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.chain
+      -> org.sangam.field.rest.FieldRestService.verifyChain
+      -> org.sangam.field.evidence.EvidenceService.verifyChain
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.conflict
+      -> org.sangam.field.rest.FieldRestService.getConflict
+      -> org.sangam.field.sync.ConflictResolver.get
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.conflicts
+      -> org.sangam.field.rest.FieldRestService.listConflicts
+      -> org.sangam.field.sync.ConflictResolver.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.devices
+      -> org.sangam.field.rest.FieldRestService.listDevices
+      -> org.sangam.field.sync.DeviceRegistry.listForPrincipal
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.eta
+      -> org.sangam.field.rest.FieldRestService.eta
+      -> org.sangam.field.dispatch.DispatchService.eta
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.evidence
+      -> org.sangam.field.rest.FieldRestService.getEvidence
+      -> org.sangam.field.evidence.EvidenceService.get
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.evidenceContent
+      -> org.sangam.field.rest.FieldRestService.evidenceContent
+      -> org.sangam.field.evidence.EvidenceService.content
+      -> org.sangam.field.evidence.EvidenceService.get
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.evidenceOf
+      -> org.sangam.field.rest.FieldRestService.listEvidence
+      -> org.sangam.field.evidence.EvidenceService.listForAssignment
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.job
+      -> org.sangam.field.rest.FieldRestService.getJob
+      -> org.sangam.field.dispatch.DispatchService.getJob
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.jobs
+      -> org.sangam.field.rest.FieldRestService.listJobs
+      -> org.sangam.field.dispatch.DispatchService.listJobs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.pull
+      -> org.sangam.field.rest.FieldRestService.pull
+      -> org.sangam.field.sync.SyncService.pull
+org.sangam.rest.modules.field.FieldWorkController.schedules
+      -> org.sangam.field.rest.FieldRestService.listSchedules
+      -> org.sangam.field.schedule.ScheduleService.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.template
+      -> org.sangam.field.rest.FieldRestService.getTemplate
+      -> org.sangam.field.template.TemplateRegistry.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.templates
+      -> org.sangam.field.rest.FieldRestService.listTemplates
+      -> org.sangam.field.template.TemplateRegistry.listLatest
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.trips
+      -> org.sangam.field.rest.FieldRestService.listTrips
+      -> org.sangam.field.dispatch.DispatchService.listTrips
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.unit
+      -> org.sangam.field.rest.FieldRestService.getUnit
+      -> org.sangam.field.dispatch.DispatchService.getUnit
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.unitOffers
+      -> org.sangam.field.rest.FieldRestService.unitOffers
+      -> org.sangam.field.dispatch.DispatchService.offersForUnit
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.units
+      -> org.sangam.field.rest.FieldRestService.listUnits
+      -> org.sangam.field.dispatch.DispatchService.listUnits
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.field.FieldWorkController.verifySelection
+      -> org.sangam.field.rest.FieldRestService.verifySelection
+      -> org.sangam.field.schedule.RandomSelector.verify
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.externalLayers
+      -> org.sangam.geo.rest.GeoRestService.listExternalLayers
+      -> org.sangam.geo.GeoService.externals
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.feature
+      -> org.sangam.geo.rest.GeoRestService.getFeature
+      -> org.sangam.geo.GeoService.feature
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.features
+      -> org.sangam.geo.rest.GeoRestService.listFeatures
+      -> org.sangam.geo.GeoService.features
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.fence
+      -> org.sangam.geo.rest.GeoRestService.getFence
+      -> org.sangam.geo.GeoService.fence
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.layer
+      -> org.sangam.geo.rest.GeoRestService.getLayer
+      -> org.sangam.geo.GeoService.layer
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.layers
+      -> org.sangam.geo.rest.GeoRestService.listLayers
+      -> org.sangam.geo.GeoService.layers
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.lineage
+      -> org.sangam.geo.rest.GeoRestService.lineage
+      -> org.sangam.geo.GeoService.lineage
+      -> org.sangam.geo.GeoService.feature
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.nearest
+      -> org.sangam.geo.rest.GeoRestService.nearest
+      -> org.sangam.geo.GeoService.nearestFeatures
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.objectGeometry
+      -> org.sangam.geo.rest.GeoRestService.getObjectGeometry
+      -> org.sangam.geo.GeoService.objectGeometry
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.geo.web.GeoController.resolve
+      -> org.sangam.geo.rest.GeoRestService.resolve
+      -> org.sangam.geo.GeoService.lineage
+      -> org.sangam.geo.GeoService.feature
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ledger.LedgerController.account
+      -> org.sangam.rest.modules.ledger.LedgerTenantDefinitions.ensure
+      -> org.sangam.ledger.LedgerService.today
+      -> org.sangam.core.time.BusinessClock.today
+      -> org.sangam.core.time.BusinessClock$1.zone
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ledger.LedgerController.accounts
+      -> org.sangam.rest.modules.ledger.LedgerTenantDefinitions.ensure
+      -> org.sangam.ledger.LedgerService.today
+      -> org.sangam.core.time.BusinessClock.today
+      -> org.sangam.core.time.BusinessClock$1.zone
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ledger.LedgerController.freezes
+      -> org.sangam.ledger.LedgerService.freezes
+      -> org.sangam.ledger.LedgerControlStore$JdbcStore.freezes
+      -> org.sangam.ledger.LedgerControlStore$JdbcStore.tx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ledger.LedgerController.holds
+      -> org.sangam.ledger.LedgerService.held
+      -> org.sangam.ledger.LedgerControlStore$JdbcStore.holds
+      -> org.sangam.ledger.LedgerControlStore$JdbcStore.tx
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.CatalogueHostController.artifact
+      -> org.sangam.rest.support.DocumentStore.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.CatalogueHostController.entries
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.CatalogueHostController.index
+      -> org.sangam.rest.modules.modeller.CatalogueHostController.indexBytes
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.CatalogueHostController.signature
+      -> org.sangam.rest.modules.modeller.CatalogueHostController.indexBytes
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ExtensionCatalogueController.catalogue
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ModellerController.actions
+      -> org.sangam.rest.modules.modeller.ModellerRequestScope.with
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.modeller.ModellerController.landscape
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.list
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.load
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ModellerController.lease
+      -> org.sangam.modeller.lease.EditLeases.current
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ModellerController.reports
+      -> org.sangam.modeller.test.BulkModelTests.reports
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ModellerController.template
+      -> org.sangam.modeller.template.ElementTemplates.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ModellerController.templates
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.modeller.ServiceMocksController.list
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.BackupController.runs
+      -> org.sangam.rest.modules.ops.BackupController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.BackupController.targets
+      -> org.sangam.rest.modules.ops.BackupController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.BulkController.errors
+      -> org.sangam.rest.modules.ops.BulkController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.BulkController.job
+      -> org.sangam.rest.modules.ops.BulkController.guarded
+      -> org.sangam.rest.modules.ops.BulkController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.BulkController.list
+      -> org.sangam.rest.modules.ops.BulkController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.BulkController.rows
+      -> org.sangam.rest.modules.ops.BulkController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.OpsController.drift
+      -> org.sangam.ops.search.SearchIndexMaintenance.drift
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.job
+      -> org.sangam.ops.search.SearchIndexMaintenance.job
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.migration
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.OpsController.outliers
+      -> org.sangam.ops.outlier.OutlierAnalysis.readSamples
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.retentionPlan
+      -> org.sangam.server.bridge.OpsBindings$1.plan
+      -> org.sangam.ops.retention.HierarchyRetention.plan
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.retentionRuns
+      -> org.sangam.server.bridge.OpsBindings$1.runs
+      -> org.sangam.ops.retention.HierarchyRetention.runs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.search
+      -> org.sangam.ops.search.GlobalSearch.search
+      -> org.sangam.ops.search.GlobalSearch.one
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.secrets
+      -> org.sangam.ops.secrets.SecretAdmin.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.sequences
+      -> org.sangam.ops.sequence.SequenceAdmin.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.usage
+      -> org.sangam.ops.metrics.UsageMetrics.read
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.variableEntries
+      -> org.sangam.ops.vars.ScopedVariables.entries
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsController.variables
+      -> org.sangam.ops.vars.ScopedVariables.merged
+      -> org.sangam.ops.vars.ScopedVariables.scope
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.indexJobs
+      -> org.sangam.ops.search.SearchIndexMaintenance.jobs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.migration
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.ops.OpsUiController.outliers
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.retentionPlan
+      -> org.sangam.rest.modules.ops.OpsUiController.plan
+      -> org.sangam.server.bridge.OpsBindings$1.plan
+      -> org.sangam.ops.retention.HierarchyRetention.plan
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.retentionRuns
+      -> org.sangam.server.bridge.OpsBindings$1.runs
+      -> org.sangam.ops.retention.HierarchyRetention.runs
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.search
+      -> org.sangam.ops.search.GlobalSearch.search
+      -> org.sangam.ops.search.GlobalSearch.one
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.secrets
+      -> org.sangam.ops.secrets.SecretAdmin.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.sequences
+      -> org.sangam.rest.modules.ops.OpsUiController.sequenceRows
+      -> org.sangam.ops.sequence.SequenceAdmin.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.usage
+      -> org.sangam.ops.metrics.UsageMetrics.read
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.OpsUiController.variables
+      -> org.sangam.ops.vars.ScopedVariables.entries
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.ops.SchemaStatusController.status
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.achievementChildren
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.achievementChildren
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.achievements
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.achievements
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.childProgress
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.childProgress
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.configHistory
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.configHistory
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.dashboard
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.dashboard
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.dashboardChildren
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.dashboardChildren
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.defaulters
+      -> org.sangam.rest.support.BusinessDates.orToday
+      -> org.sangam.rest.support.BusinessDates.today
+      -> org.sangam.rest.support.BusinessDates.clock
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.modules.programme.ProgrammeController.getProgramme
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.getProgramme
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.getReturn
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.getReturn
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.listMilestones
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.listMilestones
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.listPeriods
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.listPeriods
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.listProgrammes
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.listProgrammes
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.listReturns
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.listReturns
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.listTargets
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.listTargets
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.openAlerts
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.openAlerts
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.progress
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.progress
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.publishedConfig
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.publishedConfig
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.series
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.series
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.programme.ProgrammeController.tree
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.programmeTree
+      -> org.sangam.programme.rest.ProgrammeRestAdapter.readRun
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.ancestors
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.bookValue
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.byTag
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.children
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.classes
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.depreciation
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.get
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.getClass
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.list
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.meters
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.movements
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.plans
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.readings
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.reliability
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.subtree
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.workOrder
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.AssetController.workOrders
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.byLabel
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.disposalOrder
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.disposalOrders
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.events
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.gapCheck
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.get
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.list
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.pending
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.transfer
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.transfers
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.CustodyController.verify
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.InstrumentController.documents
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.InstrumentController.endorsements
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.InstrumentController.verifyCode
+      -> org.sangam.registry.rest.RegistryRestSupport.publicRead
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.addresses
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.candidates
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.get
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.getSnapshot
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.household
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.identifierTypes
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.identifiers
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.list
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.matchConfig
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.merges
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.relationships
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.resolve
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.snapshots
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.verifyAudit
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.PartyController.verifySnapshot
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.book
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.books
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.definition
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.definitions
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.effective
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.entries
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.entriesFor
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.getExtract
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.verify
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegisterController.verifyExtract
+      -> org.sangam.registry.rest.RegistryRestSupport.publicRead
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.allocations
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.asOf
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.availableTransitions
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.byNumber
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.currentType
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.gaps
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.get
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.history
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.list
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.listSeries
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.listTypes
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.series
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.typeVersion
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.registry.web.RegistryController.verifyAudit
+      -> org.sangam.registry.rest.RegistryRestSupport.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.callEvents
+      -> org.sangam.resources.rest.QueueRestAdapter.callEvents
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.counters
+      -> org.sangam.resources.rest.QueueRestAdapter.counters
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.display
+      -> org.sangam.resources.rest.QueueRestAdapter.displaySnapshot
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.position
+      -> org.sangam.resources.rest.QueueRestAdapter.position
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.servicePoint
+      -> org.sangam.resources.rest.QueueRestAdapter.servicePoint
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.servicePoints
+      -> org.sangam.resources.rest.QueueRestAdapter.servicePoints
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.slaBreaches
+      -> org.sangam.resources.rest.QueueRestAdapter.slaBreaches
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.stats
+      -> org.sangam.resources.rest.QueueRestAdapter.stats
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.token
+      -> org.sangam.resources.rest.QueueRestAdapter.token
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.QueueController.tokens
+      -> org.sangam.resources.rest.QueueRestAdapter.tokens
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.allotment
+      -> org.sangam.resources.rest.ResourcesRestAdapter.allotment
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.allotments
+      -> org.sangam.resources.rest.ResourcesRestAdapter.countAllotments
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.availability
+      -> org.sangam.resources.rest.ResourcesRestAdapter.availability
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.booking
+      -> org.sangam.resources.rest.ResourcesRestAdapter.booking
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.bookingByRef
+      -> org.sangam.resources.rest.ResourcesRestAdapter.bookingByRef
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.bookings
+      -> org.sangam.resources.rest.ResourcesRestAdapter.countBookings
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.calendar
+      -> org.sangam.resources.rest.ResourcesRestAdapter.calendar
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.children
+      -> org.sangam.resources.rest.ResourcesRestAdapter.children
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.drawResult
+      -> org.sangam.resources.rest.ResourcesRestAdapter.drawResult
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.history
+      -> org.sangam.resources.rest.ResourcesRestAdapter.history
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.overdue
+      -> org.sangam.resources.rest.ResourcesRestAdapter.overdue
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.resource
+      -> org.sangam.resources.rest.ResourcesRestAdapter.resource
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.search
+      -> org.sangam.resources.rest.ResourcesRestAdapter.search
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.slots
+      -> org.sangam.resources.rest.ResourcesRestAdapter.slots
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.types
+      -> org.sangam.resources.rest.ResourcesRestAdapter.types
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.waitlist
+      -> org.sangam.resources.rest.ResourcesRestAdapter.countWaitlist
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.ResourcesController.waitlistEntry
+      -> org.sangam.resources.rest.ResourcesRestAdapter.waitlistEntry
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.getAssignment
+      -> org.sangam.resources.rest.RosterRestAdapter.getAssignment
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.getPeriod
+      -> org.sangam.resources.rest.RosterRestAdapter.getPeriod
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.getSwap
+      -> org.sangam.resources.rest.RosterRestAdapter.getSwap
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listDemand
+      -> org.sangam.resources.rest.RosterRestAdapter.listDemand
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listMembers
+      -> org.sangam.resources.rest.RosterRestAdapter.listMembers
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listPeriods
+      -> org.sangam.resources.rest.RosterRestAdapter.listPeriods
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listRotations
+      -> org.sangam.resources.rest.RosterRestAdapter.listRotations
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listShifts
+      -> org.sangam.resources.rest.RosterRestAdapter.listShifts
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.listSwaps
+      -> org.sangam.resources.rest.RosterRestAdapter.listSwaps
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.onDuty
+      -> org.sangam.resources.rest.RosterRestAdapter.onDuty
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.personalRoster
+      -> org.sangam.resources.rest.RosterRestAdapter.personalRoster
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.modules.resources.RosterController.unitRoster
+      -> org.sangam.resources.rest.RosterRestAdapter.unitRoster
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.assignment
+      -> org.sangam.server.bridge.SecurityAdminBridge.assignment
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.assignments
+      -> org.sangam.server.bridge.SecurityAdminBridge.assignments
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.delegation
+      -> org.sangam.rest.adapter.jdbc.JdbcAdminAdapter.delegation
+      -> org.sangam.rest.adapter.jdbc.DocMap.in
+      -> org.sangam.rest.adapter.jdbc.DocMap$View.<init>
+      -> org.sangam.server.config.NotificationSentWiringH2Test.<init>
+      -> org.sangam.core.layer.Jdbc.update
+org.sangam.rest.web.AdminController.delegations
+      -> org.sangam.rest.adapter.jdbc.JdbcAdminAdapter.delegations
+      -> org.sangam.rest.adapter.jdbc.DocMap.in
+      -> org.sangam.rest.adapter.jdbc.DocMap$View.<init>
+      -> org.sangam.server.config.NotificationSentWiringH2Test.<init>
+      -> org.sangam.core.layer.Jdbc.update
+org.sangam.rest.web.AdminController.orgLevels
+      -> org.sangam.server.bridge.SecurityAdminBridge.orgLevels
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.orgUnit
+      -> org.sangam.server.bridge.SecurityAdminBridge.orgUnit
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.orgUnits
+      -> org.sangam.server.bridge.SecurityAdminBridge.orgUnits
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.policies
+      -> org.sangam.server.bridge.SecurityAdminBridge.policies
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.policyVersion
+      -> org.sangam.rest.adapter.jdbc.JdbcAdminAdapter.policyVersion
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.seat
+      -> org.sangam.server.bridge.SecurityAdminBridge.seat
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.seats
+      -> org.sangam.server.bridge.SecurityAdminBridge.seats
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.tenant
+      -> org.sangam.server.bridge.SecurityAdminBridge.tenant
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AdminController.tenants
+      -> org.sangam.server.bridge.SecurityAdminBridge.tenants
+      -> org.sangam.server.bridge.SecurityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AnalyticsMeController.activities
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.activities
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.definitions
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.AnalyticsMeController.ocel
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.exportOcel
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.traces
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.AnalyticsMeController.summary
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.summary
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.AnalyticsMeController.tasks
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.tasks
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.AnalyticsMeController.variants
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.variants
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.traces
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.AnalyticsMeController.xes
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.exportXes
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.traces
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ApiContractController.getApiContract
+      -> org.sangam.rest.adapter.jdbc.ApiContractAdapter.get
+      -> org.sangam.rest.adapter.jdbc.ApiContractAdapter.stored
+      -> org.sangam.integration.connector.contract.JdbcApiContractStore.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ApiContractController.listApiContractOperations
+      -> org.sangam.rest.adapter.jdbc.ApiContractAdapter.operations
+      -> org.sangam.rest.adapter.jdbc.ApiContractAdapter.stored
+      -> org.sangam.integration.connector.contract.JdbcApiContractStore.find
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ApiContractController.listApiContracts
+      -> org.sangam.rest.adapter.jdbc.ApiContractAdapter.list
+      -> org.sangam.integration.connector.contract.JdbcApiContractStore.list
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AuditExportController.content
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditExportAdapter.content
+      -> org.sangam.rest.support.BlobStore.get
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AuditExportController.evidencePack
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditExportAdapter.evidencePack
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditExportAdapter.collect
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditExportAdapter.paged
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.AuditExportController.list
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditExportAdapter.list
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.CaseDecisionController.caseDefinitions
+      -> org.sangam.rest.adapter.operaton.OperatonCaseAdapter.definitions
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.CaseDecisionController.caseVariables
+      -> org.sangam.rest.adapter.operaton.OperatonCaseAdapter.variables
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.CaseDecisionController.decisionDefinitions
+      -> org.sangam.rest.adapter.operaton.OperatonDecisionAdapter.definitions
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.CaseDecisionController.decisionXml
+      -> org.sangam.rest.adapter.operaton.OperatonDecisionAdapter.definitionXml
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.CaseDecisionController.getCase
+      -> org.sangam.rest.adapter.operaton.OperatonCaseAdapter.get
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.CaseDecisionController.listCases
+      -> org.sangam.rest.adapter.operaton.OperatonCaseAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DebugController.breakpoints
+      -> org.sangam.server.bridge.PortsDebugBridge.breakpoints
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DebugController.status
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DeploymentController.diff
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.diff
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.load
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DeploymentController.get
+      -> org.sangam.rest.adapter.operaton.OperatonDeploymentAdapter.get
+      -> org.sangam.rest.adapter.operaton.OperatonDeploymentAdapter.require
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DeploymentController.getPackage
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.get
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.entry
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.find
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DeploymentController.list
+      -> org.sangam.rest.adapter.operaton.OperatonDeploymentAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DeploymentController.packages
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.list
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.load
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DeploymentController.resource
+      -> org.sangam.rest.adapter.operaton.OperatonDeploymentAdapter.resource
+      -> org.sangam.rest.adapter.operaton.OperatonDeploymentAdapter.require
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DltController.registration
+      -> org.sangam.server.bridge.IntegrationDltBridge.registration
+      -> org.sangam.integration.connector.gov.DltRegistrationStore.snapshot
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DocumentController.content
+      -> org.sangam.rest.adapter.operaton.OperatonDocumentAdapter.content
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DocumentController.get
+      -> org.sangam.server.bridge.PortsDocumentBridge.get
+      -> org.sangam.server.bridge.PortsDocumentBridge.map
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DocumentController.links
+      -> org.sangam.rest.adapter.operaton.OperatonLinkAdapter.links
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DocumentController.list
+      -> org.sangam.server.bridge.PortsDocumentBridge.list
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.DocumentExtrasController.templates
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.DocumentExtrasController.versions
+      -> org.sangam.server.bridge.PortsDocumentExtrasBridge.versions
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.EventFormController.channel
+      -> org.sangam.server.bridge.PortsEventBridge.channel
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.EventFormController.channels
+      -> org.sangam.server.bridge.PortsEventBridge.channels
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.EventFormController.definition
+      -> org.sangam.server.bridge.PortsEventBridge.definition
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.EventFormController.definitions
+      -> org.sangam.server.bridge.PortsEventBridge.definitions
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.EventFormController.draft
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.draft
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.load
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.EventFormController.drafts
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.drafts
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.EventFormController.form
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.get
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ExecutorPartitionController.get
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.get
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ExecutorPartitionController.list
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.list
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ExecutorPartitionController.map
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.map
+      -> org.sangam.server.bridge.ExecutorPartitionBridge.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.activityInstances
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.activityInstances
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.completedActivities
+      -> org.sangam.server.acceptance.gov.GovCSupport.archive
+org.sangam.rest.web.HistoryAuditController.decisions
+      -> org.sangam.server.bridge.PortsHistoryBridge.decisions
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.events
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditAdapter.search
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.HistoryAuditController.export
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditAdapter.export
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.HistoryAuditController.incidents
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.incidents
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.instanceOf
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.jobLog
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.jobLog
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.instanceOf
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.operationLog
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.operationLog
+      -> org.sangam.rest.adapter.operaton.OperatonHistoryAdapter.instanceOf
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.processInstances
+      -> org.sangam.server.bridge.PortsHistoryBridge.processInstances
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.tasks
+      -> org.sangam.server.bridge.PortsHistoryBridge.tasks
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.timeline
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditAdapter.timeline
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.HistoryAuditController.variables
+      -> org.sangam.server.bridge.PortsHistoryBridge.variables
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.HistoryAuditController.verify
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditAdapter.verify
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.IdentityAdminController.groups
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.groups
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.IdentityAdminController.identityProviders
+      -> org.sangam.rest.adapter.jdbc.JdbcIdentityAdminAdapter.identityProviders
+      -> org.sangam.rest.adapter.jdbc.DocMap.in
+      -> org.sangam.rest.adapter.jdbc.DocMap$View.<init>
+      -> org.sangam.server.config.NotificationSentWiringH2Test.<init>
+      -> org.sangam.core.layer.Jdbc.update
+org.sangam.rest.web.IdentityAdminController.members
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.groupMembers
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.IdentityAdminController.servicePrincipals
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.servicePrincipals
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.IdentityAdminController.sodExceptions
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.sodExceptions
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.IdentityAdminController.users
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.users
+      -> org.sangam.server.bridge.SecurityIdentityAdminBridge.run
+      -> org.sangam.rest.support.TxSupport.withConnection
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.InsightsController.agents
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.InsightsController.alerts
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.InsightsController.conformance
+      -> org.sangam.rest.adapter.operaton.OperatonInsightsAdapter.conformance
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InsightsController.durationReport
+      -> org.sangam.rest.adapter.operaton.OperatonInsightsAdapter.durationReport
+      -> org.sangam.rest.adapter.operaton.OperatonInsightsAdapter.instances
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InsightsController.sla
+      -> org.sangam.server.bridge.PortsInsightsBridge.sla
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InsightsController.throughput
+      -> org.sangam.rest.adapter.operaton.OperatonInsightsAdapter.throughput
+      -> org.sangam.rest.adapter.operaton.OperatonInsightsAdapter.instances
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InstanceControlController.cancelPreview
+      -> org.sangam.rest.adapter.operaton.OperatonInstanceControlAdapter.cancelPreview
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InstanceControlController.externalTaskLog
+      -> org.sangam.rest.adapter.operaton.OperatonInstanceControlAdapter.externalTaskLog
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.InstanceHandlerController.list
+      -> org.sangam.rest.adapter.operaton.OperatonInstanceHandlerAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.LowCodeController.dataObjects
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.LowCodeController.page
+      -> org.sangam.rest.adapter.jdbc.JdbcLowCodeAdapter.page
+      -> org.sangam.rest.adapter.jdbc.DocMap$View.get
+      -> org.sangam.rest.support.DocumentStore.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.LowCodeController.pages
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.LowCodeController.query
+      -> org.sangam.rest.adapter.jdbc.JdbcLowCodeAdapter.query
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.reads
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.LowCodeController.recordOperation
+      -> org.sangam.rest.adapter.jdbc.JdbcLowCodeAdapter.recordOperation
+      -> org.sangam.rest.adapter.jdbc.RestBackedDataObjects.operation
+      -> org.sangam.rest.adapter.jdbc.RestBackedDataObjects.connector
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.LowCodeController.records
+      -> org.sangam.rest.adapter.jdbc.JdbcLowCodeAdapter.records
+      -> org.sangam.rest.adapter.jdbc.RestBackedDataObjects.list
+      -> org.sangam.rest.adapter.jdbc.RestBackedDataObjects.connector
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsConsoleController.dashboard
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.dashboard
+      -> org.sangam.server.acceptance.resilience.T08PoisonOutboxIT.lambda$orderedParkBlockAndRequeue$12
+      -> org.sangam.server.acceptance.resilience.T08PoisonOutboxIT.state
+org.sangam.rest.web.OpsConsoleController.inbox
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.inbox
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsConsoleController.incidentPreview
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.incidentPreview
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.openOperationIds
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsConsoleController.jobStacktrace
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.jobStacktrace
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsConsoleController.jobSummary
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.jobSummary
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsConsoleController.notificationFailures
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.notificationFailures
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.openFailures
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsConsoleController.topics
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.topics
+      -> org.sangam.rest.adapter.operaton.OperatonOpsConsoleAdapter.backlog
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsConsoleController.workers
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.batch
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.batch
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.requireBatch
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.batchItems
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.batchItems
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.batches
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.batches
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.cleanupStatus
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.cleanupStatus
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsController.incident
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.incident
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsController.incidents
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.incidents
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsController.jobs
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.jobs
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.OpsController.outbox
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.outbox
+      -> org.sangam.rest.adapter.jdbc.JdbcReconciliationSupport.outbox
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.outboxStats
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.outboxStats
+      -> org.sangam.rest.adapter.jdbc.JdbcReconciliationSupport.stats
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.reconciliation
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.reconciliation
+      -> org.sangam.rest.adapter.jdbc.JdbcReconciliationSupport.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.OpsController.reconciliationItem
+      -> org.sangam.rest.adapter.operaton.OperatonOpsAdapter.reconciliationItem
+      -> org.sangam.rest.adapter.jdbc.JdbcReconciliationSupport.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackDocumentSlotsController.documentSlots
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackagePromotionController.envBindings
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.envBindings
+      -> org.sangam.rest.adapter.jdbc.JdbcEnvBindings.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackagePromotionController.export
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.export
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackagePromotionController.signatures
+      -> org.sangam.rest.adapter.jdbc.JdbcPackageAdapter.signatures
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackageToolsController.comments
+      -> org.sangam.rest.adapter.operaton.OperatonPackageToolsAdapter.comments
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PackageToolsController.gitStatus
+      -> org.sangam.rest.adapter.operaton.OperatonPackageToolsAdapter.gitStatus
+      -> org.sangam.rest.support.DocumentStore.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PortalController.application
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.application
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.requireOwn
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.variables
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.PortalController.applications
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.applications
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.PortalController.grievances
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.grievances
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PortalController.notifications
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PortalController.outcome
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.outcome
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.requireOwn
+      -> org.sangam.rest.adapter.operaton.OperatonPortalAdapter.variables
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.PortalController.serviceForm
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.effective
+      -> org.sangam.rest.adapter.operaton.OperatonFormAdapter.customFieldsInForce
+      -> org.sangam.rest.support.BusinessDates.today
+      -> org.sangam.rest.support.BusinessDates.clock
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.PortalController.serviceNotice
+      -> org.sangam.rest.compliance.PortalComplianceAdapter.notice
+      -> org.sangam.rest.compliance.PortalComplianceAdapter.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PortalController.services
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PowerTableController.get
+      -> org.sangam.rest.adapter.jdbc.JdbcPowerTableAdapter.get
+      -> org.sangam.rest.adapter.jdbc.JdbcPowerTableAdapter.activateDue
+      -> org.sangam.rest.support.TxSupport.runInTx
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.PowerTableController.list
+      -> org.sangam.rest.adapter.jdbc.JdbcPowerTableAdapter.list
+      -> org.sangam.rest.adapter.jdbc.JdbcPowerTableAdapter.activateDue
+      -> org.sangam.rest.support.TxSupport.runInTx
+      -> org.sangam.server.restadapter.MessageCaptureCorrelationKeyH2Test$1.inTxWithStatus
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ProcessContinuationController.chain
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ProcessController.activityTree
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.activityTree
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.requireRuntime
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.adHocState
+      -> org.sangam.server.bridge.PortsDynamicBridge.adHocState
+      -> org.sangam.server.bridge.PortsDynamicBridge.state
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.attachments
+      -> org.sangam.server.bridge.PortsDocumentBridge.list
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.definition
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.definition
+      -> org.sangam.rest.adapter.operaton.OperatonProcessDefinitions.get
+      -> org.sangam.rest.adapter.operaton.OperatonProcessDefinitions.mapDefinition
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.definitionXml
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.definitionXml
+      -> org.sangam.rest.adapter.operaton.OperatonProcessDefinitions.xml
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.definitions
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ProcessController.get
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.get
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.links
+      -> org.sangam.rest.adapter.operaton.OperatonLinkAdapter.links
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.ProcessController.list
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.page
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.variables
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.variables
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.ProcessController.versions
+      -> org.sangam.rest.adapter.operaton.OperatonProcessAdapter.versions
+      -> org.sangam.rest.adapter.jdbc.JdbcAuditAdapter.search
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.RegistryController.get
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.RegistryController.list
+      -> org.sangam.rest.adapter.jdbc.JdbcRegistryAdapter.list
+      -> org.sangam.rest.adapter.jdbc.JdbcRegistryAdapter.bucket
+      -> org.sangam.rest.adapter.jdbc.DocMap.<init>
+      -> org.sangam.server.config.NotificationSentWiringH2Test.<init>
+      -> org.sangam.core.layer.Jdbc.update
+org.sangam.rest.web.TaskController.attachments
+      -> org.sangam.server.bridge.PortsDocumentBridge.list
+      -> org.sangam.server.bridge.PortsErrors.call
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskController.comments
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.comments
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.requireVisible
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskController.form
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.form
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.requireVisible
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskController.get
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.get
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.detail
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.reads
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskController.list
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.list
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.reads
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskController.variables
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.variables
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.requireVisible
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.TaskFilterController.get
+      -> org.sangam.rest.adapter.jdbc.JdbcTaskFilterAdapter.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TaskFilterController.list
+      -> org.sangam.rest.adapter.jdbc.JdbcTaskFilterAdapter.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TeamController.taskGroups
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TenantCustomFieldController.list
+      -> org.sangam.rest.extension.TenantCustomFieldRegistry.history
+      -> org.sangam.rest.adapter.jdbc.JdbcTenantCustomFieldStore.history
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TenantCustomFieldController.versions
+      -> org.sangam.rest.extension.TenantCustomFieldRegistry.versions
+      -> org.sangam.rest.adapter.jdbc.JdbcTenantCustomFieldStore.versions
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TenantMigrationController.inventory
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.TestModeClockController.getTestClock
+      -> org.sangam.rest.web.TestModeClockController.requireAdmin
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.WorkStepController.get
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.inFencedWork
+      -> org.sangam.engine.OperatonEngineAdapter.leaseOf
+org.sangam.rest.web.WorkStepController.list
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.operationIdOfWork
+      -> org.sangam.engine.OperatonEngineAdapter.leaseOf
+org.sangam.rest.web.WorkspaceController.candidates
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.candidates
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.internalDetail
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.detail
+      -> org.sangam.rest.adapter.operaton.OperatonTaskAdapter.reads
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.caseComments
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.caseComments
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.scopeTenant
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.diff
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.diff
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.processInstanceOf
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.fieldVisits
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.fieldVisits
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.lifecycle
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.lifecycle
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.me
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.me
+      -> org.sangam.server.acceptance.resilience.T08PoisonOutboxIT.lambda$orderedParkBlockAndRequeue$17
+      -> org.sangam.server.acceptance.resilience.T08PoisonOutboxIT.state
+org.sangam.rest.web.WorkspaceController.myDelegations
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.myDelegations
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.myAssignments
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.WorkspaceController.notifications
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.notifications
+      -> org.sangam.rest.support.DocumentStore.all
+      -> org.sangam.rest.support.DocumentStore.list
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.rest.web.WorkspaceController.participants
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.participants
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.applicantOf
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.startCatalogue
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.startCatalogue
+      -> org.sangam.rest.adapter.operaton.OperatonSupport.readCall
+      -> org.sangam.rest.adapter.operaton.OperatonAnalyticsAdapter.lambda$summary$1
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.rest.web.WorkspaceController.taskCounts
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.taskCounts
+      -> org.sangam.rest.adapter.operaton.OperatonWorkspaceAdapter.myAssignments
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.BreakGlassController.list
+      -> org.sangam.server.web.BreakGlassController.rtx
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.CellParkedInboundController.get
+      -> org.sangam.integration.inbox.PoisonInbound.parked
+      -> org.sangam.integration.inbox.PoisonInbound.parkedWhere
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.CellParkedInboundController.list
+      -> org.sangam.integration.inbox.PoisonInbound.listParked
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.CellTenantAdminController.checksum
+      -> org.sangam.server.bridge.CellTenantMover.checksum
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.CellTenantAdminController.download
+      -> org.sangam.server.bridge.CellTenantMover.openExport
+      -> org.sangam.rest.support.DocumentStore.get
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.CellTenantAdminController.drainStatus
+      -> org.sangam.server.bridge.CellTenantMover.drainStatus
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.DscCertificateController.get
+      -> org.sangam.server.web.DscCertificateController.refusals
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.DscCertificateController.list
+      -> org.sangam.integration.dsc.DscEnrolment.withStatus
+      -> org.sangam.integration.dsc.JdbcDscCertificateEnrolments.withStatus
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.DscCertificateController.mine
+      -> org.sangam.integration.dsc.DscEnrolment.mine
+      -> org.sangam.integration.dsc.JdbcDscCertificateEnrolments.ofPrincipal
+      -> org.sangam.server.metrics.SangamMetricsGaugesTest$1.read
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.OnboardingController.export
+      -> org.sangam.server.web.OnboardingController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.OnboardingController.get
+      -> org.sangam.server.web.OnboardingController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.OnboardingController.list
+      -> org.sangam.server.web.OnboardingController.svc
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.PackLifecycleController.installed
+      -> org.sangam.server.web.PackLifecycleController.admin
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.PluginAdminController.audit
+      -> org.sangam.server.web.PluginAdminController.admin
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.PluginAdminController.list
+      -> org.sangam.server.web.PluginAdminController.admin
+      -> org.sangam.rest.port.PermissionPort.require
+      -> org.sangam.server.bridge.SecurityPermissionBridge.has
+      -> org.sangam.server.bridge.SecurityPermissionBridge.gate
+      -> org.sangam.server.web.DscCertificateControllerTest$1.withReadConnection
+      -> org.sangam.rest.support.EngineTxSupport.lambda$inTxWithStatus$0
+      -> org.sangam.server.host.SpringTxSupportAfterCommitH2Test.lambda$insert$0
+org.sangam.server.web.PromotionController.export
+      -> org.sangam.server.web.PromotionController.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.getGroup
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.getUser
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.listGroups
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.listUsers
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.resourceTypes
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.schemas
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.ScimController.serviceProviderConfig
+      -> org.sangam.server.web.ScimController.guarded
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15
+org.sangam.server.web.SharedDeploymentController.list
+      -> org.sangam.server.bridge.SharedDeploymentBridge.list
+      -> org.sangam.server.bridge.SharedDeploymentBridge.call
+      -> org.sangam.rest.adapter.operaton.EngineAdapterWorkAdapter.lambda$outcomeUnknown$15

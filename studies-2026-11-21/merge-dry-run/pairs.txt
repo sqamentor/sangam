@@ -1,0 +1,22 @@
+sandbox-bill merged onto base: tree=82956a4ab05a516c4c65fe722aa8ab6f91372953 commit=0db84b9e8d49b62a802ed08a273282f02535daa7
+PAIR office-fc x sandbox-bill => CLEAN
+PAIR office-fc x packs-boot => CLEAN
+PAIR office-fc x seat-left => CONFLICT tree=45bd3aca131cb31253fcc62c830aa334b4c10f59 files: sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonTaskAdapter.java
+PAIR office-fc x parked-dec => CLEAN
+PAIR office-fc x loader-walk => CLEAN
+PAIR office-fc x menu-guard => CLEAN
+PAIR sandbox-bill x packs-boot => CONFLICT tree=67e75f2ca3edfbcd249662ed2aacd6626abb2922 files: sangam/sangam-server/src/test/java/org/sangam/server/deploy/PacksOfBootstrapTenantAgainstServerTest.java
+PAIR sandbox-bill x seat-left => CLEAN
+PAIR sandbox-bill x parked-dec => CLEAN
+PAIR sandbox-bill x loader-walk => CLEAN
+PAIR sandbox-bill x menu-guard => CLEAN
+PAIR packs-boot x seat-left => CONFLICT tree=db75fec29fde467de81543255e1ae85722dfbde9 files: sangam/docs/records/CONTRACT-REGISTER.md
+PAIR packs-boot x parked-dec => CONFLICT tree=8d81ea74407b396e1ed193b98e774d2e352d6813 files: sangam/sdks/codegen/surface-manifest.json; sangam/sdks/python/src/sangam_sdk/generated/models.py
+PAIR packs-boot x loader-walk => CLEAN
+PAIR packs-boot x menu-guard => CLEAN
+PAIR seat-left x parked-dec => CONFLICT tree=bda0ad8a7c6c8d8d36f5527172f76b0ecf8da342 files: sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonFormAdapter.java
+PAIR seat-left x loader-walk => CLEAN
+PAIR seat-left x menu-guard => CLEAN
+PAIR parked-dec x loader-walk => CLEAN
+PAIR parked-dec x menu-guard => CLEAN
+PAIR loader-walk x menu-guard => CLEAN

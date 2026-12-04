@@ -1,0 +1,2 @@
+io.github.sqamentor:sangam-control-plane:jar:0.1.0-SNAPSHOT
+\- com.zaxxer:HikariCP:jar:6.3.0:compile

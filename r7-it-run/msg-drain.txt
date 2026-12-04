@@ -1,0 +1,14 @@
+UnverifiedPaymentVendorIT counts audits in AUDIT_PENDING and AUDIT_EVENT (drain race)
+
+The test counted the decision-141 audit rows in AUDIT_PENDING only. The SL-133
+PendingAuditDrainer moves each row to AUDIT_EVENT asynchronously (insert and delete
+in one transaction), so a drain between the action and the count gave 0 rows:
+PostgreSQL after-388 run, line 204 "expected 1 but was 0". The helper counts the
+tenant's rows of the event type in both tables, so the assertion holds whether or
+not the drain ran and still fails when no audit is written.
+
+Before: r7-it-postgres-after388-20261116-102456.log (4 passed, 1 failed).
+After: r7-it-postgres-after389-20261116-113729.log and
+r7-it-oracle-after389-20261116-113731.log (5/0 each).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

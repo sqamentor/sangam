@@ -1,0 +1,7 @@
+GPF advance | steps=sn_sanction, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_ | seats=HOO, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, A | ended=false
+re-appropriation | steps=ra_fa, sn_sanction | seats=FA-1, CAA | ended=true
+leave | steps=sn_sanction, time-passes:lv_leaveEnds, lv_joining | seats=CONTROLLING, citizen | ended=true
+GPF advance, statement line arrives late | steps=sn_sanction, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_dealing, pc_aao, pc_pao, pc_distribute, pc_ | seats=HOO, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, AAO-1, PAO-1, BD-1, DH-1, A | ended=false
+budget distribution | steps=sc_scrutiny, sn_sanction | seats=DH-1, PAO-1 | ended=true
+budget formulation | steps=bf_fa, sn_sanction, message:sangam.ifms.appropriationVoted | seats=FA-1, CAA | ended=true
+pension sanction | steps=sc_scrutiny, ps_verify, sn_sanction | seats=PENSION-CLERK, HOO-P, HOO | ended=true

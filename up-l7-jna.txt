@@ -1,0 +1,21 @@
+io.github.sqamentor:sangam-engine:jar:0.1.0-SNAPSHOT
+\- org.testcontainers:testcontainers-postgresql:jar:2.0.5:test
+   \- org.testcontainers:testcontainers-jdbc:jar:2.0.5:test
+      \- org.testcontainers:testcontainers-database-commons:jar:2.0.5:test
+         \- org.testcontainers:testcontainers:jar:2.0.5:test
+            \- com.github.docker-java:docker-java-transport-zerodep:jar:3.7.1:test
+               \- net.java.dev.jna:jna:jar:5.18.1:test
+io.github.sqamentor:sangam-ops:jar:0.1.0-SNAPSHOT
+\- org.testcontainers:testcontainers-postgresql:jar:2.0.5:test
+   \- org.testcontainers:testcontainers-jdbc:jar:2.0.5:test
+      \- org.testcontainers:testcontainers-database-commons:jar:2.0.5:test
+         \- org.testcontainers:testcontainers:jar:2.0.5:test
+            \- com.github.docker-java:docker-java-transport-zerodep:jar:3.7.1:test
+               \- net.java.dev.jna:jna:jar:5.18.1:test
+io.github.sqamentor:sangam-server:jar:0.1.0-SNAPSHOT
+\- org.testcontainers:testcontainers-postgresql:jar:2.0.5:test
+   \- org.testcontainers:testcontainers-jdbc:jar:2.0.5:test
+      \- org.testcontainers:testcontainers-database-commons:jar:2.0.5:test
+         \- org.testcontainers:testcontainers:jar:2.0.5:test
+            \- com.github.docker-java:docker-java-transport-zerodep:jar:3.7.1:test
+               \- net.java.dev.jna:jna:jar:5.18.1:test

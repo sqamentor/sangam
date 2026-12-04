@@ -1,0 +1,17 @@
+-------------------------------------------------------------------------------
+Test set: org.sangam.packs.StartCatalogueStartFormTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 45.79 s <<< FAILURE! -- in org.sangam.packs.StartCatalogueStartFormTest
+org.sangam.packs.StartCatalogueStartFormTest.everyCatalogueProcessStartsFromItsStartForm -- Time elapsed: 19.12 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+150 started from the catalogue; failures:
+sangam-up17-prior-auth (form sangam:up17-prior-authorisation/request): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule.
+sangam-up18-capa (form sangam:up18-capa/nc): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule.
+sangam-up19-clm (form sangam:up19-contract-lifecycle/request): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule. ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at org.sangam.packs.StartCatalogueStartFormTest.everyCatalogueProcessStartsFromItsStartForm(StartCatalogueStartFormTest.java:136)
+

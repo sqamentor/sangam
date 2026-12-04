@@ -1,0 +1,2 @@
+random v4 UUIDs=1000000 flagged=1307 rate=1 in 765 first=bc78f235-3954-4966-9421-978c4d7c30b7
+UUIDv7 of 2026-11-22: n=1000000 flagged=880 rate=1 in 1136 with_12_contiguous_digits=297 first=01a201d8-2677-7429-9311-eb5a3fb0068e

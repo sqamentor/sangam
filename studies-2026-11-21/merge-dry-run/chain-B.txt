@@ -1,0 +1,11 @@
+STEP 1 sandbox-bill tip=0524cddc46836f11ae646a62ce200585d1817cf0 prev=42439c36f6dd1f425d8a313cfa25fd980ab06254 => CLEAN tree=82956a4ab05a516c4c65fe722aa8ab6f91372953 commit=923d34cccd2aca297e4b1ce0d14251e4910f8846
+STEP 2 packs-boot tip=bbc6a7e47baad5d70816a04be891521e3da63c07 prev=923d34cccd2aca297e4b1ce0d14251e4910f8846 => CONFLICT tree=321a28127a7e7889979ed94abc6a71fc7256c5f2 (lane left out; chain continues from 923d34cccd2aca297e4b1ce0d14251e4910f8846)
+    conflicted: sangam/sangam-server/src/test/java/org/sangam/server/deploy/PacksOfBootstrapTenantAgainstServerTest.java
+    msg: CONFLICT (content): Merge conflict in sangam/sangam-server/src/test/java/org/sangam/server/deploy/PacksOfBootstrapTenantAgainstServerTest.java
+STEP 3 seat-left tip=926c97ceafe30184401842666f7e7dfeaa9a88ee prev=923d34cccd2aca297e4b1ce0d14251e4910f8846 => CLEAN tree=1c27fcbe3a4b791e25ef9066f54d5b9c3f0d0e5d commit=8567e1336870231a927d14b156e3023c761ea611
+STEP 4 parked-dec tip=1cc66b2f72c8abf25f22915f02c7545c3c4eee0e prev=8567e1336870231a927d14b156e3023c761ea611 => CONFLICT tree=23d09ccb8265120d0feff0f346b13f30a5d90851 (lane left out; chain continues from 8567e1336870231a927d14b156e3023c761ea611)
+    conflicted: sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonFormAdapter.java
+    msg: CONFLICT (content): Merge conflict in sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonFormAdapter.java
+STEP 5 loader-walk tip=8690ade9a8e7ce6a96a68c0250528518b936bfac prev=8567e1336870231a927d14b156e3023c761ea611 => CLEAN tree=41f1e52de94155911132050a948b60ffef36d04b commit=e5e1934c87798a975c86ab8fbf0e0f2ec869bc79
+STEP 6 menu-guard tip=7c5776113c1d3a519a5c7565149615d846fc89a2 prev=e5e1934c87798a975c86ab8fbf0e0f2ec869bc79 => CLEAN tree=3f331eaadc033b3769c54b532a37efaa301a2abb commit=e581c4f94670168ef6d77e4b8b2f51671163f6fb
+FINAL B commit=e581c4f94670168ef6d77e4b8b2f51671163f6fb

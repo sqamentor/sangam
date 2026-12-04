@@ -1,0 +1,3967 @@
+OK: no source file is hidden by .gitignore
+  CI_EXEMPT (decision 411): 7c404f193daa -> refs/heads/ci/e28-c98973db-7c404f (test-only branch, logged)
+remote: 
+remote: Create a pull request for 'ci/e28-c98973db-7c404f' on GitHub by visiting:        
+remote:      https://github.com/sqamentor/sangam/pull/new/ci/e28-c98973db-7c404f        
+remote: 
+To https://github.com/sqamentor/sangam.git
+ * [new branch]        7c404f193daae3157c890c8a3a71a9605dc206d7 -> ci/e28-c98973db-7c404f
+pushed ci/e28-c98973db-7c404f at 7c404f193daae3157c890c8a3a71a9605dc206d7
+run id 44890918414 (resume with --attach 44890918414)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push less than a minute ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 4 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 4 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 5 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 5 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 6 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 6 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 7 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 7 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 8 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 8 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 9 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 10 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 10 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 11 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 11 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 12 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 12 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+* Build + unit tests (H2) (ID 136809332558)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 13 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 13 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 14 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 14 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 15 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 15 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 16 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 16 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 17 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+* IT postgres (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  * Integration tests on postgres
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 17 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 18 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 18 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 19 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 20 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 20 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 21 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 21 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 22 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 22 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 23 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 23 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 24 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 24 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 25 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 25 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 26 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 26 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 27 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 27 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 28 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 28 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 29 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 29 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 30 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 31 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 31 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 32 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 32 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 33 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 33 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 34 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 34 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 35 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 35 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 36 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 36 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 37 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 37 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 38 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 38 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 39 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 39 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 40 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 40 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 41 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 42 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 42 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 43 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 43 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 44 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 44 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 45 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 45 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 46 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 46 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 47 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 47 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Build + unit tests (H2) (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Maven verify (unit tests on H2)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Reports
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+✓ ci/e28-c98973db-7c404f ci-lanes · 44890918414
+Triggered via push about 48 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 136806314851)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Maven dependencies (cache writer) in 12m24s (ID 136806357298)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- UI unit tests + Playwright Chromium in 0s (ID 136806358518)
+✓ IT postgres in 4m55s (ID 136809332529)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Vendor terms accepted by the operator (decision 122)
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  - Free disk space for large DB images
+  ✓ Pull database image (timed)
+  ✓ Integration tests on postgres
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+✓ Build + unit tests (H2) in 35m30s (ID 136809332558)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  ✓ Maven verify (unit tests on H2)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Reports
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+level 2 GitHub: https://github.com/sqamentor/sangam/actions/runs/44890918414
+  branch ci/e28-c98973db-7c404f commit 7c404f193daae3157c890c8a3a71a9605dc206d7 (HEAD c98973db5b7a5bc354c5dc066c60f5e3cffbe6b0)
+  conclusion success, 2026-11-21T09:43:25Z -> 2026-11-21T10:31:37Z
+  job Plan                                     success      0.1 min
+  job Maven dependencies (cache writer)        success     12.4 min
+  job UI unit tests + Playwright Chromium      skipped      0.0 min
+  job IT postgres                              success      4.9 min
+  job Build + unit tests (H2)                  success     35.5 min
+  build-reports surefire                   tests=6067 failures=0 errors=0 skipped=11
+  it-postgres-reports failsafe             tests=86 failures=0 errors=0 skipped=2
+  reports in D:\sgw\e28-evidence\ci\gh-44890918414

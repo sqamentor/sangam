@@ -1,0 +1,11 @@
+bc87dc298d8c6c35177f10f9f5447c323f75a4bf9163f83f653fb44e24f6dfb3  sangam/deploy/demo/README.md
+88499282c7905c547476e1139c964eefe2768bd0b298b9b9b7b73b260668eee0  sangam/docs/INTEGRATION-GUIDE.md
+c508e2cc5af37c2092ed511b67be510765b63aa59bb9d0d4619f2fab704e0073  sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonProcessAdapter.java
+10b1fc64916c49a1d3c600c3ca6b3a521c187504ec2f3e4535aa39830c41477f  sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonProcessDefinitions.java
+22c04d9221e35374455c07eb6a2d0d8d3d93105a3e771c8c4e5a7d563a98a213  sangam/sangam-server/src/main/java/org/sangam/server/bridge/PacksTenantDeployer.java
+51b488d8568e16e68a928953025e2815869d6d2277ae5adb48fc8c27391be1b9  sangam/sangam-server/src/main/java/org/sangam/server/config/FirstAdminBootstrap.java
+85ba8bec300171e8d704a92caa0a23874563a72f8d6362dc972b989592a754be  sangam/sangam-server/src/main/java/org/sangam/server/config/PacksWiring.java
+a98acd9281772b493e2a76c8bc1991a1b1c0a1a1aff65880734a45474241e495  sangam/sangam-server/src/test/java/org/sangam/server/config/PacksProvisioningHookTest.java
+8f6affcd110de5bfefd43f93c70f74f91f2399300435d7f2ad30ef3cf9b2cc0b  sangam/sangam-server/src/test/java/org/sangam/server/config/PacksStartupDeploymentTest.java
+15de157d1c806db2ce1a894a08c6f2003c0c9b5f3140b3426f667da2a6b5a230  sangam/sangam-server/src/test/java/org/sangam/server/deploy/PacksOfBootstrapTenantAgainstServerTest.java
+c6e37cabff19b010692c3b9d545a7e84da01874ccb24a63580057e9e675f7c3b  sangam/sangam-server/src/test/java/org/sangam/server/restadapter/ProcessStartNotFoundH2Test.java

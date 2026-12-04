@@ -1,0 +1,982 @@
+{
+ "visited": [
+  "/",
+  "/tasks",
+  "/tasks/filters",
+  "/welcome",
+  "/m/ai",
+  "/m/channels",
+  "/modeller/tools",
+  "/ops/tools",
+  "/admin/plugins",
+  "/account",
+  "/ops/engine",
+  "/ops/task-dashboard",
+  "/admin/engine",
+  "/admin/config",
+  "/admin/onboarding",
+  "/admin/packs",
+  "/admin/custom-fields",
+  "/admin/bulk",
+  "/admin/security-defaults",
+  "/admin/dsc-certificates",
+  "/my/dsc-certificates",
+  "/modeller/compatibility",
+  "/m/registry",
+  "/m/resources",
+  "/m/queues",
+  "/m/rosters",
+  "/m/case-files",
+  "/m/committees",
+  "/m/references",
+  "/m/ledger",
+  "/m/billing",
+  "/m/programmes",
+  "/m/field",
+  "/m/geo",
+  "/m/compliance",
+  "/start",
+  "/cases",
+  "/my/delegations",
+  "/notifications",
+  "/field",
+  "/ops",
+  "/ops/processes",
+  "/ops/cases",
+  "/ops/decisions",
+  "/ops/incidents",
+  "/ops/reconciliation",
+  "/ops/batches",
+  "/ops/migration",
+  "/ops/jobs",
+  "/ops/outbox",
+  "/ops/workers",
+  "/ops/events",
+  "/ops/notifications",
+  "/ops/deployments",
+  "/ops/cleanup",
+  "/ops/debugger",
+  "/ops/audit-log",
+  "/admin/tenants",
+  "/admin/org",
+  "/admin/seats",
+  "/admin/assignments",
+  "/admin/delegations",
+  "/admin/policies",
+  "/admin/sod",
+  "/admin/users",
+  "/admin/groups",
+  "/admin/idp",
+  "/admin/principals",
+  "/admin/services",
+  "/admin/sla",
+  "/admin/routing",
+  "/admin/templates",
+  "/admin/channels",
+  "/admin/agents",
+  "/admin/retention",
+  "/modeller",
+  "/modeller/review",
+  "/modeller/data-objects",
+  "/modeller/pages",
+  "/modeller/assess",
+  "/analytics",
+  "/analytics/mining",
+  "/analytics/reports",
+  "/analytics/alerts",
+  "/analytics/agents",
+  "/audit",
+  "/audit/exports",
+  "/documents",
+  "/portal",
+  "/portal/applications",
+  "/portal/grievances",
+  "/portal/consents",
+  "/portal/notices",
+  "/help/accessibility",
+  "/help/about",
+  "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+  "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+  "/audit/timeline/",
+  "/ops/incidents?processDefinitionKey=sangam-asset-lifecycle",
+  "/ops/instances/dff874bc-e16e-11f1-b8e0-98fa9b647887",
+  "/audit/timeline/SCAN-all-sangam-asset-lifecycle"
+ ],
+ "findings": [
+  {
+   "kind": "ui-title",
+   "page": "/modeller/tools",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/account",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "console",
+   "page": "/account",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "http",
+   "page": "/account",
+   "status": 404,
+   "method": "GET",
+   "url": "/engine-rest/user/dev-admin/profile",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"UserNotFoundException\",\"message\":\"User with id dev-admin does not exist\",\"code\":null}"
+  },
+  {
+   "kind": "http",
+   "page": "/account",
+   "status": 404,
+   "method": "GET",
+   "url": "/engine-rest/user/dev-admin/profile",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"UserNotFoundException\",\"message\":\"User with id dev-admin does not exist\",\"code\":null}"
+  },
+  {
+   "kind": "ui",
+   "page": "/account",
+   "text": "Not available for your current seatNot FoundRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/admin/engine [tab Test clock]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "console",
+   "page": "/admin/engine [tab Test clock]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "http",
+   "page": "/admin/engine [tab Test clock]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/test-mode/clock",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"route /api/v1/test-mode/clock was not found or is not visible to you\",\"instance\":\"/api/v1/test-mode/clock\",\"code\":\"NOT_FOUND\",\"traceId\":\"d52540db9dae14eade3b396efcb0c560\",\"resource\":\"route\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/admin/engine [tab Test clock]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/test-mode/clock",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"route /api/v1/test-mode/clock was not found or is not visible to you\",\"instance\":\"/api/v1/test-mode/clock\",\"code\":\"NOT_FOUND\",\"traceId\":\"9f71abd76021d3cfacf75562317ff0d6\",\"resource\":\"route\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/admin/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "http",
+   "page": "/admin/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/admin/dsc/certificates?status=PENDING",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/admin/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"b7fe7"
+  },
+  {
+   "kind": "console",
+   "page": "/admin/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "http",
+   "page": "/admin/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/admin/dsc/certificates?status=PENDING",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/admin/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"35985"
+  },
+  {
+   "kind": "console",
+   "page": "/my/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "console",
+   "page": "/my/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "http",
+   "page": "/my/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/me/dsc/certificates",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/me/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"654025d5"
+  },
+  {
+   "kind": "http",
+   "page": "/my/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/me/dsc/certificates",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/me/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"9a065796"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/compatibility",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/m/registry [tab Pending transfers]",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/registry [tab Pending transfers]",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/registry/custody/transfers/pending?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Required request parameter 'toCustodian' for method parameter type String is not present\",\"instance\":\"/error\",\"code\":\"VALIDATION_FAILED\",\"traceId\":\"e953b16d40240744ea841d55d25157e2\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/registry [tab Pending transfers]",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/registry [tab Pending transfers]",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/registry/custody/transfers/pending?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Required request parameter 'toCustodian' for method parameter type String is not present\",\"instance\":\"/error\",\"code\":\"VALIDATION_FAILED\",\"traceId\":\"3c2c0e1f95a204b136fffd9fac9fca8f\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/rosters [tab Swaps]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "console",
+   "page": "/m/rosters [tab Swaps]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/rosters [tab Swaps]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/rosters/swaps?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"roster period not found: null\",\"instance\":\"/api/v1/rosters/swaps\",\"code\":\"NOT_FOUND\",\"traceId\":\"7a1cc4e7da5c4333c4f544b3aca823dd\",\"category\":\"NOT_FOUND\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/m/rosters [tab Swaps]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/rosters/swaps?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"roster period not found: null\",\"instance\":\"/api/v1/rosters/swaps\",\"code\":\"NOT_FOUND\",\"traceId\":\"b84ebd193e28434a3130f0ea28f9258a\",\"category\":\"NOT_FOUND\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/rosters [tab Swaps]",
+   "text": "Not available for your current seatroster period not found: nullReference: b84ebd193e28434a3130f0ea28f9258aRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/committees [tab Action items]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/committees [tab Action items]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/action-items",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on COMMITTEE not permitted\",\"instance\":\"/api/v1/action-items\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"7df6b53f1c326308a7bb745275ea819f\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/committees [tab Action items]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/committees [tab Action items]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/action-items",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on COMMITTEE not permitted\",\"instance\":\"/api/v1/action-items\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"587ea6e2fbdcc8b4c2585f3923d766c6\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/committees [tab Action items]",
+   "text": "Not available for your current seatREAD on COMMITTEE not permittedReference: 587ea6e2fbdcc8b4c2585f3923d766c6Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/references [tab Pendency]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/references [tab Pendency]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/references/pendency",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on CASE_REFERENCE not permitted\",\"instance\":\"/api/v1/references/pendency\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"e63019f4062b20a38c7b7e84b6ee9869\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/references [tab Pendency]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/references [tab Pendency]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/references/pendency",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on CASE_REFERENCE not permitted\",\"instance\":\"/api/v1/references/pendency\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"5b732ca9ef9f4f44a343d486a5f6169e\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/references [tab Pendency]",
+   "text": "Not available for your current seatREAD on CASE_REFERENCE not permittedReference: 5b732ca9ef9f4f44a343d486a5f6169eRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Reporting periods]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-periods",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-periods\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"a0977b29347cef1b062cf3e5ec6c4071\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Reporting periods]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-periods",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-periods\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"ebff1afa35cc96104cedd1afa1d12b09\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Not available for your current seatREAD on PROGRAMME not permittedReference: ebff1afa35cc96104cedd1afa1d12b09Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Variance alerts]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-alerts",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-alerts\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"dd6718e5fc2874fcd0aff7b495115372\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Variance alerts]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-alerts",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-alerts\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"1f3ee52eac7bc33bd651d2fad4a5b458\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Not available for your current seatREAD on PROGRAMME not permittedReference: 1f3ee52eac7bc33bd651d2fad4a5b458Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Programme configuration]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-config/history",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"ADMIN on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-config/history\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"8f2682ca8b3f08dd075fcd55738f2424\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Programme configuration]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-config/history",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"ADMIN on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-config/history\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"1e47217b8420644773cb4d232ddb7f1a\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Not available for your current seatADMIN on PROGRAMME not permittedReference: 1e47217b8420644773cb4d232ddb7f1aRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance [tab Evidence]",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance [tab Evidence]",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance [tab Evidence]",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance [tab Evidence]",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/decisions",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/decisions",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/history/decisions?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/filter-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processInstanceId or caseInstanceId is required for variable and decision history\",\"instance\":\"/api/v1/history/decisions\",\"code\":\"FILTER_REQUIRED\",\"traceId\":\"ed79700a5f9b69d563c8e6651b8610ac\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/decisions",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/decisions",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/history/decisions?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/filter-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processInstanceId or caseInstanceId is required for variable and decision history\",\"instance\":\"/api/v1/history/decisions\",\"code\":\"FILTER_REQUIRED\",\"traceId\":\"8cbf509c92106ea343b61a8d7864c942\"}"
+  },
+  {
+   "kind": "pageerror",
+   "page": "/admin/policies",
+   "text": "TypeError: Cannot read properties of undefined (reading 'join')"
+  },
+  {
+   "kind": "pageerror",
+   "page": "/admin/policies",
+   "text": "TypeError: Cannot read properties of undefined (reading 'join')"
+  },
+  {
+   "kind": "console",
+   "page": "/admin/policies",
+   "text": "The above error occurred in the <DataTable> component:\n\n    at DataTable (http://localhost:5273/src/components/ui.tsx:618:29)\n    at Policies (http://localhost:5273/src/areas/admin/Admin.tsx:1680:16)\n    at Guard (http://localhost:5273/src/app/App.tsx:188:18)\n    at RenderedRoute (http://localhost:5"
+  },
+  {
+   "kind": "pageerror",
+   "page": "/admin/policies",
+   "text": "TypeError: Cannot read properties of undefined (reading 'join')"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/review",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/data-objects",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/pages",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/assess",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/throughput?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/summary?from=2026-10-17&to=2026-11-16",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/sla?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/summary?from=2026-10-17&to=2026-11-16",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/sla?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/throughput?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "ui",
+   "page": "/analytics",
+   "text": "Please correct the highlighted fieldsMethod parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation."
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/reports",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/reports",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/reports",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/reports",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/reports",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/tasks?from=2026-10-17&to=2026-11-16",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/reports",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/reports/duration?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/reports",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/tasks?from=2026-10-17&to=2026-11-16",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/reports",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/reports/duration?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "ui",
+   "page": "/analytics/reports",
+   "text": "Please correct the highlighted fieldsMethod parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation."
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/agents",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/analytics/agents",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/agents",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/agents?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "http",
+   "page": "/analytics/agents",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/agents?from=2026-10-17&to=2026-11-16&bucket=day",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/validation-failed\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Method parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind"
+  },
+  {
+   "kind": "ui",
+   "page": "/analytics/agents",
+   "text": "Please correct the highlighted fieldsMethod parameter 'from': Failed to convert value of type 'java.lang.String' to required type 'java.time.Instant'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation."
+  },
+  {
+   "kind": "console",
+   "page": "/documents",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/documents",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/documents",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/documents?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/scope-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Give taskId, processInstanceId or caseInstanceId\",\"instance\":\"/api/v1/documents\",\"code\":\"SCOPE_REQUIRED\",\"traceId\":\"88f862e715d4762a22c59fc5f1570e7c\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/documents",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/documents?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/scope-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"Give taskId, processInstanceId or caseInstanceId\",\"instance\":\"/api/v1/documents\",\"code\":\"SCOPE_REQUIRED\",\"traceId\":\"63132c37d2c3b600804b3f1e40af5d5d\"}"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/applications",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/grievances",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/consents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/notices",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/activities",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/process-definition-key-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processDefinitionKey is required\",\"instance\":\"/api/v1/analytics/activities\",\"code\":\"PROCESS_DEFINITION_KEY_REQUIRED\",\"traceId\":\"716873e2f4d40582fb8f4325e84e1839\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "status": 406,
+   "method": "GET",
+   "url": "/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/http-406\",\"title\":\"Error\",\"status\":406,\"detail\":\"Error\",\"instance\":\"/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml\",\"code\":\"HTTP_406\",\"traceId\":\"dca0b8b96e650c07e12e765c433dac91\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/activities",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/process-definition-key-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processDefinitionKey is required\",\"instance\":\"/api/v1/analytics/activities\",\"code\":\"PROCESS_DEFINITION_KEY_REQUIRED\",\"traceId\":\"af5bdc735fa9a04a926730c736768f09\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "status": 406,
+   "method": "GET",
+   "url": "/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/http-406\",\"title\":\"Error\",\"status\":406,\"detail\":\"Error\",\"instance\":\"/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml\",\"code\":\"HTTP_406\",\"traceId\":\"edd760fcc237bacd2b5da22041818fc3\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Something went wrongErrorReference: edd760fcc237bacd2b5da22041818fc3"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887 [tab Running tokens]",
+   "text": "Something went wrongErrorReference: edd760fcc237bacd2b5da22041818fc3"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887 [tab History heatmap]",
+   "text": "Something went wrongErrorReference: edd760fcc237bacd2b5da22041818fc3"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887 [tab Duration]",
+   "text": "Something went wrongErrorReference: edd760fcc237bacd2b5da22041818fc3"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "status": 406,
+   "method": "GET",
+   "url": "/api/v1/process-definitions/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887/xml",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/http-406\",\"title\":\"Error\",\"status\":406,\"detail\":\"Error\",\"instance\":\"/api/v1/process-definitions/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887/xml\",\"code\":\"HTTP_406\",\"traceId\":\"ac938ac918fcdc5fd5cf4579afcf3827\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/activities",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/process-definition-key-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processDefinitionKey is required\",\"instance\":\"/api/v1/analytics/activities\",\"code\":\"PROCESS_DEFINITION_KEY_REQUIRED\",\"traceId\":\"18e3b94eb5b7add69fc8b16a02fd252f\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "status": 406,
+   "method": "GET",
+   "url": "/api/v1/process-definitions/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887/xml",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/http-406\",\"title\":\"Error\",\"status\":406,\"detail\":\"Error\",\"instance\":\"/api/v1/process-definitions/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887/xml\",\"code\":\"HTTP_406\",\"traceId\":\"8b6dfb51c63e915eee945f0ae1515380\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "status": 400,
+   "method": "GET",
+   "url": "/api/v1/analytics/activities",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/process-definition-key-required\",\"title\":\"Bad request\",\"status\":400,\"detail\":\"processDefinitionKey is required\",\"instance\":\"/api/v1/analytics/activities\",\"code\":\"PROCESS_DEFINITION_KEY_REQUIRED\",\"traceId\":\"5a51e26d931128cec249b537818abd35\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887",
+   "text": "Something went wrongErrorReference: 8b6dfb51c63e915eee945f0ae1515380"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887 [tab Running tokens]",
+   "text": "Something went wrongErrorReference: 8b6dfb51c63e915eee945f0ae1515380"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887 [tab History heatmap]",
+   "text": "Something went wrongErrorReference: 8b6dfb51c63e915eee945f0ae1515380"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/processes/sangam-audit-inspection%3A1%3A63e087d2-e16d-11f1-b8e0-98fa9b647887 [tab Duration]",
+   "text": "Something went wrongErrorReference: 8b6dfb51c63e915eee945f0ae1515380"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/audit/timeline/",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/instances/dff874bc-e16e-11f1-b8e0-98fa9b647887",
+   "text": "Failed to load resource: the server responded with a status of 406 (Not Acceptable)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/instances/dff874bc-e16e-11f1-b8e0-98fa9b647887",
+   "status": 406,
+   "method": "GET",
+   "url": "/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/http-406\",\"title\":\"Error\",\"status\":406,\"detail\":\"Error\",\"instance\":\"/api/v1/process-definitions/sangam-asset-lifecycle%3A1%3A63c7816c-e16d-11f1-b8e0-98fa9b647887/xml\",\"code\":\"HTTP_406\",\"traceId\":\"ac19731e0f7d87ab53bab25266f88f35\"}"
+  }
+ ]
+}

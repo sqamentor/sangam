@@ -1,0 +1,30 @@
+.github/workflows/db-matrix.yml:179:      SANGAM_IT_IMAGE_POSTGRES: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+sangam/deploy/airgap/images.txt:33:runtime        otel/opentelemetry-collector-contrib:0.131.1@sha256:c06aa6d7833e9a2b81c6c394d67e40ae9864edec8dca8a8e8552df1316c96d9b  # licence: Apache-2.0
+sangam/deploy/airgap/images.txt:34:runtime        postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07  # licence: PostgreSQL
+sangam/deploy/airgap/images.txt:35:observability  jaegertracing/jaeger:2.9.0@sha256:e128b9adbb29c7146ac0b43e26be9dec794fee3478f2f05c4ef7a5b14ddba9a4  # licence: Apache-2.0
+sangam/deploy/airgap/images.txt:36:observability  prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996  # licence: Apache-2.0
+sangam/deploy/airgap/test_bundle_licence_gate.py:33:        findings, _ = run("observability  grafana/grafana-oss:12.1.1  # licence: AGPL-3.0-only\n")
+sangam/deploy/compose/docker-compose.backup-console.yml:38:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+sangam/deploy/compose/docker-compose.cells.yml:47:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+sangam/deploy/compose/docker-compose.cells.yml:161:    image: curlimages/curl:8.15.0
+sangam/deploy/compose/docker-compose.yml:180:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+sangam/deploy/compose/docker-compose.yml:429:    image: clamav/clamav:1.4.3
+sangam/deploy/compose/docker-compose.yml:592:    image: otel/opentelemetry-collector-contrib:0.131.1@sha256:c06aa6d7833e9a2b81c6c394d67e40ae9864edec8dca8a8e8552df1316c96d9b
+sangam/deploy/compose/docker-compose.yml:603:    image: jaegertracing/jaeger:2.9.0@sha256:e128b9adbb29c7146ac0b43e26be9dec794fee3478f2f05c4ef7a5b14ddba9a4
+sangam/deploy/compose/docker-compose.yml:610:    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+sangam/deploy/compose/docker-compose.yml:625:    image: grafana/grafana-oss:12.1.1
+sangam/deploy/docker/server.Dockerfile:49:ARG JRE_IMAGE=eclipse-temurin:25.0.1_8-jre-noble@sha256:ecbdcdbfae44ee61794a8ad36042b6b8e3c3124e5e9c171c3630fcd5ab856e33
+sangam/deploy/docker/ui.Dockerfile:21:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS build
+sangam/deploy/docker/ui.Dockerfile:40:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS prebuilt
+sangam/deploy/docker/ui.Dockerfile:45:FROM nginxinc/nginx-unprivileged:1.28.0-alpine3.21@sha256:c97ff0bf7cbae369953c6da1232ec14ad9f971d66360c5698db0856a4cd657a0 AS runtime
+sangam/deploy/helm/sangam/values.yaml:387:      tag: "1.4.3"
+sangam/deploy/helm/sangam/values.yaml:843:    image: postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07
+sangam/deploy/licence/test_workflow_guards.py:153:                 '    tag: "1.4.3"', '    digest: ""', "  service:", "    port: 3310"]
+sangam/deploy/licence/test_workflow_guards.py:174:        ("sangam/deploy/compose/docker-compose.cells.yml", "curlimages/curl:8.15.0"),
+sangam/deploy/licence/test_workflow_guards.py:175:        ("sangam/deploy/compose/docker-compose.yml", "clamav/clamav:1.4.3"),
+sangam/deploy/licence/test_workflow_guards.py:176:        ("sangam/deploy/compose/docker-compose.yml", "grafana/grafana-oss:12.1.1"),
+sangam/deploy/licence/test_workflow_guards.py:177:        ("sangam/deploy/helm/sangam/values.yaml", "clamav/clamav:1.4.3"),
+sangam/deploy/presentation/Dockerfile:20:FROM node:26.3.0-alpine3.22@sha256:c7932b9e5e337b0e733d6e16abc1b0e104759e8b05e59ed56586cce967d26dfe AS build
+sangam/deploy/presentation/Dockerfile:33:FROM nginxinc/nginx-unprivileged:1.28.0-alpine3.21@sha256:c97ff0bf7cbae369953c6da1232ec14ad9f971d66360c5698db0856a4cd657a0 AS runtime
+sangam/sangam-ui/src/test/axe.ts:8: * auditor (GIGW-CONFORMANCE.md 1.4.3).
+sangam/tools/ci/ci_plan.py:45:    "postgres": "postgres:17@sha256:846a7ddaa67a4b354ae1d21087b683901aa6113a4ed626d3787cfbf6c85e3e07",

@@ -1,0 +1,7 @@
+records: downloads of lane CI-SDK on 2026-11-15 (lockfile and requirements installs for local verification)
+
+Five rows: npm ci (sdks/typescript, sangam-ui, deploy/licence/tools), the hashed Python SDK requirements into a
+Python 3.10 venv, the locked NuGet restore in the SDK 8 image, and composer update with phpunit 11.5.0 in the
+composer:2 image. Nothing from them is kept in the repository.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -1,0 +1,12 @@
+changed .github/workflows\ci-build.yml
+changed .github/workflows\ci-lanes.yml
+changed .github/workflows\db-matrix.yml
+changed .github/workflows\licence-check.yml
+changed .github/workflows\publish-packages.yml
+changed .github/workflows\quality.yml
+changed .github/workflows\release.yml
+changed .github/workflows\sdks.yml
+changed .github/workflows\security.yml
+changed .github/workflows\ui.yml
+changed sangam/deploy/licence/ci-tool-pins.json
+left []

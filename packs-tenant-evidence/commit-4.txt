@@ -1,0 +1,19 @@
+PACKS-TENANT E-25: a start that leaves the first-admins tenant without a pack says so (WARN, once per start)
+
+PacksWiring: new bean sangamFirstAdminsTenantPacksCheck (FirstAdminsTenantPacksCheck, an ApplicationListener of
+ApplicationReadyEvent, so it runs after FirstAdminBootstrap and after the start-up deployment in whichever
+order those two ran). When sangam.security.first-admins.tenant is set and that tenant has no pack deployment
+(PackDeployer.installed), it logs one WARN with the tenant and the two settings
+(sangam.packs.deploy-on-start, sangam.packs.tenants; SANGAM_PACKS_DEPLOY_ON_START, SANGAM_PACKS_TENANTS) and
+onboarding as the other way. It deploys nothing and refuses nothing; no existing bean, signature, config key,
+REST shape or table changes. Which packs a first-admins tenant gets automatically, if any, stays an open
+product decision (REQUEST to the integrator of 2026-11-21T00:11:55Z, options a, b, c).
+FirstAdminBootstrap: Javadoc only (it deploys no pack and why). sangam-server/README.md: the warning.
+
+Green, local H2 (D:\sgw\packs-tenant-evidence\green-2.log): 41 tests, 0 failures: sangam-core
+ArchitectureGuardTest 10 of 10, HostFrameworkBoundaryTest 14 of 14; sangam-server
+PacksOfBootstrapTenantAgainstServerTest 5 of 5, DemoComposeFragmentStartupTest 3 of 3,
+DemoLoaderSequenceAgainstServerTest 2 of 2, PresentationSeedAgainstServerTest 4 of 4, PacksTenantDeployerTest
+3 of 3. The as-deployed start writes exactly one such WARN line; a start that deploys the packs writes none.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

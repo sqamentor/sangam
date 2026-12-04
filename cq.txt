@@ -1,0 +1,9 @@
+== org/postgresql/postgresql/42.7.14/postgresql-42.7.14
+      <groupId>org.checkerframework</groupId>
+      <artifactId>checker-qual</artifactId>
+      <version>3.55.1</version>
+      <scope>runtime</scope>
+== org/postgresql/postgresql/42.7.12/postgresql-42.7.12
+== com/nimbusds/nimbus-jose-jwt/10.10/nimbus-jose-jwt-10.10
+== io/nats/jnats/2.27.0/jnats-2.27.0
+== org/eclipse/jgit/org.eclipse.jgit/7.8.1.202611041320-r/org.eclipse.jgit-7.8.1.202611041320-r

@@ -1,0 +1,319 @@
+Tier-2 Go	Set up job	﻿2026-11-19T04:44:43.4264643Z Current runner version: '2.338.2'
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4285279Z ##[group]Runner Image Provisioner
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4286068Z Hosted Compute Agent
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4286493Z Version: 20261103.629
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4287000Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4287534Z Build Date: 2026-11-03T17:26:59Z
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4288029Z Worker ID: {ff9e36e4-bf23-4b95-a4c6-815e528ab516}
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4288567Z Region: us-east-1
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4288960Z Cloud: AWS
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4289337Z ##[endgroup]
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4290311Z ##[group]Operating System
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4290774Z Ubuntu
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4291355Z 24.04.5
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4291766Z LTS
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4292247Z ##[endgroup]
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4292641Z ##[group]Runner Image
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4293075Z Image: ubuntu-24.04
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4293511Z Version: 20261111.127.1
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4294331Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261111.127/images/ubuntu/Ubuntu2404-Readme.md
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4295635Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261111.127
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4296341Z ##[endgroup]
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4297172Z ##[group]GITHUB_TOKEN Permissions
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4299206Z Contents: read
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4299625Z Metadata: read
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4300035Z ##[endgroup]
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4302259Z Secret source: Actions
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4302939Z Cache mode: write
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4303747Z Prepare workflow directory
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4570449Z Prepare all required actions
+Tier-2 Go	Set up job	2026-11-19T04:44:43.4607907Z Getting action download info
+Tier-2 Go	Set up job	2026-11-19T04:44:43.6340181Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Tier-2 Go	Set up job	2026-11-19T04:44:45.3003402Z Download action repository 'actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+Tier-2 Go	Set up job	2026-11-19T04:44:45.6497457Z Complete job name: Tier-2 Go
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T04:44:45.7240079Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7241843Z with:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7242695Z   repository: sqamentor/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7249500Z   token: ***
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7250290Z   ssh-strict: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7251240Z   ssh-user: git
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7252054Z   persist-credentials: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7252883Z   clean: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7253665Z   sparse-checkout-cone-mode: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7254563Z   fetch-depth: 1
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7255348Z   fetch-tags: false
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7256111Z   show-progress: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7256891Z   lfs: false
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7257645Z   submodules: false
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7258428Z   set-safe-directory: true
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7259309Z   allow-unsafe-pr-checkout: false
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7260358Z env:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7261164Z   GO_VERSION: 1.27.4
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7262323Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7263685Z   GOTOOLCHAIN: local
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:45.7264463Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:48.7823287Z Syncing repository: sqamentor/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:48.7824653Z ##[group]Getting Git version info
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:48.7824998Z Working directory is '/home/runner/work/sangam/sangam'
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:48.7825534Z [command]/usr/bin/git version
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0503003Z git version 2.56.1
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0516613Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0526226Z Temporarily overriding HOME='/home/runner/work/_temp/d29e6851-8151-4fd4-ab1e-48598f3a6e3f' before making global git config changes
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0527172Z Adding repository directory to the temporary git global config as a safe directory
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0531609Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0874849Z Deleting the contents of '/home/runner/work/sangam/sangam'
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0877546Z ##[group]Determining repository object format
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0878894Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0879476Z ##[group]Initializing the repository
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.0883451Z [command]/usr/bin/git init /home/runner/work/sangam/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1036440Z hint: Using 'master' as the name for the initial branch. This default branch name
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1037094Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1037544Z hint: to use in all of your new repositories, which will suppress this warning,
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1037903Z hint: call:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1038133Z hint:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1038428Z hint: 	git config --global init.defaultBranch <name>
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1038706Z hint:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1038992Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1039408Z hint: 'development'. The just-created branch can be renamed via this command:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1039755Z hint:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1040006Z hint: 	git branch -m <name>
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1040331Z hint:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1040673Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1046605Z Initialized empty Git repository in /home/runner/work/sangam/sangam/.git/
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1054154Z [command]/usr/bin/git remote add origin https://github.com/sqamentor/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1104532Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1104997Z ##[group]Disabling automatic garbage collection
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1106789Z [command]/usr/bin/git config --local gc.auto 0
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1130416Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1130951Z ##[group]Setting up auth
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1131444Z Removing SSH command configuration
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1134605Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.1162268Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5289608Z Removing HTTP extra header
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5294885Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5319954Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5464510Z Removing includeIf entries pointing to credentials config files
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5471421Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5499525Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5649165Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5679033Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git.path /home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5701415Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5723861Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5747681Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5768631Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5768958Z ##[group]Fetching the repository
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:49.5775543Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6149e7ca2a69db67030a53ac34e7caf5a0b9e63b:refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3695216Z From https://github.com/sqamentor/sangam
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3695981Z  * [new ref]         6149e7ca2a69db67030a53ac34e7caf5a0b9e63b -> origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3704019Z [command]/usr/bin/git branch --list --remote origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3743998Z   origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3751753Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3771497Z 6149e7ca2a69db67030a53ac34e7caf5a0b9e63b
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3773546Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3774031Z ##[group]Determining the checkout info
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3774556Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3778269Z [command]/usr/bin/git sparse-checkout disable
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3844394Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3865442Z ##[group]Checking out the ref
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.3868819Z [command]/usr/bin/git checkout --progress --force -B ci/dmn-money-hold-961c9cc2-6149e7 refs/remotes/origin/ci/dmn-money-hold-961c9cc2-6149e7
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.7726731Z Switched to a new branch 'ci/dmn-money-hold-961c9cc2-6149e7'
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.7734186Z branch 'ci/dmn-money-hold-961c9cc2-6149e7' set up to track 'origin/ci/dmn-money-hold-961c9cc2-6149e7'.
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.7762273Z ##[endgroup]
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.7794247Z [command]/usr/bin/git log -1 --format=%H
+Tier-2 Go	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:44:52.7817715Z 6149e7ca2a69db67030a53ac34e7caf5a0b9e63b
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	﻿2026-11-19T04:44:52.7984360Z ##[group]Run set -euo pipefail
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7984688Z ^[[36;1mset -euo pipefail^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7984917Z ^[[36;1mf="go${GO_VERSION}.linux-amd64.tar.gz"^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7985333Z ^[[36;1mcurl --fail --location --proto '=https' --tlsv1.2 -sS -o "$RUNNER_TEMP/$f" "https://go.dev/dl/$f"^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7985739Z ^[[36;1mecho "${GO_SHA256}  $RUNNER_TEMP/$f" | sha256sum -c -^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7986011Z ^[[36;1mtar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/$f"^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7986260Z ^[[36;1mecho "$RUNNER_TEMP/go/bin" >> "$GITHUB_PATH"^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:52.7986563Z ^[[36;1m"$RUNNER_TEMP/go/bin/go" version | grep -F "go${GO_VERSION} linux/amd64"^[[0m
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0181307Z shell: /usr/bin/bash -e {0}
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0181617Z env:
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0181789Z   GO_VERSION: 1.27.4
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0182064Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0182363Z   GOTOOLCHAIN: local
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.0182528Z ##[endgroup]
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:53.4903910Z /home/runner/work/_temp/go1.27.4.linux-amd64.tar.gz: OK
+Tier-2 Go	Go toolchain from go.dev (SHA-256 verified)	2026-11-19T04:44:54.7793650Z go version go1.27.4 linux/amd64
+Tier-2 Go	Worker helper (vet + tests)	﻿2026-11-19T04:44:54.7827560Z ##[group]Run go vet ./...
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7827818Z ^[[36;1mgo vet ./...^[[0m
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7827995Z ^[[36;1mgo test ./...^[[0m
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7857087Z shell: /usr/bin/bash -e {0}
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7857381Z env:
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7857546Z   GO_VERSION: 1.27.4
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7857826Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7858141Z   GOTOOLCHAIN: local
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:44:54.7858310Z ##[endgroup]
+Tier-2 Go	Worker helper (vet + tests)	2026-11-19T04:45:09.9532772Z ok  	github.com/sqamentor/sangam/sdks/go/worker	2.006s
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T04:45:09.9738061Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9738376Z with:
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9738542Z   distribution: temurin
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9738720Z   java-version: 21.0.8
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9738901Z   java-package: jdk
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9739068Z   check-latest: false
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9739238Z   force-download: false
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9739409Z   set-default: true
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9739573Z   server-id: github
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9739763Z   mvn-repositories-include-central: true
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9740011Z   mvn-repositories-prioritize-central: true
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9740344Z   overwrite-settings: true
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9740534Z   cache-read-only: false
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9740713Z   job-status: success
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9742881Z   token: ***
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9743069Z   show-download-progress: false
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9743270Z   problem-matcher: false
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9743438Z env:
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9743585Z   GO_VERSION: 1.27.4
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9743905Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9744195Z   GOTOOLCHAIN: local
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:09.9744354Z ##[endgroup]
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:10.0286785Z ##[group]Installed distributions
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:10.1513260Z Trying to resolve the latest version from remote
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:10.3808359Z Resolved latest version as 21.0.8+9.0.LTS
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:10.3809206Z Trying to download...
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:10.3810591Z Downloading Java 21.0.8+9.0.LTS (Temurin-Hotspot) from https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.8%2B9/OpenJDK21U-jdk_x64_linux_hotspot_21.0.8_9.tar.gz ...
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:11.4239256Z Verifying Java package signature...
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:11.8748693Z Extracting Java archive...
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:11.8813693Z [command]/usr/bin/tar --use-compress-program /usr/bin/pigz -d -x --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f3559602-71e3-4466-b339-5ae6f09304b3 -f /home/runner/work/_temp/1b2aa015-e3e1-4099-bf5b-97a543ba7ec6
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1683213Z Java 21.0.8+9.0.LTS was downloaded
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1683601Z Setting Java 21.0.8+9.0.LTS as the default
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1686054Z 
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1686228Z Java configuration:
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1686556Z   Distribution: temurin
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1686810Z   Version: 21.0.8+9.0.LTS
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1687107Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1687365Z 
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1688762Z ##[endgroup]
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1752577Z Creating settings.xml with server-id: github
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1754366Z Creating toolchains.xml for JDK version 21.0.8 from temurin
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1756301Z Writing to /home/runner/.m2/settings.xml
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1758345Z Writing to /home/runner/.m2/toolchains.xml
+Tier-2 Go	Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	2026-11-19T04:45:13.1765102Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+Tier-2 Go	Run ./.github/actions/maven-cache	﻿2026-11-19T04:45:13.1965269Z Prepare all required actions
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.1965788Z Getting action download info
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.2697202Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4721550Z ##[group]Run ./.github/actions/maven-cache
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4721795Z with:
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4721959Z   save: false
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4722112Z env:
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4722263Z   GO_VERSION: 1.27.4
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4722528Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4722838Z   GOTOOLCHAIN: local
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4723097Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4723467Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4723791Z   MAVEN_ARGS: -ntp
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4723956Z ##[endgroup]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4768521Z ##[start-action display=Maven cache (writer);id=__self.__actions_cache]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4773411Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.4774839Z ##[start-action display=Maven cache (restore only);id=__self.__actions_cache_2]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9261798Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9262217Z with:
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9262705Z   path: ~/.m2/repository
+Tier-2 Go	Run ./.github/actions/maven-cache	!~/.m2/repository/org/sangam
+Tier-2 Go	Run ./.github/actions/maven-cache	!~/.m2/repository/**/*.lastUpdated
+Tier-2 Go	Run ./.github/actions/maven-cache	!~/.m2/repository/**/resolver-status.properties
+Tier-2 Go	Run ./.github/actions/maven-cache	~/.cache/sangam-maven-dist
+Tier-2 Go	Run ./.github/actions/maven-cache	
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9263495Z   key: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9263953Z   restore-keys: sangam-maven-v1-Linux-
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9264233Z   enableCrossOsArchive: false
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9264504Z   fail-on-cache-miss: false
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9264749Z   lookup-only: false
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9264998Z env:
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9265233Z   GO_VERSION: 1.27.4
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9265559Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9265909Z   GOTOOLCHAIN: local
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9266212Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9266662Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9267054Z   MAVEN_ARGS: -ntp
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:13.9267273Z ##[endgroup]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:14.0796520Z Cache hit for: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:15.1629133Z Received 289406976 of 477654449 (60.6%), 275.4 MBs/sec
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:15.6456222Z Received 477654449 of 477654449 (100.0%), 306.8 MBs/sec
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:15.6457128Z Cache Size: ~456 MB (477654449 B)
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:15.6552501Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f90971c1-ac56-420f-83fc-f7236b8366c3/cache.tzst -P -C /home/runner/work/sangam/sangam --use-compress-program unzstd
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.1327622Z Cache restored successfully
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3840062Z Cache restored from key: sangam-maven-v1-Linux-7d02da82c130b2e1ae2426216af55ec9d22e3e017faaf58367badb867f84ef79
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3933987Z ##[end-action id=__self.__actions_cache_2;outcome=success;conclusion=success;duration_ms=2915]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3937454Z ##[start-action display=Verified Maven distribution (from the cache);id=__self.__run]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3953758Z ##[group]Run bash "$GITHUB_ACTION_PATH/maven-dist.sh"
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3954130Z ^[[36;1mbash "$GITHUB_ACTION_PATH/maven-dist.sh"^[[0m
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3982674Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3983050Z env:
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3983259Z   GO_VERSION: 1.27.4
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3983633Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3983984Z   GOTOOLCHAIN: local
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3984345Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3984924Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3985269Z   MAVEN_ARGS: -ntp
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.3985531Z ##[endgroup]
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.4336247Z maven distribution: cache hit (apache-maven-3.9.9-bin.zip, SHA-256 verified), nothing fetched from repo.maven.apache.org
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.8251517Z maven repository: 866 jars restored
+Tier-2 Go	Run ./.github/actions/maven-cache	2026-11-19T04:45:16.8260227Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=432]
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	﻿2026-11-19T04:45:16.8366839Z ##[group]Run mvn -B -ntp -C org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy             -Dartifact=org.openapitools:openapi-generator-cli:7.10.0 -DoutputDirectory="$RUNNER_TEMP/oag"
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8367864Z ^[[36;1mmvn -B -ntp -C org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy             -Dartifact=org.openapitools:openapi-generator-cli:7.10.0 -DoutputDirectory="$RUNNER_TEMP/oag"^[[0m
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8395274Z shell: /usr/bin/bash -e {0}
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8395551Z env:
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8395835Z   GO_VERSION: 1.27.4
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8396226Z   GO_SHA256: 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8396596Z   GOTOOLCHAIN: local
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8396915Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8397420Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.8-9.0.LTS/x64
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8397854Z   MAVEN_ARGS: -ntp
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8398321Z   MVNW_REPOURL: file:///home/runner/.cache/sangam-maven-dist
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:16.8398873Z ##[endgroup]
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:17.8348867Z [INFO] Scanning for projects...
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2157361Z [WARNING] The POM for org.apache.maven.plugins:maven-dependency-plugin:jar:3.8.1 is missing, no dependency information available
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2308143Z [INFO] ------------------------------------------------------------------------
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2312032Z [INFO] BUILD FAILURE
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2321877Z [INFO] ------------------------------------------------------------------------
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2322853Z [INFO] Total time:  0.411 s
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2323201Z [INFO] Finished at: 2026-11-19T04:45:18Z
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2323706Z [INFO] ------------------------------------------------------------------------
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2324283Z [ERROR] Plugin org.apache.maven.plugins:maven-dependency-plugin:3.8.1 or one of its dependencies could not be resolved:
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2325178Z [ERROR] 	Could not find artifact org.apache.maven.plugins:maven-dependency-plugin:jar:3.8.1 in central (https://repo.maven.apache.org/maven2)
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2325722Z [ERROR] -> [Help 1]
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2325974Z [ERROR] 
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2326303Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2326721Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2327046Z [ERROR] 
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2327423Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2327952Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException
+Tier-2 Go	Fetch openapi-generator-cli 7.10.0 (Maven Central, strict checksum)	2026-11-19T04:45:18.2417164Z ##[error]Process completed with exit code 1.
+Tier-2 Go	Post Run ./.github/actions/maven-cache	﻿2026-11-19T04:45:18.2500581Z Post job cleanup.
+Tier-2 Go	Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880	﻿2026-11-19T04:45:18.2574998Z Post job cleanup.
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T04:45:18.3198848Z Post job cleanup.
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3856087Z [command]/usr/bin/git version
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3899855Z git version 2.56.1
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3929446Z Temporarily overriding HOME='/home/runner/work/_temp/acfc6f62-784a-427d-a40f-7d81d08c2a36' before making global git config changes
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3930141Z Adding repository directory to the temporary git global config as a safe directory
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3934325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3961666Z Removing SSH command configuration
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3964410Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.3989229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4163479Z Removing HTTP extra header
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4167251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4191670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4358151Z Removing includeIf entries pointing to credentials config files
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4362601Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4384591Z includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4385146Z includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4385601Z includeif.gitdir:/github/workspace/.git.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4385924Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4391681Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4408377Z /home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4416082Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-76291f20\-3aa0\-48c1\-8ed8\-07799a619cab\.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4441520Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4460535Z /home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4473957Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-76291f20\-3aa0\-48c1\-8ed8\-07799a619cab\.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4498116Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4520394Z /github/runner_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4557627Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-76291f20\-3aa0\-48c1\-8ed8\-07799a619cab\.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4585100Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4602350Z /github/runner_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4607700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-76291f20\-3aa0\-48c1\-8ed8\-07799a619cab\.config
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4632717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Tier-2 Go	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T04:45:18.4793281Z Removing credentials config '/home/runner/work/_temp/git-credentials-76291f20-3aa0-48c1-8ed8-07799a619cab.config'
+Tier-2 Go	Complete job	﻿2026-11-19T04:45:18.4904017Z Cleaning up orphan processes

@@ -1,0 +1,1 @@
+{"owner": "customwf-seat-left", "what": "seat-left E-32(g) exact denial chain (SeatsClaimRefusalAuditAgainstServerTest)", "since": "2026-11-21T05:28:43+00:00", "epoch": 1795238923.0364628, "held_by": "owner name until release (not a pid)", "acquirer_pid": 15220, "acquirer_pid_note": "short-lived acquire process; exits at once (I-34)"}

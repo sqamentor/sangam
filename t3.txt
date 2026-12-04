@@ -1,0 +1,11 @@
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 1.485s
+
+OK
+::error file=C:/Users/LOKEND~2/AppData/Local/Temp/tmpmhu3vqhg/w.yml,line=1::npm install without --ignore-scripts (decision 130): run: npm ci
+workflow guards npm-scripts: FAIL, 1 finding(s)
+workflow guards silent: PASS, 0 finding(s)
+::error title=workflow guards BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmpmhu3vqhg\nope does not exist
+allowed (grep exits 1 on zero matches): w.yml:1: n=$(grep -c x f || true)  # guard-allow: grep exits 1 on zero matches
+allowed (count only): w.yml:2: n=$(grep -c x f || true)

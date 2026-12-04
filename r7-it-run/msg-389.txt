@@ -1,0 +1,31 @@
+Decision 389: registry identifiers in clear-value custody of the compliance national-id vault
+
+IfmsPacksIT registers a payee whose BANK_ACCOUNT the identifier type vaults. The
+server bound HmacIdentifierVault, which is hash-only and refuses storeInVault, so the
+payee could not be registered on any database (PostgreSQL after-388 run). Owner
+decision 389, option A with the integrator's refinement:
+
+- RegistryPorts.IdentifierVault.reveal takes an explicit purpose and actor; a reveal
+  without both is refused (requireRevealReason), with no fallback to an ambient
+  security context. PartyService.revealIdentifier checks first and passes both.
+- New server bridge RegistryCustodyVault: the lookup hash stays the registry's HMAC
+  (unchanged hashes and matching); a vaulted value is stored encrypted with the
+  tenant's data key in CMP_NATIONAL_ID_VAULT through the compliance NationalIdVault
+  (EncryptedNationalIdVault), the registry row keeps the reference key only, and
+  every vaulting and reveal is audited on the tenant's compliance chain with its
+  actor and purpose.
+- RegistryWiring binds it when the national-id vault exists; HmacIdentifierVault
+  stays hash-only and still refuses clear values. No changeset needed.
+- The acceptance suite configures sangam.compliance.national-id-vault.hmac-pepper
+  (own random pepper per run, decision 37).
+
+Tests: RegistryCustodyVaultH2Test (stored then revealed and held only encrypted;
+registry hash unchanged; reveal without actor or purpose refused and not audited;
+every reveal audited with actor and purpose; tenant isolation; hash-only vault still
+refuses) 6/0 in r7-it-unit-dec389b-20261116-123646.log, registry tests green in
+r7-it-unit-dec389-20261116-113717.log. Before: IfmsPacksIT.setUp failed at
+registerPayee on PostgreSQL (after-388 run); after: setUp passes on PostgreSQL and
+Oracle (r7-it-postgres-sysvis / r7-it-oracle-sysvis). No H2 acceptance lane exists,
+so the H2 IfmsPacksIT before-fix proof does not apply.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

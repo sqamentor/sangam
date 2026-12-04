@@ -1,0 +1,896 @@
+{
+ "visited": [
+  "/",
+  "/tasks",
+  "/inbox",
+  "/tasks/filters",
+  "/welcome",
+  "/m/ai",
+  "/m/channels",
+  "/modeller/tools",
+  "/ops/tools",
+  "/admin/plugins",
+  "/account",
+  "/ops/engine",
+  "/ops/task-dashboard",
+  "/admin/engine",
+  "/admin/config",
+  "/admin/onboarding",
+  "/admin/packs",
+  "/admin/custom-fields",
+  "/admin/bulk",
+  "/admin/security-defaults",
+  "/admin/dsc-certificates",
+  "/my/dsc-certificates",
+  "/modeller/compatibility",
+  "/m/registry",
+  "/m/resources",
+  "/m/queues",
+  "/m/rosters",
+  "/m/case-files",
+  "/m/committees",
+  "/m/references",
+  "/m/ledger",
+  "/m/billing",
+  "/m/programmes",
+  "/m/field",
+  "/m/geo",
+  "/m/compliance",
+  "/start",
+  "/cases",
+  "/my/delegations",
+  "/notifications",
+  "/field",
+  "/ops",
+  "/ops/processes",
+  "/ops/cases",
+  "/ops/decisions",
+  "/ops/incidents",
+  "/ops/reconciliation",
+  "/ops/batches",
+  "/ops/migration",
+  "/ops/jobs",
+  "/ops/outbox",
+  "/ops/workers",
+  "/ops/events",
+  "/ops/notifications",
+  "/ops/deployments",
+  "/ops/cleanup",
+  "/ops/debugger",
+  "/ops/audit-log",
+  "/admin/tenants",
+  "/admin/org",
+  "/admin/seats",
+  "/admin/assignments",
+  "/admin/delegations",
+  "/admin/policies",
+  "/admin/sod",
+  "/admin/users",
+  "/admin/groups",
+  "/admin/idp",
+  "/admin/principals",
+  "/admin/services",
+  "/admin/sla",
+  "/admin/routing",
+  "/admin/templates",
+  "/admin/channels",
+  "/admin/agents",
+  "/admin/retention",
+  "/modeller",
+  "/modeller/review",
+  "/modeller/data-objects",
+  "/modeller/pages",
+  "/modeller/assess",
+  "/analytics",
+  "/analytics/mining",
+  "/analytics/reports",
+  "/analytics/alerts",
+  "/analytics/agents",
+  "/audit",
+  "/audit/exports",
+  "/documents",
+  "/portal",
+  "/portal/applications",
+  "/portal/grievances",
+  "/portal/consents",
+  "/portal/notices",
+  "/help/accessibility",
+  "/help/about",
+  "/ops/processes/sangam-asset-lifecycle%3A1%3A7c75c0dd-e193-11f1-bb2e-98fa9b647887",
+  "/ops/processes/sangam-audit-inspection%3A1%3A7c91ad73-e193-11f1-bb2e-98fa9b647887",
+  "/ops/incidents?processDefinitionKey=sangam-asset-lifecycle"
+ ],
+ "findings": [
+  {
+   "kind": "ui-title",
+   "page": "/tasks",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/inbox",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/tasks/filters",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Approval inbox]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Approval inbox]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/agent-approvals?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.review'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"ce1bf36fb31f9fe2f7159e349d1c13e6\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Approval inbox]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Approval inbox]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/agent-approvals?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.review'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"601eade822403f0f7fdecc4aff099db5\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/ai [tab Approval inbox]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ai.review'Reference: 601eade822403f0f7fdecc4aff099db5Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Knowledge bases]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Knowledge bases]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/knowledge-bases",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"fef9d6b8e2ce32f95dce6b5bf083995f\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Knowledge bases]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Knowledge bases]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/knowledge-bases",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"0c59ee534690150486afdd9684a817e1\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/ai [tab Knowledge bases]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ai.admin'Reference: 0c59ee534690150486afdd9684a817e1Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Classification review]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Classification review]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/classifications?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.review'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"98712ef248807478d61aa76e7cf0ea2a\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab Classification review]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab Classification review]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/classifications?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.review'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"d0ce140818d125a1fc08ad4afd960148\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/ai [tab Classification review]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ai.review'Reference: d0ce140818d125a1fc08ad4afd960148Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/ai [tab OCR review]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/ai [tab OCR review]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ai/ocr-transcripts?state=PENDING_REVIEW&limit=100",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ai.review'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"65d43b242e5e52f301114a4f40af242a\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/ai [tab OCR review]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ai.review'Reference: 65d43b242e5e52f301114a4f40af242aRetry"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/tools",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/tools [tab Secrets]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/tools [tab Secrets]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ops/secrets?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ops.tenant.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"9743cf93a4b32598fb981cfbd695451b\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/tools [tab Secrets]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/tools [tab Secrets]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/ops/secrets?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ops.tenant.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"668a8da832247c2d0c407d8696c6dbe9\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/tools [tab Secrets]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ops.tenant.admin'Reference: 668a8da832247c2d0c407d8696c6dbe9Retry"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/plugins",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/engine",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/task-dashboard",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/engine",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/config",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/onboarding",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/packs",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/bulk",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/security-defaults",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/dsc-certificates",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/my/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "http",
+   "page": "/my/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/me/dsc/certificates",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/me/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"4cd2de1e"
+  },
+  {
+   "kind": "console",
+   "page": "/my/dsc-certificates",
+   "text": "Failed to load resource: the server responded with a status of 501 (Not Implemented)"
+  },
+  {
+   "kind": "http",
+   "page": "/my/dsc-certificates",
+   "status": 501,
+   "method": "GET",
+   "url": "/api/v1/me/dsc/certificates",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/capability-not-installed\",\"title\":\"Not implemented\",\"status\":501,\"detail\":\"DSC certificate enrolment is provided by sangam-esign, which is not installed in this server\",\"instance\":\"/api/v1/me/dsc/certificates\",\"code\":\"CAPABILITY_NOT_INSTALLED\",\"traceId\":\"c77ba747"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/compatibility",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/m/committees [tab Action items]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/committees [tab Action items]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/action-items",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on COMMITTEE not permitted\",\"instance\":\"/api/v1/action-items\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"66348fbd58e99228b55e4655ed4e6440\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/committees [tab Action items]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/committees [tab Action items]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/action-items",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on COMMITTEE not permitted\",\"instance\":\"/api/v1/action-items\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"bfca5d553bbbf0c43cdb1b2d84dc1495\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/committees [tab Action items]",
+   "text": "Not available for your current seatREAD on COMMITTEE not permittedReference: bfca5d553bbbf0c43cdb1b2d84dc1495Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/references [tab Pendency]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/references [tab Pendency]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/references/pendency",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on CASE_REFERENCE not permitted\",\"instance\":\"/api/v1/references/pendency\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"f2276457cb9184a6ab572e442e57c309\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/references [tab Pendency]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/references [tab Pendency]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/references/pendency",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on CASE_REFERENCE not permitted\",\"instance\":\"/api/v1/references/pendency\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"fe5006671fa00ce75bcd98d93ff41d5a\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/references [tab Pendency]",
+   "text": "Not available for your current seatREAD on CASE_REFERENCE not permittedReference: fe5006671fa00ce75bcd98d93ff41d5aRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Reporting periods]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-periods",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-periods\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"1758edda911f0688fa331c9be1e8c629\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Reporting periods]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-periods",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-periods\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"a81cd8b58ff26283ae62002d70543fd9\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Reporting periods]",
+   "text": "Not available for your current seatREAD on PROGRAMME not permittedReference: a81cd8b58ff26283ae62002d70543fd9Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Variance alerts]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-alerts",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-alerts\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"0733bde51ce3ae275a6353021115ee29\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Variance alerts]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-alerts",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"READ on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-alerts\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"0f152f03653aa0e7991ae86990795c36\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Variance alerts]",
+   "text": "Not available for your current seatREAD on PROGRAMME not permittedReference: 0f152f03653aa0e7991ae86990795c36Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Programme configuration]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-config/history",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"ADMIN on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-config/history\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"f150923c81bb36a3b8d1d835df1685fe\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/programmes [tab Programme configuration]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/programme-config/history",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"ADMIN on PROGRAMME not permitted\",\"instance\":\"/api/v1/programme-config/history\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"406f9f0ecd4c7d80c3005e3aa321c3fd\",\"policyVersion\":2}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/programmes [tab Programme configuration]",
+   "text": "Not available for your current seatADMIN on PROGRAMME not permittedReference: 406f9f0ecd4c7d80c3005e3aa321c3fdRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/field [tab Schedules]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/field [tab Schedules]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/field/schedules",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'field.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"477e2f867ee44834b52494d146b99818\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/m/field [tab Schedules]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/field [tab Schedules]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/field/schedules",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'field.admin'\",\"instance\":\"/error\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"de1fdc3dae9dd044b2b731690384f77b\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/m/field [tab Schedules]",
+   "text": "Not available for your current seatYou do not hold the permission for 'field.admin'Reference: de1fdc3dae9dd044b2b731690384f77bRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance [tab Evidence]",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance [tab Evidence]",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "console",
+   "page": "/m/compliance [tab Evidence]",
+   "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  },
+  {
+   "kind": "http",
+   "page": "/m/compliance [tab Evidence]",
+   "status": 409,
+   "method": "GET",
+   "url": "/api/v1/compliance/jurisdiction",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/jurisdiction-not-set\",\"title\":\"Conflict\",\"status\":409,\"detail\":\"JURISDICTION_NOT_SET: no compliance jurisdiction is set for tenant 'dev'; set sangam.compliance.jurisdictions, sangam.compliance.tenant-jurisdictions or compliance.jurisdictions at onboarding\",\"insta"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/start",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/cases",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/my/delegations",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/field",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/events",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/events",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/events",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/events",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/events/channels?size=500&page=0",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'event.admin'\",\"instance\":\"/api/v1/events/channels\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"c273439388190c60d1e6537e885e7123\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/events",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/events/definitions?size=500&page=0",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'event.admin'\",\"instance\":\"/api/v1/events/definitions\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"2ab1b706648451dbccc88b9415ba0b6a\"}"
+  },
+  {
+   "kind": "console",
+   "page": "/ops/events",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/events",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/events/channels?size=500&page=0",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'event.admin'\",\"instance\":\"/api/v1/events/channels\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"c8c681e3a4b41a66a171b9c9efefe3ab\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/ops/events",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/events/definitions?size=500&page=0",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'event.admin'\",\"instance\":\"/api/v1/events/definitions\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"535813f829fa985c4d9689fc99977393\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/events",
+   "text": "Not available for your current seatYou do not hold the permission for 'event.admin'Reference: c8c681e3a4b41a66a171b9c9efefe3ab"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/events [tab Channels]",
+   "text": "Not available for your current seatYou do not hold the permission for 'event.admin'Reference: c8c681e3a4b41a66a171b9c9efefe3ab"
+  },
+  {
+   "kind": "ui",
+   "page": "/ops/events [tab Event definitions]",
+   "text": "Not available for your current seatYou do not hold the permission for 'event.admin'Reference: c8c681e3a4b41a66a171b9c9efefe3ab"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/tenants",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/org",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/seats",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/assignments",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/delegations",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/policies",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/sod",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/users",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/groups",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/idp",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/principals",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/services",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/sla",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/routing",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/templates",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/channels",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/agents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/retention",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/review",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/data-objects",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/pages",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/modeller/assess",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/audit",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/audit",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/audit",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/audit/events?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'audit.read'\",\"instance\":\"/api/v1/audit/events\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"4c0cde9c3dcc17b2b6c63e7fe12fbfab\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/audit",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/audit/events?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'audit.read'\",\"instance\":\"/api/v1/audit/events\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"86acddfbc9c1607308331647cba2914e\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/audit",
+   "text": "Not available for your current seatYou do not hold the permission for 'audit.read'Reference: 86acddfbc9c1607308331647cba2914eRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/audit/exports",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/audit/exports",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/audit/exports",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/audit/exports",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'audit.export'\",\"instance\":\"/api/v1/audit/exports\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"ebb2c65a80f097a9140a02b517ff8c53\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/audit/exports",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/audit/exports",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'audit.export'\",\"instance\":\"/api/v1/audit/exports\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"48539726ff7453a76a8af97aced22ba7\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/audit/exports",
+   "text": "Not available for your current seatYou do not hold the permission for 'audit.export'Reference: 48539726ff7453a76a8af97aced22ba7Retry"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/applications",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/grievances",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/consents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/notices",
+   "text": "Not available for your current seat"
+  }
+ ]
+}

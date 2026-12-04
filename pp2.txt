@@ -1,0 +1,18 @@
+.github/scripts/test_build_tools_not_shipped.py:30:            {"tool": "sonar-maven-plugin", "coordinate": "org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211", "never_ship": "pkg:maven/org.sonarsource.scanner.maven/"},
+.github/scripts/test_build_tools_not_shipped.py:86:                                                          "pkg:maven/org.sonarsource.scanner.maven/sonar-maven-plugin@5.8.0.7211")))
+.github/scripts/test_build_tools_not_shipped.py:106:        (tree / "opt/sangam/lib-ext/sonar-maven-plugin-5.8.0.7211.jar").write_bytes(b"x")
+.github/workflows/licence-check.yml:28:  CYCLONEDX: org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom
+.github/workflows/release.yml:23:# full coordinate 2.25.1 (decision 185).
+.github/workflows/release.yml:51:  CYCLONEDX: org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom
+.github/workflows/release.yml:116:      - name: Set version (versions-maven-plugin 2.25.1, Apache-2.0, decision 185)
+.github/workflows/release.yml:118:        run: mvn $MAVEN_ARGS -q org.codehaus.mojo:versions-maven-plugin:2.25.1:set -DnewVersion="$V" -DprocessAllModules=true -DgenerateBackupPoms=false
+.github/workflows/sdks.yml:61:          # 25.0.2, the same GraalVM as deploy/docker/sdk-worker-native.Dockerfile: native-maven-plugin 1.1.18 bundles a
+.github/workflows/security.yml:374:    # M-095: sonar-maven-plugin 5.8.0.7211 (LGPL-3.0 build-time tool). No Sonar server is configured yet, so this job
+.github/workflows/security.yml:396:            org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211:sonar -Dsonar.qualitygate.wait=false
+sangam/deploy/licence/licence-policy.json:190:    { "tool": "sonar-maven-plugin", "coordinate": "org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211", "via": "Maven plugin (CI only)", "license": "LGPL-3.0", "never_ship": "pkg:maven/org.sonarsource.scanner.maven/", "decision": "owner 2026-11-12: build-time tool, never shipped" },
+sangam/deploy/licence/licence-policy.json:192:    { "tool": "sonar-scanner-java-library", "coordinate": "org.sonarsource.scanner.lib:sonar-scanner-java-library:4.1.2.1663", "via": "transitive of sonar-maven-plugin:5.8.0.7211", "license": "LGPL-3.0", "never_ship": "pkg:maven/org.sonarsource.scanner.lib/sonar-scanner-java-library@", "decision": "owner 2026-11-12: build-time only, never shipped" },
+sangam/deploy/licence/licence-policy.json:193:    { "tool": "sonar-scanner-java-library-batch-interface", "coordinate": "org.sonarsource.scanner.lib:sonar-scanner-java-library-batch-interface:4.1.2.1663", "via": "transitive of sonar-maven-plugin:5.8.0.7211", "license": "LGPL-3.0", "never_ship": "pkg:maven/org.sonarsource.scanner.lib/sonar-scanner-java-library-batch-interface@", "decision": "owner 2026-11-12: build-time only, never shipped" },
+sangam/deploy/licence/licence-policy.json:194:    { "tool": "sonar-scanner-download-cache", "coordinate": "org.sonarsource.scanner.lib:sonar-scanner-download-cache:4.1.2.1663", "via": "transitive of sonar-maven-plugin:5.8.0.7211", "license": "LGPL-3.0", "never_ship": "pkg:maven/org.sonarsource.scanner.lib/sonar-scanner-download-cache@", "decision": "owner 2026-11-12: build-time only, never shipped" }
+sangam/deploy/licence/licence-policy.json:207:    { "purl": "pkg:maven/asm/asm@3.3.1", "register": "DR-05", "license": "BSD variant unproven" },
+sangam/deploy/native/sdk-worker/pom.xml:31:    <version.native-maven-plugin>1.1.18</version.native-maven-plugin>
+sangam/deploy/native/sdk-worker/pom.xml:47:        <version>3.6.1</version>

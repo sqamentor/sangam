@@ -1,0 +1,31 @@
+Lane DB-MATRIX (brief D:\GITHUB  Project\sangam-handoff\lanes\2026-11-21T0740_DB-MATRIX-42439c36.md)
+Checks written before the first run, 2026-11-21T07:58Z. Each check gets PASS / FAIL / unverified with its evidence.
+
+C1  Worktree D:\sgw\next-image: HEAD = 42439c36f6dd1f425d8a313cfa25fd980ab06254, branch int/next-demo-image,
+    git status --porcelain empty. Before the run: PASS (07:44Z). After the run: re-check (same HEAD, still clean).
+C2  Reference: the ci-lanes run whose ci-lane commit has parent 42439c36.
+    Found: run 44853298847, branch ci/next-image-42439c36-e31d35, commit e31d3583d8b091428d00c425e1327a2cb69fdcb9
+    (parent 42439c36f6dd...), selection {"modules": "", "dbs": "postgres", "chunks": "A-contracts", "ui": true},
+    conclusion success; jobs Plan, UI, deps, IT postgres, Build + unit tests (H2) all success.
+    Still to read: its per-job test counts from its own report artifacts (route_build --attach, no push).
+C3  Selection for this lane = the reference minus postgres/ui: --dbs oracle,sqlserver,mysql --chunks A-contracts
+    (the only chunk the PostgreSQL leg ran), modules default "" (as the reference), ui off, --level github,
+    --expected-min 45 (reference wall time 38.6 min: deps 9 + H2 build 29; IT legs run in parallel with the build).
+C4  The CI commit route_build makes: parent = 42439c36, tree = HEAD tree + ci-lane.json only (git diff-tree),
+    pushed only to refs/heads/ci/db-matrix-42439c36-<cisha6>. No other ref pushed.
+C5  The ci-lanes run of that commit: run id; jobs IT oracle, IT sqlserver, IT mysql each completed with a conclusion;
+    the vendor-terms step (decision 122) passed for oracle and sqlserver.
+C6  Per database, from the it-<db>-reports failsafe XML: tests, failures, errors, skipped (original counts).
+    The class set run per database is compared with the PostgreSQL leg (same A-contracts list).
+C7  Every failing or erroring test: class#method, first message line, same test on PostgreSQL at 42439c36
+    (passed / failed / not run), likely cause with file:line read read-only. No fix, no code lane.
+C8  Rerun only for HTTP 429 from Maven Central or a runner infrastructure error, at most once, gh run rerun --failed.
+C9  Nothing else changed: no edit, commit, reset or stash in D:\sgw\next-image; no main/tag push; no Docker; no
+    image, tool or package download (only this lane's own CI report artifacts, as route_build does by design).
+
+--- Progress (append-only) ---
+2026-11-21T08:0xZ C1 before: PASS. HEAD 42439c36f6dd1f425d8a313cfa25fd980ab06254, int/next-demo-image, status clean.
+C2 reference: run 44853298847 counts (route_build --attach, reports in reference-44853298847\gh-44853298847): build-reports surefire tests=6048 failures=0 errors=0 skipped=11; it-postgres-reports failsafe tests=86 failures=0 errors=0 skipped=2 (both MysqlUtf8mb4PatchIT, assumption: MySQL-only patch). 23 A-contracts classes. Reference commit e31d3583 = 42439c36 + ci-lane.json only (diff-tree A ci-lane.json).
+C4: PASS. CI commit e113d922b7178ccaa78e79e90d295ed63747f639, parent 42439c36, diff-tree only A ci-lane.json, remote ref refs/heads/ci/db-matrix-42439c36-e113d9 = e113d922 (ls-remote).
+RUN: ci-lanes run 44883007085 (pushed 08:02:42Z). route_build background, log route_build-db-matrix.log (flushed at exit), state route_build-state.json. Resume: python -I sangam\tools\ci\route_build.py --lane db-matrix --attach 44883007085 --out D:\sgw\db-matrix-evidence (from D:\sgw\next-image); never push again for 42439c36.
+2026-11-21T08:45:01Z RESULT: run 44883007085 (ci/db-matrix-42439c36-e113d9, commit e113d922 = 42439c36 + ci-lane.json) success: IT oracle 86 tests 0F 0E 5S; IT sqlserver 86/0/0/5; IT mysql 86/0/0/3 (skips are assumption skips: PostgreSQL-only paths, MySQL-only patch); H2 6048/0/0/11. Reference postgres 44853298847: 86/0/0/2, H2 6048/0/0/11. No rerun, no code change, worktree untouched. Evidence D:\sgw\db-matrix-evidence\ (gh-44883007085, analysis-44883007085.json). C1 after: PASS (HEAD same, status clean). C5-C7 PASS, no failures. C8 not needed.

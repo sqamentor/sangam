@@ -1,0 +1,12 @@
+2:"""RM-45 (X1 U-1, DR-07): build plugins the workflows or the site lifecycle run are pinned in the root pom.
+32:    def test_rm45_the_site_plugin_is_pinned_to_a_literal_version(self):
+33:        version = managed_plugins(ROOT_POM).get("org.apache.maven.plugins:maven-site-plugin")
+34:        self.assertIsNotNone(version, "maven-site-plugin is not in the root pom pluginManagement (RM-45)")
+42:    def test_every_managed_plugin_has_a_version(self):
+deploy/licence/licence-policy.json
+deploy/native/sdk-worker/pom.xml
+../.github/scripts/test_build_tools_not_shipped.py
+../.github/workflows/licence-check.yml
+../.github/workflows/release.yml
+../.github/workflows/sdks.yml
+../.github/workflows/security.yml

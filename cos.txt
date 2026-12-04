@@ -1,0 +1,12 @@
+## What's Changed?
+
+**Note:** You must upgrade to cosign-installer v4 if you want to install [Cosign v3+](https://blog.sigstore.dev/cosign-3-0-available/). You may still install Cosign v2.x with cosign-installer v4.
+
+In version v3+, using `cosign sign-blob` requires adding the `--bundle` flag which may require you to update your signing command.
+
+* Add support for Cosign v3 releases (#201)
+## What's Changed
+
+* Bump Cosign to v3.1.4 (latest release) in https://github.com/sigstore/cosign-installer/pull/257
+
+**Full Changelog**: https://github.com/sigstore/cosign-installer/compare/v4.1.2...v4.1.3

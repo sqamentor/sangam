@@ -1,0 +1,15 @@
+maven-compiler-plugin 3.16.0 e67c90746d33690dceb30dba40946643d414bb94 [] ('maven-plugins', '49') 
+maven-surefire-plugin 3.6.1 45d90e10f710fd8dafa7fef78eb320649105fa74 [] ('surefire', '3.6.1') 
+maven-failsafe-plugin 3.6.1 09ac488705f3a27fbe59af094f0a278376da2503 [] ('surefire', '3.6.1') 
+maven-jar-plugin 3.5.1 1e87a31c06fd249c0e711342b39e8429dba65c50 [] ('maven-plugins', '49') 
+maven-enforcer-plugin 3.7.0 902008fd7d76e8665f1e238591c74d0e8156703c [] ('enforcer', '3.7.0') 
+maven-source-plugin 3.4.0 a68ca4a551478d41391ec8ddd4d3e137e488bfe4 [] ('maven-plugins', '45') 
+maven-javadoc-plugin 3.12.0 1013c1ad1e3161a4ff1698939b7912cf0699d9a3 [] ('maven-plugins', '45') 
+maven-gpg-plugin 3.2.8 cd4ea4ae2bc97c8c119fd81297ca34fa0c415979 [] ('maven-plugins', '45') 
+maven-dependency-plugin 3.11.0 7451abfa599596cf15d2c57ce8234547476961ff [] ('maven-plugins', '48') 
+maven-site-plugin 3.22.0 77ec6391c2c86c33132ff9e2383dabe12cde48ac [] ('maven-site-plugin', '3.22.0') 
+cyclonedx-maven-plugin 2.9.3 fa3f0f04f4d5077b5e085d4d09aa2e68aeba5260 ['Apache-2.0'] None 
+versions-maven-plugin 2.25.2 2cbb890b1b4c7a488c7c0712f925c40ba3ba5316 [] ('versions', '2.25.2') 
+sonar-maven-plugin 5.9.0.7382 44cec7225db0bb8d956a4c1603ee2b3e10ef0582 [] ('sonar-scanner-maven', '5.9.0.7382') [('sonar-scanner-maven', '5.9.0.7382'), ('sonar-scanner-java-library', '4.3.0.11766')][]
+nullaway 0.14.4 b054480c3bee322ce5f2d0de15890a18acd42b86 ['The MIT License'] None 
+native-maven-plugin 1.1.19 0c7e3431383da6f566e2b078eca127da665584b0 ['Universal Permissive License Version 1.0'] None 

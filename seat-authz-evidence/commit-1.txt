@@ -1,0 +1,13 @@
+SEAT-AUTHZ E-24 fail-first: a seat header is accepted only from the seat's holder on the action date
+
+SeatHeaderAuthorizationAgainstServerTest (demo harness, production start set, tokens without a seats
+claim): a person who does not hold the seat named in X-Sangam-Seat or X-Sangam-Acting-For-Seat is
+refused 403 SEAT_NOT_HELD on the task list, the task, claim, complete, delegate, return and /me; the
+same for an officer on approved leave, an ended posting, a posting that starts tomorrow and a token
+whose seats claim names a seat the person does not hold; the substantive holder, the additional-charge
+holder and the leave substitute act. DemoLoaderSequenceAgainstServerTest: the seat-header line is an
+assertion (non-holder refused, task still open). RealmIdp: a token overload with further claims.
+
+Red on 6ce8f41c product code, local H2: 14 tests, 11 failures (the 3 controls pass).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

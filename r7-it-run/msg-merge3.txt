@@ -1,0 +1,6 @@
+Merge the integration branch (81e752d5, lane w2 round 6 follow-ups) into feat/round7-it
+
+Brought in before the decision 389 commit, as the integrator asked. No conflicts; no
+generated file changed on this branch's side.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

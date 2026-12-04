@@ -1,0 +1,16 @@
+SEAT-LEFT | AUTH_DENIED cost | INFO | 1000 accepted GET /me: 8735 ms (8.74 ms each); 1000 refused GET /me (403 SEAT_NOT_HELD): 4202 ms (4.20 ms each); AUTH_DENIED events written: 1000; envelope + payload text added: 698890 characters (698 per event); database H2 in memory, one client thread, local machine
+SEAT-LEFT | API token | INFO | GET /me without a seat header: 200, seats offered 2, authMethod API_KEY; with X-Sangam-Seat F-OWN (held by the owner): 403 SEAT_NOT_HELD; AUTH_DENIED written: 1
+SEAT-LEFT | section counts | INFO | own seat (X-Sangam-Seat F-OWN): {"MY_SEAT":2,"ACTING_FOR":1,"POOL":1,"ESCALATED":0,"RETURNED":0,"ALL":2}
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), no section: [F-OWN/claimed, F-OWN/open]
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), section=MY_SEAT alone: [F-OWN/claimed, F-OWN/open] (= the list without a section); as sangam-ui sends it (mine=true): [F-OWN/claimed]
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), section=ACTING_FOR alone: [F-OWN/claimed, F-OWN/open] (= the list without a section); as sangam-ui sends it (nothing more): [F-OWN/claimed, F-OWN/open]
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), section=POOL alone: [F-OWN/claimed, F-OWN/open] (= the list without a section); as sangam-ui sends it (unassigned=true): [F-OWN/open]
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), section=ESCALATED alone: [F-OWN/claimed, F-OWN/open] (= the list without a section); as sangam-ui sends it (state=ESCALATED): [F-OWN/claimed, F-OWN/open]
+SEAT-LEFT | section list | INFO | own seat (X-Sangam-Seat F-OWN), section=RETURNED alone: [F-OWN/claimed, F-OWN/open] (= the list without a section); as sangam-ui sends it (state=RETURNED): [F-OWN/claimed, F-OWN/open]
+SEAT-LEFT | section counts | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC): {"MY_SEAT":2,"ACTING_FOR":1,"POOL":1,"ESCALATED":0,"RETURNED":0,"ALL":2}
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), no section: [F-AC/open, F-OWN/claimed]
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), section=MY_SEAT alone: [F-AC/open, F-OWN/claimed] (= the list without a section); as sangam-ui sends it (mine=true): [F-OWN/claimed]
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), section=ACTING_FOR alone: [F-AC/open, F-OWN/claimed] (= the list without a section); as sangam-ui sends it (nothing more): [F-AC/open, F-OWN/claimed]
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), section=POOL alone: [F-AC/open, F-OWN/claimed] (= the list without a section); as sangam-ui sends it (unassigned=true): [F-AC/open]
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), section=ESCALATED alone: [F-AC/open, F-OWN/claimed] (= the list without a section); as sangam-ui sends it (state=ESCALATED): [F-AC/open, F-OWN/claimed]
+SEAT-LEFT | section list | INFO | acting (X-Sangam-Seat F-OWN, X-Sangam-Acting-For-Seat F-AC), section=RETURNED alone: [F-AC/open, F-OWN/claimed] (= the list without a section); as sangam-ui sends it (state=RETURNED): [F-AC/open, F-OWN/claimed]

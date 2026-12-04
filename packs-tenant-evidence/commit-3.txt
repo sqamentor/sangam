@@ -1,0 +1,13 @@
+PACKS-TENANT E-25, fail-first: a start that leaves the first-admins tenant without a pack must say so
+
+PacksOfBootstrapTenantAgainstServerTest (production start set, fragment env names, server log captured):
+- as deployed (no pack for GOI.FIN): the start writes exactly one log line at WARN that names the tenant and
+  the two settings (sangam.packs.deploy-on-start, sangam.packs.tenants);
+- a fresh database with both settings (the pack runner runs before FirstAdminBootstrap): neither start
+  writes that line, because the tenant has its packs when the start is over.
+
+Red on b897d8b6 product code, local H2 (D:\sgw\packs-tenant-evidence\red-2.log): 7 tests, 1 failure
+(asDeployedTheTenantHasNoPackAndNoCallOfItsAdministratorsDeploysOne: expected 1 line, was 0);
+PacksOfBootstrapTenantAgainstServerTest 5 tests, 1 failure; DemoLoaderSequenceAgainstServerTest 2 of 2.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

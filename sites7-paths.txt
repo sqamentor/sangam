@@ -1,0 +1,142 @@
+engine CommandExecutor.execute @ org.sangam.engine.EngineCommands.once  [5 GET handlers]
+    server.web.SharedDeploymentController.list -> server.bridge.SharedDeploymentBridge.list -> server.bridge.SharedDeploymentBridge.lambda$list$0 -> server.bridge.SharedDeploymentBridge$Registry$1.list -> engine.tenant.SharedDeployments.list -> engine.OperatonEngineAdapter.inEngineTransaction -> engine.OperatonEngineAdapter.once -> engine.EngineCommands.once
+engine DecisionsEvaluationBuilder.evaluate @ org.sangam.server.config.LedgerWiring.lambda$sangamLedgerDecisions$0  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> ledger.LedgerConnector.invoke -> ledger.LedgerService.apply -> ledger.LedgerService.policies -> server.config.LedgerWiring.lambda$sangamLedgerDecisions$0
+engine HistoryService.createCleanableHistoricProcessInstanceReport @ org.sangam.rest.adapter.operaton.OperatonOpsAdapter.lambda$cleanupStatus$0  [1 GE
+    rest.web.OpsController.cleanupStatus -> rest.adapter.operaton.OperatonOpsAdapter.cleanupStatus -> rest.adapter.operaton.OperatonOpsAdapter.lambda$cleanupStatus$0
+engine TaskService.createTaskReport @ org.sangam.rest.adapter.operaton.OperatonTeamAdapter.taskGroupReport  [1 GET handlers]
+    rest.web.TeamController.taskGroups -> rest.adapter.operaton.OperatonTeamAdapter.taskGroupReport
+file createDirectories @ org.sangam.integration.connector.file.LocalDirectoryTransport.write  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> integration.connector.gov.PfmsFileConnector.invoke -> integration.connector.file.LocalDirectoryTransport.write
+file move @ org.sangam.integration.connector.file.LocalDirectoryTransport.write  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> integration.connector.gov.PfmsFileConnector.invoke -> integration.connector.file.LocalDirectoryTransport.write
+file write @ org.sangam.integration.connector.file.LocalDirectoryTransport.write  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> integration.connector.gov.PfmsFileConnector.invoke -> integration.connector.file.LocalDirectoryTransport.write
+http HttpClient.send @ org.sangam.geo.connector.GisHttp.get  [5 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> geo.connector.WmsConnector.invoke -> geo.connector.WmsConnector.featureInfo -> geo.connector.GisHttp.get
+http HttpClient.send @ org.sangam.integration.connector.HttpTransport.once  [16 GET handlers]
+    server.web.ScimController.listUsers -> server.web.ScimController.lambda$listUsers$0 -> server.web.ScimController.tx -> server.web.ScimController.lambda$tx$0 -> server.bridge.BotFrameworkKeys.apply -> server.bridge.BotFrameworkKeys.apply -> server.bridge.BotFrameworkKeys.refresh -> integration.connector.HttpTransport.execute -> integration.connector.HttpTransport.once
+http HttpClient.send @ org.sangam.ports.content.S3DocumentStore.send  [1 GET handlers]
+    rest.modules.cases.CaseFileController.documentContent -> casefile.rest.CaseRestAdapter.openDocument -> casefile.file.CaseContentsService.open -> ports.content.ContentService.open -> ports.content.S3DocumentStore.get -> ports.content.S3DocumentStore.send
+jdbc-write executeUpdate @ org.sangam.core.layer.Jdbc.insertIfAbsent  [71 GET handlers]
+    rest.compliance.ComplianceController.consents -> rest.compliance.ComplianceApiImpl.consents -> rest.compliance.ComplianceApiImpl.lambda$consents$0 -> compliance.ComplianceAudit.personalDataRead -> compliance.ComplianceAudit.principal -> core.layer.AuditChain.append -> core.layer.RootSeq.lockAndNow -> core.layer.RootSeq.lock -> core.layer.Jdbc.insertIfAbsent
+jdbc-write executeUpdate @ org.sangam.core.layer.Jdbc.insertReturningId  [7 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.lambda$invokeOnce$0 -> core.layer.OperationLedger.markUnknown -> core.layer.OperationLedger.toUnknown -> core.layer.ReconciliationQueue.open -> core.layer.Jdbc.insertReturningId
+jdbc-write executeUpdate @ org.sangam.core.layer.Jdbc.update  [74 GET handlers]
+    rest.compliance.ComplianceController.consents -> rest.compliance.ComplianceApiImpl.consents -> rest.compliance.ComplianceApiImpl.lambda$consents$0 -> compliance.ComplianceAudit.personalDataRead -> compliance.ComplianceAudit.principal -> core.layer.AuditChain.append -> core.layer.Jdbc.update
+jdbc-write executeUpdate @ org.sangam.integration.connector.jdbc.JdbcConnector.execute  [5 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> integration.connector.jdbc.JdbcConnector.invoke -> integration.connector.jdbc.JdbcConnector.execute
+jdbc-write executeUpdate @ org.sangam.security.support.Sql.insertIfAbsent  [5 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> server.bridge.PackGapConnectors$BeneficiaryCheck.invoke -> server.bridge.PackGapConnectors$BeneficiaryCheck.lambda$invoke$0 -> rest.support.DocumentStore.insert -> rest.support.DocumentStore.stored -> security.crypto.AesGcmFieldEncryptor.encryptJson -> security.crypto.AesGcmFieldEncryptor.encrypt -> security.crypto.JdbcTenantKeyStore.active -> security.crypto.JdbcTenantKeyStore.lambda$active$0 -> security.crypto.JdbcTenantKeyStore.create -> security.support.Sql.insertIfAbsent
+write-tx inTransaction @ org.sangam.billing.JdbcUnverifiedPaymentStore.pausedOn  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.levyPenalties -> billing.BillingService.levy -> billing.JdbcUnverifiedPaymentStore.pausedOn
+write-tx inTransaction @ org.sangam.billing.JdbcUnverifiedPaymentStore.pending  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.levyPenalties -> billing.BillingService.levy -> billing.JdbcUnverifiedPaymentStore.pending
+write-tx inTransaction @ org.sangam.billing.JdbcUnverifiedPaymentStore.recordPauses  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.levyPenalties -> billing.JdbcUnverifiedPaymentStore.recordPauses
+write-tx inTransaction @ org.sangam.billing.numbering.RegistryDocumentNumbers.ensureSeries  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.invoice -> billing.numbering.RegistryDocumentNumbers.issue -> billing.numbering.RegistryDocumentNumbers.ensureSeries
+write-tx inTransaction @ org.sangam.billing.numbering.RegistryDocumentNumbers.issue  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.invoice -> billing.numbering.RegistryDocumentNumbers.issue
+write-tx inTransaction @ org.sangam.casefile.file.CaseContentsService.open  [1 GET handlers]
+    rest.modules.cases.CaseFileController.documentContent -> casefile.rest.CaseRestAdapter.openDocument -> casefile.file.CaseContentsService.open
+write-tx inTransaction @ org.sangam.channels.conversation.ConversationService.since  [1 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> rest.modules.channels.ChannelsLiveHub$Replay$1.since -> channels.conversation.ConversationService.since
+write-tx inTransaction @ org.sangam.compliance.identity.EncryptedNationalIdVault.referenceKey  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> config.api.PayeeConnector.invoke -> billing.party.RegistryPayeeDirectory.register -> billing.party.RegistryPayeeDirectory.lambda$register$0 -> billing.party.RegistryPayeeDirectory.resolve -> registry.party.PartyService.findMatches -> server.bridge.RegistryCustodyVault.protect -> compliance.identity.EncryptedNationalIdVault.referenceKey
+write-tx inTransaction @ org.sangam.core.layer.Inbox.receive  [3 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> integration.inbox.KafkaInboxConsumer.run -> integration.inbox.KafkaInboxConsumer.store -> integration.inbox.InboxService.receive -> core.layer.Inbox.receive
+write-tx inTransaction @ org.sangam.geo.GeoService.containing  [1 GET handlers]
+    rest.modules.geo.web.GeoController.resolve -> geo.rest.GeoRestService.resolve -> geo.GeoService.resolve -> geo.GeoService.containing
+write-tx inTransaction @ org.sangam.geo.GeoService.nearestFeatures  [1 GET handlers]
+    rest.modules.geo.web.GeoController.nearest -> geo.rest.GeoRestService.nearest -> geo.GeoService.nearestFeatures
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.invokeOnce  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.markUnknown  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.markUnknown
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.record  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.record
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.retryAfterUnknown  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.record -> integration.connector.ConnectorInvoker.retryAfterUnknown
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.settleFailure  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.settleFromLookup -> integration.connector.ConnectorInvoker.settleFailure
+write-tx inTransaction @ org.sangam.integration.connector.ConnectorInvoker.settleSuccess  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.collect -> billing.BillingService.confirm -> server.bridge.BillingPaymentPort.confirm -> integration.connector.ConnectorInvoker.invoke -> integration.connector.ConnectorInvoker.invokeOnce -> integration.connector.ConnectorInvoker.settleFromLookup -> integration.connector.ConnectorInvoker.settleSuccess
+write-tx inTransaction @ org.sangam.integration.dsc.JdbcDscCertificateEnrolments.byId  [1 GET handlers]
+    server.web.DscCertificateController.get -> server.web.DscCertificateController.lambda$get$0 -> integration.dsc.DscEnrolment.get -> integration.dsc.DscEnrolment.find -> integration.dsc.JdbcDscCertificateEnrolments.byId
+write-tx inTransaction @ org.sangam.integration.inbox.PoisonInbound.park  [3 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> integration.inbox.KafkaInboxConsumer.run -> integration.inbox.KafkaInboxConsumer.store -> integration.inbox.KafkaInboxConsumer.park -> integration.inbox.PoisonInbound.park
+write-tx inTransaction @ org.sangam.integration.inbox.PoisonInbound.record  [3 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> integration.inbox.KafkaInboxConsumer.run -> integration.inbox.KafkaInboxConsumer.store -> integration.inbox.KafkaInboxConsumer.poison -> integration.inbox.PoisonInbound.record
+write-tx inTransaction @ org.sangam.integration.packs.IntegrationConnectorGateway.lookup  [1 GET handlers]
+    rest.web.LowCodeController.recordOperation -> rest.adapter.jdbc.JdbcLowCodeAdapter.recordOperation -> rest.adapter.jdbc.RestBackedDataObjects.operation -> server.bridge.RestBackedRecordsGateway.lookup -> integration.packs.IntegrationConnectorGateway.lookup
+write-tx inTransaction @ org.sangam.integration.relay.DeadLetterStore.listOpen  [2 GET handlers]
+    rest.web.OpsConsoleController.dashboard -> rest.adapter.operaton.OperatonOpsConsoleAdapter.dashboard -> rest.adapter.operaton.OperatonOpsConsoleAdapter.failureRate -> rest.adapter.operaton.OperatonOpsConsoleAdapter.openFailures -> server.config.OpsIntegrationWiring.lambda$sangamOpsIntegrationBinder$2 -> server.config.OpsIntegrationWiring.deadLetterFailures -> integration.relay.DeadLetterStore.listOpen
+write-tx inTransaction @ org.sangam.modeller.action.ActionModels.available  [1 GET handlers]
+    rest.modules.modeller.ModellerController.actions -> rest.modules.modeller.ModellerController.lambda$actions$0 -> modeller.action.ActionModels.available
+write-tx inTransaction @ org.sangam.ops.bulk.BulkIngest.job  [4 GET handlers]
+    rest.modules.ops.BulkController.list -> rest.modules.ops.BulkController.lambda$list$2 -> ops.bulk.BulkIngest.jobs -> ops.bulk.BulkIngest.lambda$jobs$3 -> ops.bulk.BulkIngest.job
+write-tx inTransaction @ org.sangam.ops.bulk.BulkIngest.jobs  [1 GET handlers]
+    rest.modules.ops.BulkController.list -> rest.modules.ops.BulkController.lambda$list$2 -> ops.bulk.BulkIngest.jobs
+write-tx inTransaction @ org.sangam.ops.bulk.BulkIngest.rows  [2 GET handlers]
+    rest.modules.ops.BulkController.rows -> rest.modules.ops.BulkController.lambda$rows$0 -> ops.bulk.BulkIngest.rows
+write-tx inTransaction @ org.sangam.ports.batch.ProductBatchService.batch  [2 GET handlers]
+    rest.web.OpsController.batch -> server.bridge.PortsOpsBridge.batch -> server.bridge.PortsOpsBridge.owned -> server.bridge.PortsOpsBridge.lambda$owned$0 -> ports.batch.ProductBatchService.batch
+write-tx inTransaction @ org.sangam.ports.batch.ProductBatchService.items  [1 GET handlers]
+    rest.web.OpsController.batchItems -> server.bridge.PortsOpsBridge.batchItems -> server.bridge.PortsOpsBridge.lambda$batchItems$2 -> ports.batch.ProductBatchService.items
+write-tx inTransaction @ org.sangam.ports.batch.ProductBatchService.list  [1 GET handlers]
+    rest.web.OpsController.batches -> server.bridge.PortsOpsBridge.batches -> server.bridge.PortsOpsBridge.lambda$batches$0 -> ports.batch.ProductBatchService.list
+write-tx inTransaction @ org.sangam.ports.content.ContentService.byScope  [7 GET handlers]
+    rest.web.AuditExportController.evidencePack -> rest.adapter.jdbc.JdbcAuditExportAdapter.evidencePack -> server.bridge.PortsDocumentBridge.list -> server.bridge.PortsDocumentBridge.lambda$list$0 -> ports.content.ContentService.byScope
+write-tx inTransaction @ org.sangam.ports.content.ContentService.item  [5 GET handlers]
+    rest.modules.cases.CaseFileController.documentContent -> casefile.rest.CaseRestAdapter.openDocument -> casefile.file.CaseContentsService.open -> ports.content.ContentService.open -> ports.content.ContentService.item
+write-tx inTransaction @ org.sangam.ports.content.ContentService.version  [10 GET handlers]
+    rest.modules.cases.CaseFileController.documentContent -> casefile.rest.CaseRestAdapter.openDocument -> casefile.file.CaseContentsService.open -> ports.content.ContentService.open -> ports.content.ContentService.version
+write-tx inTransaction @ org.sangam.ports.content.ContentService.versions  [1 GET handlers]
+    rest.web.DocumentExtrasController.versions -> server.bridge.PortsDocumentExtrasBridge.versions -> server.bridge.PortsDocumentExtrasBridge.lambda$versions$0 -> ports.content.ContentService.versions
+write-tx inTransaction @ org.sangam.ports.debug.DebuggerService.breakpoints  [1 GET handlers]
+    rest.web.DebugController.breakpoints -> server.bridge.PortsDebugBridge.breakpoints -> server.bridge.PortsDebugBridge.lambda$breakpoints$0 -> ports.debug.DebuggerService.breakpoints
+write-tx inTransaction @ org.sangam.ports.events.EventRegistry.allChannels  [1 GET handlers]
+    rest.web.EventFormController.channels -> server.bridge.PortsEventBridge.channels -> ports.events.EventRegistry.allChannels
+write-tx inTransaction @ org.sangam.ports.events.EventRegistry.events  [1 GET handlers]
+    rest.web.EventFormController.definitions -> server.bridge.PortsEventBridge.definitions -> server.bridge.PortsEventBridge.lambda$definitions$0 -> ports.events.EventRegistry.events
+write-tx inTransaction @ org.sangam.ports.events.EventRegistry.lambda$channel$0  [4 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> ports.events.channel.KafkaAdapters$Inbound.run -> ports.events.channel.ChannelAdapters.deliver -> ports.events.InboundEventProcessor.deliver -> ports.events.InboundEventProcessor.process -> ports.events.EventRegistry.channel -> ports.events.EventRegistry.lambda$channel$0
+write-tx inTransaction @ org.sangam.ports.events.EventRegistry.lambda$event$0  [4 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> ports.events.channel.KafkaAdapters$Inbound.run -> ports.events.channel.ChannelAdapters.deliver -> ports.events.InboundEventProcessor.deliver -> ports.events.InboundEventProcessor.process -> ports.events.EventRegistry.event -> ports.events.EventRegistry.lambda$event$0
+write-tx inTransaction @ org.sangam.ports.events.InboundEventProcessor.process  [3 GET handlers]
+    rest.modules.channels.ChannelsController.stream -> rest.modules.channels.ChannelsLiveHub.subscribe -> rest.modules.channels.ChannelsLiveHub.register -> ports.events.channel.KafkaAdapters$Inbound.run -> ports.events.channel.ChannelAdapters.deliver -> ports.events.InboundEventProcessor.deliver -> ports.events.InboundEventProcessor.process
+write-tx inTransaction @ org.sangam.ports.history.HistoryQueryService.page  [5 GET handlers]
+    rest.web.HistoryAuditController.processInstances -> server.bridge.PortsHistoryBridge.processInstances -> server.bridge.PortsHistoryBridge.lambda$processInstances$0 -> ports.history.HistoryQueryService.processInstances -> ports.history.HistoryQueryService.instances -> ports.history.HistoryQueryService.page
+write-tx inTransaction @ org.sangam.ports.links.InstanceLinkService.incoming  [2 GET handlers]
+    rest.web.DocumentController.links -> server.bridge.PortsLinkBridge.links -> server.bridge.PortsLinkBridge.lambda$links$1 -> ports.links.InstanceLinkService.incoming
+write-tx inTransaction @ org.sangam.ports.links.InstanceLinkService.outgoing  [2 GET handlers]
+    rest.web.DocumentController.links -> server.bridge.PortsLinkBridge.links -> server.bridge.PortsLinkBridge.lambda$links$0 -> ports.links.InstanceLinkService.outgoing
+write-tx inTransaction @ org.sangam.ports.sla.SlaService.stats  [1 GET handlers]
+    rest.web.InsightsController.sla -> server.bridge.PortsInsightsBridge.sla -> server.bridge.PortsInsightsBridge.lambda$sla$0 -> ports.sla.SlaService.stats
+write-tx inTransaction @ org.sangam.registry.numbering.NumberingService.fromBlock  [4 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> billing.BillingConnector.invoke -> billing.BillingService.invoice -> billing.numbering.RegistryDocumentNumbers.issue -> billing.numbering.RegistryDocumentNumbers.lambda$issue$1 -> registry.numbering.NumberingService.allocate -> registry.numbering.NumberingService.fromBlock
+write-tx inTransaction @ org.sangam.resources.rest.QueueRestAdapter.tokens  [1 GET handlers]
+    rest.modules.resources.QueueController.tokens -> resources.rest.QueueRestAdapter.tokens
+write-tx inTransaction @ org.sangam.resources.rest.ResourcesRestAdapter.allotments  [1 GET handlers]
+    rest.modules.resources.ResourcesController.allotments -> resources.rest.ResourcesRestAdapter.allotments
+write-tx inTransaction @ org.sangam.resources.rest.ResourcesRestAdapter.bookings  [1 GET handlers]
+    rest.modules.resources.ResourcesController.bookings -> resources.rest.ResourcesRestAdapter.bookings
+write-tx inTransaction @ org.sangam.resources.rest.ResourcesRestAdapter.search  [1 GET handlers]
+    rest.modules.resources.ResourcesController.search -> resources.rest.ResourcesRestAdapter.search
+write-tx inTransaction @ org.sangam.resources.rest.ResourcesRestAdapter.waitlist  [1 GET handlers]
+    rest.modules.resources.ResourcesController.waitlist -> resources.rest.ResourcesRestAdapter.waitlist
+write-tx inTransaction @ org.sangam.resources.rest.RosterRestAdapter.countAssignments  [1 GET handlers]
+    rest.modules.resources.RosterController.unitRoster -> resources.rest.RosterRestAdapter.countAssignments
+write-tx inTransaction @ org.sangam.security.audit.SecurityAuditService.denial  [48 GET handlers]
+    rest.modules.cases.CaseFileController.configs -> casefile.rest.CaseRestAdapter.configs -> casefile.rest.CaseRestAdapter.lambda$configs$0 -> casefile.rest.CaseRestAdapter.require -> security.policy.AuthorizationService.require -> security.policy.AuthorizationService.require -> security.audit.SecurityAuditService.denial
+write-tx inTransaction @ org.sangam.security.crypto.JdbcTenantKeyStore.active  [5 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> server.bridge.PackGapConnectors$BeneficiaryCheck.invoke -> server.bridge.PackGapConnectors$BeneficiaryCheck.lambda$invoke$0 -> rest.support.DocumentStore.insert -> rest.support.DocumentStore.stored -> security.crypto.AesGcmFieldEncryptor.encryptJson -> security.crypto.AesGcmFieldEncryptor.encrypt -> security.crypto.JdbcTenantKeyStore.active
+write-tx inTransaction @ org.sangam.security.crypto.JdbcTenantKeyStore.byId  [41 GET handlers]
+    rest.modules.modeller.CatalogueHostController.entries -> rest.support.DocumentStore.all -> rest.support.DocumentStore.list -> rest.support.DocumentStore.lambda$list$0 -> rest.support.DocumentStore.open -> rest.support.DocumentStore.opened -> security.crypto.AesGcmFieldEncryptor.decryptJson -> security.crypto.AesGcmFieldEncryptor.decrypt -> security.crypto.JdbcTenantKeyStore.byId
+write-tx inTransaction @ org.sangam.server.bridge.TokenExchangeConnector.authorised  [5 GET handlers]
+    rest.modules.billing.BillingController.accounts -> rest.modules.billing.BillingController.read -> rest.modules.config.ModuleConnectors.read -> rest.modules.config.ModuleConnectors.call -> server.bridge.TokenExchangeConnector.invoke -> server.bridge.TokenExchangeConnector.authorised
+write-tx inTransaction @ org.sangam.server.config.AiWiring.lambda$identityOf$0  [10 GET handlers]
+    server.web.ScimController.listUsers -> server.web.ScimController.lambda$listUsers$0 -> server.web.ScimController.tx -> server.web.ScimController.lambda$tx$0 -> server.config.AiWiring.lambda$identityOf$0
+write-tx inTransaction @ org.sangam.server.web.ScimController.tx  [4 GET handlers]
+    server.web.ScimController.listUsers -> server.web.ScimController.lambda$listUsers$0 -> server.web.ScimController.tx

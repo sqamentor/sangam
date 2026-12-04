@@ -1,0 +1,23 @@
+S7 before-fix (Admin.tsx+savePolicy reverted to HEAD): Admin.test.tsx -t A08: 7/7 new tests fail, TypeError: Cannot read properties of undefined (reading 'join'). After: 52/52 pass.
+F1/F2/S1 UI request tests (uiDemoRegressions.test.ts): endpoints.ts form/audit/xml/analytics lines reverted to HEAD shape: 4 of 7 fail (forms path /forms/sangam%3Agrievance%2Flodge, timeline /audit/BK%2F2026%2F0001/timeline, XML Accept 'application/json, application/problem+json', analytics bucket/definitionKey/date-only). jobStacktrace reverted to http.get: 'a job stack trace sends Accept text/plain' fails. Restored (hash equal).
+F3/F4 audit tests (m047-ops-audit-portal.test.tsx): see proof run below.
+F3/F4 audit: Audit.tsx+adapters.ts at HEAD: 7 of 8 audit verify tests fail (linkage across chains reports broken #2/#1; zero-checked shown as broken/valid; verify fields). Restored.
+F6: App.tsx at HEAD: access.test.ts 2 of 12 fail (/inbox route missing; no redirect in table). Restored.
+F8: Processes.tsx at HEAD: Ops.test 'UI-DEMO-2 and UI-DEMO-8' fails: /analytics/activities called before the key is known (expected true to be false). Restored.
+
+== 2026-11-16 S4 (requiredListParams) ==
+before-fix (registry.tsx pendingTransfers without requireFilters, HEAD): requiredListParams.test.ts FAILS with
+  "./registry.tsx pendingTransfers: GET /registry/custody/transfers/pending needs toCustodian" (resources swaps is caught once S5 marks periodId required in the contract)
+after-fix: passes.
+
+== 2026-11-16 S6 (Account with no engine identity) ==
+before-fix (operaton.tsx at HEAD): operaton-parity "UI-DEMO sweep S6" FAILS: Unable to find text mod.op.noEngineUser (screen shows the ProblemAlert "Not available")
+after-fix: passes (1 passed).
+
+== 2026-11-16 S2 (Documents need a scope) ==
+before-fix (Audit.tsx + endpoints.ts at HEAD): m047 "documents screen > reads nothing until a scope is given" FAILS: hint not shown, /documents read with no scope
+after-fix: passes.
+
+== 2026-11-16 S3 (decision history per process instance, HistoricDecision map shape) ==
+before-fix (OpsMisc.tsx at HEAD): OpsMisc "decision history is read per process instance (sweep S3)" FAILS: TypeError r.inputs.map is not a function (S14 crash)
+after-fix: passes. Restored; OpsMisc + m047 + operaton-parity 113/113 pass.

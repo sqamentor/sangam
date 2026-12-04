@@ -1,0 +1,6 @@
+
+> @sangam/ui@0.1.0 lint
+> tsc -p tsconfig.json --noEmit && node scripts/check-i18n.mjs && node scripts/check-no-cdn.mjs
+
+i18n OK: 3977 keys used, 4455 keys in en.json; hi.json: 2991 keys, 1464 shown in English.
+No CDN references (1 files checked).

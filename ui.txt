@@ -1,0 +1,398 @@
+UI unit tests + Playwright Chromium	Set up job	﻿2026-11-19T08:40:44.3291695Z Current runner version: '2.338.2'
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3311180Z ##[group]Runner Image Provisioner
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3311884Z Hosted Compute Agent
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3312297Z Version: 20261111.635
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3312753Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3313268Z Build Date: 2026-11-11T01:49:01Z
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3313752Z Worker ID: {f761f826-b7bd-4d74-accd-d49bbb01e73b}
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3314253Z Region: us-east-1
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3314651Z Cloud: AWS
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3315171Z ##[endgroup]
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3316251Z ##[group]Operating System
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3316716Z Ubuntu
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3317082Z 24.04.5
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3317452Z LTS
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3317946Z ##[endgroup]
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3318349Z ##[group]Runner Image
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3318760Z Image: ubuntu-24.04
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3319203Z Version: 20261116.133.1
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3319977Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261116.133/images/ubuntu/Ubuntu2404-Readme.md
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3321262Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261116.133
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3321941Z ##[endgroup]
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3322753Z ##[group]GITHUB_TOKEN Permissions
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3324465Z Contents: read
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3324913Z Metadata: read
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3325292Z ##[endgroup]
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3327115Z Secret source: Actions
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3327769Z Cache mode: write
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3328279Z Prepare workflow directory
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3604907Z Prepare all required actions
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.3641078Z Getting action download info
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:44.5208962Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:46.4206449Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+UI unit tests + Playwright Chromium	Set up job	2026-11-19T08:40:46.6940071Z Complete job name: UI unit tests + Playwright Chromium
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T08:40:46.7662300Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7663780Z with:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7664513Z   repository: sqamentor/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7670945Z   token: ***
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7671711Z   ssh-strict: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7672432Z   ssh-user: git
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7673214Z   persist-credentials: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7674024Z   clean: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7674770Z   sparse-checkout-cone-mode: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7675659Z   fetch-depth: 1
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7676538Z   fetch-tags: false
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7677326Z   show-progress: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7678202Z   lfs: false
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7679159Z   submodules: false
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7679971Z   set-safe-directory: true
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7680864Z   allow-unsafe-pr-checkout: false
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7681986Z env:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7682685Z   MAVEN_ARGS: -B -ntp
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7683434Z   TZ: UTC
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:46.7684175Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:49.9524808Z Syncing repository: sqamentor/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:49.9526504Z ##[group]Getting Git version info
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:49.9526910Z Working directory is '/home/runner/work/sangam/sangam'
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:49.9527538Z [command]/usr/bin/git version
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2281698Z git version 2.56.1
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2296573Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2304283Z Temporarily overriding HOME='/home/runner/work/_temp/13575934-edb3-49a3-b505-733c3e025081' before making global git config changes
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2305279Z Adding repository directory to the temporary git global config as a safe directory
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2308252Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2879549Z Deleting the contents of '/home/runner/work/sangam/sangam'
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2882336Z ##[group]Determining repository object format
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2883485Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2883968Z ##[group]Initializing the repository
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.2887024Z [command]/usr/bin/git init /home/runner/work/sangam/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3389784Z hint: Using 'master' as the name for the initial branch. This default branch name
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3390403Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3390978Z hint: to use in all of your new repositories, which will suppress this warning,
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3391344Z hint: call:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3391588Z hint:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3391963Z hint: 	git config --global init.defaultBranch <name>
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3392353Z hint:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3392700Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3393155Z hint: 'development'. The just-created branch can be renamed via this command:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3393562Z hint:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3393820Z hint: 	git branch -m <name>
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3394078Z hint:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3394457Z hint: Disable this message with "git config set advice.defaultBranchName false"
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3401326Z Initialized empty Git repository in /home/runner/work/sangam/sangam/.git/
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3408831Z [command]/usr/bin/git remote add origin https://github.com/sqamentor/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3466332Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3467095Z ##[group]Disabling automatic garbage collection
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3469097Z [command]/usr/bin/git config --local gc.auto 0
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3491242Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3491808Z ##[group]Setting up auth
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3492190Z Removing SSH command configuration
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3495408Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.3522842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7131005Z Removing HTTP extra header
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7136729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7165544Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7312459Z Removing includeIf entries pointing to credentials config files
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7317610Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7349533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7500174Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7531231Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git.path /home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7553536Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7576563Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7601433Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7616945Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7617475Z ##[group]Fetching the repository
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:50.7621792Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6cfc93b73088fdcacd00df124543ae8bb14cfdfd:refs/remotes/origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6273247Z From https://github.com/sqamentor/sangam
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6273901Z  * [new ref]         6cfc93b73088fdcacd00df124543ae8bb14cfdfd -> origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6285361Z [command]/usr/bin/git branch --list --remote origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6325326Z   origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6331180Z [command]/usr/bin/git rev-parse refs/remotes/origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6351714Z 6cfc93b73088fdcacd00df124543ae8bb14cfdfd
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6353565Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6354095Z ##[group]Determining the checkout info
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6354664Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6358209Z [command]/usr/bin/git sparse-checkout disable
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6418656Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6442871Z ##[group]Checking out the ref
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:53.6443510Z [command]/usr/bin/git checkout --progress --force -B ci/oracle-skiplocked-fence-845338be-6cfc93 refs/remotes/origin/ci/oracle-skiplocked-fence-845338be-6cfc93
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:54.1058643Z Switched to a new branch 'ci/oracle-skiplocked-fence-845338be-6cfc93'
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:54.1065536Z branch 'ci/oracle-skiplocked-fence-845338be-6cfc93' set up to track 'origin/ci/oracle-skiplocked-fence-845338be-6cfc93'.
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:54.1076871Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:54.1125368Z [command]/usr/bin/git log -1 --format=%H
+UI unit tests + Playwright Chromium	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:40:54.1150275Z 6cfc93b73088fdcacd00df124543ae8bb14cfdfd
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	﻿2026-11-19T08:40:54.1358317Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1358702Z with:
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1358943Z   node-version: 22.23.5
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1359234Z   cache: npm
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1359513Z   cache-dependency-path: sangam/sangam-ui/package-lock.json
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1359882Z   check-latest: false
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1361702Z   token: ***
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1361958Z   package-manager-cache: true
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1362240Z env:
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1362446Z   MAVEN_ARGS: -B -ntp
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1362672Z   TZ: UTC
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.1362878Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:54.2658633Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:55.4698186Z ##[group]Environment details
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.5726774Z node: v22.23.5
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.5727251Z npm: 10.9.9
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.5727482Z yarn: 1.22.22
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.5728242Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.5740437Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:57.9990601Z /home/runner/.npm
+UI unit tests + Playwright Chromium	Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1	2026-11-19T08:40:58.1164966Z npm cache is not found
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	﻿2026-11-19T08:40:58.1268778Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.1269326Z ^[[36;1mnpm ci --ignore-scripts --no-audit --no-fund^[[0m
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.3358730Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.3359218Z env:
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.3359444Z   MAVEN_ARGS: -B -ntp
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.3359670Z   TZ: UTC
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:40:58.3359903Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:41:02.1025750Z 
+UI unit tests + Playwright Chromium	Run npm ci --ignore-scripts --no-audit --no-fund	2026-11-19T08:41:02.1032695Z added 204 packages in 4s
+UI unit tests + Playwright Chromium	Run npm test	﻿2026-11-19T08:41:02.1273298Z ##[group]Run npm test
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1273594Z ^[[36;1mnpm test^[[0m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1301620Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1302009Z env:
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1302242Z   MAVEN_ARGS: -B -ntp
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1302471Z   TZ: UTC
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.1302709Z ##[endgroup]
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.2021796Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.2022606Z > @sangam/ui@0.1.0 test
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.2023036Z > vitest --run
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.2023231Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.5210406Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.5213361Z ^[[1m^[[30m^[[46m RUN ^[[49m^[[39m^[[22m ^[[36mv5.1.1 ^[[39m^[[90m/home/runner/work/sangam/sangam/sangam/sangam-ui^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:02.5213985Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:05.7399580Z  ^[[32m✓^[[39m src/areas/m047-ops-audit-portal.test.tsx ^[[2m(^[[22m^[[2m36 tests^[[22m^[[2m)^[[22m^[[33m 1594^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:06.5948244Z ^[[90mstderr^[[2m | src/modules/operaton-parity.test.tsx^[[2m > ^[[22m^[[2mAdmin and account^[[2m > ^[[22m^[[2mP56 metrics chart reads hourly engine metrics
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:06.5951111Z ^[[22m^[[39mEncountered two children with the same key, `2`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:06.5952179Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:06.6359428Z  ^[[32m✓^[[39m src/modules/operaton-parity.test.tsx ^[[2m(^[[22m^[[2m54 tests^[[22m^[[2m)^[[22m^[[33m 2435^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:07.0158518Z  ^[[32m✓^[[39m src/areas/admin/Admin.test.tsx ^[[2m(^[[22m^[[2m62 tests^[[22m^[[2m)^[[22m^[[33m 3007^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:07.0167470Z    ^[[32m✓^[[39m A01 tenants ^[[2m(9)^[[22m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:07.0168804Z      ^[[33m^[[2m✓^[[22m^[[39m lists tenants with status, hosting and languages, and offers activate or suspend by status^[[33m 476^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.4531299Z ^[[90mstdout^[[2m | src/modules/ui-parity-2.test.tsx
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.4557933Z ^[[22m^[[39mInferno is in development mode.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.4586517Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.7369878Z  ^[[32m✓^[[39m src/areas/ops/Ops.test.tsx ^[[2m(^[[22m^[[2m37 tests^[[22m^[[2m)^[[22m^[[33m 1919^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.8185688Z  ^[[32m✓^[[39m src/areas/ops/OpsMisc.test.tsx ^[[2m(^[[22m^[[2m24 tests^[[22m^[[2m)^[[22m^[[33m 1156^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:08.9778795Z  ^[[32m✓^[[39m src/lib/offline/fieldSync.test.ts ^[[2m(^[[22m^[[2m23 tests^[[22m^[[2m)^[[22m^[[32m 81^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:10.8027279Z  ^[[32m✓^[[39m src/areas/modeller/Modeller.test.tsx ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[33m 837^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:10.8847017Z  ^[[32m✓^[[39m src/modules/ui-parity-2.test.tsx ^[[2m(^[[22m^[[2m20 tests^[[22m^[[2m)^[[22m^[[33m 1280^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8568309Z ^[[90mstdout^[[2m | src/modules/w2c-screens.test.tsx
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8597582Z ^[[22m^[[39mInferno is in development mode.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8598567Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8947500Z ^[[90mstdout^[[2m | src/modules/explicitPrimitives.test.tsx
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8948233Z ^[[22m^[[39mInferno is in development mode.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:11.8948626Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:12.3537567Z  ^[[32m✓^[[39m src/areas/m047-core-flows.test.tsx ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[33m 548^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:13.8244007Z  ^[[32m✓^[[39m src/modules/explicitPrimitives.test.tsx ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[33m 340^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:13.9268146Z  ^[[32m✓^[[39m src/modules/w2c-screens.test.tsx ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[33m 506^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:14.3558421Z  ^[[32m✓^[[39m src/modules/aiOcr.test.tsx ^[[2m(^[[22m^[[2m21 tests^[[22m^[[2m)^[[22m^[[33m 1071^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:14.7128729Z  ^[[32m✓^[[39m src/components/cmmn/cmmnModel.test.ts ^[[2m(^[[22m^[[2m19 tests^[[22m^[[2m)^[[22m^[[32m 148^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:14.7968717Z  ^[[32m✓^[[39m src/modules/compliancePackCodes.test.ts ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[32m 60^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:15.0934258Z  ^[[32m✓^[[39m src/lib/decimal.test.ts ^[[2m(^[[22m^[[2m22 tests^[[22m^[[2m)^[[22m^[[32m 25^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:15.9419294Z  ^[[32m✓^[[39m src/areas/tasklist/TaskDscSign.test.tsx ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 276^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:16.3862857Z  ^[[32m✓^[[39m src/embed/embed.test.tsx ^[[2m(^[[22m^[[2m14 tests^[[22m^[[2m)^[[22m^[[33m 654^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:16.4557979Z  ^[[32m✓^[[39m src/areas/modeller/DataAndPages.test.tsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 397^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:16.5980166Z  ^[[32m✓^[[39m src/app/access.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 39^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:16.6428396Z  ^[[32m✓^[[39m src/app/nav.test.ts ^[[2m(^[[22m^[[2m27 tests^[[22m^[[2m)^[[22m^[[32m 19^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:17.1687280Z  ^[[32m✓^[[39m src/components/operationRefPicker.test.tsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 295^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:17.7124276Z  ^[[32m✓^[[39m src/modules/tokenWalk.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 244^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:17.8600369Z  ^[[32m✓^[[39m src/areas/dsc/DscCertificates.test.tsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 319^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:18.3808586Z  ^[[32m✓^[[39m src/areas/modeller/RecordCreate.test.tsx ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[32m 278^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:18.8628765Z  ^[[32m✓^[[39m src/components/frame.test.tsx ^[[2m(^[[22m^[[2m30 tests^[[22m^[[2m)^[[22m^[[32m 178^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:19.1713893Z  ^[[32m✓^[[39m src/areas/tasklist/TeamTaskLists.test.tsx ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 530^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:19.5069572Z  ^[[32m✓^[[39m src/api/sse.test.ts ^[[2m(^[[22m^[[2m15 tests^[[22m^[[2m)^[[22m^[[33m 443^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:19.9978722Z ^[[90mstdout^[[2m | src/modules/testClock.test.tsx
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:19.9979957Z ^[[22m^[[39mInferno is in development mode.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:19.9980419Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:20.0018761Z  ^[[32m✓^[[39m src/modules/complianceScreens.test.tsx ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[33m 370^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:20.5010544Z  ^[[32m✓^[[39m src/modules/testClock.test.tsx ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 372^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:20.7298791Z  ^[[32m✓^[[39m src/components/templatePanels.test.tsx ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 237^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:21.2068350Z  ^[[32m✓^[[39m src/i18n/format.test.ts ^[[2m(^[[22m^[[2m27 tests^[[22m^[[2m)^[[22m^[[32m 45^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:21.8276954Z  ^[[32m✓^[[39m src/components/cmmn/CmmnEditor.xss.test.tsx ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 140^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:22.3428223Z  ^[[32m✓^[[39m src/areas/ops/OpsErrors.test.tsx ^[[2m(^[[22m^[[2m71 tests^[[22m^[[2m)^[[22m^[[33m 1345^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:22.6247195Z  ^[[32m✓^[[39m src/modules/lease.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 370^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.0608383Z  ^[[32m✓^[[39m src/api/uiDemoRegressions.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 72^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.1758719Z  ^[[32m✓^[[39m src/auth/idle.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 426^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5234751Z  ^[[31m❯^[[39m src/auth/AuthProvider.test.tsx ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m | ^[[22m^[[31m1 failed^[[39m^[[2m)^[[22m^[[32m 146^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5248134Z    ^[[31m❯^[[39m M-047 AuthProvider (dev-token mode) ^[[2m(6)^[[22m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5278211Z      ^[[32m✓^[[39m without a stored token the user is signed out and /me is not called^[[32m 29^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5290487Z      ^[[32m✓^[[39m sign-in stores the token in sessionStorage, loads /me and selects the first substantive seat^[[32m 71^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5292501Z ^[[31m     ^[[31m×^[[31m every call carries the bearer token and the seat; an additional charge is sent as the acting-for seat^[[39m^[[32m 13^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5293845Z      ^[[32m✓^[[39m roles come from the token claims when /me has none^[[32m 5^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5318926Z      ^[[32m✓^[[39m 401 on /me means signed out; another failure is an error^[[32m 10^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:23.5320310Z      ^[[32m✓^[[39m sign-out removes the token and the seat and drops the seat header^[[32m 15^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:24.7101059Z  ^[[32m✓^[[39m src/areas/tasklist/inboxAmount.test.tsx ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[33m 645^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:24.9144864Z  ^[[32m✓^[[39m src/modules/presence.test.tsx ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[33m 489^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.1148939Z  ^[[32m✓^[[39m src/areas/admin/AdminErrors.test.tsx ^[[2m(^[[22m^[[2m59 tests^[[22m^[[2m)^[[22m^[[33m 1176^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.2778946Z  ^[[32m✓^[[39m src/lib/dscAgent.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 34^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.6503816Z  ^[[32m✓^[[39m src/api/d393Batch1.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 19^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.7662467Z  ^[[32m✓^[[39m src/areas/modeller/ModelCompare.test.tsx ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 261^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.8075336Z  ^[[32m✓^[[39m src/lib/offline/canonical.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 14^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:25.9546670Z  ^[[32m✓^[[39m src/lib/offline/crypto.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 36^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:26.1646554Z  ^[[32m✓^[[39m scripts/check-no-cdn.test.mjs ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 71^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:26.8148207Z  ^[[32m✓^[[39m src/components/cmmn/CmmnEditor.test.tsx ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 191^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:27.0845684Z  ^[[32m✓^[[39m src/teams/teams.test.tsx ^[[2m(^[[22m^[[2m10 tests^[[22m^[[2m)^[[22m^[[32m 146^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:27.2498431Z  ^[[32m✓^[[39m src/areas/tasklist/SlotUpload.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 208^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:27.4668495Z  ^[[32m✓^[[39m src/areas/tasklist/savedFilters.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 19^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:27.4907857Z  ^[[32m✓^[[39m src/modules/complianceAttestations.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:27.7678395Z  ^[[32m✓^[[39m src/modules/registryNumbering.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:28.1537083Z  ^[[32m✓^[[39m src/components/DscSigner.test.tsx ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 180^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:28.6682218Z  ^[[32m✓^[[39m src/teams/idle.test.tsx ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[33m 344^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:28.8431524Z  ^[[32m✓^[[39m scripts/deploy-fonts.test.mjs ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 15^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:28.8731319Z  ^[[32m✓^[[39m src/modules/fieldTemplateCheck.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.0928712Z  ^[[32m✓^[[39m src/areas/modeller/ModellerErrors.test.tsx ^[[2m(^[[22m^[[2m18 tests^[[22m^[[2m)^[[22m^[[33m 397^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.1238390Z  ^[[32m✓^[[39m src/modules/programmeConfig.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.4738906Z  ^[[32m✓^[[39m src/modules/requiredListParams.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 70^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8830371Z ^[[90mstderr^[[2m | src/components/BpmnDiagram.watermark.test.tsx^[[2m > ^[[22m^[[2mM-049 bpmn.io watermark^[[2m > ^[[22m^[[2mis rendered by the real viewer inside the diagram host and is not hidden inline
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8832586Z ^[[22m^[[39munhandled error in event listener TypeError: Cannot read properties of undefined (reading 'baseVal')
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8833994Z     at transform ^[[90m(file:///home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mtiny-svg^[[24m/dist/index.js:768:38^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8835487Z     at Canvas.viewbox ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:1305:17^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8837444Z     at ^[[90m/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/features/overlays/Overlays.js:687:48
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8839140Z     at invokeFunction ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:614:13^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8841435Z     at EventBus._invokeListener ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:457:19^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8843076Z     at EventBus._invokeListeners ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:431:24^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8844579Z     at EventBus.fire ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:379:24^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8846038Z     at Canvas._setRoot ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:988:18^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8848318Z     at Canvas.setRootElement ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:929:8^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8849839Z     at Canvas.getRootElement ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:826:15^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8851079Z unhandled error in event listener TypeError: Cannot read properties of undefined (reading 'baseVal')
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8852334Z     at transform ^[[90m(file:///home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mtiny-svg^[[24m/dist/index.js:768:38^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8853707Z     at Canvas.viewbox ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:1305:17^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8855150Z     at ^[[90m/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/features/overlays/Overlays.js:687:48
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8856785Z     at invokeFunction ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:614:13^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8888254Z     at EventBus._invokeListener ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:457:19^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8896635Z     at EventBus._invokeListeners ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:431:24^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8898545Z     at EventBus.fire ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/EventBus.js:379:24^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8900257Z     at Canvas._setRoot ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:988:18^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8901694Z     at Canvas.setRootElement ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:929:8^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8903313Z     at Canvas.getRootElement ^[[90m(/home/runner/work/sangam/sangam/sangam/sangam-ui/^[[39mnode_modules/^[[4mdiagram-js^[[24m/lib/core/Canvas.js:826:15^[[90m)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.8904057Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:29.9047665Z  ^[[32m✓^[[39m src/components/BpmnDiagram.watermark.test.tsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 105^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.1344301Z  ^[[32m✓^[[39m src/lib/recordOperation.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.2738393Z ^[[90mstdout^[[2m | src/a11y.test.tsx
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.2739668Z ^[[22m^[[39mInferno is in development mode.
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.2762758Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.4353620Z  ^[[32m✓^[[39m src/app/entryImports.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.6048291Z  ^[[32m✓^[[39m scripts/teams-package.test.mjs ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 59^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.7243019Z  ^[[32m✓^[[39m src/lib/bulkRows.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:30.7918470Z Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.0568475Z  ^[[32m✓^[[39m src/a11y.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[33m 467^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.2098047Z Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.2233541Z  ^[[32m✓^[[39m src/modules/onboardingWizard.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.2337890Z  ^[[32m✓^[[39m src/lib/trace.test.tsx ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 138^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.3965062Z  ^[[32m✓^[[39m src/fonts.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.4558579Z  ^[[32m✓^[[39m src/api/packStartForm.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.5589088Z  ^[[32m✓^[[39m src/modeller/templateKinds.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:31.8963324Z  ^[[32m✓^[[39m src/modeller/miwgRoundTrip.test.ts ^[[2m(^[[22m^[[2m23 tests^[[22m^[[2m)^[[22m^[[33m 824^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:32.4189282Z  ^[[32m✓^[[39m src/components/BpmnDiagram.test.tsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 128^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:32.6728616Z  ^[[32m✓^[[39m src/areas/tasklist/inboxTeamList.test.tsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 229^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:32.8902887Z  ^[[32m✓^[[39m src/api/customFields.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 14^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:32.9692121Z  ^[[32m✓^[[39m src/modules/actionPrefill.test.tsx ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 149^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:33.1826398Z  ^[[32m✓^[[39m src/modules/compliancePeriod.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 54^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:33.3423851Z  ^[[32m✓^[[39m src/areas/tasklist/taskForm.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 20^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:33.4858506Z  ^[[32m✓^[[39m src/areas/tasklist/inboxPriorityDue.test.tsx ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 240^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:33.6831112Z  ^[[32m✓^[[39m src/modeller/templates.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 8^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:33.9978444Z  ^[[32m✓^[[39m src/i18n/hindi-locale.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 27^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:34.1185314Z  ^[[32m✓^[[39m scripts/read-text.test.mjs ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:34.1718151Z  ^[[32m✓^[[39m src/basePath.test.tsx ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 102^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:34.3431196Z  ^[[32m✓^[[39m src/components/problem.test.ts ^[[2m(^[[22m^[[2m17 tests^[[22m^[[2m)^[[22m^[[32m 14^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:35.0062867Z  ^[[32m✓^[[39m src/app/LogoutPrompt.test.tsx ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 120^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:35.1594250Z  ^[[32m✓^[[39m src/plugins/host.test.tsx ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 35^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:35.1656639Z  ^[[32m✓^[[39m src/lib/offline/storage.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 16^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.1261146Z  ^[[32m✓^[[39m src/areas/tasklist/TeamWorkload.test.tsx ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 129^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.1452251Z  ^[[32m✓^[[39m src/app/installed.test.tsx ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 192^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.2702094Z  ^[[32m✓^[[39m src/modules/fiscalDay.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.3011087Z  ^[[32m✓^[[39m src/lib/text.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 11^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.5478577Z  ^[[32m✓^[[39m src/lib/logic.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:36.6669633Z  ^[[32m✓^[[39m src/lib/jsonInput.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.2884347Z ^[[90mstderr^[[2m | src/app/App.landing.test.tsx^[[2m > ^[[22m^[[2ma seat holder lands on /tasks
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.2900061Z ^[[22m^[[39mreact-i18next:: useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next. { code: ^[[32m'NO_I18NEXT_INSTANCE'^[[39m }
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.2901352Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.3768350Z  ^[[32m✓^[[39m src/app/App.landing.test.tsx ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 165^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.5948904Z  ^[[32m✓^[[39m src/app/App.basePath.test.tsx ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 30^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.6868653Z  ^[[32m✓^[[39m scripts/build-sourcemaps.test.mjs ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.8563154Z  ^[[32m✓^[[39m src/components/CrudPage.values.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.9341462Z  ^[[32m✓^[[39m src/api/packFormsFormJs.test.ts ^[[2m(^[[22m^[[2m642 tests^[[22m^[[2m)^[[22m^[[33m 2136^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:37.9861609Z  ^[[32m✓^[[39m src/api/completeResult.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 3^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1793718Z  ^[[32m✓^[[39m src/areas/tasklist/inboxSort.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1899170Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1900792Z ^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m^[[1m^[[41m Failed Tests 1 ^[[49m^[[22m^[[31m⎯⎯⎯⎯⎯⎯⎯^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1901314Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1903323Z ^[[41m^[[1m FAIL ^[[22m^[[49m src/auth/AuthProvider.test.tsx^[[2m > ^[[22mM-047 AuthProvider (dev-token mode)^[[2m > ^[[22mevery call carries the bearer token and the seat; an additional charge is sent as the acting-for seat
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1930648Z ^[[31m^[[1mAssertionError^[[22m: expected null to be 's1' // Object.is equality^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1931122Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1931331Z ^[[32m- Expected:^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1931592Z "s1"
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1931859Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1932016Z ^[[31m+ Received:^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1932283Z null
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1932431Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1932841Z ^[[36m ^[[2m❯^[[22m src/auth/AuthProvider.test.tsx:^[[2m104:36^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1942572Z     ^[[90m102|^[[39m     ^[[35mlet^[[39m h ^[[33m=^[[39m ^[[35mawait^[[39m ^[[34mheadersOfNextCall^[[39m()^[[33m;^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1944414Z     ^[[90m103|^[[39m     ^[[34mexpect^[[39m(h^[[33m.^[[39m^[[35mget^[[39m(^[[32m'Authorization'^[[39m))^[[33m.^[[39m^[[34mtoBe^[[39m(^[[32m'***'^[[39m)^[[33m;^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1945605Z     ^[[90m104|^[[39m     ^[[34mexpect^[[39m(h^[[33m.^[[39m^[[35mget^[[39m(^[[32m'X-Sangam-Seat'^[[39m))^[[33m.^[[39m^[[34mtoBe^[[39m(^[[32m's1'^[[39m)^[[33m;^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1946551Z     ^[[90m   |^[[39m                                    ^[[31m^^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1947445Z     ^[[90m105|^[[39m     ^[[34mexpect^[[39m(h^[[33m.^[[39m^[[35mget^[[39m(^[[32m'X-Sangam-Acting-For-Seat'^[[39m))^[[33m.^[[39m^[[34mtoBeNull^[[39m()^[[33m;^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1948631Z     ^[[90m106|^[[39m     fireEvent^[[33m.^[[39m^[[34mclick^[[39m(screen^[[33m.^[[39m^[[34mgetByRole^[[39m(^[[32m'button'^[[39m^[[33m,^[[39m { name^[[33m:^[[39m ^[[32m'seat2'^[[39m }))^[[33m;^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1949190Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1949535Z ^[[31m^[[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯^[[22m^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1949819Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1953804Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1967538Z ^[[2m Test Files ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m98 passed^[[39m^[[22m^[[90m (99)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1979180Z ^[[2m      Tests ^[[22m ^[[1m^[[31m1 failed^[[39m^[[22m^[[2m | ^[[22m^[[1m^[[32m1773 passed^[[39m^[[22m^[[90m (1774)^[[39m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1980206Z ^[[2m   Start at ^[[22m 08:41:02
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.1983828Z ^[[2m   Duration ^[[22m 35.66s^[[2m (tests 34%, environment 32%, import 19%, transform 14%, setup 1%)^[[22m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2006014Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2007496Z ^[[2m    Isolate ^[[22m ^[[33m99 workers spawned^[[39m^[[2m · ~411ms startup each (spawn + environment, per file)^[[22m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2008745Z ^[[2m            ^[[22m ^[[2mat least ~13.16s faster with ^[[22m^[[33misolate: false^[[39m^[[2m — reuses workers across files instead of one per file^[[22m
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2009767Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2041286Z 
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2060633Z ##[error]AssertionError: expected null to be 's1' // Object.is equality
+UI unit tests + Playwright Chromium	Run npm test	
+UI unit tests + Playwright Chromium	Run npm test	- Expected:
+UI unit tests + Playwright Chromium	Run npm test	"s1"
+UI unit tests + Playwright Chromium	Run npm test	
+UI unit tests + Playwright Chromium	Run npm test	+ Received:
+UI unit tests + Playwright Chromium	Run npm test	null
+UI unit tests + Playwright Chromium	Run npm test	
+UI unit tests + Playwright Chromium	Run npm test	 ❯ src/auth/AuthProvider.test.tsx:104:36
+UI unit tests + Playwright Chromium	Run npm test	
+UI unit tests + Playwright Chromium	Run npm test	
+UI unit tests + Playwright Chromium	Run npm test	2026-11-19T08:41:38.2548992Z ##[error]Process completed with exit code 1.
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-11-19T08:41:38.2669008Z Post job cleanup.
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3335512Z [command]/usr/bin/git version
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3366474Z git version 2.56.1
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3392352Z Temporarily overriding HOME='/home/runner/work/_temp/7d882d7c-181b-49f1-a8fc-97c086865e59' before making global git config changes
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3393426Z Adding repository directory to the temporary git global config as a safe directory
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3396849Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sangam/sangam
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3424548Z Removing SSH command configuration
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3430143Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3457855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3645947Z Removing HTTP extra header
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3650292Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3673992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3886528Z Removing includeIf entries pointing to credentials config files
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3903785Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3934109Z includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3942224Z includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3943049Z includeif.gitdir:/github/workspace/.git.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3943688Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3945388Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3967378Z /home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.3974155Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a697423b\-3f2c\-4aee\-810b\-22dc9dc43128\.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4012925Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4044171Z /home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4057026Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sangam/sangam/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a697423b\-3f2c\-4aee\-810b\-22dc9dc43128\.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4097989Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4113858Z /github/runner_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4125348Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a697423b\-3f2c\-4aee\-810b\-22dc9dc43128\.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4144404Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4160695Z /github/runner_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4165147Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a697423b\-3f2c\-4aee\-810b\-22dc9dc43128\.config
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4188478Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+UI unit tests + Playwright Chromium	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-11-19T08:41:38.4349530Z Removing credentials config '/home/runner/work/_temp/git-credentials-a697423b-3f2c-4aee-810b-22dc9dc43128.config'
+UI unit tests + Playwright Chromium	Complete job	﻿2026-11-19T08:41:38.4461509Z Cleaning up orphan processes

@@ -1,0 +1,21 @@
+R9PROBE usedAfterGC=576MB
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:       1244324      181427168  [B (java.base@25.0.5)
+   2:       1363753       83445088  [Ljava.lang.Object; (java.base@25.0.5)
+   3:       1129080       36130560  com.sun.org.apache.xerces.internal.dom.TextImpl (java.xml@25.0.5)
+   4:       1390359       33368616  java.util.ArrayList (java.base@25.0.5)
+   5:       1233902       29613648  java.lang.String (java.base@25.0.5)
+   6:        876792       28057344  com.sun.org.apache.xerces.internal.dom.AttrImpl (java.xml@25.0.5)
+   7:        575568       27627264  com.sun.org.apache.xerces.internal.dom.ElementImpl (java.xml@25.0.5)
+   8:       1090920       17454720  org.apache.ibatis.scripting.xmltags.StaticTextSqlNode
+   9:        705456       16930944  com.sun.org.apache.xerces.internal.dom.AttributeMap (java.xml@25.0.5)
+  10:         62235       12414256  [I (java.base@25.0.5)
+  11:        515460       12371040  org.apache.ibatis.scripting.xmltags.IfSqlNode
+  12:        247716        9908640  com.sun.org.apache.xerces.internal.dom.DeferredTextImpl (java.xml@25.0.5)
+  13:        610284        9764544  org.apache.ibatis.scripting.xmltags.MixedSqlNode
+  14:        272522        8720704  java.util.HashMap$Node (java.base@25.0.5)
+  15:        213300        8532000  com.sun.org.apache.xerces.internal.dom.DeferredAttrImpl (java.xml@25.0.5)
+  16:        129888        7273728  com.sun.org.apache.xerces.internal.dom.DeferredElementImpl (java.xml@25.0.5)
+ 388:            15           4440  org.h2.engine.Database
+Total      13409955      604288832

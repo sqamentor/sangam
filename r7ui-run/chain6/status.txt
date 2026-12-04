@@ -1,0 +1,5 @@
+2026-11-16T16:48:37.6488792+05:30 WAITING F2 ProcessDefinitionCountsH2Test after-fix (allowed failing delegate)
+2026-11-16T17:46:42.4906196+05:30 LOCK HELD F2 ProcessDefinitionCountsH2Test after-fix (allowed failing delegate)
+2026-11-16T17:48:12.0791430+05:30 after-counts.log EXIT 0
+2026-11-16T17:48:12.2871565+05:30 RELEASED F2 ProcessDefinitionCountsH2Test after-fix (allowed failing delegate)
+2026-11-16T17:48:12.2880321+05:30 CHAIN DONE

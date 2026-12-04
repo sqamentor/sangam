@@ -1,0 +1,3 @@
+{"lane": "loader-walk", "branch": "ci/loader-walk-d6e5c95c-2c5391", "commit": "2c53911e6fdd9e9fd6c9904edb3412b6e1d0e85a", "head": "d6e5c95c1295f6c590488a5a6602d1b5ce051fdb", "at": "2026-11-21T04:10:31.235306+00:00"}
+{"lane": "loader-walk", "branch": "ci/loader-walk-d6e5c95c-2c5391", "commit": "2c53911e6fdd9e9fd6c9904edb3412b6e1d0e85a", "run_id": "44864777899", "at": "2026-11-21T04:10:47.489154+00:00"}
+{"run_id": "44864777899", "conclusion": "success", "reports": "D:\\sgw\\loader-walk-evidence\\ci-final\\gh-44864777899", "at": "2026-11-21T04:49:32.127533+00:00"}

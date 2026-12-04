@@ -1,0 +1,30 @@
+@cyclonedx/cyclonedx-npm | 7.0.1 | Apache-2.0 | 11/13/2026 10:05:42
+@bpmn-io/form-js-editor | 2.2.0 | SEE LICENSE IN LICENSE | 11/06/2026 12:23:42
+@bpmn-io/form-js-viewer | 2.2.0 | SEE LICENSE IN LICENSE | 11/06/2026 12:24:19
+@microsoft/teams-js | 2.59.0 | MIT | 11/04/2026 22:16:56
+bpmn-js | 18.33.0 | SEE LICENSE IN LICENSE | 11/16/2026 17:21:45
+diagram-js | 15.30.0 | MIT | 11/16/2026 16:47:56
+dmn-js | 18.0.3 | SEE LICENSE IN LICENSE | 11/09/2026 10:49:25
+i18next | 27.1.5 | MIT | 11/17/2026 12:42:45
+oidc-client-ts | 3.5.0 | Apache-2.0 | 03/13/2026 10:20:02
+react | 19.3.1 | MIT | 10/14/2026 16:47:15
+react-dom | 19.3.1 | MIT | 10/14/2026 16:49:10
+react-i18next | 18.0.2 | MIT | 11/16/2026 10:00:24
+react-router-dom | 7.18.5 | MIT | 10/27/2026 21:14:19
+@playwright/test | 1.65.1 | Apache-2.0 | 11/13/2026 21:12:37
+@testing-library/dom | 10.4.2 | MIT | 09/13/2026 18:08:36
+@testing-library/react | 16.3.3 | MIT | 08/27/2026 17:41:18
+@types/node | 26.6.6 | MIT | 10/28/2026 18:36:36
+@types/react | 19.3.0 | MIT | 09/09/2026 18:08:49
+@types/react-dom | 19.3.0 | MIT | 09/09/2026 18:07:51
+@vitejs/plugin-react | 6.3.0 | MIT | 11/09/2026 06:12:31
+axe-core | 4.14.1 | MPL-2.0 | 11/16/2026 11:56:28
+fake-indexeddb | 6.2.8 | Apache-2.0 | 11/08/2026 16:32:39
+jsdom | 31.0.1 | MIT | 11/13/2026 06:36:48
+typescript | 7.0.2 | Apache-2.0 | 07/08/2026 15:55:18
+vite | 8.3.8 | MIT | 11/11/2026 02:49:46
+vitest | 5.1.0 | MIT | 11/02/2026 16:12:37
+rolldown | 1.3.2 | MIT | 11/11/2026 12:27:51
+@rolldown/pluginutils | 1.1.1 | MIT | 11/13/2026 08:48:59
+@nestjs/common | 12.5.1 | MIT | 11/16/2026 18:58:12
+picomatch | 4.0.7 | MIT | 08/24/2026 14:36:23

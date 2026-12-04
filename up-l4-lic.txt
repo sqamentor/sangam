@@ -1,0 +1,271 @@
+....................ERROR: cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmp0iaqkrrj\none.json: [Errno 2] No such file or directory: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmp0iaqkrrj\\none.json' (BLOCKED, never PASS)
+..ERROR: cannot open jar C:\Users\LOKEND~2\AppData\Local\Temp\tmpc9fc6ww8\sangam-server-0.1.0.jar: [Errno 2] No such file or directory: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmpc9fc6ww8\\sangam-server-0.1.0.jar' (BLOCKED, never PASS)
+.................................................D:\sgw\up-l4\sangam\deploy\licence\test_licence_book.py:33: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmps5e5d4mh\\book.txt' mode='r' encoding='utf-8'>
+  text = open(out, encoding="utf-8").read() if os.path.exists(out) else None
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+............D:\sgw\up-l4\sangam\deploy\licence\test_plugin_pins.py:45: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  for el in root.find("m:properties", NS) or []:
+.D:\sgw\up-l4\sangam\deploy\licence\test_plugin_pins.py:17: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  return {el.tag.split("}", 1)[1]: (el.text or "").strip() for el in (root.find("m:properties", NS) or [])}
+::error title=central_bundle prepare::io.github.sqamentor:sangam-api:0.1.0: sangam-api-0.1.0-sources.jar missing (Central: packaging jar needs a jar, sources and javadoc)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-api:0.1.0: sangam-api-0.1.0-javadoc.jar missing (Central: packaging jar needs a jar, sources and javadoc)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <name> missing (own pom)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <description> missing (own pom or parent in the bundle)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <url> missing (own pom or parent in the bundle)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <licenses> missing (own pom or parent in the bundle)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <developers> missing (own pom or parent in the bundle)
+::error title=central_bundle prepare::io.github.sqamentor:sangam-bom:0.1.0: POM <scm> missing (own pom or parent in the bundle)
+::error title=central_bundle BLOCKED::namespace '' is not io.github.sqamentor (decisions 105 and 210; the owner sets the repository variable SANGAM_MAVEN_GROUP_ID)
+# Sangam licence check
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp__sxtfc5\thin.jar: 0 nested jars
+
+## Violations (1)
+- JAR thin.jar has no BOOT-INF/lib (not a Spring Boot fat jar)
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: FAIL**
+
+# Sangam licence check
+
+- ANNOTATED C:\Users\LOKEND~2\AppData\Local\Temp\tmp7yo2rg8m\a.cdx.json: 0 SG-27 exception component(s), 1 election(s)
+- SBOM C:\Users\LOKEND~2\AppData\Local\Temp\tmp7yo2rg8m\a.cdx.json: 1 components
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (1)
+- ELECTED com.h2database:h2@2.3.232 [a.cdx.json]: MPL-2.0 from MPL-2.0 OR EPL-1.0 (decision 117 (H2 election MPL-2.0))
+
+**Result: PASS**
+
+::error title=Licence gate input::cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmp0iaqkrrj\none.json: [Errno 2] No such file or directory: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmp0iaqkrrj\\none.json'
+# Sangam licence check
+
+- SBOM C:\Users\LOKEND~2\AppData\Local\Temp\tmpaqui_g8b\a.cdx.json: 1 components
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+# Sangam licence check
+
+- SBOM C:\Users\LOKEND~2\AppData\Local\Temp\tmpaqui_g8b\a.cdx.json: 1 components
+
+## Violations (1)
+- FORBIDDEN LICENCE a:b@1 [a.cdx.json]: SSPL-1.0
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: FAIL**
+
+::error title=Licence gate input::cannot open jar C:\Users\LOKEND~2\AppData\Local\Temp\tmpc9fc6ww8\sangam-server-0.1.0.jar: [Errno 2] No such file or directory: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmpc9fc6ww8\\sangam-server-0.1.0.jar'
+# Sangam licence check (distribution server)
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp3li6aahl\clean-sangam-server-0.1.0.jar: 1 nested jars
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+# Sangam licence check (distribution control-plane)
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp3li6aahl\clean-sangam-control-plane-0.1.0.jar: 1 nested jars
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+# Sangam licence check (distribution gateway)
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp3li6aahl\clean-sangam-gateway-0.1.0.jar: 1 nested jars
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+# Sangam licence check (distribution rollup)
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp3li6aahl\clean-sangam-rollup-0.1.0.jar: 1 nested jars
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+# Sangam licence check (distribution simulators)
+
+- JAR C:\Users\LOKEND~2\AppData\Local\Temp\tmp3li6aahl\clean-sangam-simulators-0.1.0.jar: 1 nested jars
+
+## Violations (0)
+- none
+
+## Warnings (0)
+- none
+
+## Conditional, elected or excepted (0)
+- none
+
+**Result: PASS**
+
+licence book 0.1.0: PASS, 2 components, 2 licence texts -> C:\Users\LOKEND~2\AppData\Local\Temp\tmps5e5d4mh\book.txt
+licence book 0.1.0: PASS, 2 components, 2 licence texts -> C:\Users\LOKEND~2\AppData\Local\Temp\tmps5e5d4mh\book.txt
+::error title=licence book::licence MIT: the text in ui differs from the text in server
+licence book 0.1.0: FAIL, 1 problem(s)
+::error title=licence book::server: pkg:maven/org.b/b@2.0 uses MIT but server/licenses/MIT.txt is missing
+licence book 0.1.0: FAIL, 1 problem(s)
+::error title=licence book::empty: no THIRD-PARTY.txt
+::error title=licence book::server/THIRD-PARTY.txt line 4 is not 'purl<TAB>declared: ...<TAB>used: ...'
+licence book 0.1.0: FAIL, 2 problem(s)
+::error title=licence book BLOCKED::cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmpojho56_f\nope: [WinError 3] The system cannot find the path specified: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmpojho56_f\\nope'
+::error title=package SBOM BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmperkx17ne\package.json declares no licence
+::error title=package SBOM BLOCKED::cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmperkx17ne\nope.json: [Errno 2] No such file or directory: 'C:\\Users\\LOKEND~2\\AppData\\Local\\Temp\\tmperkx17ne\\nope.json'
+::error title=package SBOM npm::C:\Users\LOKEND~2\AppData\Local\Temp\tmpj6ppr6ie\package.json declares a runtime dependency (dependencies: left-pad); this script covers zero-dependency packages only
+::error title=package SBOM npm::C:\Users\LOKEND~2\AppData\Local\Temp\tmpj6ppr6ie\package.json declares a runtime dependency (peerDependencies: left-pad); this script covers zero-dependency packages only
+::error title=package SBOM npm::C:\Users\LOKEND~2\AppData\Local\Temp\tmpj6ppr6ie\package.json declares a runtime dependency (optionalDependencies: left-pad); this script covers zero-dependency packages only
+package SBOM npm: pkg:npm/%40sangam/sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmphkbj3g_a\out.cdx.json), no runtime dependency
+package SBOM nuget: pkg:nuget/Sangam.Sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmpn3tvwr94\out.cdx.json), no runtime dependency
+::error title=package SBOM nuget::C:\Users\LOKEND~2\AppData\Local\Temp\tmpn3tvwr94\Sangam.Sdk.csproj declares a runtime dependency (PackageReference: Newtonsoft.Json); this script covers zero-dependency packages only
+package SBOM packagist: pkg:composer/sangam/sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmpqnlvcn8i\out.cdx.json), no runtime dependency
+::error title=package SBOM packagist::C:\Users\LOKEND~2\AppData\Local\Temp\tmpqnlvcn8i\composer.json declares a runtime dependency (require: guzzlehttp/guzzle); this script covers zero-dependency packages only
+package SBOM pypi: pkg:pypi/sangam-sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmpv26z11dc\out.cdx.json), no runtime dependency
+::error title=package SBOM pypi::C:\Users\LOKEND~2\AppData\Local\Temp\tmpv26z11dc\pyproject.toml declares a runtime dependency (dependencies: requests); this script covers zero-dependency packages only
+package SBOM npm: pkg:npm/%40sangam/sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmplcf3qqul\out.cdx.json), no runtime dependency
+package SBOM packagist: pkg:composer/sangam/sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmplcf3qqul\out.cdx.json), no runtime dependency
+package SBOM nuget: pkg:nuget/Sangam.Sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmplcf3qqul\out.cdx.json), no runtime dependency
+package SBOM pypi: pkg:pypi/sangam-sdk@0.1.0 (C:\Users\LOKEND~2\AppData\Local\Temp\tmplcf3qqul\out.cdx.json), no runtime dependency
+register check server (register scope server): PASS, 0 finding(s)
+..........................................................................................................
+----------------------------------------------------------------------
+Ran 190 tests in 4.922s
+
+OK
+::error title=register check server::pkg:maven/org.example/zzz@1.0: NOT IN REGISTER (new or changed component; add a register row with evidence)
+register check server (register scope server): FAIL, 1 finding(s)
+::error title=register check BLOCKED::cannot read C:\Users\LOKEND~2\AppData\Local\Temp\tmps_isw90q\s.json: Expecting value: line 1 column 1 (char 0)
+::error title=register check BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmptxejnuig\s.json is not a CycloneDX SBOM
+launcher tooling (not a dependency): spring-boot-jarmode-tools-4.1.2.jar
+kept out of the artefact by the build (excluded_from_jar): pkg:maven/org.mariadb.jdbc/mariadb-java-client@3.5.1
+SBOM match server: PASS, 2 shipped jar(s), 0 finding(s)
+launcher tooling (not a dependency): spring-boot-jarmode-tools-4.1.2.jar
+::error title=SBOM match gateway::pkg:maven/org.mariadb.jdbc/mariadb-java-client@3.5.1: IN SBOM BUT NOT SHIPPED (expected mariadb-java-client-3.5.1.jar)
+SBOM match gateway: FAIL, 2 shipped jar(s), 1 finding(s)
+::error title=SBOM match BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmpsxcnfn6x\thin.jar has no BOOT-INF/lib: not a Spring Boot fat jar
+::error title=SBOM match BLOCKED::distribution 'nope' is not in distributions.json
+omitted by the Spring Boot plugin (Spring-Boot-Jar-Type: dependencies-starter): pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2
+SBOM match x: PASS, 1 shipped jar(s), 0 finding(s)
+::error title=SBOM match x::pkg:maven/org.springframework.boot/spring-boot-starter@4.1.2: IN SBOM BUT NOT SHIPPED (expected spring-boot-starter-4.1.2.jar)
+SBOM match x: FAIL, 1 shipped jar(s), 1 finding(s)
+SBOM match lib-ext: PASS, 1 shipped jar(s), 0 finding(s)
+::error title=SBOM match lib-ext::stray-1.jar: SHIPPED BUT NOT IN SBOM
+SBOM match lib-ext: FAIL, 2 shipped jar(s), 1 finding(s)
+::error title=SBOM match BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmp6uaavx_m\s.json has no component matching ['pkg:maven/org.mariadb.jdbc/mariadb-java-client@']
+::error title=notices BLOCKED::NOTICE is not in C:\Users\LOKEND~2\AppData\Local\Temp\tmpvzbs34br\root
+::error title=notices server::no source location of pkg:maven/org.e/e@1.0 (add its exact purl to D:\sgw\up-l4\sangam\deploy\licence\source-locations.json)
+notices server: FAIL, 1 licence text(s) or source location(s) missing
+::error title=notices BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmp4qn_2ctg\none.json does not exist
+::error title=results ledger::bad check id '../x'
+::error title=bad FAIL::tool exit 1
+::error title=blocked BLOCKED::tool exit 2
+::error title=crash FAIL::tool exit 137
+### Results ledger, pr gate (s): PASS
+
+| check | status | verdict |
+|---|---|---|
+| a | PASS | ok |
+| b | NOT-RUN | ok |
+
+### Results ledger, pr gate (s): FAIL
+
+| check | status | verdict |
+|---|---|---|
+| a | PASS | ok |
+| c | SKIPPED | FAILS THE GATE |
+
+Also recorded (not required in this mode): b=NOT-RUN
+
+### Results ledger, release gate (s): PASS
+
+| check | status | verdict |
+|---|---|---|
+| a | PASS | ok |
+
+Also recorded (not required in this mode): b=NOT-RUN
+
+### Results ledger, release gate (s): FAIL
+
+| check | status | verdict |
+|---|---|---|
+| a | PASS | ok |
+| b | NOT-RUN | FAILS THE GATE |
+
+### Results ledger, release gate (s): FAIL
+
+| check | status | verdict |
+|---|---|---|
+| a | PASS | ok |
+| missing | MISSING | FAILS THE GATE |
+
+Also recorded (not required in this mode): b=NOT-RUN
+
+::error title=g2 BLOCKED::missing input: C:\Users\LOKEND~2\AppData\Local\Temp\tmps7vmvl5o\*.cdx.json: 1 found, 2 expected
+::error title=x BLOCKED::missing input: C:\Users\LOKEND~2\AppData\Local\Temp\tmp6nnmxos3\nope
+::error title=results ledger::record never writes PASS: a PASS comes only from run
+### Results ledger, release gate (s): FAIL
+
+| check | status | verdict |
+|---|---|---|
+| m | NOT-RUN | FAILS THE GATE |
+
+::error file=C:/Users/LOKEND~2/AppData/Local/Temp/tmpsdouwd1m/w.yml,line=1::npm install without --ignore-scripts (decision 130): run: npm ci
+workflow guards npm-scripts: FAIL, 1 finding(s)
+workflow guards silent: PASS, 0 finding(s)
+::error title=workflow guards BLOCKED::C:\Users\LOKEND~2\AppData\Local\Temp\tmpsdouwd1m\nope does not exist
+allowed (grep exits 1 on zero matches): w.yml:1: n=$(grep -c x f || true)  # guard-allow: grep exits 1 on zero matches
+allowed (count only): w.yml:2: n=$(grep -c x f || true)

@@ -1,0 +1,2 @@
+io.github.sqamentor:sangam-control-plane:jar:0.1.0-SNAPSHOT
+\- org.mariadb.jdbc:mariadb-java-client:jar:4.0.0:runtime (optional)

@@ -1,0 +1,30 @@
+77208:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:       1651205      259821728  [B (java.base@25.0.5)
+   2:       2205016      128620224  [Ljava.lang.Object; (java.base@25.0.5)
+   3:       1881800       60217600  com.sun.org.apache.xerces.internal.dom.TextImpl (java.xml@25.0.5)
+   4:       2252959       54071016  java.util.ArrayList (java.base@25.0.5)
+   5:       1461320       46762240  com.sun.org.apache.xerces.internal.dom.AttrImpl (java.xml@25.0.5)
+   6:        959280       46045440  com.sun.org.apache.xerces.internal.dom.ElementImpl (java.xml@25.0.5)
+   7:       1649444       39586656  java.lang.String (java.base@25.0.5)
+   8:       1818200       29091200  org.apache.ibatis.scripting.xmltags.StaticTextSqlNode
+   9:       1175760       28218240  com.sun.org.apache.xerces.internal.dom.AttributeMap (java.xml@25.0.5)
+  10:        859100       20618400  org.apache.ibatis.scripting.xmltags.IfSqlNode
+  11:        412860       16514400  com.sun.org.apache.xerces.internal.dom.DeferredTextImpl (java.xml@25.0.5)
+  12:       1017140       16274240  org.apache.ibatis.scripting.xmltags.MixedSqlNode
+  13:         18236       14799656  [I (java.base@25.0.5)
+  14:        355500       14220000  com.sun.org.apache.xerces.internal.dom.DeferredAttrImpl (java.xml@25.0.5)
+  15:        216480       12122880  com.sun.org.apache.xerces.internal.dom.DeferredElementImpl (java.xml@25.0.5)
+  16:        286878        9180096  java.util.HashMap$Node (java.base@25.0.5)
+  17:        128620        7202720  org.apache.ibatis.scripting.xmltags.ForEachSqlNode
+  18:         77999        6863912  java.lang.reflect.Method (java.base@25.0.5)
+  19:        270680        6496320  org.apache.ibatis.scripting.xmltags.TextSqlNode
+  20:         13884        2661504  [Ljava.util.HashMap$Node; (java.base@25.0.5)
+  21:          2672        2360744  [Ljdk.internal.vm.FillerElement; (java.base@25.0.5)
+  22:         68901        2204832  java.util.concurrent.ConcurrentHashMap$Node (java.base@25.0.5)
+  23:         86819        2083656  java.util.Collections$UnmodifiableRandomAccessList (java.base@25.0.5)
+  24:         36320        1743360  java.util.HashMap (java.base@25.0.5)
+  25:         70980        1703520  org.apache.ibatis.reflection.invoker.MethodInvoker
+  26:         17660        1695360  org.apache.ibatis.mapping.MappedStatement
+  27:         62640        1503360  org.apache.ibatis.scripting.xmltags.VarDeclSqlNode

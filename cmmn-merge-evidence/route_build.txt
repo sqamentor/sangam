@@ -1,0 +1,715 @@
+OK: no source file is hidden by .gitignore
+  CI_EXEMPT (decision 411): 1be0d9465e95 -> refs/heads/ci/cmmn-merge-8bea8d4e-1be0d9 (test-only branch, logged)
+remote: 
+remote: Create a pull request for 'ci/cmmn-merge-8bea8d4e-1be0d9' on GitHub by visiting:        
+remote:      https://github.com/sqamentor/sangam/pull/new/ci/cmmn-merge-8bea8d4e-1be0d9        
+remote: 
+To https://github.com/sqamentor/sangam.git
+ * [new branch]          1be0d9465e95ef7c5df2fb66026077d3ab60abba -> ci/cmmn-merge-8bea8d4e-1be0d9
+pushed ci/cmmn-merge-8bea8d4e-1be0d9 at 1be0d9465e95ef7c5df2fb66026077d3ab60abba
+run id 44957719267 (resume with --attach 44957719267)
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+* UI unit tests + Playwright Chromium (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  * Run npm test
+  * Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  * Clean tree after the tests (E-3)
+  * Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 1 minute ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 2 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 3 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+Refreshing run status every 30 seconds. Press Ctrl+C to quit.
+
+* ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 4 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+* Maven dependencies (cache writer) (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  * Resolve once everything the workflows fetch later (maven_inventory.py)
+  * Maven fetch count (Maven Central 429 evidence)
+  * Post Run ./.github/actions/maven-cache
+  * Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  * Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+X ci/cmmn-merge-8bea8d4e-1be0d9 ci-lanes · 44957719267
+Triggered via push about 4 minutes ago
+
+JOBS
+✓ Plan in 9s (ID 137009413962)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Compute plan
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+X Maven dependencies (cache writer) in 4m21s (ID 137009464793)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Run ./.github/actions/maven-cache
+  X Resolve once everything the workflows fetch later (maven_inventory.py)
+  ✓ Maven fetch count (Maven Central 429 evidence)
+  ✓ Post Run ./.github/actions/maven-cache
+  ✓ Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+X UI unit tests + Playwright Chromium in 59s (ID 137009464883)
+  ✓ Set up job
+  ✓ Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Run npm ci --ignore-scripts --no-audit --no-fund
+  X Run npm test
+  - Playwright Chromium (browser install + spec listing; the full stack e2e runs in ui.yml)
+  - Clean tree after the tests (E-3)
+  - Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+  ✓ Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+  ✓ Complete job
+- IT ${{ matrix.db }} in 0s (ID 137010599673)
+- Build + unit tests (H2) in 0s (ID 137010599686)
+
+ANNOTATIONS
+X Process completed with exit code 1.
+UI unit tests + Playwright Chromium: .github#383
+
+X Error: Snapshot `every route against its menu entry, per server group > writes the table (src/app/__snapshots__/route-menu-table.md) 1` mismatched
+
+- Expected
++ Received
+
+@@ -82,10 +82,11 @@
+  | /admin/seats | ADMIN, PLATFORM_ADMIN | /admin/seats | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/assignments | ADMIN, PLATFORM_ADMIN | /admin/assignments | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/delegations/:id | ADMIN, PLATFORM_ADMIN | /admin/delegations | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/policies | ADMIN, PLATFORM_ADMIN | /admin/policies | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
++ | /admin/policy-changes | ADMIN, PLATFORM_ADMIN | /admin/policy-changes | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/sod | ADMIN, PLATFORM_ADMIN | /admin/sod | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/users | ADMIN, PLATFORM_ADMIN | /admin/users | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/groups | ADMIN, PLATFORM_ADMIN | /admin/groups | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/idp | ADMIN, PLATFORM_ADMIN | /admin/idp | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+  | /admin/principals | ADMIN, PLATFORM_ADMIN | /admin/principals | . | . | . | . | . | M | M | . | . | . | . | . | . | . | . | . |
+@@ -125,11 +126,11 @@
+  | /help/glossary | signed in | /help/glossary | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+  | /help/shortcuts | signed in | /help/shortcuts | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M | M |
+
+  Redirects: /inbox to /tasks; /ops/task-dashboard to /team; /ops/debugger to /design/test.
+
+- Totals: 115 routes x 16 groups = 1840 cells; M 345, o 112, . 1358, R 25, X 0.
++ Totals: 116 routes x 16 groups = 1856 cells; M 347, o 112, . 1372, R 25, X 0.
+
+  ## Open without a menu entry (R), each intended
+
+  | Route | Group | Reason |
+  |---|---|---|
+@@ -166,12 +167,12 @@
+  | sangam-user | TASK_USER | work, find, help | 25 |
+  | sangam-supervisor | - | work, help | 7 |
+  | sangam-operator | OPERATOR, ANALYST | work, find, monitor, reports, help | 46 |
+  | sangam-auditor | AUDITOR, ANALYST | find, monitor, reports, help | 19 |
+  | sangam-dpo | - | reports, help | 6 |
+- | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 44 |
+- | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 75 |
++ | sangam-tenant-admin | ADMIN, ANALYST | work, monitor, setup, reports, help | 45 |
++ | sangam-admin | ADMIN, PLATFORM_ADMIN, PLATFORM_OPERATOR, ANALYST | work, find, design, monitor, setup, reports, help | 76 |
+  | sangam-engine-admin | PLATFORM_OPERATOR | monitor, help | 23 |
+  | sangam-model-author | MODELLER | design, monitor, help | 14 |
+  | sangam-model-reviewer | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-approver | REVIEWER | design, monitor, help | 14 |
+  | sangam-model-deployer | - | help | 5 |
+
+ ❯ src/app/menuGuard.test.ts:344:5
+
+
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/menuGuard.test.ts#344
+
+X AssertionError: no element appears or disappears for a label: expected '<div class="shell"><a class="skip-lin…' to be '<div class="shell"><a class="skip-lin…' // Object.is equality
+
+Expected: "<div class="shell"><a class="skip-link" href="#main">common.skipToContent</a><header class="banner" role="banner"><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">common.menu</button><a class="brand" href="/" data-discover="true"><span aria-hidden="true" class="logo"></span>app.name</a><div class="banner-right"><a class="bell" href="/notifications" data-discover="true">menu.find.notifications.label</a><div class="user"><a href="/account" data-discover="true">P</a><button type="button">auth.signOut</button></div></div></header><div class="body"><nav id="primary-nav" class="sidenav" aria-label="nav.primary"><ul class="nav-home"><li><a class="" href="/" data-discover="true">menu.home</a></li></ul><div class="nav-area nav-area-work"><h2 class="nav-heading">menu.work.title</h2><div class="nav-section"><ul><li><a title="menu.work.tasks.help" class="" href="/tasks" data-discover="true">menu.work.tasks.label</a></li><li><a title="menu.work.start.help" class="" href="/start" data-discover="true">menu.work.start.label</a></li><li><a title="menu.work.requests.help" class="" href="/cases" data-discover="true">menu.work.requests.label</a></li><li><a title="menu.work.field.help" class="" href="/field" data-discover="true">menu.work.field.label</a></li><li><a title="menu.work.away.help" class="" href="/my/delegations" data-discover="true">menu.work.away.label</a></li><li><a title="menu.work.signature.help" class="" href="/my/dsc-certificates" data-discover="true">menu.work.signature.label</a></li></ul></div><div class="nav-section"><h3 class="nav-subheading">menu.work.section.department</h3><ul><li><a title="menu.work.ledger.help" class="" href="/m/ledger" data-discover="true">menu.work.ledger.label</a></li><li><a title="menu.work.billing.help" class="" href="/m/billing" data-discover="true">menu.work.billing.label</a></li><li><a title="menu.work.programmes.help" class="" href="/m/programmes" data-discover="true">menu.work.programmes.label</a></li><li><a title="menu.work.resources.help" class="" href="/m/resources" data-discover="true">menu.work.resources.label</a></li><li><a title="menu.work.queues.help" class="" href="/m/queues" data-discover="true">menu.work.queues.label</a></li><li><a title="menu.work.rosters.help" class="" href="/m/rosters" data-discover="true">menu.work.rosters.label</a></li><li><a title="menu.work.geo.help" class="" href="/m/geo" data-discover="true">menu.work.geo.label</a></li><li><a title="menu.work.fieldSetup.help" class="" href="/m/field" data-discover="true">menu.work.fieldSetup.label</a></li><li><a title="menu.work.ai.help" class="" href="/m/ai" data-discover="true">menu.work.ai.label</a></li></ul></div></div><div class="nav-area nav-area-find"><h2 class="nav-heading">menu.find.title</h2><div class="nav-section"><ul><li><a title="menu.find.caseFiles.help" class="" href="/m/case-files" data-discover="true">menu.find.caseFiles.label</a></li><li><a title="menu.find.committees.help" class="" href="/m/committees" data-discover="true">menu.find.committees.label</a></li><li><a title="menu.find.references.help" class="" href="/m/references" data-discover="true">menu.find.references.label</a></li><li><a title="menu.find.registers.help" class="" href="/m/registry" data-discover="true">menu.find.registers.label</a></li><li><a title="menu.find.documents.help" class="" href="/documents" data-discover="true">menu.find.documents.label</a></li></ul></div></div><div class="nav-area nav-area-help"><h2 class="nav-heading">menu.help.title</h2><div class="nav-section"><ul><li><a title="menu.help.glossary.help" class="" href="/help/glossary" data-discover="true">menu.help.glossary.label</a></li><li><a title="menu.help.shortcuts.help" class="" href="/help/shortcuts" data-discover="true">menu.help.shortcuts.label</a></li><li><a title="menu.help.verify.help" class="" href="/verify" data-discover=
+UI unit tests + Playwright Chromium: sangam/sangam-ui/src/app/App.environmentLabel.test.tsx#56
+
+  download attempt 1 failed: no valid artifacts found to download
+  download attempt 2 failed: no valid artifacts found to download
+  download attempt 3 failed: no valid artifacts found to download
+
+level 2 GitHub: https://github.com/sqamentor/sangam/actions/runs/44957719267
+  branch ci/cmmn-merge-8bea8d4e-1be0d9 commit 1be0d9465e95ef7c5df2fb66026077d3ab60abba (HEAD 8bea8d4e05a5f14d41e51c7ef34509e4804cb547)
+  conclusion failure, 2026-11-21T22:37:34Z -> 2026-11-21T22:42:11Z
+  job Plan                                     success      0.1 min
+  job Maven dependencies (cache writer)        failure      4.3 min
+  job UI unit tests + Playwright Chromium      failure      1.0 min
+  job IT ${{ matrix.db }}                      skipped      0.0 min
+  job Build + unit tests (H2)                  skipped      0.0 min
+  reports NOT downloaded (gh run download failed 3 times); counts unknown
+route exit=2

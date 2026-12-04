@@ -1,0 +1,601 @@
+{
+ "visited": [
+  "/",
+  "/tasks",
+  "/inbox",
+  "/tasks/filters",
+  "/welcome",
+  "/m/ai",
+  "/m/channels",
+  "/modeller/tools",
+  "/ops/tools",
+  "/admin/plugins",
+  "/account",
+  "/ops/engine",
+  "/ops/task-dashboard",
+  "/admin/engine",
+  "/admin/config",
+  "/admin/onboarding",
+  "/admin/packs",
+  "/admin/custom-fields",
+  "/admin/bulk",
+  "/admin/security-defaults",
+  "/admin/dsc-certificates",
+  "/my/dsc-certificates",
+  "/modeller/compatibility",
+  "/m/registry",
+  "/m/resources",
+  "/m/queues",
+  "/m/rosters",
+  "/m/case-files",
+  "/m/committees",
+  "/m/references",
+  "/m/ledger",
+  "/m/billing",
+  "/m/programmes",
+  "/m/field",
+  "/m/geo",
+  "/m/compliance",
+  "/start",
+  "/cases",
+  "/my/delegations",
+  "/notifications",
+  "/field",
+  "/ops",
+  "/ops/processes",
+  "/ops/cases",
+  "/ops/decisions",
+  "/ops/incidents",
+  "/ops/reconciliation",
+  "/ops/batches",
+  "/ops/migration",
+  "/ops/jobs",
+  "/ops/outbox",
+  "/ops/workers",
+  "/ops/events",
+  "/ops/notifications",
+  "/ops/deployments",
+  "/ops/cleanup",
+  "/ops/debugger",
+  "/ops/audit-log",
+  "/admin/tenants",
+  "/admin/org",
+  "/admin/seats",
+  "/admin/assignments",
+  "/admin/delegations",
+  "/admin/policies",
+  "/admin/sod",
+  "/admin/users",
+  "/admin/groups",
+  "/admin/idp",
+  "/admin/principals",
+  "/admin/services",
+  "/admin/sla",
+  "/admin/routing",
+  "/admin/templates",
+  "/admin/channels",
+  "/admin/agents",
+  "/admin/retention",
+  "/modeller",
+  "/modeller/review",
+  "/modeller/data-objects",
+  "/modeller/pages",
+  "/modeller/assess",
+  "/analytics",
+  "/analytics/mining",
+  "/analytics/reports",
+  "/analytics/alerts",
+  "/analytics/agents",
+  "/audit",
+  "/audit/exports",
+  "/documents",
+  "/portal",
+  "/portal/applications",
+  "/portal/grievances",
+  "/portal/consents",
+  "/portal/notices",
+  "/help/accessibility",
+  "/help/about"
+ ],
+ "findings": [
+  {
+   "kind": "ui-title",
+   "page": "/tasks",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/inbox",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/tasks/filters",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/ai",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/channels",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Actions]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Actions]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Actions]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/actions?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'modeller.action.publish'\",\"instance\":\"/api/v1/actions\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"4876c4b395251d279e05dda278a17529\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Actions]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/actions?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'modeller.action.publish'\",\"instance\":\"/api/v1/actions\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"3bd76a003a0d7cde88ab00a196e51185\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/modeller/tools [tab Actions]",
+   "text": "Not available for your current seatYou do not hold the permission for 'modeller.action.publish'Reference: 3bd76a003a0d7cde88ab00a196e51185Retry"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Service mocks]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Service mocks]",
+   "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Service mocks]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/service-mocks?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ops.read'\",\"instance\":\"/api/v1/service-mocks\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"73723662f561059952a3ef5de1e427e3\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Service mocks]",
+   "status": 403,
+   "method": "GET",
+   "url": "/api/v1/service-mocks?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/action-not-permitted\",\"title\":\"Forbidden\",\"status\":403,\"detail\":\"You do not hold the permission for 'ops.read'\",\"instance\":\"/api/v1/service-mocks\",\"code\":\"ACTION_NOT_PERMITTED\",\"traceId\":\"bb454097ef081aebe3ad879fd1e65fde\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/modeller/tools [tab Service mocks]",
+   "text": "Not available for your current seatYou do not hold the permission for 'ops.read'Reference: bb454097ef081aebe3ad879fd1e65fdeRetry"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Catalogue]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "console",
+   "page": "/modeller/tools [tab Catalogue]",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Catalogue]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/catalogue?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"extension catalogue not configured was not found or is not visible to you\",\"instance\":\"/error\",\"code\":\"NOT_FOUND\",\"traceId\":\"d7e039f99950ad17e36eb0126f4ca6ac\",\"resource\":\"extension catalogue\"}"
+  },
+  {
+   "kind": "http",
+   "page": "/modeller/tools [tab Catalogue]",
+   "status": 404,
+   "method": "GET",
+   "url": "/api/v1/catalogue?page=0&size=25",
+   "accept": "application/json, application/problem+json",
+   "body": "{\"type\":\"https://sangam.dev/problems/not-found\",\"title\":\"Not found\",\"status\":404,\"detail\":\"extension catalogue not configured was not found or is not visible to you\",\"instance\":\"/error\",\"code\":\"NOT_FOUND\",\"traceId\":\"23a98cb387b88ffb80aad8cbb6013e5b\",\"resource\":\"extension catalogue\"}"
+  },
+  {
+   "kind": "ui",
+   "page": "/modeller/tools [tab Catalogue]",
+   "text": "Not available for your current seatextension catalogue not configured was not found or is not visible to youReference: 23a98cb387b88ffb80aad8cbb6013e5bRetry"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/tools",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/plugins",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/engine",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/task-dashboard",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/engine",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/config",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/onboarding",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/packs",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/bulk",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/security-defaults",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/dsc-certificates",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/my/dsc-certificates",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/registry",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/resources",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/queues",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/rosters",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/case-files",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/committees",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/references",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/ledger",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/billing",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/programmes",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/field",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/geo",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/m/compliance",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/start",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/cases",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/my/delegations",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/field",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/processes",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/cases",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/decisions",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/incidents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/reconciliation",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/batches",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/migration",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/jobs",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/outbox",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/workers",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/events",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/notifications",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/cleanup",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/ops/audit-log",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/tenants",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/org",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/seats",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/assignments",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/delegations",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/policies",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/sod",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/users",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/groups",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/idp",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/principals",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/services",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/sla",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/routing",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/templates",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/channels",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/agents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/admin/retention",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/analytics",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/analytics/mining",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/analytics/reports",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/analytics/alerts",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/analytics/agents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/audit",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/audit/exports",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/documents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/applications",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/grievances",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/consents",
+   "text": "Not available for your current seat"
+  },
+  {
+   "kind": "ui-title",
+   "page": "/portal/notices",
+   "text": "Not available for your current seat"
+  }
+ ]
+}

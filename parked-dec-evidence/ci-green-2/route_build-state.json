@@ -1,0 +1,3 @@
+{"lane": "parked-dec", "branch": "ci/parked-dec-1cc66b2f-ab52dc", "commit": "ab52dc07c0b6ec7a82017fcb1c186d4025c98768", "head": "1cc66b2f72c8abf25f22915f02c7545c3c4eee0e", "at": "2026-11-21T06:22:15.270228+00:00"}
+{"lane": "parked-dec", "branch": "ci/parked-dec-1cc66b2f-ab52dc", "commit": "ab52dc07c0b6ec7a82017fcb1c186d4025c98768", "run_id": "44875222868", "at": "2026-11-21T06:22:36.274997+00:00"}
+{"run_id": "44875222868", "conclusion": "failure", "reports": "D:\\sgw\\parked-dec-evidence\\ci-green-2\\gh-44875222868", "at": "2026-11-21T07:11:34.488725+00:00"}

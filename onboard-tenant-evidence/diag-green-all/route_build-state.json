@@ -1,0 +1,3 @@
+{"lane": "onboard-tenant", "branch": "ci/onboard-tenant-ff63ac2e-08012c", "commit": "08012c71ddbadc3312f600ed2933b95711b2b78c", "head": "ff63ac2e479c563adba6f9b174df450d67510219", "at": "2026-11-22T06:15:32.365094+00:00"}
+{"lane": "onboard-tenant", "branch": "ci/onboard-tenant-ff63ac2e-08012c", "commit": "08012c71ddbadc3312f600ed2933b95711b2b78c", "run_id": "44992914627", "at": "2026-11-22T06:15:40.755222+00:00"}
+{"run_id": "44992914627", "conclusion": "failure", "reports": "D:\\sgw\\onboard-tenant-evidence\\diag-green-all\\gh-44992914627", "at": "2026-11-22T06:27:57.349860+00:00"}

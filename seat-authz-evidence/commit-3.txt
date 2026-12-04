@@ -1,0 +1,11 @@
+SEAT-AUTHZ E-24: the seat header on a development start without the security module (admin store as seat directory)
+
+SeatHeaderWithoutSecurityModuleH2Test: profile h2, sangam.modules.security.enabled=false (decision 75),
+the h2 development identity. Without an assignment the named seat is refused (403 SEAT_NOT_HELD); with a
+SUBSTANTIVE assignment it is accepted as X-Sangam-Seat and refused as acted-for; an ADDITIONAL_CHARGE
+assignment is accepted as X-Sangam-Acting-For-Seat; an ended assignment gives nothing.
+The ops module is off in this start: with the security module off the server does not start otherwise
+(OpsWiring.sangamSecretAdmin needs the FieldEncryptor that only SecurityKeysWiring provides).
+Local H2: 1 test, 0 failures.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

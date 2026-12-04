@@ -1,0 +1,72 @@
+name: 'Setup Node.js environment'
+description: 'Setup a Node.js environment by adding problem matchers and optionally downloading and adding it to the PATH.'
+author: 'GitHub'
+inputs:
+  node-version:
+    description: 'Version Spec of the version to use. Examples: 12.x, 10.15.1, >=10.15.0.'
+  node-version-file:
+    description: 'File containing the version Spec of the version to use.  Examples: package.json, .nvmrc, .node-version, .tool-versions, mise.toml.'
+  architecture:
+    description: 'Target architecture for Node to use. Examples: x86, x64. Will use system architecture by default.'
+  check-latest:
+    description: 'Set this option if you want the action to check for the latest available version that satisfies the version spec.'
+    default: false
+  registry-url:
+    description: 'Optional registry to set up for auth. Will set the registry in a project level .npmrc and .yarnrc file, and set up auth to read in from env.NODE_AUTH_TOKEN.'
+  scope:
+    description: 'Optional scope for authenticating against scoped registries. Will fall back to the repository owner when using the GitHub Packages registry (https://npm.pkg.github.com/).'
+  token:
+    description: Used to pull node distributions from node-versions. Since there's a default, this is typically not supplied by the user. When running this action on github.com, the default value is sufficient. When running on GHES, you can pass a personal access token for github.com if you are experiencing rate limiting.
+    default: ${{ github.server_url == 'https://github.com' && github.token || '' }}
+  cache:
+    description: 'Used to specify a package manager for caching in the default directory. Supported values: npm, yarn, pnpm.'
+  package-manager-cache:
+    description: 'Set to false to disable automatic caching. By default, caching is enabled when either devEngines.packageManager or the top-level packageManager field in package.json specifies npm as the package manager.'
+    default: true
+  cache-dependency-path:
+    description: 'Used to specify the path to a dependency file: package-lock.json, yarn.lock, etc. Supports wildcards or a list of file names for caching multiple dependencies.'
+  mirror:
+    description: 'Used to specify an alternative mirror to download Node.js binaries from'
+  mirror-token:
+    description: 'The token used as Authorization header when fetching from the mirror'
+# TODO: add input to control forcing to pull from cloud or dist.
+#       escape valve for someone having issues or needing the absolute latest which isn't cached yet
+outputs:
+  cache-hit:
+    description: 'A boolean value to indicate if a cache was hit.'
+  cache-primary-key:
+    description: 'The key used to restore and save the cache.'
+  cache-matched-key:
+    description: 'The key of the cache that was restored. Empty when no cache is found.'
+  node-version:
+    description: 'The installed node version.'
+runs:
+  using: 'node24'
+  main: 'dist/setup/index.js'
+  post: 'dist/cache-save/index.js'
+  post-if: success()
+
+=== actions/setup-java:d1374f8ac74474200d16ef8ecee22c7ae7a51880
+inputs: ['java-version', 'java-version-file', 'distribution', 'java-package', 'architecture', 'jdk-file', 'jdkFile', 'check-latest', 'force-download', 'set-default', 'verify-signature', 'verify-signature-public-key', 'server-id', 'server-username-env-var', 'server-username', 'server-password-env-var', 'server-password', 'mvn-server-credentials', 'mvn-server-repository-origins', 'mvn-repositories', 'mvn-plugin-repositories', 'mvn-mirrors', 'mvn-repositories-include-central', 'mvn-repositories-prioritize-central', 'settings-path', 'overwrite-settings', 'gpg-private-key', 'gpg-passphrase-env-var', 'gpg-passphrase', 'cache', 'cache-jdk', 'cache-dependency-path', 'cache-path', 'cache-read-only', 'job-status', 'token', 'mvn-toolchain-id', 'mvn-toolchain-vendor', 'show-download-progress', 'problem-matcher']
+runs: ["using: 'node24'"]
+=== actions/cache:55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+inputs: ['path', 'key', 'restore-keys', 'upload-chunk-size', 'enableCrossOsArchive', 'fail-on-cache-miss', 'lookup-only', 'save-always']
+runs: ["using: 'node24'"]
+=== actions/setup-dotnet:0f4a354dd5547a28c70b7853dbd95d5b67886e73
+inputs: ['dotnet-version', 'dotnet-quality', 'dotnet-channel', 'skip-lts-prepass', 'global-json-file', 'source-url', 'owner', 'config-file', 'cache', 'cache-dependency-path', 'workloads', 'architecture', 'check-latest']
+runs: ["using: 'node24'"]
+=== azure/setup-helm:2f5e7bc67f1f9972ab16657bb795f36d8f04de0e
+inputs: []
+runs: ["using: 'node24'"]
+=== graalvm/setup-graalvm:60e76998d25690099182b796e99b8804da582d90
+inputs: ['java-version', 'java-package', 'distribution', 'components', 'github-token', 'set-java-home', 'cache', 'check-for-updates', 'native-image-musl', 'native-image-job-reports', 'native-image-pr-reports', 'native-image-pr-reports-update-existing', 'native-image-enable-sbom', 'version', 'gds-token']
+runs: ['using: node24']
+=== dorny/paths-filter:ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d
+inputs: ['token', 'working-directory', 'ref', 'base', 'filters', 'list-files', 'initial-fetch-depth', 'predicate-quantifier']
+runs: ["using: 'node24'"]
+=== docker/login-action:8aa5831fb8d48d8f76594c7ddde61ae58019f550
+inputs: ['registry', 'username', 'password', 'ecr', 'scope', 'logout', 'registry-auth', 'using', 'main', 'post']
+runs: ["using: 'node24'"]
+=== actions/attest-build-provenance:4d101475d8b20a2381f78447822ac1eab6504dd8
+inputs: ['subject-path', 'subject-digest', 'subject-name', 'subject-checksums', 'predicate-type', 'predicate', 'predicate-path', 'push-to-registry', 'create-storage-record', 'show-summary', 'github-token']
+runs: ['using: "composite"']

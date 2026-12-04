@@ -1,0 +1,4 @@
+Local vitest 5.1.1 (Node 24.22.1, pool threads), src/app/App.environmentLabel.test.tsx, 2026-11-21:
+probe 1 (Layout renders <span class=env-label> only when config().environment is set): 1 failed (the label text is shown nowhere: contains zq-env-label-probe)
+probe 2 (Layout always renders <span class=env-label>{environment}</span>): 1 failed (same assertion)
+shipped Layout.tsx restored (hash equal): 1 passed

@@ -1,0 +1,1599 @@
+[
+ {
+  "key": "sangam-sec-health-abdm-consent",
+  "name": "ABDM consent and data fetch",
+  "outcome": "STARTED",
+  "id": "df0ba364-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-abdm-consent/request"
+ },
+ {
+  "key": "sangam-sec-bank-account-opening",
+  "name": "Account opening with KYC",
+  "outcome": "STARTED",
+  "id": "df2ce739-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-account-opening/application"
+ },
+ {
+  "key": "sangam-dsr-accounting",
+  "name": "Accounting of disclosures",
+  "outcome": "INCIDENT",
+  "id": "df3d143f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-sec-edu-admission",
+  "name": "Admission",
+  "outcome": "STARTED",
+  "id": "df44674d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-edu-admission/apply"
+ },
+ {
+  "key": "sangam-sec-health-admission",
+  "name": "Admission to discharge",
+  "outcome": "STARTED",
+  "id": "df5619d8-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-admission-discharge/register"
+ },
+ {
+  "key": "sangam-ifms-bill-advance",
+  "name": "Advance bill",
+  "outcome": "INCIDENT",
+  "id": "df67f475-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/advance",
+  "detail": "bf_advance_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-bank-aml-alert",
+  "name": "AML alert to STR",
+  "outcome": "STARTED",
+  "id": "df945b57-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-aml-str/alert"
+ },
+ {
+  "key": "sangam-leave-credit",
+  "name": "Annual leave credit for one employee",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${execution.setVariable('elAccount', key.concat(':EL'))}. Cause: Cannot resolve identifier 'key'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-stock-verification",
+  "name": "Annual stock verification",
+  "outcome": "STARTED",
+  "id": "dfc55681-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-hr-appraisal-cycle",
+  "name": "Appraisal cycle",
+  "outcome": "STARTED",
+  "id": "dfdf475b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-hr-appraisal",
+  "name": "Appraisal of one employee",
+  "outcome": "STARTED",
+  "id": "dfebcabd-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-asset-lifecycle",
+  "name": "Asset / vehicle lifecycle",
+  "outcome": "STARTED",
+  "id": "dff874bc-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:assets/register"
+ },
+ {
+  "key": "sangam-audit-inspection",
+  "name": "Audit inspection report",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "variable items is not a JSON array",
+  "formKey": "sangam:audit-para/inspection-report"
+ },
+ {
+  "key": "sangam-audit-para",
+  "name": "Audit para",
+  "outcome": "STARTED",
+  "id": "e00dd152-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-ifms-audit-para",
+  "name": "Audit para / ATN",
+  "outcome": "STARTED",
+  "id": "e01db022-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-audit-para-settlement/para"
+ },
+ {
+  "key": "sangam-sec-mfg-batch-release",
+  "name": "Batch release",
+  "outcome": "STARTED",
+  "id": "e03ef310-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-mfg-batch-release/batch"
+ },
+ {
+  "key": "sangam-ifms-budget-formulation",
+  "name": "BE / RE preparation",
+  "outcome": "STARTED",
+  "id": "e04d4b20-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-budget-formulation/estimates"
+ },
+ {
+  "key": "sangam-ifms-bill",
+  "name": "Bill by catalogue type",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:ifms-bill/draft"
+ },
+ {
+  "key": "sangam-sec-util-bill",
+  "name": "Bill of one consumer",
+  "outcome": "STARTED",
+  "id": "e058e44e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-util-billing-cycle",
+  "name": "Billing cycle",
+  "outcome": "STARTED",
+  "id": "e062a88b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-billing-cycle",
+  "name": "Billing cycle run",
+  "outcome": "STARTED",
+  "id": "e067b0ce-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-billing-account",
+  "name": "Billing of one account",
+  "outcome": "STARTED",
+  "id": "e06cba1c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-health-blood-donation",
+  "name": "Blood donation",
+  "outcome": "STARTED",
+  "id": "e07482bd-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-blood-bank/donor"
+ },
+ {
+  "key": "sangam-booking-approval",
+  "name": "Booking approval",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${approvalTimeout}. Cause: Cannot resolve identifier 'approvalTimeout'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ushealth-breach",
+  "name": "Breach notification",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-ushealth-breach/incident"
+ },
+ {
+  "key": "sangam-breach-notification-plan",
+  "name": "Breach risk assessment and notification plan",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${privacyOfficerSeat}. Cause: Cannot resolve identifier 'privacyOfficerSeat'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-ifms-budget-allocation",
+  "name": "Budget distribution order",
+  "outcome": "STARTED",
+  "id": "e08ee863-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-budget-allocation/proposal"
+ },
+ {
+  "key": "sangam-intl-pfm-breach-case",
+  "name": "Budget limit breach case",
+  "outcome": "STARTED",
+  "id": "e0a0264a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-breach-case/report"
+ },
+ {
+  "key": "sangam-intl-pfm-budget-preparation",
+  "name": "Budget preparation",
+  "outcome": "STARTED",
+  "id": "e0b338a3-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-budget-preparation/circular"
+ },
+ {
+  "key": "sangam-budget-reappropriation",
+  "name": "Budget re-appropriation",
+  "outcome": "STARTED",
+  "id": "e0bde76f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:budget-reappropriation/proposal"
+ },
+ {
+  "key": "sangam-intl-pfm-budget-document-bundle",
+  "name": "Budget-document bundle",
+  "outcome": "STARTED",
+  "id": "e0cba38b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-intl-pfm-budget-accounting-reconciliation",
+  "name": "Budget-to-accounting reconciliation",
+  "outcome": "STARTED",
+  "id": "e0d9d441-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-budget-accounting-reconciliation/period"
+ },
+ {
+  "key": "sangam-sec-ushealth-baa",
+  "name": "Business associate agreement",
+  "outcome": "STARTED",
+  "id": "e0ec98a3-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-baa/propose"
+ },
+ {
+  "key": "sangam-intl-pfm-cash-plan",
+  "name": "Cash plan",
+  "outcome": "STARTED",
+  "id": "e0f4d66b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-cash-plan/period"
+ },
+ {
+  "key": "sangam-challan-discrepancy",
+  "name": "Challan discrepancy case",
+  "outcome": "STARTED",
+  "id": "e10158cb-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-challan-reconciliation",
+  "name": "Challan reconciliation run",
+  "outcome": "STARTED",
+  "id": "e10c5594-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-bank-cheque-return",
+  "name": "Cheque return",
+  "outcome": "STARTED",
+  "id": "e113338c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-cheque-return/return"
+ },
+ {
+  "key": "sangam-ifms-bill-cddo",
+  "name": "Cheque-drawing DDO payment",
+  "outcome": "INCIDENT",
+  "id": "e121b1d4-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/cddo",
+  "detail": "bf_cddo_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-ushealth-claim",
+  "name": "Claim to cash",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-ushealth-claim/encounter"
+ },
+ {
+  "key": "sangam-ifms-bill-classified",
+  "name": "Classified / secret-service payment",
+  "outcome": "INCIDENT",
+  "id": "e144f214-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/classified",
+  "detail": "bf_classified_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-intl-pfm-transfer-deadline",
+  "name": "Collection transfer deadline",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:gov-intl-pfm-transfer-deadline/collection"
+ },
+ {
+  "key": "sangam-sec-bank-collections",
+  "name": "Collections case",
+  "outcome": "STARTED",
+  "id": "e155e1cf-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-intl-pfm-execution",
+  "name": "Commitment to payment",
+  "outcome": "STARTED",
+  "id": "e1815e5c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-execution/request"
+ },
+ {
+  "key": "sangam-land-compensation-payment",
+  "name": "Compensation to one awardee",
+  "outcome": "STARTED",
+  "id": "e1883c83-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-tel-consent",
+  "name": "Consent acquisition and revocation",
+  "outcome": "STARTED",
+  "id": "e1b20af5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-tel-tcccpr/consent"
+ },
+ {
+  "key": "sangam-consultancy",
+  "name": "Consultancy (QCBS)",
+  "outcome": "STARTED",
+  "id": "e1c014e6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:consultancy/requirement"
+ },
+ {
+  "key": "sangam-ifms-bill-contingency-fund",
+  "name": "Contingency Fund withdrawal",
+  "outcome": "INCIDENT",
+  "id": "e1c5e194-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/contingency-fund",
+  "detail": "bf_contingencyfund_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-ifms-bill-contingent",
+  "name": "Contingent / imprest bill",
+  "outcome": "INCIDENT",
+  "id": "e1d2163a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/contingent",
+  "detail": "bf_contingent_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-contract-amendment",
+  "name": "Contract amendment",
+  "outcome": "STARTED",
+  "id": "e1dfd2ab-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:contract-management/proposal"
+ },
+ {
+  "key": "sangam-core-appeal",
+  "name": "Core: appeal or reopen",
+  "outcome": "STARTED",
+  "id": "e20449af-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-committee",
+  "name": "Core: committee decision (all / quorum)",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "committeeSeats is empty",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-execution",
+  "name": "Core: execution with operationId, acknowledgement and reconciliation",
+  "outcome": "STARTED",
+  "id": "e21ba27e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-referral",
+  "name": "Core: inter-department referral / concurrence",
+  "outcome": "STARTED",
+  "id": "e2291021-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-recommendation",
+  "name": "Core: n-level recommendation by seat",
+  "outcome": "STARTED",
+  "id": "e231c2df-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-closure",
+  "name": "Core: output, notification, retention and closure",
+  "outcome": "STARTED",
+  "id": "e2374087-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-referral-inbound",
+  "name": "Core: referral received from another department",
+  "outcome": "STARTED",
+  "id": "e24e9956-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-rejection",
+  "name": "Core: rejection with reasons and appeal window",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "a rejection needs at least one coded reason",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-sanction",
+  "name": "Core: sanction by the competent authority",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Exception while evaluating decision with key 'null'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-scrutiny",
+  "name": "Core: scrutiny and clarification",
+  "outcome": "STARTED",
+  "id": "e25bb912-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-reconciliation",
+  "name": "Core: standalone reconciliation item",
+  "outcome": "STARTED",
+  "id": "e260c24e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-core-cancellation",
+  "name": "Core: withdrawal and authorised cancellation",
+  "outcome": "STARTED",
+  "id": "e2672b07-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-court-case",
+  "name": "Court case",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:court-case/notice"
+ },
+ {
+  "key": "sangam-sec-fin-complaint",
+  "name": "Customer complaint",
+  "outcome": "STARTED",
+  "id": "e278684a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-fin-complaint/complaint"
+ },
+ {
+  "key": "sangam-sec-fin-cyber-incident",
+  "name": "Cyber incident",
+  "outcome": "STARTED",
+  "id": "e2833e25-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-fin-cyber-incident/raise"
+ },
+ {
+  "key": "sangam-incident-report",
+  "name": "Cyber incident report to an incident authority",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${incidentWarnAt}. Cause: Cannot resolve identifier 'incidentWarnAt'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-legal-dpdp-request",
+  "name": "Data principal request",
+  "outcome": "STARTED",
+  "id": "e294c9ef-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-legal-dpdp-rights/request"
+ },
+ {
+  "key": "sangam-sec-eu-gdpr-dsr",
+  "name": "Data subject rights request",
+  "outcome": "STARTED",
+  "id": "e29cb970-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-eu-gdpr-dsr/request"
+ },
+ {
+  "key": "sangam-dsr-access",
+  "name": "Data-subject access request",
+  "outcome": "INCIDENT",
+  "id": "e2a963f6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-dsr-rectification",
+  "name": "Data-subject correction, completion or updating",
+  "outcome": "INCIDENT",
+  "id": "e2ada9c5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-dsr-erasure",
+  "name": "Data-subject erasure request",
+  "outcome": "INCIDENT",
+  "id": "e2b34f2d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-dsr-grievance",
+  "name": "Data-subject grievance redressal",
+  "outcome": "INCIDENT",
+  "id": "e2b87f64-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-dbt-batch",
+  "name": "DBT batch round",
+  "outcome": "STARTED",
+  "id": "e2bdfcbf-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:dbt-batch/batch"
+ },
+ {
+  "key": "sangam-dbt-beneficiary-payment",
+  "name": "DBT payment for one beneficiary",
+  "outcome": "STARTED",
+  "id": "e2c37b4f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ins-death-claim",
+  "name": "Death claim",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-ins-death-claim/intimation"
+ },
+ {
+  "key": "sangam-intl-pfm-debt-operation",
+  "name": "Debt operation approval",
+  "outcome": "STARTED",
+  "id": "e2dc3389-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-debt-operation/proposal"
+ },
+ {
+  "key": "sangam-intl-pfm-replenishment",
+  "name": "Designated account replenishment",
+  "outcome": "STARTED",
+  "id": "e2e5d0bc-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-replenishment/application"
+ },
+ {
+  "key": "sangam-sec-nbfc-digital-loan",
+  "name": "Digital loan",
+  "outcome": "STARTED",
+  "id": "e2efbb1a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-nbfc-digital-lending/application"
+ },
+ {
+  "key": "sangam-sec-ushealth-discharge",
+  "name": "Discharge planning",
+  "outcome": "STARTED",
+  "id": "e2f95854-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-discharge/admit"
+ },
+ {
+  "key": "sangam-sec-util-disconnection",
+  "name": "Disconnection",
+  "outcome": "STARTED",
+  "id": "e30c446b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-util-disconnection/start"
+ },
+ {
+  "key": "sangam-sec-health-pharmacy",
+  "name": "Dispensing",
+  "outcome": "STARTED",
+  "id": "e311e9eb-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-pharmacy-dispense/prescription"
+ },
+ {
+  "key": "sangam-sec-cap-dividend",
+  "name": "Dividend corporate action",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-cap-corporate-action/declare"
+ },
+ {
+  "key": "sangam-sec-cap-dividend-holder",
+  "name": "Dividend to one holder",
+  "outcome": "STARTED",
+  "id": "e334b394-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-nbfc-dlg",
+  "name": "DLG arrangement",
+  "outcome": "STARTED",
+  "id": "e34555f3-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-nbfc-dlg-arrangement/proposal"
+ },
+ {
+  "key": "sangam-intl-pfm-do-not-pay",
+  "name": "Do-Not-Pay payee screening",
+  "outcome": "STARTED",
+  "id": "e3686d85-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-do-not-pay/payment"
+ },
+ {
+  "key": "sangam-sec-bank-dormancy-account",
+  "name": "Dormancy of one account",
+  "outcome": "STARTED",
+  "id": "e36d9de8-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-bank-dormancy-review",
+  "name": "Dormancy review",
+  "outcome": "STARTED",
+  "id": "e3784c8c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-scm-eway-bill",
+  "name": "E-way bill",
+  "outcome": "STARTED",
+  "id": "e37d55d6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-scm-eway-bill/dispatch"
+ },
+ {
+  "key": "sangam-sec-ushealth-eligibility",
+  "name": "Eligibility and benefits",
+  "outcome": "STARTED",
+  "id": "e3878f30-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-eligibility/register"
+ },
+ {
+  "key": "sangam-ifms-advance",
+  "name": "Employee advance",
+  "outcome": "STARTED",
+  "id": "e39a539f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-loans-advances/application"
+ },
+ {
+  "key": "sangam-sec-hr-exit",
+  "name": "Employee exit",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-hr-employee-exit/initiate"
+ },
+ {
+  "key": "sangam-sec-edu-exam-cycle",
+  "name": "Examination cycle",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "ENGINE-09027 Exception while resolving duedate 'X-registrationWindow': Invalid format: \"X-registrationWindow\"",
+  "formKey": "sangam:sec-edu-examination/notify"
+ },
+ {
+  "key": "sangam-intl-pfm-fiscal-transparency",
+  "name": "Fiscal transparency publication",
+  "outcome": "STARTED",
+  "id": "e3bea478-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-fiscal-transparency/publication"
+ },
+ {
+  "key": "sangam-sec-ushealth-gfe-ppdr",
+  "name": "Good-faith estimate and dispute",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-ushealth-gfe-ppdr/schedule"
+ },
+ {
+  "key": "sangam-ifms-gpf",
+  "name": "GPF advance / withdrawal",
+  "outcome": "STARTED",
+  "id": "e3cbc42a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-gpf/application"
+ },
+ {
+  "key": "sangam-ifms-gia-release",
+  "name": "Grant release",
+  "outcome": "STARTED",
+  "id": "e3ef2a73-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-gia-uc/release"
+ },
+ {
+  "key": "sangam-ifms-bill-grant",
+  "name": "Grant-in-aid bill",
+  "outcome": "INCIDENT",
+  "id": "e4087e3f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/grant",
+  "detail": "bf_grant_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-grievance-sla",
+  "name": "Grievance case variant: SLA watch",
+  "outcome": "STARTED",
+  "id": "e4257cbb-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ins-health-claim",
+  "name": "Health claim",
+  "outcome": "STARTED",
+  "id": "e4297473-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ins-health-claim/request"
+ },
+ {
+  "key": "sangam-dsr-automated-decision",
+  "name": "Human review of an automated decision",
+  "outcome": "INCIDENT",
+  "id": "e4377daa-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-inspection",
+  "name": "Inspection of an establishment",
+  "outcome": "STARTED",
+  "id": "e4403061-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:inspection/case"
+ },
+ {
+  "key": "sangam-inspection-programme",
+  "name": "Inspection programme",
+  "outcome": "STARTED",
+  "id": "e45f9fbf-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ins-intermediary",
+  "name": "Intermediary registration",
+  "outcome": "STARTED",
+  "id": "e4687890-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ins-intermediary-licensing/apply"
+ },
+ {
+  "key": "sangam-sec-cap-investor-onboarding",
+  "name": "Investor onboarding",
+  "outcome": "STARTED",
+  "id": "e491fa3c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-cap-investor-onboarding/application"
+ },
+ {
+  "key": "sangam-sec-cap-ipo",
+  "name": "IPO post-issue",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-cap-ipo-allotment/close"
+ },
+ {
+  "key": "sangam-sec-health-lab-order",
+  "name": "Lab order",
+  "outcome": "STARTED",
+  "id": "e49fb558-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-lab-order/order"
+ },
+ {
+  "key": "sangam-land-acquisition",
+  "name": "Land acquisition",
+  "outcome": "STARTED",
+  "id": "e4b7353e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:land-acquisition/requisition"
+ },
+ {
+  "key": "sangam-sec-ushealth-remittance",
+  "name": "Later remittance (835)",
+  "outcome": "STARTED",
+  "id": "e4bd9e32-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-leave",
+  "name": "Leave application",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:leave/application"
+ },
+ {
+  "key": "sangam-leave-yearend",
+  "name": "Leave: annual credit and lapse",
+  "outcome": "STARTED",
+  "id": "e4c4061e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-legal-litigation",
+  "name": "Litigation matter",
+  "outcome": "STARTED",
+  "id": "e4cabd12-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-legal-litigation/intake"
+ },
+ {
+  "key": "sangam-sec-bank-loan-closure",
+  "name": "Loan closure",
+  "outcome": "STARTED",
+  "id": "e4d20fa7-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-loan-closure/request"
+ },
+ {
+  "key": "sangam-sec-bank-loan-origination",
+  "name": "Loan origination",
+  "outcome": "STARTED",
+  "id": "e4d6f1fb-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-loan-origination/application"
+ },
+ {
+  "key": "sangam-sec-bank-emandate",
+  "name": "Mandate lifecycle",
+  "outcome": "STARTED",
+  "id": "e4de1dc1-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-emandate/register"
+ },
+ {
+  "key": "sangam-sec-ecom-order",
+  "name": "Marketplace order",
+  "outcome": "STARTED",
+  "id": "e4e3270d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ecom-order-to-cash/order"
+ },
+ {
+  "key": "sangam-ifms-monthly-accounts",
+  "name": "Monthly accounts",
+  "outcome": "STARTED",
+  "id": "e4e857a0-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-bank-ctr",
+  "name": "Monthly cash transaction report",
+  "outcome": "STARTED",
+  "id": "e4edae37-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ecom-gst-tcs",
+  "name": "Monthly GST TCS",
+  "outcome": "STARTED",
+  "id": "e4f24253-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-hr-payroll",
+  "name": "Monthly payroll",
+  "outcome": "STARTED",
+  "id": "e4f724a2-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-pension-monthly",
+  "name": "Monthly pension disbursement",
+  "outcome": "STARTED",
+  "id": "e4fc0618-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-salary-monthly",
+  "name": "Monthly salary run",
+  "outcome": "STARTED",
+  "id": "e500e881-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ins-motor-claim",
+  "name": "Motor claim",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-ins-motor-claim/fnol"
+ },
+ {
+  "key": "sangam-sec-mfg-mrp",
+  "name": "MRP run",
+  "outcome": "STARTED",
+  "id": "e5099aab-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-util-connection",
+  "name": "New connection",
+  "outcome": "STARTED",
+  "id": "e510c72e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-util-new-connection/apply"
+ },
+ {
+  "key": "sangam-ifms-bill-nil-bill",
+  "name": "Nil bill (adjustment)",
+  "outcome": "INCIDENT",
+  "id": "e520f33f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/nil-bill",
+  "detail": "bf_nilbill_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-dsr-nomination",
+  "name": "Nomination by a data subject",
+  "outcome": "INCIDENT",
+  "id": "e53dca5f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-rtps-service",
+  "name": "Notified public service",
+  "outcome": "STARTED",
+  "id": "e5419b1c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:rtps/application"
+ },
+ {
+  "key": "sangam-dsr-objection",
+  "name": "Objection to processing",
+  "outcome": "INCIDENT",
+  "id": "e5537502-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-p1-bill-payment",
+  "name": "P1 Bill / payment approval",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:p1-bill-payment/bill-draft"
+ },
+ {
+  "key": "sangam-p2-file-movement",
+  "name": "P2 File movement",
+  "outcome": "STARTED",
+  "id": "e5648c25-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:p2-file-movement/file-open"
+ },
+ {
+  "key": "sangam-p3-grant-application",
+  "name": "P3 Grant / scheme application",
+  "outcome": "STARTED",
+  "id": "e572bd64-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:p3-grant-sanction/application"
+ },
+ {
+  "key": "sangam-p4-case-sla",
+  "name": "P4 case variant: statutory clock",
+  "outcome": "STARTED",
+  "id": "e57bbd35-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-p4-licence",
+  "name": "P4 Licence / permit",
+  "outcome": "STARTED",
+  "id": "e587cb1a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:p4-licence/application"
+ },
+ {
+  "key": "sangam-ifms-pao-chain",
+  "name": "PAO / treasury pre-check",
+  "outcome": "STARTED",
+  "id": "e59e8781-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-ushealth-patient-access-pa",
+  "name": "Patient Access API: prior authorization information",
+  "outcome": "STARTED",
+  "id": "e5a45419-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-patient-access/pa-change"
+ },
+ {
+  "key": "sangam-sec-ushealth-patient-access-metrics",
+  "name": "Patient Access API: usage metrics report",
+  "outcome": "STARTED",
+  "id": "e5af775b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-patient-access/metrics-cycle"
+ },
+ {
+  "key": "sangam-ifms-bill-establishment-pay",
+  "name": "Pay bill",
+  "outcome": "INCIDENT",
+  "id": "e5b9ff07-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/establishment-pay",
+  "detail": "bf_establishmentpay_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-ushealth-p2p-respond",
+  "name": "Payer-to-Payer: answer a request from the new payer",
+  "outcome": "STARTED",
+  "id": "e5c19fc4-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-payer-to-payer/inbound"
+ },
+ {
+  "key": "sangam-sec-ushealth-p2p-request",
+  "name": "Payer-to-Payer: request data from the previous payer",
+  "outcome": "STARTED",
+  "id": "e5c96866-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-payer-to-payer/enrol"
+ },
+ {
+  "key": "sangam-sec-bank-payment",
+  "name": "Payment with dual authorisation",
+  "outcome": "STARTED",
+  "id": "e5d1580e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-payment-dual-auth/initiate"
+ },
+ {
+  "key": "sangam-intl-pfm-pefa-evidence",
+  "name": "PEFA evidence pack",
+  "outcome": "STARTED",
+  "id": "e5d6d5ab-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-pefa-evidence/request"
+ },
+ {
+  "key": "sangam-pension-payment",
+  "name": "Pension payment for one pensioner",
+  "outcome": "STARTED",
+  "id": "e5df130e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-pension-sanction",
+  "name": "Pension sanction and PPO",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:pension/papers"
+ },
+ {
+  "key": "sangam-ifms-bill-personal-claim",
+  "name": "Personal claim (TA, LTC, medical, CEA)",
+  "outcome": "INCIDENT",
+  "id": "e5ea855b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/personal-claim",
+  "detail": "bf_personalclaim_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-breach-incident",
+  "name": "Personal data breach",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${dpoSeat}. Cause: Cannot resolve identifier 'dpoSeat'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-mfg-planned-order",
+  "name": "Planned order",
+  "outcome": "STARTED",
+  "id": "e5f4be40-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-tel-mnp",
+  "name": "Port-in",
+  "outcome": "STARTED",
+  "id": "e5f9a08a-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-tel-mnp-port-in/request"
+ },
+ {
+  "key": "sangam-sec-hr-posh",
+  "name": "POSH complaint",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:sec-hr-posh-complaint/complaint"
+ },
+ {
+  "key": "sangam-sec-ushealth-prior-auth",
+  "name": "Prior authorization",
+  "outcome": "STARTED",
+  "id": "e602528c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-prior-auth/order"
+ },
+ {
+  "key": "sangam-sec-scm-p2p",
+  "name": "Procure to pay",
+  "outcome": "STARTED",
+  "id": "e60a1b20-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-scm-procure-to-pay/requisition"
+ },
+ {
+  "key": "sangam-intl-pfm-procurement-complaint",
+  "name": "Procurement complaint",
+  "outcome": "STARTED",
+  "id": "e613908b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-procurement-complaint/complaint"
+ },
+ {
+  "key": "sangam-sec-ins-proposal",
+  "name": "Proposal to policy",
+  "outcome": "STARTED",
+  "id": "e61a6eaf-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ins-proposal-underwriting/proposal"
+ },
+ {
+  "key": "sangam-ifms-bill-provident-fund",
+  "name": "Provident fund bill",
+  "outcome": "INCIDENT",
+  "id": "e620fea8-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/provident-fund",
+  "detail": "bf_providentfund_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-ushealth-provider-access",
+  "name": "Provider Access request",
+  "outcome": "STARTED",
+  "id": "e628c620-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-provider-access/request"
+ },
+ {
+  "key": "sangam-grievance",
+  "name": "Public grievance",
+  "outcome": "STARTED",
+  "id": "e6310399-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:grievance/lodge"
+ },
+ {
+  "key": "sangam-gem-purchase",
+  "name": "Purchase of goods",
+  "outcome": "STARTED",
+  "id": "e6432c66-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gem-purchase/indent"
+ },
+ {
+  "key": "sangam-ifms-reappropriation",
+  "name": "Re-appropriation",
+  "outcome": "STARTED",
+  "id": "e64e76c4-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-reappropriation/proposal"
+ },
+ {
+  "key": "sangam-sec-bank-rekyc-campaign",
+  "name": "Re-KYC campaign",
+  "outcome": "STARTED",
+  "id": "e662c269-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-bank-rekyc-customer",
+  "name": "Re-KYC of one customer",
+  "outcome": "STARTED",
+  "id": "e66bea51-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-sec-bank-dea-claim",
+  "name": "Reactivation / claim",
+  "outcome": "STARTED",
+  "id": "e69fcba6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-inoperative-deposits/claim"
+ },
+ {
+  "key": "sangam-ifms-receipt",
+  "name": "Receipt (challan)",
+  "outcome": "STARTED",
+  "id": "e6a967dd-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-receipts/challan"
+ },
+ {
+  "key": "sangam-record-retention",
+  "name": "Record retention",
+  "outcome": "STARTED",
+  "id": "e6af0d61-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:records/register"
+ },
+ {
+  "key": "sangam-recruitment-application",
+  "name": "Recruitment application",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:recruitment/application"
+ },
+ {
+  "key": "sangam-recruitment-campaign",
+  "name": "Recruitment campaign",
+  "outcome": "STARTED",
+  "id": "e6b9bc0d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:recruitment/requisition"
+ },
+ {
+  "key": "sangam-sec-bank-emandate-debit",
+  "name": "Recurring debit (one cycle)",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Exception while evaluating decision with key 'null'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-ifms-bill-refund",
+  "name": "Refund bill",
+  "outcome": "INCIDENT",
+  "id": "e6cfdc1d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/refund",
+  "detail": "bf_refund_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-ins-reinsurance",
+  "name": "Reinsurance of one risk",
+  "outcome": "STARTED",
+  "id": "e6d7caf9-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ins-reinsurance/risk"
+ },
+ {
+  "key": "sangam-dsr-restriction",
+  "name": "Restriction of processing or disclosure",
+  "outcome": "INCIDENT",
+  "id": "e6de0cec-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null,
+  "detail": "s_start: process variable requestId is required"
+ },
+ {
+  "key": "sangam-ifms-bill-retirement",
+  "name": "Retirement benefits bill",
+  "outcome": "INCIDENT",
+  "id": "e6e44e97-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/retirement",
+  "detail": "bf_retirement_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-ecom-return",
+  "name": "Return and refund",
+  "outcome": "STARTED",
+  "id": "e6ec64b5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ecom-return-refund/request"
+ },
+ {
+  "key": "sangam-sec-edu-revaluation",
+  "name": "Revaluation request",
+  "outcome": "STARTED",
+  "id": "e6f2f3df-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-edu-examination/revaluation"
+ },
+ {
+  "key": "sangam-sec-ushealth-access-request",
+  "name": "Right of access",
+  "outcome": "STARTED",
+  "id": "e6fb0aed-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ushealth-access-request/request"
+ },
+ {
+  "key": "sangam-roster-publish",
+  "name": "Roster publication",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Unknown property used in expression: ${approvalTimeout}. Cause: Cannot resolve identifier 'approvalTimeout'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-rti-request",
+  "name": "RTI request",
+  "outcome": "STARTED",
+  "id": "e7043273-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:rti/request"
+ },
+ {
+  "key": "sangam-ifms-scheme-appraisal",
+  "name": "Scheme appraisal",
+  "outcome": "STARTED",
+  "id": "e70dcf5c-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-scheme-appraisal/proposal"
+ },
+ {
+  "key": "sangam-sec-edu-scholarship",
+  "name": "Scholarship",
+  "outcome": "STARTED",
+  "id": "e71b3cb5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-edu-scholarship/apply"
+ },
+ {
+  "key": "sangam-security-instrument",
+  "name": "Security instrument lifecycle",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:security-instrument/register"
+ },
+ {
+  "key": "sangam-sec-ecom-seller-onboarding",
+  "name": "Seller onboarding",
+  "outcome": "STARTED",
+  "id": "e7248bd6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-ecom-seller-onboarding/apply"
+ },
+ {
+  "key": "sangam-sec-tel-sim-swap",
+  "name": "SIM swap",
+  "outcome": "STARTED",
+  "id": "e7294702-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-tel-sim-swap/request"
+ },
+ {
+  "key": "sangam-ifms-sna-sparsh-release",
+  "name": "SNA-SPARSH daily release",
+  "outcome": "STARTED",
+  "id": "e730996b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-sna-sparsh/claim"
+ },
+ {
+  "key": "sangam-intl-pfm-standard-reports",
+  "name": "Standard budget execution report",
+  "outcome": "STARTED",
+  "id": "e7361836-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:gov-intl-pfm-standard-reports/period"
+ },
+ {
+  "key": "sangam-stock-discrepancy",
+  "name": "Stock discrepancy",
+  "outcome": "STARTED",
+  "id": "e73d6b3b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-ifms-supplementary",
+  "name": "Supplementary demand",
+  "outcome": "STARTED",
+  "id": "e742c1d5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-supplementary/proposal"
+ },
+ {
+  "key": "sangam-ifms-bill-vendor",
+  "name": "Supplier / GeM bill",
+  "outcome": "INCIDENT",
+  "id": "e74bc32e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-bill/vendor",
+  "detail": "bf_vendor_bill: ; child bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ },
+ {
+  "key": "sangam-sec-health-ot",
+  "name": "Surgery",
+  "outcome": "STARTED",
+  "id": "e755add9-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-ot-scheduling/request"
+ },
+ {
+  "key": "sangam-ifms-surrender",
+  "name": "Surrender of savings",
+  "outcome": "STARTED",
+  "id": "e75c64fc-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-surrender-lapse/surrender"
+ },
+ {
+  "key": "sangam-sec-cap-surveillance",
+  "name": "Surveillance alert",
+  "outcome": "STARTED",
+  "id": "e76983e3-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-cap-surveillance-alert/alert"
+ },
+ {
+  "key": "sangam-intl-pfm-suspense-ageing",
+  "name": "Suspense item clearance",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:gov-intl-pfm-suspense-ageing/item"
+ },
+ {
+  "key": "sangam-onboarding",
+  "name": "Tenant onboarding",
+  "outcome": "STARTED",
+  "id": "e7740b82-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-tender",
+  "name": "Tender",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:tender/nit"
+ },
+ {
+  "key": "sangam-sec-bank-txn-dispute",
+  "name": "Transaction dispute",
+  "outcome": "STARTED",
+  "id": "e779d7f5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-bank-txn-dispute/report"
+ },
+ {
+  "key": "sangam-sec-health-transfusion",
+  "name": "Transfusion",
+  "outcome": "STARTED",
+  "id": "e786a89f-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-health-blood-bank/request"
+ },
+ {
+  "key": "sangam-sec-tel-ucc-complaint",
+  "name": "UCC complaint",
+  "outcome": "STARTED",
+  "id": "e78f5b63-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:sec-tel-tcccpr/complaint"
+ },
+ {
+  "key": "sangam-up01-stp-order",
+  "name": "UP-01 Straight-through order",
+  "outcome": "REFUSED",
+  "status": 422,
+  "detail": "Exception while evaluating decision with key 'null'",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up02-saga",
+  "name": "UP-02 Order saga",
+  "outcome": "STARTED",
+  "id": "e79d3da4-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up02-saga/order"
+ },
+ {
+  "key": "sangam-up03-event-correlation",
+  "name": "UP-03 Event correlation window",
+  "outcome": "STARTED",
+  "id": "e7a246ec-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up04-skills-routing",
+  "name": "UP-04 Skills-based request",
+  "outcome": "STARTED",
+  "id": "e7aad222-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up04-skills-routing/request"
+ },
+ {
+  "key": "sangam-up05-four-eyes",
+  "name": "UP-05 Dual-control change",
+  "outcome": "STARTED",
+  "id": "e7c4c383-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up05-four-eyes/change"
+ },
+ {
+  "key": "sangam-up06-hitl-ai",
+  "name": "UP-06 AI proposal with human review",
+  "outcome": "STARTED",
+  "id": "e7d11f3d-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up06-hitl-ai-review/intake"
+ },
+ {
+  "key": "sangam-up07-improvement-loop",
+  "name": "UP-07 Improvement loop",
+  "outcome": "STARTED",
+  "id": "e7dbcdd5-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up08-entity-lifecycle",
+  "name": "UP-08 Entity lifecycle",
+  "outcome": "STARTED",
+  "id": "e7e0fe2b-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up08-entity-lifecycle/create"
+ },
+ {
+  "key": "sangam-up10-incident",
+  "name": "UP-10 Incident",
+  "outcome": "STARTED",
+  "id": "e7e62d91-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up10-incident-swarming/raise"
+ },
+ {
+  "key": "sangam-up11-change",
+  "name": "UP-11 Change",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:up11-change-window/request"
+ },
+ {
+  "key": "sangam-up12-order",
+  "name": "UP-12 Decomposed order",
+  "outcome": "STARTED",
+  "id": "e7efa3be-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up12-order-decomposition/order"
+ },
+ {
+  "key": "sangam-up12-suborder",
+  "name": "UP-12 Sub-order (one line)",
+  "outcome": "STARTED",
+  "id": "e7f437d7-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up13-returns",
+  "name": "UP-13 Return and refund",
+  "outcome": "STARTED",
+  "id": "e7fb6325-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up13-returns-refunds/request"
+ },
+ {
+  "key": "sangam-up14-three-way-match",
+  "name": "UP-14 Three-way match",
+  "outcome": "STARTED",
+  "id": "e80268a6-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up14-three-way-match/invoice"
+ },
+ {
+  "key": "sangam-up15-recertification",
+  "name": "UP-15 Recertification campaign",
+  "outcome": "STARTED",
+  "id": "e80db304-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up15-recertify",
+  "name": "UP-15 Recertify one entity",
+  "outcome": "STARTED",
+  "id": "e8122053-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up16-provisioning",
+  "name": "UP-16 Joiner / leaver provisioning",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:up16-provisioning/request"
+ },
+ {
+  "key": "sangam-up17-prior-auth",
+  "name": "UP-17 Prior authorisation",
+  "outcome": "STARTED",
+  "id": "e8194ba1-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up17-prior-authorisation/request"
+ },
+ {
+  "key": "sangam-up18-capa",
+  "name": "UP-18 CAPA",
+  "outcome": "STARTED",
+  "id": "e81e2de2-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up18-capa/nc"
+ },
+ {
+  "key": "sangam-up19-clm",
+  "name": "UP-19 Contract lifecycle",
+  "outcome": "STARTED",
+  "id": "e823ac60-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up19-contract-lifecycle/request"
+ },
+ {
+  "key": "sangam-up20-rpa",
+  "name": "UP-20 RPA step",
+  "outcome": "STARTED",
+  "id": "e829c71e-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up20-rpa/item"
+ },
+ {
+  "key": "sangam-up21-iot-alarm",
+  "name": "UP-21 Device alarm",
+  "outcome": "STARTED",
+  "id": "e82f92b4-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-up22-supplier-onboarding",
+  "name": "UP-22 Supplier onboarding",
+  "outcome": "STARTED",
+  "id": "e8381e70-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:up22-external-collaboration/nominate"
+ },
+ {
+  "key": "sangam-ifms-uc",
+  "name": "Utilisation certificate",
+  "outcome": "STARTED",
+  "id": "e83d27b8-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ },
+ {
+  "key": "sangam-work-order",
+  "name": "Work order",
+  "outcome": "REFUSED",
+  "status": 500,
+  "detail": "An unexpected error occurred; see the server log for the trace id",
+  "formKey": "sangam:work-order/award"
+ },
+ {
+  "key": "sangam-works-project",
+  "name": "Works project",
+  "outcome": "STARTED",
+  "id": "e8436994-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:works/estimate"
+ },
+ {
+  "key": "sangam-ifms-year-end-closing",
+  "name": "Year-end closing",
+  "outcome": "STARTED",
+  "id": "e850afd3-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": "sangam:ifms-year-end-closing/cut"
+ },
+ {
+  "key": "sangam-ifms-year-end-lapse",
+  "name": "Year-end lapse",
+  "outcome": "STARTED",
+  "id": "e85e43ab-e16e-11f1-b8e0-98fa9b647887",
+  "formKey": null
+ }
+]

@@ -1,0 +1,19 @@
+SEAT-AUTHZ E-24 follow-up 1, fail-first: what an officer is offered and shown (/me seats, acted-for seat, AUTH_DENIED, UI)
+
+SeatHeaderAuthorizationAgainstServerTest (production start set, role sangam-user only, no seats claim):
+- GET /me offers exactly the seats the person can act in now (regular posting, additional charge, leave
+  substitute; none to an officer on leave, for an ended or a future posting);
+- root cause shown: the administrators' posting directory refuses an officer (READ on POSTING) while
+  PostingService.seatsOf gives the person's own seats;
+- with the header pair sangam-ui sends (own seat + acted-for seat) the acted-for seat's task is listed and
+  completed, the audit names actor, seat and acted-for seat; with the own seat alone it is not listed;
+- a refused seat writes one AUTH_DENIED (SANGAM.md X.2.3 identity events, CX-1, J-P1-E05).
+DemoLoaderSequenceAgainstServerTest, step 'ui seats': each of the 8 personas is offered its seat by GET /me
+and is listed every open task of its seat through GET /tasks/counts and GET /tasks?section=MY_SEAT.
+sangam-ui SeatContextGuard.test.tsx: a 403 SEAT_NOT_HELD drops the stored seat, reads /me again and shows a
+plain message, without a sign-out (the component does not exist yet).
+
+Red on 3fc114ca product code, local H2: SeatHeaderAuthorizationAgainstServerTest 19 tests, 3 failures;
+DemoLoaderSequenceAgainstServerTest 2 tests, 2 failures (all 8 personas are offered [] by /me).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

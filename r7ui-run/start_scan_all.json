@@ -1,0 +1,10 @@
+[
+ {
+  "key": "sangam-ifms-bill",
+  "name": "Bill by catalogue type",
+  "outcome": "INCIDENT",
+  "id": "d10963fc-e1f0-11f1-af37-98fa9b647887",
+  "formKey": "sangam:ifms-bill/draft",
+  "detail": "bl_payee: Unknown property used in expression: ${!docValid || !clsValid}. Cause: Cannot resolve identifier 'docValid'"
+ }
+]

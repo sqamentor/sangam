@@ -1,0 +1,6 @@
+Merge the integration branch (R7-replay, r6-v1 round 1, R7-rm) into feat/round7-it
+
+Brings fa1aec7c (R7-replay), 4f130d6c (r6-v1 round 1) and 29c24700 (R7-rm) in before
+the decision 389 commit. No conflicts; no generated file changed on either side.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

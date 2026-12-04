@@ -1,0 +1,13 @@
+  main workflow ci-build.yml         run 44958553371 failure
+  main workflow governance.yml       run 44958571172 success
+  main workflow ui.yml               run 44958590117 failure
+  main workflow sdks.yml             run 44958604746 failure
+  main workflow security.yml         run 44958616205 failure
+  main workflow licence-check.yml    run 44958623321 failure
+  MAIN WORKFLOW FAILED ci-build.yml: failure (Maven build + unit tests (JDK 27), Maven build + unit tests (JDK 21), Maven build + unit tests (JDK 25))
+  MAIN WORKFLOW FAILED licence-check.yml: failure (licences)
+  MAIN WORKFLOW FAILED sdks.yml: failure (typescript, SDK surface is generated from the contract, java, python (3.10), python (3.13), php, dotnet, AC-08 cross-language workers)
+  MAIN WORKFLOW FAILED security.yml: failure (OWASP Dependency-Check, CodeQL java-kotlin)
+  MAIN WORKFLOW FAILED ui.yml: failure (UI build)
+main bad 5
+mw exit=0

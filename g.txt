@@ -1,0 +1,76 @@
+      - ./keycloak/configure-broker-otp.sh:/opt/sangam/keycloak/configure-broker-otp.sh:ro
+    networks: [sangam]
+
+  # ------------------------------------------------------------------------------------------------ telemetry
+  # Always present so the server has a local OTLP endpoint; by default it exports nowhere (R56: no outbound
+  # telemetry by default). OTEL_COLLECTOR_CONFIG=collector-observability.yaml forwards to Jaeger/Prometheus.
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.131.1@sha256:c06aa6d7833e9a2b81c6c394d67e40ae9864edec8dca8a8e8552df1316c96d9b
+    restart: unless-stopped
+    command: ["--config=/etc/otelcol/${OTEL_COLLECTOR_CONFIG:-collector-base.yaml}"]
+    volumes:
+      - ./otel:/etc/otelcol:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    networks: [sangam]
+
+  jaeger:
+    image: jaegertracing/jaeger:2.9.0@sha256:e128b9adbb29c7146ac0b43e26be9dec794fee3478f2f05c4ef7a5b14ddba9a4
+    profiles: [observability]
+    restart: unless-stopped
+    ports: ["127.0.0.1:16686:16686"]
+    networks: [sangam]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    profiles: [observability]
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/rules:/etc/prometheus/rules:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [sangam]
+
+  grafana:
+    image: grafana/grafana-oss:12.1.1
+    profiles: [observability]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin-dev-only}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:3001:3000"]
+    networks: [sangam]
+
+  # ------------------------------------------------------------------------------------------------ simulators
+  sim-ifms:
+    <<: *sim-common
+    environment: { SANGAM_SIM_KIND: ifms, SANGAM_SIM_PORT: "9000" }
+    ports: ["127.0.0.1:9101:9000"]
+  sim-pfms:
+    <<: *sim-common
+    environment: { SANGAM_SIM_KIND: pfms, SANGAM_SIM_PORT: "9000", SANGAM_SIM_DATA: /data }
+    volumes: [pfms-files:/data]
+    ports: ["127.0.0.1:9102:9000"]
+  sim-esign:
+    <<: *sim-common
+    environment: { SANGAM_SIM_KIND: esign, SANGAM_SIM_PORT: "9000" }
+    ports: ["127.0.0.1:9103:9000"]
+  sim-dlt:
+    <<: *sim-common
+    environment: { SANGAM_SIM_KIND: dlt, SANGAM_SIM_PORT: "9000" }
+    ports: ["127.0.0.1:9104:9000"]

@@ -1,0 +1,9 @@
+sangam/sangam-packs/src/main/java/org/sangam/packs/core/SeatResolutionDelegate.java
+sangam/sangam-packs/src/main/java/org/sangam/packs/sim/InMemorySeatDirectory.java
+sangam/sangam-packs/src/test/java/org/sangam/packs/core/SeatResolutionFailClosedTest.java
+sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/jdbc/DenialAudit.java
+sangam/sangam-rest-core/src/main/java/org/sangam/rest/adapter/operaton/OperatonTaskAdapter.java
+sangam/sangam-server/src/test/java/org/sangam/server/deploy/OfficeSeatFailClosedAgainstServerTest.java
+sangam/sangam-server/src/test/java/org/sangam/server/deploy/OfficeSeatFailClosedOnLaneDatabaseIT.java
+sangam/sangam-server/src/test/java/org/sangam/server/restadapter/TaskActRefusalAuditH2Test.java
+sangam/tools/ci/ci_plan.py

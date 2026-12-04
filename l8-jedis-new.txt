@@ -1,0 +1,6 @@
+io.github.sqamentor:sangam-integration:jar:0.1.0-SNAPSHOT
+\- redis.clients:jedis:jar:8.0.2:compile (optional)
+   +- org.apache.commons:commons-pool2:jar:2.13.1:compile (optional)
+   +- org.json:json:jar:20260719:compile (optional)
+   +- com.google.code.gson:gson:jar:2.13.2:compile (optional)
+   \- redis.clients.authentication:redis-authx-core:jar:0.1.1-beta2:compile (optional)

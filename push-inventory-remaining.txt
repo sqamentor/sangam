@@ -1,0 +1,10 @@
+2026-11-18|backup/dmn-money-hold-7105c059|new=1|7105c0591
+2026-11-21|diag/loader-walk-fu1-tenant|new=1|9663dc9ed
+2026-11-21|diag/loader-walk-fu3-case|new=2|1e0e141f5
+2026-11-19|feat/demo-data|new=1|78d350bb6
+2026-11-18|feat/round10-cmmn|new=16|543212b4a
+2026-11-17|feat/round8-sweep-sl180-pre|new=5|33941237c
+2026-11-19|fix/release-gates|new=1|a355cc756
+2026-11-17|r7-ui-guardproof-mut|new=1|d097a6fb4
+2026-11-17|r7-ui-handlersproof|new=1|9a9bd768d
+2026-11-18|spike/round10-dmn-option-a|new=3|40ec24c56

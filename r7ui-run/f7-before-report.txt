@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+Test set: org.sangam.packs.StartCatalogueStartFormTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 28.91 s <<< FAILURE! -- in org.sangam.packs.StartCatalogueStartFormTest
+org.sangam.packs.StartCatalogueStartFormTest.everyCatalogueProcessStartsFromItsStartForm -- Time elapsed: 15.31 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+175 started from the catalogue; failures:
+sangam-core-committee (form null): ProcessEngineException: committeeSeats is empty
+sangam-core-referral-inbound: offered, but only a message or signal event starts it with data
+sangam-core-rejection (form null): ProcessEngineException: 422 REASONS_REQUIRED: a rejection needs at least one coded reason
+sangam-core-sanction (form null): FeelException: SANGAM-FEEL-STRICT: 'amount' has evaluation failures NO_VARIABLE_FOUND: No variable found with name 'amount' (native FEEL would return null; Sangam fails the decision, ADR-D-26)
+sangam-leave-credit (form null): PropertyNotFoundException: Cannot resolve identifier 'key'
+sangam-sec-bank-collections: offered, but only a message or signal event starts it with data
+sangam-sec-bank-emandate-debit (form null): FeelException: SANGAM-FEEL-STRICT: 'amount' has evaluation failures NO_VARIABLE_FOUND: No variable found with name 'amount' (native FEEL would return null; Sangam fails the decision, ADR-D-26)
+sangam-sec-ushealth-remittance: offered, but only a message or signal event starts it with data
+sangam-up01-stp-order: offered, but only a message or signal event starts it with data
+sangam-up03-event-correlation: offered, but only a message or signal event starts it with data
+sangam-up17-prior-auth (form sangam:up17-prior-authorisation/request): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule.
+sangam-up18-capa (form sangam:up18-capa/nc): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule.
+sangam-up19-clm (form sangam:up19-contract-lifecycle/request): DmnEngineException: SANGAM-DMN-NULL-INPUT: decision 'up17-criteria' input 'Urgency' is null and no rule tests it with 'null'; a catch-all rule does not match a null input (ADR-D-26). Supply the value or add an explicit null rule.
+sangam-up21-iot-alarm: offered, but only a message or signal event starts it with data ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at org.sangam.packs.StartCatalogueStartFormTest.everyCatalogueProcessStartsFromItsStartForm(StartCatalogueStartFormTest.java:136)
+
+org.sangam.packs.StartCatalogueStartFormTest.noComplianceModelIsOfferedInTheStartCatalogue -- Time elapsed: 0.022 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: offered without a start form: [sangam-breach-incident, sangam-breach-notification-plan, sangam-dsr-access, sangam-dsr-accounting, sangam-dsr-automated-decision, sangam-dsr-erasure, sangam-dsr-grievance, sangam-dsr-nomination, sangam-dsr-objection, sangam-dsr-rectification, sangam-dsr-restriction, sangam-incident-report] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:41)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:228)
+	at org.sangam.packs.StartCatalogueStartFormTest.noComplianceModelIsOfferedInTheStartCatalogue(StartCatalogueStartFormTest.java:165)
+

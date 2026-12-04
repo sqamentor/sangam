@@ -1,0 +1,5 @@
+# Register P-1: red run 2 (export of the fail-first commit plus the lane's uncommitted compile fixes), then the green run
+# in the worktree. Sequential, each through the lane's lock wrapper.
+$w = 'D:\sgw\parked-dec-evidence\locked-mvn.ps1'
+pwsh -NoProfile -File $w "parked-dec P-1 red run 2b (export of fail-first 9f841dc7 in parked-dec-evidence\p1-red-src)" D:\sgw\parked-dec-evidence\p1-red-2b.log -o -B -f D:\sgw\parked-dec-evidence\p1-red-src\sangam\pom.xml -pl sangam-server -am "-Dtest=ComplianceReportIsAPostH2Test" "-Dsurefire.failIfNoSpecifiedTests=false" test
+pwsh -NoProfile -File $w "parked-dec P-1 green run 1 (report POST, contract and compliance tests, H2)" D:\sgw\parked-dec-evidence\p1-green-1.log -o -B -pl sangam-server -am "-Dtest=ComplianceReportIsAPostH2Test,OpenApi*Test,*ContractTest,*ContractDriftTest,CommandCatalog*Test,IdempotencyFilter*Test,Compliance*Test,D393*Test,ArchitectureGuardTest,PathParameterGuardTest,Permissions*Test,DeprecationHeadersFilterTest" "-Dsurefire.failIfNoSpecifiedTests=false" test
