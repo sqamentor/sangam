@@ -1,0 +1,2225 @@
+[
+{
+"id": "TS-FVC-001",
+"title": "Election payment beneficiary upload to bill",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2 (Step 1/Step 2 M/C/A, auto bill, D-Sign, forward to Treasury); DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.2-7; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_FVC.md s.1-2; v0.2 trace: FLOW:3.4.1; FLOW:3.4.7; FLOW:3.4.8; CH-4.7; FVC-FR-006; FVC-FR-009; FVC-FR-047; FVC-FR-052; FVC-FR-065; FVC-FR-066; FVC-BR-015; FVC-BR-016",
+"exp": "Step 1: Data Validation shows Total 4, Valid 3, Invalid 1 and the Action Required banner (TO CONFIRM: that a bad IFSC is what makes the row invalid). Step 2: only the 3 valid records are imported. Step 3: popup 'Successful - Sanction Number: <n> Generated Successfully'. Step 4: popup 'Successful - Bill No: <n> Generated Successfully'; the bill appears in the Maker login. PS amount and bill Gross = Net = Rs 3,000 (sum rule INFERRED). Step 5: Bill Inner - PDF, Bill Outer - PDF and Schedule attached; Forward to Treasury offered only after approval and D-Sign. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 85,
+"reason": "Chain PS (M/C/A) -> auto bill -> BA (M/C/A) -> D-Sign -> Treasury is stated in FF p.2 and shown on EP p.2-7. Changed: (a) the expected Invalid=1 for a bad IFSC is marked TO CONFIRM, because the manual never shows a failing row (EP p.3 sample is 6/6/0) and the IFSC check is INFERRED (FVC-FR-011); (b) the Rs 3,000 total is a sample-consistent value, the sum rule BR-015/016 is INFERRED; (c) real beneficiary names and numbers replaced by samples."
+},
+{
+"id": "TS-FVC-002",
+"title": "Sub-type variants I-XI apply their own fields",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1-15; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md table 4.4; v0.2 trace: FLOW:3.4.9; FLOW:3.4.4; FLOW:3.4.5; SD-586; FVC-FR-053; FVC-FR-080",
+"exp": "Each sub-type shows exactly the PS mandatory field set of SRS table 4.4 for that row; submit with a missing sub-type-specific field is refused (message text not in source); the sub-type is chosen as data in one fvc pack (no separate screen per sub-type). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Sub-type field sets I-XI are stated in the FF text pages (no images, gap G-01). The refusal message for a missing field is not in any source, so only 'submit refused' is expected."
+},
+{
+"id": "TS-FVC-003",
+"title": "Revert always to Maker",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img3; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:176, :365; v0.2 trace: FLOW:3.4.8; G-1; FVC-FR-064",
+"exp": "Bill state becomes With Maker (not with CHK) (FVC-FR-064, state table); bill is not at Treasury. To be verified: whether the remark is mandatory, audited and shown in the MAK inbox (G-1 is a TO-BE proposal, not stated for FVC AS-IS). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "EP p.6 img3 shows Revert to Maker at the Approver stage; the SRS state table sends it to 'With Maker'. Whether the remark is mandatory or audited is not shown (kept as open point)."
+},
+{
+"id": "TS-FVC-004",
+"title": "Add single beneficiary - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.2 img3; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md G-10 (line 424); v0.2 trace: FLOW:3.4.2; MOD:FVC; FVC-FR-001; FVC-FR-014; SCR:FVC.masters.beneficiary-add",
+"exp": "Add a beneficiary is listed under Masters for DDO and APR (verbs C R U); its form fields cannot be checked (form UNKNOWN). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Menu item 'Add Single Beneficiary' is seen (EP p.2 img3), but its form is not in any manual (D-SRS-FVC G-10). Missing: the form screen and rules."
+},
+{
+"id": "TS-FVC-005",
+"title": "View / manage beneficiary - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1, p.3; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:71, :224; v0.2 trace: FLOW:3.4.3; MOD:FVC; FVC-FR-013; SCR:FVC.masters.beneficiary-manage",
+"exp": "Screen lists ELEC-T1 only; ELEC-X not shown (scope OFFICE); screen layout cannot be checked (not shown in source). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "View and Manage Beneficiary screen is named only; the office-scope expectation comes from the OneIFMS catalogue (line 71), not from a manual."
+},
+{
+"id": "TS-FVC-006",
+"title": "Items with no flow - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:215-221; v0.2 trace: FLOW:3.4.10; MOD:FVC; SCR:FVC.bill.objected",
+"exp": "Only Treasury objected bills (FVC.bill.objected, DDO and MAK: R U) appears in the FVC module; the other menu-only items are not FVC screens in catalogue v0.3 (6 screens). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "The menu items exist on EP p.6 img1, but whether they belong to OneIFMS FVC is a catalogue decision (D-SRS-FVC Q-079), not a manual fact."
+},
+{
+"id": "TS-FVC-007",
+"title": "3.1 Beneficiary Management (Election Payment) - requirements FVC-FR-001 to FVC-FR-010",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1-3; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_FVC.md s.2 FR-001..FR-007; v0.2 trace: FVC-FR-001; FVC-FR-002; FVC-FR-003; FVC-FR-004; FVC-FR-005; FVC-FR-006; FVC-FR-007; FVC-FR-008; FVC-FR-009; FVC-FR-010; FLOW:3.4.1; MOD:FVC",
+"exp": "FR-001 three items Add Single Beneficiary, Upload Bulk Beneficiary, View and Manage Beneficiary. FR-002 screen opens for APR. FR-003 three steps Group & Upload, Data Validation, Review & Submit. FR-004 Group Preview shows ELEC-T2 and date of creation. FR-005 template has 11 columns; message File Uploaded Successfully <name> and Remove. FR-006 Total 5, Valid 4, Invalid 1 and Action Required - 1 records contain errors that need to be corrected before final submission. FR-007 grids Valid Records and Records with Errors with Error column; delete and edit offered. FR-008 invalid row in red. FR-009 only 4 records imported. FR-010 second payment to Beneficiary B1 is in a separate group with a different instalment number (system enforcement UNKNOWN). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 90,
+"reason": "FR-001..FR-009 are seen on EP p.1-3 (3-step wizard, 11-column template, tiles, grids). Changed: FR-010 (repeat beneficiary in a separate group with a different instalment) is a user rule on EP p.1 with system enforcement UNKNOWN, so step 10 is now 'record result'; manual sample names replaced."
+},
+{
+"id": "TS-FVC-008",
+"title": "3.1 Beneficiary Management (Election Payment) - validations of FVC-FR-003, FVC-FR-006, FVC-FR-007, FVC-FR-008 ...",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.3 img1-2; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:114-117; v0.2 trace: FVC-FR-003; FVC-FR-006; FVC-FR-007; FVC-FR-008; FVC-FR-009; FVC-BR-011; FVC-BR-013; MOD:FVC",
+"exp": "FR-003 step 3 not reachable before step 2 (wizard Group & Upload -> Data Validation -> Review & Submit). FR-006 Invalid Records 2 and \"Action Required - 2 records contain errors that need to be corrected before final submission.\" FR-007 deleted row gone; edit offered on the invalid row. FR-008 invalid rows shown red. FR-009 only valid rows imported; invalid row not imported. To be verified: whether an edited row is re-validated and moved to Valid Records. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Action Required banner, error grid, delete/edit and 'only valid records imported' are on EP p.3. The block on jumping straight to step 3 and the re-validation of an edited row are not shown (open point kept)."
+},
+{
+"id": "TS-FVC-009",
+"title": "3.1 Beneficiary Management (Election Payment) - requirements FVC-FR-011 to FVC-FR-014",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1, p.3 img2; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:119-120; v0.2 trace: FVC-FR-011; FVC-FR-012; FVC-FR-013; FVC-FR-014; FLOW:3.4.1; MOD:FVC",
+"exp": "FR-011 row valid. FR-012 row valid (Office Id equals the DDO office creating the bill). FR-013 DDO sees the office records. FR-014 Add Single Beneficiary menu item present (form not checkable). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 65,
+"reason": "IFSC format and Office Id = DDO office are user instructions on EP p.1; system enforcement is INFERRED in FVC-FR-011/012. A positive row passing is consistent with EP p.3, but the check itself is unproven."
+},
+{
+"id": "TS-FVC-010",
+"title": "3.1 Beneficiary Management (Election Payment) - validations of FVC-FR-011, FVC-FR-013",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:119, :336; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:71; v0.2 trace: FVC-FR-011; FVC-FR-013; FVC-BR-010; MOD:FVC",
+"exp": "FR-011 the rows land in Records with Errors, shown red, not imported. FR-013 ELEC-X is not shown to office 1090. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "No manual page shows a row rejected for IFSC; exact format rule and case handling unknown. The cross-office part rests on the catalogue scope rule only."
+},
+{
+"id": "TS-FVC-011",
+"title": "3.2 Initiate AS-FS (Goods Purchase, Vehicle Hiring, Man with Machine, Professional & Special Services) - requirements FVC-FR-020 to FVC-FR-025",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.6-13; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_FVC.md s.2 FR-021..FR-025; v0.2 trace: FVC-FR-020; FVC-FR-021; FVC-FR-022; FVC-FR-023; FVC-FR-024; FVC-FR-025; FLOW:3.4.4; MOD:FVC",
+"exp": "FR-020 AS-FS passes MAK -> CHK -> APR. FR-021 grid columns Sr. No., Item Name, Item Description, BFC Type, Budget Head, Non-Recurring Expenditure, Remarks and an AS-FS document generated. FR-022 form with project details, financial sanction, hiring details, uploads, remarks and Submit & Forward. FR-023 Goods fields incl. Office and Item details, Procurement type. FR-024 Vehicle fields incl. FD-ID and Vehicle hiring details, without Office and Item details. FR-025 fields incl. Estimated duration in month and Consultant hiring details. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "AS-FS With BFC / With FD-ID and the per-sub-type field sets are stated in FF p.6-13 (text only, no screens). FR-024 already corrected in SRS v0.2 (no 'Office and Item details' for Vehicle)."
+},
+{
+"id": "TS-FVC-012",
+"title": "3.3 Work Order - requirements FVC-FR-030 to FVC-FR-034",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1, p.7, p.13-14; v0.2 trace: FVC-FR-030; FVC-FR-031; FVC-FR-032; FVC-FR-033; FVC-FR-034; FLOW:3.4.5; MOD:FVC",
+"exp": "FR-030 WO saved and visible in the list with details. FR-031 choice Work order with Online AS-FS / Work order with Offline AS-FS required. FR-032 Goods and Vendor sections shown for Goods. FR-033 AMC WO saved via Work Order with offline AS-FS with no AS-FS. FR-034 WO has an IFMS ref no. that is selectable in PS. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "Work order capture with online / offline AS-FS and AMC via offline AS-FS are stated in FF p.1, p.7-13."
+},
+{
+"id": "TS-FVC-013",
+"title": "3.4 Payment Sanction (all sub-types) - requirements FVC-FR-040 to FVC-FR-049",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.4 img1, p.5 img1-3; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_FVC.md s.2; v0.2 trace: FVC-FR-040; FVC-FR-041; FVC-FR-042; FVC-FR-043; FVC-FR-044; FVC-FR-045; FVC-FR-046; FVC-FR-047; FVC-FR-048; FVC-FR-049; FLOW:3.4.7; MOD:FVC",
+"exp": "FR-040 screen opens for MAK. FR-041 Department, Office Name, Office ID 1090, DDO Code, DDO Name read-only. FR-042 the 7 starred fields mandatory. FR-043 WO Number/Date/Amount optional. FR-044 options Beneficiary Group Wise / Single Beneficiary / Vendor Payment. FR-045 Scheme SCH2 and grid of 3 beneficiaries; Download Beneficiary Excel. FR-046 row with view and delete. FR-047 popup Successful - Sanction Number: <n> Generated Successfully. FR-048 PS PDF generated. FR-049 Print, Download, Digital Sign, Add Remarks, Back, Revert to Maker, Reject, Sign & Approve. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "Every field and button checked on EP p.4 img1 and p.5 img1-3 (Basic Details, 7 starred Bill fields, Search by radios, Group grid, Download Beneficiary Excel, sanction popup, Approver PDF buttons)."
+},
+{
+"id": "TS-FVC-014",
+"title": "3.4 Payment Sanction (all sub-types) - validations of FVC-FR-041, FVC-FR-042, FVC-FR-046, FVC-FR-048",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.4 img1, p.5 img3; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:153-160; v0.2 trace: FVC-FR-041; FVC-FR-042; FVC-FR-046; FVC-FR-048; FVC-BR-007; MOD:FVC",
+"exp": "FR-041 Basic Details not editable. FR-042 submit blocked, no Sanction Number generated. FR-046 row not added. FR-048 PS cannot reach Approved without D-sign (Sign & Approve is one action). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Read-only Basic Details and starred mandatory fields are seen on EP p.4-5; 'submit blocked' is inferred from the star, and Sign & Approve is one button on EP p.5 img3."
+},
+{
+"id": "TS-FVC-015",
+"title": "3.4 Payment Sanction (all sub-types) - requirements FVC-FR-050 to FVC-FR-053",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:162-165; v0.2 trace: FVC-FR-050; FVC-FR-051; FVC-FR-052; FVC-FR-053; FLOW:3.4.7; MOD:FVC",
+"exp": "FR-050 a CHK stage exists between MAK and APR. FR-051 Sanction Number shown, View Audit Trail, View Reports, Delete Sanction, all fields read-only. FR-052 popup Successful - Bill No: <n> Generated Successfully and bill in MAK login. FR-053 fields equal table 4.4 row I. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "Checker stage is stated in FF p.2 (screen not shown); View Audit Trail / View Reports / Delete Sanction and the Bill No popup are on EP p.6 img1."
+},
+{
+"id": "TS-FVC-016",
+"title": "3.4 Payment Sanction (all sub-types) - validations of FVC-FR-051, FVC-FR-053",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2-3; v0.2 trace: FVC-FR-051; FVC-FR-053; FVC-BR-017; MOD:FVC",
+"exp": "FR-051 fields read-only, no change saved. FR-053 submit blocked for missing CID No. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Read-only after approval is on EP p.6 img1 (SRS BR-017); CID No. is in the Water Bill field set (FF p.2-3); the refusal text is not in the source."
+},
+{
+"id": "TS-FVC-017",
+"title": "3.5 Bill Approval - requirements FVC-FR-060 to FVC-FR-068",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1-3, p.7 img1; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_FVC.md s.2; v0.2 trace: FVC-FR-060; FVC-FR-061; FVC-FR-062; FVC-FR-063; FVC-FR-064; FVC-FR-065; FVC-FR-066; FVC-FR-067; FVC-FR-068; FLOW:3.4.8; MOD:FVC",
+"exp": "FR-060 search options Date Wise (default) / Pay Year/Month / Reference No. Wise; Export. FR-061 columns incl. Gross 3000, Net 3000, Bill Status Bill Submitted. FR-062 fields required. FR-063 Sanction Date, Utilization Certificate Required No, beneficiary grid. FR-064 Reject, Revert to Maker, Approve by DDO/Approver. FR-065 Bill Inner - PDF, Bill Outer - PDF, Schedule attached. FR-066 Reject and Forward to Treasury. FR-067 Forward only after approve + D-Sign. FR-068 Bill Status menu item present. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "Search options, grid columns (Gross 3000 / Net 3000 / Bill Submitted), detail fields, Approver actions, Bill Inner/Outer/Schedule and Forward to Treasury are all seen on EP p.6 img1-3 and p.7 img1."
+},
+{
+"id": "TS-FVC-018",
+"title": "3.5 Bill Approval - validations of FVC-FR-062, FVC-FR-063",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2, p.12-13; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img3; v0.2 trace: FVC-FR-062; FVC-FR-063; MOD:FVC",
+"exp": "FR-062 each submit blocked. FR-063 detail shows Sanction Date, Utilization Certificate Required, bill details, beneficiary grid, Document Details, Remarks. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Mandatory From/To date, sub-type, documents and Remarks (for IX) are in FF p.2, p.11-13; detail fields on EP p.6 img3. Refusal text not in source."
+},
+{
+"id": "TS-FVC-019",
+"title": "3.6 Telephone / Periodical (advance to employees) - requirements FVC-FR-070 to FVC-FR-073",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.14-15 (text lines 594-635); v0.2 trace: FVC-FR-070; FVC-FR-071; FVC-FR-072; FVC-FR-073; FLOW:3.4.6; MOD:FVC",
+"exp": "FR-070 type and sub type offered. FR-071 FY, duration and date range auto-filled; declaration tick required; request submitted. FR-072 prefilled employee details; amount editable; upload offered. FR-073 menu item opens this PS (INFERRED). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "ESS request path 'Non salary related bills' / 'Telephone allowance', auto-filled FY and duration, declaration, and PS with Select Employee Details are in FF p.14-15. FR-073 menu item stays INFERRED."
+},
+{
+"id": "TS-FVC-020",
+"title": "3.7 Common - requirements FVC-FR-080 to FVC-FR-089",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1-2; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.2-7; v0.2 trace: FVC-FR-080; FVC-FR-081; FVC-FR-082; FVC-FR-083; FVC-FR-084; FVC-FR-085; FVC-FR-086; FVC-FR-087; FVC-FR-088; FVC-FR-089; MOD:FVC",
+"exp": "FR-080 11 sub-types. FR-081 PS (M/C/A) -> auto bill -> BA (M/C/A) -> D-Sign -> Treasury. FR-082 audit trail lists each PS action. FR-083 link Need Help/Report an Issue?. FR-084 Water Bill purpose to pay water bill dues. FR-085 wizard subtitles and Continue / Review / Back. FR-086 sections Select Department & Scheme, Create Beneficiary Group, Upload Beneficiary Data. FR-087 panel Bulk Upload. FR-088 khjk document shown in bill Upload Documents grid with system docs. FR-089 tab Payment Sanction with Print, Download, Digital Sign. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "11 sub-types (FF p.1), audit trail button (EP p.6 img1), Need Help link, wizard subtitles, documents carried into the bill (EP p.6 img3, p.7 img1) and the PDF modal (EP p.5 img3). Purpose text for Water Bill in FF p.2 reads 'to pay water bill dues at Goods office'."
+},
+{
+"id": "TS-FVC-021",
+"title": "3.7 Common - validations of FVC-FR-085, FVC-FR-086",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.2 img2-3; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:200-210; v0.2 trace: FVC-FR-085; FVC-FR-086; FVC-FR-004; MOD:FVC",
+"exp": "Step 2 Data Validation is not reached in either case (Group Name* is mandatory per screen catalogue); message text not stated. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "The manual only shows the happy path of step 1; what Continue does with no file or no Group Name is not shown."
+},
+{
+"id": "TS-FVC-022",
+"title": "Screen 'Create payment sanction' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:219-224, :70-71; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5-6; v0.2 trace: SCR:FVC.sanction.payment; G-8; MOD:FVC; process fvc-payment-sanction",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 80,
+"reason": "Verbs come from the OneIFMS menu catalogue v0.3 (design source, tag VERIFIED there). The manual confirms the stage actions (EP p.5 img3, p.6 img3) but not the menu grants; HOD/HOO denial is a design rule."
+},
+{
+"id": "TS-FVC-023",
+"title": "Screen 'Process FVC bills' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:219-224, :70-71; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5-6; v0.2 trace: SCR:FVC.bill.approval; G-8; MOD:FVC; process fvc-bill",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 80,
+"reason": "Verbs come from the OneIFMS menu catalogue v0.3 (design source, tag VERIFIED there). The manual confirms the stage actions (EP p.5 img3, p.6 img3) but not the menu grants; HOD/HOO denial is a design rule."
+},
+{
+"id": "TS-FVC-024",
+"title": "Screen 'Treasury objected bills' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:221-224; v0.2 trace: SCR:FVC.bill.objected; G-8; MOD:FVC",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Grant is a catalogue RECOMMENDATION or 'no flow' screen; no manual page shows who may open it. Owner must confirm the grant."
+},
+{
+"id": "TS-FVC-025",
+"title": "Screen 'Upload beneficiaries in bulk' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:219-224, :70-71; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5-6; v0.2 trace: SCR:FVC.masters.beneficiary-upload; G-8; MOD:FVC",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 80,
+"reason": "Verbs come from the OneIFMS menu catalogue v0.3 (design source, tag VERIFIED there). The manual confirms the stage actions (EP p.5 img3, p.6 img3) but not the menu grants; HOD/HOO denial is a design rule."
+},
+{
+"id": "TS-FVC-026",
+"title": "Screen 'Add a beneficiary' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:221-224; v0.2 trace: SCR:FVC.masters.beneficiary-add; G-8; MOD:FVC",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Grant is a catalogue RECOMMENDATION or 'no flow' screen; no manual page shows who may open it. Owner must confirm the grant."
+},
+{
+"id": "TS-FVC-027",
+"title": "Screen 'View and manage beneficiaries' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:221-224; v0.2 trace: SCR:FVC.masters.beneficiary-manage; G-8; MOD:FVC",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Grant is a catalogue RECOMMENDATION or 'no flow' screen; no manual page shows who may open it. Owner must confirm the grant."
+},
+{
+"id": "TS-FVC-028",
+"title": "Business rule FVC-BR-001 enforced: FVC covers all contingent expenses supported by original documents; online submission, verification,",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5 img1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:158; v0.2 trace: FVC-BR-001; FVC-FR-046; MOD:FVC",
+"exp": "1) Sanction Number generated. 2) Result recorded; whether a PS with no document row is refused is TO CONFIRM (only the row fields Types* and Description* are starred). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "BR-001 is in FF p.1. Changed: step 2 (no document row => submit blocked) is not supported; FR-046 makes only the row fields Types* and Description* mandatory. Expected for step 2 is now 'record result; owner to confirm whether one document is mandatory'."
+},
+{
+"id": "TS-FVC-029",
+"title": "Business rule FVC-BR-002 enforced: AS-FS + Work Order are mandatory for goods purchased with work orders, vehicle hiring, hired service",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1; v0.2 trace: FVC-BR-002; FVC-FR-034; MOD:FVC",
+"exp": "1) PS cannot be submitted without AS-FS + WO. 2) submitted, Sanction Number generated. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "AS-FS + WO mandatory for these sub-types is stated in FF p.1 and p.6-13; refusal text not shown."
+},
+{
+"id": "TS-FVC-030",
+"title": "Business rule FVC-BR-003 enforced: AMC needs no AS-FS; work order captured with \"Work Order with offline AS-FS\".",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1, p.13-14; v0.2 trace: FVC-BR-003; FVC-FR-033; FVC-FR-034; MOD:FVC",
+"exp": "1) WO saved with IFMS ref no. without AS-FS. 2) PS submitted. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "FF p.1 and p.13 state that AMC has no AS-FS and uses 'Work Order with offline AS-FS'."
+},
+{
+"id": "TS-FVC-031",
+"title": "Business rule FVC-BR-004 enforced: All other bills need only a payment sanction.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.1-3; v0.2 trace: FVC-BR-004; MOD:FVC",
+"exp": "PS submitted and Sanction Number generated; no AS-FS or WO asked. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "FF p.1 states all other bills need only a payment sanction; Water Bill flow FF p.2-3 has no AS-FS/WO step."
+},
+{
+"id": "TS-FVC-032",
+"title": "Business rule FVC-BR-005 enforced: Payment Sanction and Bill each pass Maker -> Checker -> Approver.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2 (lines 51-69); v0.2 trace: FVC-BR-005; FVC-FR-081; MOD:FVC",
+"exp": "PS and bill reach APR only after CHK forwards; APR has no action while the item is at CHK. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "FF p.2 (and every sub-type) states Maker -> Checker -> Approver for both PS and bill. Second-read flag 'WRONG' not upheld: the sequence is in the text; only the Checker screen is unseen."
+},
+{
+"id": "TS-FVC-033",
+"title": "Business rule FVC-BR-006 enforced: The bill is auto-generated in the Maker's login on sanction approval.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2 (lines 63-64); DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; v0.2 trace: FVC-BR-006; FVC-FR-052; MOD:FVC",
+"exp": "1-2) no bill generated for a rejected PS. 3) Successful - Bill No: <n> Generated Successfully and bill in MAK login. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "FF p.2: 'Once the Payment Sanction is approved, the bill will be automatically generated and will be available on Maker's login'; EP p.6 img1 shows the Bill No popup. 'No bill for a rejected PS' follows from the same sentence."
+},
+{
+"id": "TS-FVC-034",
+"title": "Business rule FVC-BR-007 enforced: Approver must approve and D-sign the Payment Sanction and the Bill.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5 img3, p.6 img3; v0.2 trace: FVC-BR-007; FVC-FR-049; FVC-FR-067; MOD:FVC",
+"exp": "1) Only Sign & Approve is offered at the PS Approver stage (no approve-without-sign). 2) Result recorded; the bill state after a cancelled D-Sign is TO CONFIRM (expected by rule: not approved, no Bill Inner/Outer/Schedule). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 80,
+"reason": "Sign & Approve is one button (EP p.5 img3) and the Approver must D-sign (FF p.2). Changed: the state after a cancelled D-Sign is not in any source, so step 2 expected is now 'record result'."
+},
+{
+"id": "TS-FVC-035",
+"title": "Business rule FVC-BR-008 enforced: Only an approved, D-signed bill is forwarded to Treasury.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.7 img1; v0.2 trace: FVC-BR-008; FVC-FR-066; MOD:FVC",
+"exp": "1) Forward to Treasury not offered. 3) Forward to Treasury and Reject offered. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "FF p.2: Approver approves, D-signs and forwards to Treasury; EP p.7 img1 shows Forward to Treasury only at the final stage."
+},
+{
+"id": "TS-FVC-036",
+"title": "Business rule FVC-BR-009 enforced: A beneficiary paid multiple times goes into a separate group with a different instalment number.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:118; v0.2 trace: FVC-BR-009; FVC-FR-010; MOD:FVC",
+"exp": "2) accepted. 1) expected result not stated (system enforcement UNKNOWN). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "EP p.1 gives this as a user instruction; system enforcement UNKNOWN (FVC-FR-010)."
+},
+{
+"id": "TS-FVC-038",
+"title": "Business rule FVC-BR-011 enforced: Account numbers starting with 0 must be in text-formatted Excel cells.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:337; v0.2 trace: FVC-BR-011; MOD:FVC",
+"exp": "1) stored as 0012345678. 2) leading zeros lost; the stored account differs (system check not stated). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "EP p.1 gives a user instruction about text cells; no source says the system checks it. Expected for step 2 can only be recorded."
+},
+{
+"id": "TS-FVC-039",
+"title": "Business rule FVC-BR-012 enforced: Office ID in upload = DDO office id creating the bills.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:120, :338; v0.2 trace: FVC-BR-012; FVC-FR-012; MOD:FVC",
+"exp": "1) valid. 2) row in Records with Errors (enforcement INFERRED). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Office Id = DDO office is a user instruction on EP p.1; rejection of a wrong Office Id is INFERRED (FVC-FR-012)."
+},
+{
+"id": "TS-FVC-041",
+"title": "Business rule FVC-BR-014 enforced: Telephone/Periodical sanction requires a prior ESS request.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.14-15; v0.2 trace: FVC-BR-014; FVC-FR-072; MOD:FVC",
+"exp": "1) Record the result: the employee with no ESS request is either not offered in Select Employee Details or the PS is refused (mechanism TO CONFIRM). 2) Employee with a submitted request: details prefilled, amount editable, PS submitted. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "BR-014 (prior ESS request) is in FF p.14-15. Changed: how the PS blocks an employee with no request is not stated; step 1 expected is now 'employee not offered or PS refused - record which'. Second-read flag 'WRONG' upheld for the invented blocking detail only."
+},
+{
+"id": "TS-FVC-042",
+"title": "Business rule FVC-BR-015 enforced: PS amount = sum of beneficiary amounts (3 x 1,000 = 3,000).",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5 img1, img3; v0.2 trace: FVC-BR-015; MOD:FVC",
+"exp": "PS amount Rs 3,000 and PDF amount 3000 equal the sum of beneficiary amounts. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "EP p.5 img1 shows 3 rows of 1000 and img3 the PDF amount 3,000; the sum rule itself is INFERRED from this one sample."
+},
+{
+"id": "TS-FVC-043",
+"title": "Business rule FVC-BR-016 enforced: Gross = Net when no deductions (3000/3000).",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img2; v0.2 trace: FVC-BR-016; FVC-FR-061; MOD:FVC",
+"exp": "Gross Amount 3000 and Net Amount 3000. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "EP p.6 img2 shows Gross 3000 and Net 3000 for a bill with no deductions; rule INFERRED from the sample."
+},
+{
+"id": "TS-FVC-045",
+"title": "Business rule FVC-BR-018 enforced: Amount limits, delegation of powers, date rules: none stated.",
+"ev": "DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:344, :428; v0.2 trace: FVC-BR-018; MOD:FVC",
+"exp": "No limit known; record result only. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "No source states amount limits or delegation of financial powers (D-SRS-FVC G-14); the scenario cannot pass or fail."
+},
+{
+"id": "TS-FVC-046",
+"title": "Payment sanction - return, reject and SoD on this flow",
+"ev": "DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:353, :405; DOCS/2_DRAFT/D-WF-IFMS3-SANGAM_Feasibility_Matrix_v0.1.md:85; v0.2 trace: FLOW:3.4.7; G-1; FVC-NFR-01; FVC-FR-082; MOD:FVC",
+"exp": "1) with remark Wrong head the PS goes back to MAK (Revert INFERRED at CHK). 2) MAK resubmits and the PS is again at CHK. 3) APR action refused for the maker of the item (SoD, FVC-NFR-01). 4) PS Rejected, no bill generated. To be verified: whether a revert remark is mandatory and whether the audit trail keeps both versions (only matrix proposal G-1, not in FVC sources). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Revert/Reject at Checker is INFERRED in the SRS state table; SoD comes from FVC-NFR-01 (SRS), not from a manual; revert remark rules are a matrix proposal (G-1)."
+},
+{
+"id": "TS-FVC-047",
+"title": "Payment sanction rejected by Approver ends with no bill",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.5 img3; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/fvc_bill_type_wise_process_flow.txt p.2; v0.2 trace: FVC-FR-049; FVC-FR-052; FLOW:3.4.7",
+"exp": "PS state Rejected; no bill generated for it. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Reject is on the Approver screen (EP p.5 img3); bill generation is tied to approval (FF p.2), so no bill after reject."
+},
+{
+"id": "TS-FVC-048",
+"title": "Delete approved sanction",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:69; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md G-12; v0.2 trace: FVC-FR-051; G-12",
+"exp": "Posted records are reversed, never deleted (catalogue line 69); actual condition for Delete Sanction unknown. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "Delete Sanction button is seen on EP p.6 img1, but the condition for it is not stated; 'reverse, never delete' is a catalogue rule."
+},
+{
+"id": "TS-FVC-049",
+"title": "FVC sanction audit trail lists every action",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:197; DOCS/2_DRAFT/D-WF-IFMS3-SANGAM_Feasibility_Matrix_v0.1.md:85, :93; v0.2 trace: FVC-FR-082; FVC-NFR-03; G-1; G-9",
+"exp": "View Audit Trail opens for the sanction and lists each action taken (submit, revert with remark, resubmit, forward, Sign & Approve). TO CONFIRM: that each row shows actor and seat (TO-BE rule G-1/G-9). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 70,
+"reason": "View Audit Trail button is seen (EP p.6 img1) but its content is never shown. Changed: expected now checks that the trail opens and lists the actions; the column set (actor, seat) is a TO-BE requirement (G-1/G-9), not AS-IS."
+},
+{
+"id": "TS-FVC-050",
+"title": "Beneficiary used in an approved sanction cannot be hard-deleted",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:69, :224; v0.2 trace: SCR:FVC.masters.beneficiary-manage",
+"exp": "Not deleted (D deletes only your own draft; posted records are reversed). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "Delete rule comes from the OneIFMS catalogue (line 69), not from a manual; the manage screen is not shown (G-10). Manual sample name removed."
+},
+{
+"id": "TS-FVC-051",
+"title": "Download beneficiary Excel from the payment sanction",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.4 img1, p.5 img1; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:157 (FVC-FR-045)",
+"exp": "Step 2: Scheme Name S1 and a grid of the 3 beneficiaries are shown. Step 3: an Excel file with the 3 beneficiaries downloads. No money or budget effect.",
+"verdict": "NEW",
+"conf": 95,
+"reason": "Button and grid are seen on EP p.4-5; no TS row tests the download."
+},
+{
+"id": "TS-FVC-052",
+"title": "Search pending bills by Reference No. and export",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/election-payment-user-manual.txt p.6 img2; DOCS/2_DRAFT/D-SRS-FVC_IFMS3_Fully_Vouched_Contingent_Bills_SRS_v0.1.md:172 (FVC-FR-060)",
+"exp": "Step 3: one row for REF-0001 with Bill No, Gross, Net and Bill Status. Step 4: the result list exports. No state change.",
+"verdict": "NEW",
+"conf": 95,
+"reason": "Search options and Export are seen on EP p.6 img2; TS-FVC-017 tests only Date Wise."
+},
+{
+"id": "TS-RMS-001",
+"title": "Departmental challan",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.24-28 (lines 330-390); DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:295 (G-06); DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.7; v0.2 trace: FLOW:3.6.6; RMS-FR-060; RMS-FR-061; RMS-FR-062; RMS-FR-063; CH-4.5",
+"exp": "2) GRN popup 'Your GRN - <n> has been generated.' with View Challan Summary and Continue to UPI Payment. 3) 'Payment Successful' with GRN and CIN. 4) Challan PDF downloads; the manual text says the user can 'Return to the departmental Portal' (TO CONFIRM on screen: the screenshot shows Back to Home). Redirect data contract TO CONFIRM (RMS-FR-063). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 85,
+"reason": "Departmental flow text is on RMS p.24-28. Changed: (a) the screenshots on p.25-28 are byte-identical copies of the direct flow, and the success screen shown offers Back to Home; 'Return to the departmental Portal' exists only in the text (p.28, line 390); (b) the GRN popup button is 'Continue to UPI Payment' on the screen (p.19 img2), the SRS text 'Continue UPI Payment' is a paraphrase. Overlaps TS-RMS-017; keep this one as the end-to-end card."
+},
+{
+"id": "TS-RMS-002",
+"title": "One-time onboarding mandatory",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.6-8; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:83-92; v0.2 trace: RMS-BR-001; RMS-FR-010; RMS-FR-011; RMS-FR-017; FLOW:3.6.2",
+"exp": "1) \"One Time Authentication\" popup with Existing e-GRAS user / New User; 2) and 3) Pay Challan not reachable until onboarding is completed; header shows User Id \"null\". Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "RMS p.6-8: onboarding is required, 'One Time Authentication' popup with existing e-GRAS / new user, header User Id null. Blocking a direct URL is inferred."
+},
+{
+"id": "TS-RMS-003",
+"title": "Pay by service / purpose - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md G-05; v0.2 trace: FLOW:3.6.7; MOD:RMS; SCR:RMS.pay.challan-service",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "The service is only named in the manual (p.3, p.7); no flow pages exist for 3.6.7 (SRS G-05). Only 'screen opens' can be tested."
+},
+{
+"id": "TS-RMS-004",
+"title": "Net banking, card, OTC - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md G-05; v0.2 trace: FLOW:3.6.8; MOD:RMS; SCR:RMS.pay.challan",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "The service is only named in the manual (p.3, p.7); no flow pages exist for 3.6.8 (SRS G-05). Only 'screen opens' can be tested."
+},
+{
+"id": "TS-RMS-005",
+"title": "Edit profile - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md G-05; v0.2 trace: FLOW:3.6.9; MOD:RMS; SCR:RMS.setup.profile",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "The service is only named in the manual (p.3, p.7); no flow pages exist for 3.6.9 (SRS G-05). Only 'screen opens' can be tested."
+},
+{
+"id": "TS-RMS-006",
+"title": "Track transactions - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md G-05; v0.2 trace: FLOW:3.6.11; MOD:RMS; SCR:RMS.reports.track",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "The service is only named in the manual (p.3, p.7); no flow pages exist for 3.6.11 (SRS G-05). Only 'screen opens' can be tested."
+},
+{
+"id": "TS-RMS-007",
+"title": "Grievances, assistance - end to end (as specified; AS-IS unknown)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md G-05; v0.2 trace: FLOW:3.6.12; MOD:RMS; SCR:RMS.setup.grievance",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "The service is only named in the manual (p.3, p.7); no flow pages exist for 3.6.12 (SRS G-05). Only 'screen opens' can be tested."
+},
+{
+"id": "TS-RMS-008",
+"title": "3.1 Login and Space selection [RMS p.4-5] - requirements RMS-FR-001 to RMS-FR-003",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.4-5; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:32; v0.2 trace: RMS-FR-001; RMS-FR-002; RMS-FR-003; FLOW:3.6.1; MOD:RMS",
+"exp": "RMS-FR-001: SSO login with SSO ID, password, captcha, Login and the three help links. RMS-FR-002: AS-IS manual shows Select Space with Access Workspace / Access ESS / Access Citizen Self Service; in OneIFMS (TO-BE, catalogue P-1) the 'Acting as' switch replaces this page. RMS-FR-003: the remitter reaches RMS citizen services. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 85,
+"reason": "SSO login fields and links and the Select Space page are on RMS p.5. Changed: the v0.2 expected 'no Select Space page' contradicts the manual; it is the OneIFMS TO-BE design (catalogue P-1) and is now labelled so."
+},
+{
+"id": "TS-RMS-009",
+"title": "3.2 One-time onboarding [RMS p.6-9] - requirements RMS-FR-010 to RMS-FR-019",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.6-10; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.7; v0.2 trace: RMS-FR-010; RMS-FR-011; RMS-FR-012; RMS-FR-013; RMS-FR-014; RMS-FR-015; RMS-FR-016; RMS-FR-017; RMS-FR-018; RMS-FR-019; FLOW:3.6.2; MOD:RMS",
+"exp": "RMS-FR-010: seen exactly as stated - The system shall require onboarding before RMS services.; RMS-FR-011: seen exactly as stated - \"One Time Authentication\" popup shall offer Existing e-GRAS user / New User.; RMS-FR-012: seen exactly as stated - For existing users it shall take e-GRAS Login ID*, Password or OTP (radio), e-GRAS Password, Captcha*, Login.; RMS-FR-013: seen exactly as stated - After ID entry it shall show masked Mobile Number (******0000) and Email Id (a***a@example.com).; RMS-FR-014: seen exactly as stated - OTP shall go to the mobile registered in e-GRAS.; RMS-FR-015: seen exactly as stated - The system shall validate and fetch user details from e-GRAS and let user complete mandatory fields and submit.; RMS-FR-016: seen exactly as stated - For a new user, basic details shall be fetched from SSO and the rest entered.; RMS-FR-017: seen exactly as stated - Citizen RMS landing shall show Edit Profile (\"Profile completed: N%\"), Pay Challan, Your Transactions/Repeat Transaction; top menu My Dashboard, Pay Challan, Your Transactions; header \"User Name : ...; RMS-FR-018: seen exactly as stated - The citizen landing page shall be titled \"Available services for citizens\" with cards Edit Profile (\"Access and manage all your profile content in one place.\", progress bar \"Profile completed: N%\"), Pay Challan (\"Quick pay your challan in the Easy steps.\"), Your Transactions/ Repeat Transaction (\"Check the history of your transactions or repeat any transaction in this section\"); before onboarding ; RMS-FR-019: seen exactly as stated - The Self Service page shall show a sub-text under each service link: View Pension Slips \"Contains details of pension payment credited\"; View Arrears \"Money that owed & should be paid earlier\"; Income Tax Deductions \"Tax, along with exemptions & tax credits\"; Co-Op Account & Deducation Mangement \"User can raise the request for Co-Op account change and decution\"; SSO Mapping Request for PRI Employee Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "RMS p.6-10 show the onboarding popup, fields, masked mobile/email, landing page cards and Self Service sub-texts. The new-user path (FR-016) is text only, screen not shown."
+},
+{
+"id": "TS-RMS-010",
+"title": "3.2 One-time onboarding [RMS p.6-9] - validations of RMS-FR-012, RMS-FR-013, RMS-FR-015",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.8-9; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.7; v0.2 trace: RMS-FR-012; RMS-FR-013; RMS-FR-015; MOD:RMS",
+"exp": "1) and 2) Login not accepted, mandatory field marked (field marked * in RMS-FR-012); 3) mobile shown masked as ******0000 and email masked like a***a@example.com, never in clear; 4) Submit not accepted until mandatory fields are completed. Exact message texts TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 80,
+"reason": "Starred Login ID and Captcha and masked mobile/email are on p.8-9; the e-GRAS Password is not starred (VERIFY_RMS round 2). Refusal messages are not in the source."
+},
+{
+"id": "TS-RMS-011",
+"title": "3.3 Common GUI frame [RMS p.10] - requirements RMS-FR-020 to RMS-FR-025",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.10-17; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.2; v0.2 trace: RMS-FR-020; RMS-FR-021; RMS-FR-022; RMS-FR-023; RMS-FR-024; RMS-FR-025; MOD:RMS",
+"exp": "RMS-FR-020: seen exactly as stated - Header shall show banner, logo, accessibility, language, marquee, user name, User Id, SSO Id, photo, logout.; RMS-FR-021: seen exactly as stated - Navigation menu shall be collapsible and vary by role.; RMS-FR-022: seen exactly as stated - A login timer shall count down and auto-logout at zero (e.g. 02:29:59).; RMS-FR-023: seen exactly as stated - Footer shall show Last Update On, footer note, static links, Terms and Conditions, Privacy Policy, Copyright, Disclaimer.; RMS-FR-024: seen exactly as stated - Screens shall show \"Skip to main content\", font-size controls \"A+ A A-\", notification bell with count, global Search on Self Service, and footer text \"Copyrights @ 2023 Department of Finance, Govt.of Rajasthan, India, All rights reserved.\"; RMS-FR-025: seen exactly as stated - The wizard banner shall carry the sub-text \"Choose the method that works best for you. Each option is designed to help you Find exactly what you need.\"; step 2 shall show \"Choose your preferred method - Select one option to specify your challan details.\"; step 1 and 2 shall have Back and Continue, step 3 Back and \"Proceed to Challan\"; the chosen Major Head shows a clear (x) control; before any amo Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "Header, menu, timer, footer and wizard texts are seen on RMS p.6, p.10-17."
+},
+{
+"id": "TS-RMS-012",
+"title": "3.4 Pay Challan wizard [RMS p.11-21] - requirements RMS-FR-030 to RMS-FR-039",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.11-18; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.2, s.7; v0.2 trace: RMS-FR-030; RMS-FR-031; RMS-FR-032; RMS-FR-033; RMS-FR-034; RMS-FR-035; RMS-FR-036; RMS-FR-037; RMS-FR-038; RMS-FR-039; FLOW:3.6.3; MOD:RMS",
+"exp": "RMS-FR-030: seen exactly as stated - The wizard shall show banner \"Rajasthan Government's e-Challan Payment Service\", steps 1 Department / 2 Selection Type / 3 Final Selection, and Need Help cards (Video Tutorials, FAQ, Call Support, Live Chat, \"Watch Now\").; RMS-FR-031: seen exactly as stated - Step 1 shall offer a searchable department list (name -(code)).; RMS-FR-032: seen exactly as stated - Step 2 shall show selected department (edit pencil) and \"Choose your preferred method\": Budget Head, Service, Purpose.; RMS-FR-033: seen exactly as stated - For Budget Head method, the system shall require Major Head search (\"+ More Heads\" for common heads) and multi-select Budget Heads as chips.; RMS-FR-034: seen exactly as stated - The system shall limit to 9 budget heads, all under the same major head.; RMS-FR-035: seen exactly as stated - The system shall capture office and amount: District*, Office Name*, PD Account or Division Code, Financial Year*, Period*, From Date*, To Date*, Amount per budget head.; RMS-FR-036: seen exactly as stated - A Challan Summary panel shall show Department, Service Name, Total Amount and amount in words.; RMS-FR-037: seen exactly as stated - The system shall let the Remitter choose For Self, Select from previous remitters (count shown; \"List of Previous Remitters\" with radio per remitter), or \"+ For Someone Else\" (popup \"Remitter Details\": Remitter's Name*, Mobile Number*, hint \"Please enter your name and mobile number to proceed.\"); page Continue stays disabled while the popup is incomplete.; RMS-FR-038: seen exactly as stated - The system shall show selected user details (name, mobile, address, TAN Number) and Remarks (max 200 chars).; RMS-FR-039: seen exactly as stated - The summary panel shall show Budget Head & Amount, Commission Amount, Total Amount. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "Every step checked on RMS p.11-18 images (banner, stepper, department list, methods, heads, office/amount, remitter, summary)."
+},
+{
+"id": "TS-RMS-013",
+"title": "3.4 Pay Challan wizard [RMS p.11-21] - validations of RMS-FR-034, RMS-FR-035, RMS-FR-037",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.15-18; v0.2 trace: RMS-FR-034; RMS-FR-035; RMS-FR-037; RMS-BR-002; MOD:RMS",
+"exp": "1) 10th head cannot be added, 9 remain; 2) head of other major head not added; 3) and 4) Continue refused, field marked mandatory; 5) page Continue stays disabled while the popup is incomplete (RMS-FR-037). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Up to 9 heads under one major head (p.15 text, line 218), starred District/FY (p.16), Continue disabled for incomplete popup (p.18 img1). The refusal of the 10th head is inferred."
+},
+{
+"id": "TS-RMS-014",
+"title": "3.4 Pay Challan wizard [RMS p.11-21] - requirements RMS-FR-040 to RMS-FR-049",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.18-22; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/VERIFY_RMS.md s.2; v0.2 trace: RMS-FR-040; RMS-FR-041; RMS-FR-042; RMS-FR-043; RMS-FR-044; RMS-FR-045; RMS-FR-046; RMS-FR-047; RMS-FR-048; RMS-FR-049; FLOW:3.6.3; MOD:RMS",
+"exp": "RMS-FR-040: seen exactly as stated - The Challan Summary popup shall show all details and require a bilingual declaration checkbox before Confirm; Cancel returns.; RMS-FR-041: seen exactly as stated - The system shall offer payment modes (screen labels) \"UPI\", \"Net Banking\", \"Payment Gateway/ Credit/ Debit Card\", \"Over the Counter (Manual/Offline)\", with a side panel Department Name (with code, e.g. \"(32)\"), Remitter Name, Budget Head & Amount, Commission, Total Amount.; RMS-FR-042: seen exactly as stated - On Continue the system shall generate the GRN before payment and show \"Your GRN - <n> has been generated.\" with Transaction Details and buttons View Challan Summary, Continue to UPI Payment.; RMS-FR-043: seen exactly as stated - UPI shall offer Pay with UPI ID (Enter UPI ID, Verify) or Pay with UPI QR (SHOW CODE).; RMS-FR-044: seen exactly as stated - The QR page shall show RajIFMS UPI QR, supported apps, \"Powered By Canara Bank\", warning \"Do not refresh or click 'Go Back' while we check your payment status\", and a countdown (08:56 seen).; RMS-FR-045: seen exactly as stated - On success the system shall show \"Payment Successful - Your challan has been successfully generated - GRN No. - <grn> / CIN No. - <cin>\" with Create Another Challan, Back to Home, Download Payment Receipt.; RMS-FR-046: seen exactly as stated - The system shall produce the e-Challan PDF (4.4) with QR code which on scan shows GRN and amount.; RMS-FR-047: TO BE VERIFIED (SRS marks it UNKNOWN); RMS-FR-048: TO BE VERIFIED (SRS marks it UNKNOWN); RMS-FR-049: seen exactly as stated - The Payment Successful screen shall show the e-Challan as a PDF preview pane beside the message, and Download Payment Receipt shall save \"Payment_Receipt_<yyyymmdd>.pdf\" (sample 103 KB); the GRN pop-up shall have a close (x) and show Total Amount in words. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "FR-040..FR-046 and FR-049 are seen on RMS p.18-22. FR-047 (Net Banking, card, OTC) and FR-048 (Service/Purpose) have no pages; those two steps can only be recorded."
+},
+{
+"id": "TS-RMS-015",
+"title": "3.5 Transaction history [RMS p.23] - requirements RMS-FR-050 to RMS-FR-054",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.23 img1; v0.2 trace: RMS-FR-050; RMS-FR-051; RMS-FR-052; RMS-FR-053; RMS-FR-054; FLOW:3.6.5; MOD:RMS",
+"exp": "RMS-FR-050: seen exactly as stated - \"RMS Transaction History\" shall offer filter chips \"All Transactions\", \"Pending\", \"Success\", \"Failure\" with counts (sample 15 / 8 / 1 / 6), and Search.; RMS-FR-051: seen exactly as stated - Columns: Sr. No., Created On, GRN Number, Challan Number, Department, Remitter Name, Payment Type, Payment Date & Time, Amount, Status, Action.; RMS-FR-052: seen exactly as stated - Action shall offer Repeat payment for every row and download only for Success.; RMS-FR-053: seen exactly as stated - History shall be reachable from \"Your Transactions\" or \"Repeat Transaction\" on Home.; RMS-FR-054: seen exactly as stated - AS-IS observation: in history, Challan Number and Payment Date & Time show \"N/A\" for every row, including the Success row whose e-Challan carries Payment Date 27/02/2026 04:42:00 PM; the rebuild must decide whether history shows the bank payment time. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "History chips with counts 15/8/1/6, 11 columns, Repeat on all rows and download on Success only, and the N/A observation are all on RMS p.23."
+},
+{
+"id": "TS-RMS-016",
+"title": "3.5 Transaction history [RMS p.23] - validations of RMS-FR-052, RMS-FR-054",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.23 img1; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:131, :234; v0.2 trace: RMS-FR-052; RMS-BR-009; MOD:RMS",
+"exp": "2) only Repeat payment shown, no download; 3) download refused, no PDF returned; 4) Repeat and download both shown (RMS-FR-052, RMS-BR-009). Server-side refusal wording TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Download only on the Success row is seen on p.23. The direct API refusal is inferred (general security practice)."
+},
+{
+"id": "TS-RMS-017",
+"title": "3.6 Departmental challan [RMS p.24-28] - requirements RMS-FR-060 to RMS-FR-063",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.24-28; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:295; v0.2 trace: RMS-FR-060; RMS-FR-061; RMS-FR-062; RMS-FR-063; FLOW:3.6.6; MOD:RMS",
+"exp": "RMS-FR-060: seen exactly as stated - A departmental portal shall create the challan and show a button redirecting to RMS for GRN and payment.; RMS-FR-061: seen exactly as stated - The same payment modes, GRN popup (\"Continue UPI Payment\"), UPI ID/QR and success flow shall apply.; RMS-FR-062: seen exactly as stated - After success the Challan Download screen shall offer Download the Challan and Return to the departmental Portal.; RMS-FR-063: TO BE VERIFIED (SRS marks it UNKNOWN) Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 85,
+"reason": "As TS-RMS-001: 'Return to the departmental Portal' is in the text only; the screenshot shows Back to Home (G-06). FR-062 step now expects the text option and records what the screen shows."
+},
+{
+"id": "TS-RMS-018",
+"title": "3.7 Other services (named only) - requirements RMS-FR-070 to RMS-FR-073",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:144-147; v0.2 trace: RMS-FR-070; RMS-FR-071; RMS-FR-072; RMS-FR-073; MOD:RMS",
+"exp": "RMS-FR-070: seen exactly as stated - Edit Profile shall exist with profile completion %.; RMS-FR-071: seen exactly as stated - Refund Request (initiate and track refunds).; RMS-FR-072: seen exactly as stated - Repeat Transactions / Track Transactions.; RMS-FR-073: seen exactly as stated - Raise Requests: Grievances, Assistance. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "The four services are named on RMS p.3 and the RMS panel on p.7 (Complete Registration, Pay Challan, Refund Request, Track Transactions; Grievances, Assistance). Only their presence can be checked; their steps are UNKNOWN."
+},
+{
+"id": "TS-RMS-019",
+"title": "Screen 'Citizen services' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.pay.home; G-8; MOD:RMS",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-020",
+"title": "Screen 'Pay a challan' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.pay.challan; G-8; MOD:RMS; process rms-echallan",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-021",
+"title": "Screen 'Pay challan by service' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.pay.challan-service; G-8; MOD:RMS; process rms-echallan",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-022",
+"title": "Screen 'Pay challan by purpose' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.pay.challan-purpose; G-8; MOD:RMS; process rms-echallan",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-023",
+"title": "Screen 'Request a refund' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.pay.refund; G-8; MOD:RMS; process rms-refund",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-024",
+"title": "Screen 'My transactions and e-challans' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.reports.transactions; G-8; MOD:RMS",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-025",
+"title": "Screen 'Track a transaction' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.reports.track; G-8; MOD:RMS",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-026",
+"title": "Screen 'Receipt register' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:244; v0.2 trace: SCR:RMS.reports.register; G-8; MOD:RMS",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another department are not listed and cannot be opened (catalogue line 71: DEPT = own department). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Catalogue NEW-RECOMMENDATION; no manual page shows a receipt register."
+},
+{
+"id": "TS-RMS-027",
+"title": "Screen 'Reconcile receipts with bank scrolls' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md; DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/Pension-UserManual-Role Assignment.txt p.9 img1 (dashboard card list); v0.2 trace: SCR:RMS.reports.reconcile; G-8; MOD:RMS",
+"exp": "Verbs exactly TRY: R U; MAK: R U; HOD/HOO denied (403, no data); STATE: state-wide records. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 55,
+"reason": "Catalogue entry only; the workspace dashboard (Pension manual p.9 img1) names 'Revenue Reconciliation' but no manual shows the screen."
+},
+{
+"id": "TS-RMS-028",
+"title": "Screen 'Edit my profile (citizen)' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.setup.profile; G-8; MOD:RMS",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-029",
+"title": "Screen 'Raise a grievance or ask for help' - permission per verb, menu visibility, direct URL",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:237-247, :71; v0.2 trace: SCR:RMS.setup.grievance; G-8; MOD:RMS; process rms-grievance",
+"exp": "Verbs equal the catalogue grant; HOD/HOO refused with no data; C1 cannot see C2's record. TO CONFIRM: the definition of scope PUBLIC and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 75,
+"reason": "Verbs come from the OneIFMS catalogue (design source), not from a manual. Changed: the office A / office B scope step does not fit scope PUBLIC (a citizen has no office); it is replaced by 'a citizen sees only own records'. What PUBLIC limits is still undefined (catalogue line 71)."
+},
+{
+"id": "TS-RMS-030",
+"title": "Business rule RMS-BR-002 enforced: Maximum 9 budget heads per challan, all under the same major head.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.15 (line 218); v0.2 trace: RMS-BR-002; RMS-FR-034; MOD:RMS",
+"exp": "1) and 2) accepted; 3) 10th not added, 9 remain. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "RMS p.15: 'up to 9 budget heads associated with' one major head."
+},
+{
+"id": "TS-RMS-031",
+"title": "Business rule RMS-BR-003 enforced: Period values: One-time, Monthly, Quarterly, Half-yearly, Annually.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.15 (line 226); v0.2 trace: RMS-BR-003; RMS-FR-035; MOD:RMS",
+"exp": "1) list shows exactly One-time, Monthly, Quarterly, Half-yearly, Annually; 2) refused. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "RMS p.15 lists exactly One-time, Monthly, Quarterly, Half-yearly, Annually. The API refusal of 'Weekly' is inferred."
+},
+{
+"id": "TS-RMS-032",
+"title": "Business rule RMS-BR-004 enforced: Total = sum of head amounts + commission (2.00 = 1 + 1 + 0.00).",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.16 img2, p.17 img1; v0.2 trace: RMS-BR-004; RMS-FR-039; RMS-BR-005; MOD:RMS",
+"exp": "Total Amount 2.00 = 1 + 1 + 0.00; amount in words shown. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "RMS p.16-17: two heads of 1 each, Commission 0.00, Total 2.00 'Two Rupees Only'."
+},
+{
+"id": "TS-RMS-033",
+"title": "Business rule RMS-BR-005 enforced: Amount shown in words.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.16, p.19 img2; v0.2 trace: RMS-BR-005; RMS-FR-036; RMS-FR-049; MOD:RMS",
+"exp": "Amount in words shown in Challan Summary (RMS-FR-036) and GRN popup Total Amount in words (RMS-FR-049); wording TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 85,
+"reason": "Amount in words is shown in the summary (p.16) and the GRN popup (p.19 img2). Rs 1,250 is a new sample; the exact wording for it is not shown."
+},
+{
+"id": "TS-RMS-034",
+"title": "Business rule RMS-BR-006 enforced: Remarks max 200 characters.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.17 img1; v0.2 trace: RMS-BR-006; RMS-FR-038; MOD:RMS",
+"exp": "1) and 2) accepted; 3) 201st char not accepted. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "Remarks counter 0/200 on p.17 img1; the 201st character refusal is inferred from the counter."
+},
+{
+"id": "TS-RMS-035",
+"title": "Business rule RMS-BR-007 enforced: Declaration must be ticked before Confirm.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.18 img2; v0.2 trace: RMS-BR-007; RMS-FR-040; MOD:RMS",
+"exp": "1) Confirm not possible; 2) proceeds to payment mode; 3) returns to the wizard (RMS-FR-040). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "Bilingual declaration with Cancel/Confirm on p.18 img2."
+},
+{
+"id": "TS-RMS-036",
+"title": "Business rule RMS-BR-008 enforced: GRN generated before payment.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.19-20; v0.2 trace: RMS-BR-008; RMS-FR-042; FLOW:3.6.3; MOD:RMS",
+"exp": "1) \"Your GRN - <n> has been generated.\" shown before any payment screen; 2) payment not started without a GRN. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "GRN popup appears before the UPI screens (p.19 img2 -> p.20)."
+},
+{
+"id": "TS-RMS-038",
+"title": "Business rule RMS-BR-010 enforced: UPI QR session time-limited (countdown); no refresh/back during check.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.21 img1; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:246; DOCS/2_DRAFT/D-WF-IFMS3-SANGAM_Feasibility_Matrix_v0.1.md:215; v0.2 trace: RMS-BR-010; RMS-FR-044; FLOW:3.6.3; MOD:RMS",
+"exp": "1) Countdown shown with the warning 'Do not refresh or click Go Back while we check your payment status'. 2) Result recorded: Payment-pending or Failure (rule UNKNOWN in SRS; start value of the timer not stated - sample shows 08:56). Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 85,
+"reason": "Countdown and warning are seen on p.21 img1 (08:56 shown). Changed: '10-minute timer' is not in the manual (it comes from the matrix row 3.6.3), and the outcome at timeout is UNKNOWN in the SRS state table; step 2 is now record-only."
+},
+{
+"id": "TS-RMS-039",
+"title": "Business rule RMS-BR-011 enforced: Session auto-logout on timer expiry.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.10 (lines 160-162); v0.2 trace: RMS-BR-011; RMS-FR-022; MOD:RMS",
+"exp": "1) user logged out automatically when the timer reaches zero; 2) the action is not performed in the old session. To be verified: page shown after auto-logout. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "RMS p.10 text: the timer helps the application to log out automatically. The page after logout is not shown."
+},
+{
+"id": "TS-RMS-040",
+"title": "Business rule RMS-BR-012 enforced: OTP sent to mobile registered in e-GRAS.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.7 (line 120); v0.2 trace: RMS-BR-012; RMS-FR-014; RMS-FR-013; MOD:RMS",
+"exp": "1) OTP sent to mobile ******0000 registered in e-GRAS; 2) login refused. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "RMS p.7 text: the OTP is sent to the mobile registered in e-GRAS. Wrong-OTP refusal is inferred."
+},
+{
+"id": "TS-RMS-041",
+"title": "Business rule RMS-BR-013 enforced: Commission computation rule.",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.17; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:238; v0.2 trace: RMS-BR-013; RMS-FR-039; MOD:RMS",
+"exp": "Commission shown (sample 0.00); computation TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "Commission rule UNKNOWN (RMS-BR-013); only the sample 0.00 is seen."
+},
+{
+"id": "TS-RMS-044",
+"title": "Refund request: citizen creates, DDO and Treasury approve",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.3, p.7; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:241; v0.2 trace: SCR:RMS.pay.refund; RMS-FR-071; FLOW:3.6.10",
+"exp": "Request moves CIT -> DDO -> TRY; grants as catalogue; steps and statuses TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "Refund Request is named only (p.3, p.7); the CIT -> DDO -> TRY route comes from the catalogue, not a manual."
+},
+{
+"id": "TS-RMS-045",
+"title": "Refund request: citizen withdraws before DDO action",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:241; v0.2 trace: SCR:RMS.pay.refund",
+"exp": "Request withdrawn; DDO has no actionable task. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "Withdraw verb is a catalogue grant; no refund screen in the manual."
+},
+{
+"id": "TS-RMS-046",
+"title": "Refund request: Treasury cannot Return or Reject",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:241; v0.2 trace: SCR:RMS.pay.refund",
+"exp": "TRY has only R Apr on this task: Return and Reject are not offered and a direct Reject call is refused. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "TRY 'R Apr' only is a catalogue grant; no refund screen in the manual."
+},
+{
+"id": "TS-RMS-047",
+"title": "Download e-challan PDF and QR verify",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.21 img2, p.22; v0.2 trace: RMS-FR-046; RMS-FR-049; FLOW:3.6.4",
+"exp": "1) file Payment_Receipt_<yyyymmdd>.pdf saved; 2) QR shows GRN and amount 2.00. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 90,
+"reason": "Payment_Receipt_<yyyymmdd>.pdf is seen on p.21 img2; the e-Challan QR with GRN and amount on p.22 (SRS FR-046). Note: the QR is on the e-Challan, not necessarily on the receipt file."
+},
+{
+"id": "TS-RMS-048",
+"title": "Repeat payment starts a new challan wizard",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.23 img1; v0.2 trace: RMS-FR-052; FLOW:3.6.5; FLOW:3.6.3",
+"exp": "The Pay Challan wizard starts. TO CONFIRM: which fields are prefilled from the old challan; a new GRN is generated on Continue. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 65,
+"reason": "Repeat payment button is seen on p.23, but what it opens is not shown. Changed: 'prefilled from GRN-B' is not in the source; expected is now record-only."
+},
+{
+"id": "TS-RMS-049",
+"title": "History filter counts",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.23 img1; v0.2 trace: RMS-FR-050",
+"exp": "Chips All 15, Pending 8, Success 1, Failure 6; each chip filters the grid. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CONFIRMED",
+"conf": 95,
+"reason": "Chips All Transactions 15, Pending 8, Success 1, Failure 6 on p.23 img1."
+},
+{
+"id": "TS-RMS-050",
+"title": "Payment pending outcome after 10-minute UPI timer",
+"ev": "DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:243-246; DOCS/2_DRAFT/D-WF-IFMS3-SANGAM_Feasibility_Matrix_v0.1.md:215; v0.2 trace: FLOW:3.6.3; RMS-BR-010",
+"exp": "1) Result recorded: Payment-pending or Failure (rule UNKNOWN). 2) TO CONFIRM: a later bank success message moves the challan to Success with a CIN. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "CORRECTED",
+"conf": 60,
+"reason": "Changed: the '10-minute' timer and the late bank success are not in the manual; the SRS marks the timeout outcome UNKNOWN. Kept as an exception test with record-only results."
+},
+{
+"id": "TS-RMS-051",
+"title": "Citizen sees only own transactions",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md:71, :242; v0.2 trace: SCR:RMS.reports.transactions",
+"exp": "Request refused, no challan data of CIT-0002 shown. To be verified: what scope PUBLIC limits (catalogue line 71 gives no definition) and the refusal status. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "Own-records-only is general security practice and the catalogue scope PUBLIC; no manual page shows it."
+},
+{
+"id": "TS-RMS-052",
+"title": "Reconcile receipts with bank scroll",
+"ev": "DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md; v0.2 trace: SCR:RMS.reports.reconcile; FLOW:3.6.13",
+"exp": "Matched rows marked; unmatched shown; TRY/MAK R U only. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "No reconcile screen in any manual (catalogue only)."
+},
+{
+"id": "TS-RMS-053",
+"title": "Grievance: raise and withdraw",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.7; DOCS/2_DRAFT/D-MENU-ONEIFMS_Menu_Catalogue_v0.3.md; v0.2 trace: SCR:RMS.setup.grievance; RMS-FR-073",
+"exp": "Created then withdrawn; handler role TO BE VERIFIED. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 50,
+"reason": "Grievances is named only (p.7); handler and withdraw are catalogue-only."
+},
+{
+"id": "TS-RMS-054",
+"title": "Edit profile updates completion percent",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.8, p.10; v0.2 trace: RMS-FR-070; RMS-FR-018; SCR:RMS.setup.profile",
+"exp": "\"Profile completed: N%\" increases. Audit: each state change is recorded with actor and time (TO CONFIRM where the source is silent). Money/budget effect: as stated above; none for rejected or refused paths.",
+"verdict": "STILL-UNVERIFIED",
+"conf": 60,
+"reason": "'Profile completed: N%' is seen (0% p.8, 100% p.10), but the edit flow is not shown."
+},
+{
+"id": "TS-RMS-055",
+"title": "Pay for a previous remitter",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.17 img1, p.18 img1; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:113 (RMS-FR-037)",
+"exp": "Step 2: the count of previous remitters is shown. Step 3: R1 details fill the remitter section. Step 4: Challan Summary shows R1 as remitter.",
+"verdict": "NEW",
+"conf": 95,
+"reason": "Seen on RMS p.17-18; TS covers For Someone Else only."
+},
+{
+"id": "TS-RMS-056",
+"title": "Pay with UPI ID (Verify path)",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.20, p.26; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:119 (RMS-FR-043)",
+"exp": "Step 3: the UPI ID is verified. Step 4: 'Payment Successful' with GRN and CIN; e-Challan available. TO CONFIRM: the collect-request screen (not shown in the manual).",
+"verdict": "NEW",
+"conf": 80,
+"reason": "Option and Verify button are seen on p.20; the rest of the path is not shown, so confidence is lower."
+},
+{
+"id": "TS-RMS-057",
+"title": "Challan Summary shows Zero before any amount",
+"ev": "DOCS/1_RESEARCH/IFMS3_MANUALS_2026-11-27/text/User_Manual_for_RMS.txt p.16 img1-2; DOCS/2_DRAFT/D-SRS-RMS_IFMS3_Receipt_Management_System_SRS_v0.1.md:100 (RMS-FR-025)",
+"exp": "Step 1: Total Amount 0.00, 'In words: Zero'. Step 2: Total Amount 2.00, 'Two Rupees Only'.",
+"verdict": "NEW",
+"conf": 95,
+"reason": "Both states are seen on RMS p.16; no TS row checks the zero state."
+},
+{
+"id": "TS-SNA-001",
+"title": "Grant-in-aid bill IA chain to SNA to Treasury",
+"ev": "M-SNA p.10 Fig 6, p.22 Fig 23, p.23 Fig 24-25; SRS-SNA BR-001 (L254), 6.1 (L268-276)",
+"exp": "after 1) \"Pending at IA Checker - <name>\"; after 2) \"Pending at IA DDO/Approver - <name>\"; after 3) \"Bill Submitted\" in SNA Bill Authorization; after 4) \"Forwarded To Treasury\". Treasury status back TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-002",
+"title": "Rejected SNA bill return target",
+"ev": "M-SNA p.23 text, p.10 Fig 6; SRS-SNA G-08 (L323), FR-073 (L152)",
+"exp": "Bill Status \"Rejected by <name>\"; return target TO BE VERIFIED (RECOMMENDATION: IA maker). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-003",
+"title": "SNA user role assignment audited",
+"ev": "M-SNA p.16 text + page note p016; SRS-SNA FR-050, FR-051 (L132-133); SRS-ESS ESS-FR-027 (L282)",
+"exp": "2) The ticked role (Maker) is saved; after reload it shows ticked and greyed, as a held role does (p.16). 3) A history entry for the grant exists. Exact audit fields: owner question Q-094. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-004",
+"title": "Login, agency desk, role - end to end (happy path)",
+"ev": "M-SNA p.6-8, p.10, p.20-22; MENU P-1 (L25-32), SHELL.shell.actas (L86)",
+"exp": "2) welcome shown 3 seconds; no Select Space or Select Desk and Role page follows (P-1); 3) header strip Agency Code, Agency, Scheme, My Role; 4) SNA header strip shows SNA, Scheme (SNA), My Role. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-005",
+"title": "Modify user details - end to end (happy path)",
+"ev": "M-SNA p.16-17 text, page note p017; SRS-SNA FR-052, FR-053 (L134-135)",
+"exp": "1) Proceed enabled only after selection; 2) Save enabled when mandatory fields filled; list shows new mobile. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-006",
+"title": "Treasury objected bills - end to end (as specified; AS-IS unknown)",
+"ev": "M-SNA page note p013, p023 (menu); SRS-SNA G-02 (L317); MENU SNA.bill.treasury-objected (L266)",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-007",
+"title": "IA/SNA info, masters, scheme mapping - end to end (as specified; AS-IS unknown)",
+"ev": "M-SNA page note p010, p022; SRS-SNA G-02; DR SD-683",
+"exp": "Screen opens for the catalogue role; functional behaviour TO BE VERIFIED (no flow in IFMS 3.0 manual). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-008",
+"title": "GST bill process at SNA level - end to end (as specified; AS-IS unknown)",
+"ev": "M-SNA page note p023 (left menu); SRS-SNA FR-008 (L89); MENU SNA.bill.authorize (L261)",
+"exp": "The SNA-level GST Bill Process item opens a screen distinct from Bill Authorization. Its content and actions: owner question Q-090 (no flow in the manual). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-009",
+"title": "3.1 Login, space, desk, dashboard [SNA p.5-10] - requirements SNA-FR-001 to SNA-FR-008",
+"ev": "M-SNA p.5-10, p.20-22; VERIFY_SNA s1-s2; SRS-SNA FR-001..FR-008 (L82-89); MENU P-1",
+"exp": "SNA-FR-001: SSO login with cookie banner. SNA-FR-002: welcome page shown 3 seconds. SNA-FR-003/004/005: no Select Desk and Role page and no SNA dashboard; Acting as lists the IA and SNA seats and Today shows one tile per seat (P-1). SNA-FR-006: header strip Agency Code, Agency, Scheme (IA) or SNA, CSC, Scheme (SNA), My Role. SNA-FR-007/008: IA and SNA menus contain the items listed in the SRS, limited to what the active seat grants. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-010",
+"title": "3.2 Bill Status (IA and SNA) [SNA p.9-10, p.22] - requirements SNA-FR-009 to SNA-FR-014",
+"ev": "M-SNA p.9-10, p.21-22 + page notes p009, p010, p022; SRS-SNA FR-009..FR-014 (L93-98)",
+"exp": "SNA-FR-009 to SNA-FR-013 as stated in the SRS (utility strip, Date Wise / Reference No. search, grid columns, status texts with holder name, SNA sees all agencies of the scheme). SNA-FR-014: no Select Desk and Role page; the seat labels appear in the Acting as switch (P-1). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-011",
+"title": "3.3 GST Bill Process - Pendency List [SNA p.10-12] - requirements SNA-FR-020 to SNA-FR-024",
+"ev": "M-SNA p.10-12 + page notes p011, p012; SRS-SNA FR-020..FR-024 (L103-107)",
+"exp": "SNA-FR-020: seen exactly as stated - \"GST Pendency List\" shall list bills with checkbox, Bill No. (link), Ref. No., Bill Date, Bill Type, Total Payee, Total Deduction (INR), TV No., TV Date; Search; Proceed.; SNA-FR-021: seen exactly as stated - Proceed shall confirm \"Are you sure you want to process the request\" No/Yes.; SNA-FR-022: seen exactly as stated - Bill Process page shall show Selected Bills, CPIN Generation radio Online / Manual, DDO GSTIN*, CPIN*, upload, \"Verify CPIN\", payee grid (S.No., Payee Name, GSTIN, Bill Details eye, GST Deduction).; SNA-FR-023: TO BE VERIFIED (SRS marks it UNKNOWN); SNA-FR-024: seen exactly as stated - Bills in the GST Pendency List already carry a Treasury Voucher (TV No. T-1/T-2, TV Date 14-12-2023, Bill Date 31-10-2023), so GST TDS (CPIN) processing runs after the bill is paid by Treasury. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-012",
+"title": "3.3 GST Bill Process - Pendency List [SNA p.10-12] - validations of SNA-FR-022",
+"ev": "M-SNA p.11-12 text, page note p012; SRS-SNA FR-022, BR-007 (L105, L260)",
+"exp": "1) and 2) not accepted, field marked mandatory (* in SNA-FR-022); bill not forwarded (SNA-BR-007); 3) CPIN verified. Message texts TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-013",
+"title": "3.4 GST Bill Forward to SNA [SNA p.12-14] - requirements SNA-FR-030 to SNA-FR-035",
+"ev": "M-SNA p.12-14 + page note p013; SRS-SNA FR-030..FR-035 (L111-116)",
+"exp": "SNA-FR-030: seen exactly as stated - \"GST TDS Bill List\" shall show Sr. No., CDE Bill No., Budget Head, CPIN, CPIN Exp Date, Remaining Days, Bill Amount, Forward to SNA (button), Action (Update), Status.; SNA-FR-031: seen exactly as stated - Update Bill popup shall allow editing DDO GSTIN*, CPIN*, upload; shows Bill No., Bill Amount; \"Update Bill\". Sample shows CPIN changed (90000000000004 in list, 90000000000005 in popup), i.e. CPIN can be replaced after generation.; SNA-FR-032: seen exactly as stated - Forward shall confirm \"Are you sure you want to forward the request to SNA\" No/Yes.; SNA-FR-033: seen exactly as stated - The system shall compute Remaining Days to CPIN expiry.; SNA-FR-034: seen exactly as stated - Status shall show \"Bill Generated\" or \"Reverted\" (with info icon for reason).; SNA-FR-035: TO BE VERIFIED (SRS marks it UNKNOWN) Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-014",
+"title": "3.4 GST Bill Forward to SNA [SNA p.12-14] - validations of SNA-FR-031",
+"ev": "M-SNA page note p013 img2; SRS-SNA FR-031, FR-033 (L112, L114)",
+"exp": "1) and 2) Update refused, mandatory field marked; 3) list shows CPIN 90000000000005 (CPIN can be replaced, SNA-FR-031) and Remaining Days recomputed (SNA-FR-033). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-015",
+"title": "3.5 Bill Creation (IA Maker; Checker, Approver, SNA levels) [SNA p.14-15] - requirements SNA-FR-040 to SNA-FR-047",
+"ev": "M-SNA p.14-15 + page note p015; SRS-SNA FR-040..FR-047 (L121-128), G-03",
+"exp": "SNA-FR-040: seen exactly as stated - Bill Creation shall show Basic Details (Office Name, DDO Code, IA Name & Code, RJ Code, PFMS Scheme Code, Allocated Amount, Balance Amount displayed) and require State Scheme Code & Name, Budget Head, Pay Year, Pay Month.; SNA-FR-041: seen exactly as stated - Bill Details shall capture Payment Mode (Normal / APBS), Bill Type*, Bill Sub Type*, Sanction No.*, Sanction Date*, Utilization Certificate Required? (Yes/No).; SNA-FR-042: seen exactly as stated - Payee Payment Details shall search payees by All / Name / Bank Account / Mobile Number, list with checkbox, and \"Add Selected\"; Search is disabled until text is typed and Add Selected until a row is ticked; AS-IS paginator reads \"Page 1 of 1 (1 - 2 of 2)\" while 5 rows show (display defect).; SNA-FR-043: seen exactly as stated - Selected Vendor List shall show Payee, Bank Branch Id, Bank Account, GSTIN, Gross, Net, Add Amount link, delete.; SNA-FR-044: seen exactly as stated - \"Add Component\" shall allocate amounts to components and show Total Component Amount and Total Gross Amount.; SNA-FR-045: seen exactly as stated - Documents shall be added via [+] Add Documents grid.; SNA-FR-046: TO BE VERIFIED (SRS marks it UNKNOWN); SNA-FR-047: TO BE VERIFIED (SRS marks it UNKNOWN) Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-016",
+"title": "3.5 Bill Creation (IA Maker; Checker, Approver, SNA levels) [SNA p.14-15] - validations of SNA-FR-041, SNA-FR-042, SNA-FR-046, SNA-FR-047",
+"ev": "M-SNA p.15 img1-2 (page note p015); SRS-SNA FR-041, FR-042, FR-046 (L122-127)",
+"exp": "1) 2) 4) Submit refused, mandatory field marked; 3) Search disabled until text is typed, Add Selected disabled until a row is ticked (SNA-FR-042). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-017",
+"title": "3.6 Authorization [SNA p.16-17] - requirements SNA-FR-050 to SNA-FR-055",
+"ev": "M-SNA p.16-17 + page notes p016, p017; SRS-SNA FR-050..FR-055 (L132-137)",
+"exp": "SNA-FR-050: seen exactly as stated - \"User Role Mapping\" shall list S.No., Employee Code, Agency Code, SSO ID, Employee Name, Mobile Number, Email ID with Maker, Checker, Approver checkboxes; Filter; Submit enabled only when a checkbox is ticked; a role already held is shown ticked and greyed (Approver for the logged-in APPROVER); AS-IS the paginator shows \"0 of 0\" although 4 rows are listed (display defect).; SNA-FR-051: seen exactly as stated - User Role Mapping shall be operated by the APPROVER role.; SNA-FR-052: seen exactly as stated - \"User Creation/Modification\" shall list users (Employee Code, SSO ID, Agency Code, Employee Name, Mobile Number, Email ID) with radio per row, Filter, \"+Add New\", Proceed (enabled after selection); the form's Save stays disabled until mandatory fields are filled.; SNA-FR-053: seen exactly as stated - User form shall capture Employee Code*, SSO Id*, Employee Name*, Mobile No*, Email Id*, Agency/Child Agency*, DDO Code*, Is DDO* (default No); Save.; SNA-FR-054: seen exactly as stated - IA Authority Declaration, Agency/Component Wise Sanction allocation, Component/Agency Wise Limit Withdrawl.; SNA-FR-055: seen exactly as stated - Agency staff without a State employee id shall be allowed with a free-form Employee Code (sample \"AGENCY.STAFF.01\") and a separate SSO ID (RJXX000000000002), in both User Role Mapping and User Creation/Modification. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-018",
+"title": "3.6 Authorization [SNA p.16-17] - validations of SNA-FR-050, SNA-FR-052, SNA-FR-053, SNA-FR-054",
+"ev": "M-SNA p.16-17 text; page notes p016, p017; SRS-SNA FR-050, FR-052, FR-053, BR-008",
+"exp": "1) Submit disabled (SNA-FR-050, SNA-BR-008); 2) Proceed disabled until a row is selected; 3) and 4) Save stays disabled until mandatory fields are filled (SNA-FR-052). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-019",
+"title": "3.7 Payee Information [SNA p.18-19] - requirements SNA-FR-060 to SNA-FR-064",
+"ev": "M-SNA p.18-19 + page notes p018, p019; SRS-SNA FR-060..FR-064 (L141-145); RECONCILE_SNA p019",
+"exp": "SNA-FR-060: seen exactly as stated - Payee Registration shall capture Category, Identification, Payee, Bank, Address, Documents, Remarks (table 4.4); Back, Submit.; SNA-FR-061: seen exactly as stated - IFSC search shall populate bank/branch.; SNA-FR-062: seen exactly as stated - Payee Modification shall search (All/Name/Bank Account/Mobile), list (Sr. No., Payee Name, Mobile No., Bank Account, IFSC Code, PFMS Code, GSTIN, Action View/Modify), and open \"Payee Details - <id>\" for edit and Submit.; SNA-FR-063: seen exactly as stated - Payee fields shall vary by category (Beneficiary shows Janaadhaar, Member Id, Aadhaar, Father Name, DOB, Gender).; SNA-FR-064: seen exactly as stated - In \"Payee Details - <id>\" Sub Category is read-only; sample record (Beneficary / Personal, Payee P-01, Sample Gramin Bank, Sample Branch (ABCD0000001; v0.3 correction, confirmed by crop of p.19 img2 Branch Name), District District D1, Pin 302012, Assembly District D1) shows neither Rural nor Urban selected, although registration defaults to Urban - legacy data may lack Ar Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-020",
+"title": "3.7 Payee Information [SNA p.18-19] - validations of SNA-FR-064",
+"ev": "M-SNA page note p019; SRS-SNA FR-064 (L144)",
+"exp": "2) Sub Category field read-only; 3) Sub Category unchanged after save. API refusal wording TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-021",
+"title": "3.8 SNA level [SNA p.20-23] - requirements SNA-FR-070 to SNA-FR-074",
+"ev": "M-SNA p.22-23 text + page note p023; SRS-SNA FR-070..FR-074 (L149-153)",
+"exp": "SNA-FR-070: seen exactly as stated - Bill Authorization shall search pending bills (Date Wise / Reference No. Wise) and list them with status \"Bill Submitted\".; SNA-FR-071: seen exactly as stated - Bill detail shall show Basic Details, Bill Details (incl. Sanction Number, Sanction Date, UC Required, View Audit Logs \"Click Here\"), Payee Details, Component Details (S.No., Component Name, Sub Component Name, Budget Head, BFC Type, Object Head, Amount), Remarks, Uploaded Documents.; SNA-FR-072: seen exactly as stated - SNA shall Forward To Treasury or Reject (when correction/updation is required).; SNA-FR-073: TO BE VERIFIED (SRS marks it UNKNOWN); SNA-FR-074: seen exactly as stated - Master, SNA Scheme Mapping, SNA Information, Miscelleneous, MIS Report, Rejected Bill Process, Treasury Object Bills, E-advice, IA Information, MIS Report - Agency. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-022",
+"title": "3.8 SNA level [SNA p.20-23] - validations of SNA-FR-071, SNA-FR-072",
+"ev": "M-SNA page note p023; SRS-SNA FR-071, FR-072 (L150-151)",
+"exp": "1) audit log opens; 3) Bill Status shows \"Rejected by <name>\" (SNA-FR-012); 4) Bill Status shows \"Forwarded To Treasury\". Whether a remark is mandatory on Reject and where the bill returns: TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-023",
+"title": "Screen 'Map agency users to roles' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p016; MENU SNA.setup.user-roles (L255)",
+"exp": "Verbs exactly APR: C R U; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-024",
+"title": "Screen 'Create or modify agency users' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.17; MENU SNA.setup.users (L256)",
+"exp": "Verbs exactly APR: C R U; MAK: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-025",
+"title": "Screen 'Declare implementing agency authority' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p016; MENU L257; SRS-SNA G-02",
+"exp": "Verbs exactly APR: C R U; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-026",
+"title": "Screen 'Sanction allocation' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p016; MENU SNA.sanction.allocation (L258); SRS-SNA G-02",
+"exp": "Verbs exactly MAK: C R U D Fwd Wd; CHK: R U Fwd Ret; APR: R Fwd Ret Rej Apr Sig; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-027",
+"title": "Screen 'Limit withdrawal' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p016; MENU SNA.sanction.limit (L259)",
+"exp": "Verbs exactly MAK: C R U D Fwd Wd; CHK: R U Fwd Ret; APR: R Fwd Ret Rej Apr Sig; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-028",
+"title": "Screen 'Create agency bill' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.10, p.15, p.22; SRS-SNA NFR-03 (L309, DSC use point UNKNOWN); MENU SNA.bill.create (L260)",
+"exp": "Verbs exactly MAK: C R U D Fwd Wd; CHK: R U Fwd Ret; APR: R Ret Rej Apr. Sig for APR: owner question Q-009. HOD/HOO denied (403, no data); OFFICE scope. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-029",
+"title": "Screen 'Authorize agency bills (SNA)' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.20-23 text + page notes p021, p023; SRS-SNA FR-072 (L151); MENU SNA.bill.authorize (L261)",
+"exp": "SNA seat sees R, Reject and Forward To Treasury only; Return and Sign are not offered (owner question Q-009 if they are wanted TO-BE). IA Maker/Checker/Approver and HOD/HOO: screen absent, direct URL 403. Scope: bills of the SNA scheme. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-030",
+"title": "Screen 'GST TDS pendency' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.10-11 + page notes p008, p011; MENU SNA.bill.gst-pendency (L262)",
+"exp": "Verbs exactly MAK: R U; APR: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-031",
+"title": "Screen 'Verify CPIN and process GST bill' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.11-14 text; SRS-SNA 6.2 (L278-283); MENU SNA.bill.gst-process (L263)",
+"exp": "The IA user can Verify CPIN and the bill moves to \"Bill Generated\" without any approval stage. Whether an approver stage is wanted TO-BE: owner question Q-091. HOD/HOO denied (403). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-032",
+"title": "Screen 'Forward GST TDS bill to SNA' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.12-14; MENU SNA.bill.gst-forward (L264)",
+"exp": "Verbs exactly MAK: R U Fwd; APR: R Fwd; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-033",
+"title": "Screen 'Rejected bills and e-advice' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p013; SRS-SNA G-02; MENU L265",
+"exp": "Verbs exactly MAK: R U; APR: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-034",
+"title": "Screen 'Treasury objected bills' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p013, p023; MENU L266",
+"exp": "Verbs exactly MAK: R U; APR: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-035",
+"title": "Screen 'Track bill status' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.9-10, p.21-22 + page note p022; SRS-SNA FR-013 (L97); MENU SNA.pay.bill-status (L267)",
+"exp": "IA roles: R on own agency bills. SNA role: R on bills of all agencies of the scheme (FR-013). HOD/HOO: absent, 403. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-036",
+"title": "Screen 'MIS report by agency' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page notes p010, p016; MENU L268",
+"exp": "Verbs exactly APR: R; MAK: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-037",
+"title": "Screen 'MIS report' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p022; MENU SNA.reports.mis (L269)",
+"exp": "SNA, APR, DAD, SAD: R only. HOD/HOO: absent, 403. Report content: owner question Q-090. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-038",
+"title": "Screen 'Register or modify payee' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.18-19 text; MENU SNA.masters.payee (L270); MTX L239",
+"exp": "MAK: C R U (register, modify, Submit). APR: R; APR Approve only if the owner confirms the TO-BE approval step (Q-010). HOD/HOO: absent, 403. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-039",
+"title": "Screen 'Implementing agency information' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p010; MENU L271; DR SD-683",
+"exp": "Verbs exactly APR: R U; MAK: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-040",
+"title": "Screen 'SNA information' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p022; MENU L272; DR SD-683",
+"exp": "Verbs exactly APR: R U; SAD: R U; HOD/HOO denied (403, no data); STATE: state-wide records. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-041",
+"title": "Screen 'Map SNA schemes' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p022; MENU L273; DR SD-683",
+"exp": "Verbs exactly SAD: C R U; APR: R; HOD/HOO denied (403, no data); STATE: state-wide records. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-042",
+"title": "Screen 'SNA masters' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p022; MENU L274; DR SD-683",
+"exp": "Verbs exactly SAD: C R U; APR: R; HOD/HOO denied (403, no data); STATE: state-wide records. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-043",
+"title": "Screen 'Miscellaneous' - permission per verb, menu visibility, direct URL",
+"ev": "DR SD-683; M-SNA page note p022; MENU L275",
+"exp": "Screen hidden from all menus; Verbs exactly APR: R; HOD/HOO denied (403, no data); OFFICE: only records of own office. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-044",
+"title": "Business rule SNA-BR-002 enforced: SNA rejects when correction/updation required.",
+"ev": "M-SNA p.23 text; SRS-SNA BR-002 (L255)",
+"exp": "Bill Status \"Rejected by <name>\". Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-045",
+"title": "Business rule SNA-BR-003 enforced: Bill amount limited by Balance Amount of allocation.",
+"ev": "M-SNA page note p015; SRS-SNA BR-003 (L256)",
+"exp": "1) accepted; 2) refused, bill not submitted (DMN: bill amount <= agency balance). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-046",
+"title": "Business rule SNA-BR-004 enforced: Total Gross Amount equals Total Component Amount.",
+"ev": "M-SNA page note p015; SRS-SNA BR-004 (L257)",
+"exp": "1) accepted, Total Component Amount = Total Gross Amount = 77,047; 2) refused. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-047",
+"title": "Business rule SNA-BR-005 enforced: CPIN has an expiry date; remaining days shown. Remaining Days = CPIN Exp Date - current date (15 / 7",
+"ev": "M-SNA page note p013; SRS-SNA BR-005 (L258)",
+"exp": "Remaining Days 15 / 7 / 4. Behaviour at 0 days TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-048",
+"title": "Business rule SNA-BR-006 enforced: GST TDS deductions are booked to budget head 8658-00-139.",
+"ev": "M-SNA page note p013; SRS-SNA BR-006 (L259)",
+"exp": "Budget Head column shows 8658-00-139-00-00 for the GST TDS bill. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-051",
+"title": "Business rule SNA-BR-009 enforced: Confirm dialogs before processing and forwarding.",
+"ev": "M-SNA p.11, p.14 + page notes; SRS-SNA BR-009 (L262), section 7",
+"exp": "1) \"Are you sure you want to process the request\" shown, No leaves list unchanged; 2) Bill Process page opens; 3) \"Are you sure you want to forward the request to SNA\", No: no change; 4) forwarded. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-052",
+"title": "Business rule SNA-BR-010 enforced: Payment Mode is Normal or APBS.",
+"ev": "M-SNA page note p015; SRS-SNA BR-010 (L263)",
+"exp": "1) only Normal and APBS; 2) refused. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-053",
+"title": "Business rule SNA-BR-011 enforced: Limits, delegation of powers, UC rules, CPIN expiry consequences.",
+"ev": "SRS-SNA BR-011 (L264); MD-255",
+"exp": "To be verified: Delegation/limit/UC rules: owner documents (MD-255) (v0.1 text kept for reference: Compliant path accepted; violating path refused server-side; refusal audited.) Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-054",
+"title": "Business rule SNA-BR-012 enforced: Net Amount may be lower than Gross Amount (77047 / 74989; 900007 / 900008), i.e. deductions (e.g. GS",
+"ev": "M-SNA page note p010, p022; SRS-SNA BR-012 (L265)",
+"exp": "Grid shows Gross 77,047 and Net 74,989. Which deduction makes the difference: owner question Q-093. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-057",
+"title": "User role assignment - return, reject and SoD on this flow",
+"ev": "M-SNA page notes p008, p016, p020, p021; SRS-SNA G-12 (L327), G-11 (L326)",
+"exp": "Record whether Forward To Treasury is offered to the same person who approved at IA. To be verified: whether SoD across IA and SNA roles blocks this (G-11 owner decision; AS-IS the same user holds both seats). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-058",
+"title": "IA bill: checker returns to maker",
+"ev": "SRS-SNA G-03 (L318), FR-047; MENU L260",
+"exp": "Bill back with maker, then \"Pending at IA Checker - <name>\". Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-059",
+"title": "IA bill: checker cannot approve or reject",
+"ev": "SRS-SNA G-03; MENU L260",
+"exp": "CHK has R U Fwd Ret only: Approve/Reject/Sign absent, API 403. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-060",
+"title": "IA Approver rejects bill",
+"ev": "M-SNA page note p010; SRS-SNA FR-012",
+"exp": "Bill Status \"Rejected by <name>\". Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-061",
+"title": "Payee registration maker to approver",
+"ev": "M-SNA p.18 text; MTX L239",
+"exp": "Payee usable in Bill Creation only after approval. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-062",
+"title": "Payee: maker cannot approve own payee",
+"ev": "M-SNA p.18; MENU L270",
+"exp": "MAK has C R U only: 403. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-065",
+"title": "Sanction allocation maker-checker-approver",
+"ev": "M-SNA page note p016; MTX L243; SRS-SNA G-02",
+"exp": "Allocation approved and signed by APR (catalogue APR: R Fwd Ret Rej Apr Sig). To be verified: effect on Balance Amount in Bill Creation Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-066",
+"title": "Limit withdrawal maker-checker-approver",
+"ev": "M-SNA page note p016; MTX L243",
+"exp": "Limit withdrawal approved by APR (catalogue APR: R Fwd Ret Rej Apr Sig). To be verified: effect on the agency balance Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-067",
+"title": "Bill status at SNA lists all agencies of the scheme",
+"ev": "M-SNA page note p022; SRS-SNA FR-013 (L97)",
+"exp": "Bills of all 4 agencies listed. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-068",
+"title": "IA user sees only own agency bills",
+"ev": "M-SNA page note p010; MENU L267, L71",
+"exp": "403 (scope OFFICE). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-069",
+"title": "Bill audit log link at SNA bill detail",
+"ev": "M-SNA page note p023; SRS-SNA FR-071",
+"exp": "Audit log lists each IA hop. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-070",
+"title": "Payee paginator display defect not carried over",
+"ev": "M-SNA page note p015; SRS-SNA FR-042 (L123)",
+"exp": "Paginator count equals rows shown (AS-IS defect \"Page 1 of 1 (1 - 2 of 2)\" with 5 rows). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-071",
+"title": "Payee modification: Maker changes, Approver approves; Maker cannot approve",
+"ev": "M-SNA p.19 text; MTX L239-240",
+"exp": "Step 3: MAK has no Approve (grant MAK: C R U). Step 4: APR approves and the modified record becomes the active payee record. Route is Maker -> Approver as for registration (matrix 3.7.10 'as 3.7.9'; 3.7.9 'Maker -> Approver (RECOMMENDATION)'). Whether the old values stay visible in history: To be verified. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-072",
+"title": "Rejected bills and e-advice list: grants only, flow skeleton",
+"ev": "M-SNA page note p013; MTX L241",
+"exp": "MAK sees R U, APR sees R only, CHK has no menu entry (catalogue line 265). What happens to the bill after the edit (re-forward, e-advice) is not specified: matrix 3.7.11 says 'no flow / NA'. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-073",
+"title": "Request a new role and register DSC (SNA): flow skeleton",
+"ev": "M-SNA page notes p008, p009, p020; MTX L247",
+"exp": "Only the existence of the menu items is stated (matrix 3.7.17 'Request a new role, Register DSC / no flow / NA'). Who approves the role request and what DSC registration checks is To be verified. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-074",
+"title": "Add a new agency user with \"+Add New\"",
+"ev": "M-SNA p.17 Fig 16-17 + page note p017; SRS-SNA FR-052, FR-053, FR-055 (L134-137)",
+"exp": "Step 2: Save disabled. Step 4: default \"No\". Step 5: saved. Step 6: the user is listed with Employee Code, SSO ID, Agency Code, Name, Mobile, Email; a free-form employee code is accepted (FR-055).",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-075",
+"title": "Open bill detail from the Reference No. link and view reports from the eye icon",
+"ev": "M-SNA p.9 text (\"Reports can be viewed by clicking eye icon\", \"Click hyperlinked Reference No.\"), p.21 text; SRS-SNA FR-011 (L95)",
+"exp": "Step 2: the bill reports open. Step 3: bill details open. Step 4: same behaviour for the SNA seat.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SNA-076",
+"title": "GST TDS bill in \"Reverted\" status: read the reason, update and forward again",
+"ev": "M-SNA p.12-14 + page note p013; SRS-SNA FR-034, 6.2 (L278-283)",
+"exp": "Step 2: the revert reason is shown (p.13 info icon). Step 3: list shows the new CPIN and recomputed Remaining Days. Step 4: bill sent to SNA. Who reverts and what the reason text holds: INFERRED (SRS 6.2).",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-001",
+"title": "Bill reaches treasury and status flows back to DDO",
+"ev": "SAL p.4; SRS-ESS ESS-FR-092 (L437); MENU TRY rows L283-302 (SD-681 note L279); OQ-287",
+"exp": "After forwarding, the DDO sees \"Pending at Treasury\". After the treasury steps the DDO Bill Status Details show Token No, Token Date, Treasury Passed, Treasury Passed Date, ECS Passed Date, Payment File Name / Date / Status, Treasury Voucher No / Date and per-employee Payment Status (e.g. \"Not Paid\") and UTR No. The treasury-internal stages are interim (SD-681) until the TO manual arrives (MD-254). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-002",
+"title": "Screen 'Distribute bills to treasury staff' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-003",
+"title": "Screen 'Open, revise or close PD accounts' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the grant; 4) visible (scope STATE = whole State). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-004",
+"title": "Screen 'Receive bills and issue tokens' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-005",
+"title": "Screen 'Check bill and raise objections' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own treasury office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-006",
+"title": "Screen 'Pass bill for payment' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own treasury office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-007",
+"title": "Screen 'Return objected bills' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own treasury office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-008",
+"title": "Screen 'Decide twice-objected bills (Finance)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with grant; SAD sees both districts (STATE). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-009",
+"title": "Screen 'Approve out-of-turn passing (FIFO overrule)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-010",
+"title": "Screen 'Recall a bill from treasury' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-011",
+"title": "Screen 'Send e-payment and track status' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-012",
+"title": "Screen 'Re-issue failed payments' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-013",
+"title": "Screen 'Issue, cancel or stop cheques' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Verbs and actions equal the catalogue grant exactly; no action appears outside the assigned stage; denied access shows no data; scope OFFICE = own office only. Catalogue tag is UNKNOWN (no screen evidence), so the result is TO BE VERIFIED. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-014",
+"title": "Screen 'View bank scrolls' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-015",
+"title": "Screen 'Objection memos' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-016",
+"title": "Screen 'Allotment register' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-017",
+"title": "Screen 'Treasury transaction registers' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; scope OFFICE. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-018",
+"title": "Screen 'Treasury vouchers' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; scope OFFICE. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-019",
+"title": "Screen 'Search bill with trail' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; scope STATE. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-020",
+"title": "Screen 'Objection types' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; scope STATE. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-021",
+"title": "Screen 'Treasuries and sub-treasuries' - permission per verb, menu visibility, direct URL",
+"ev": "MENU s3.9 note (L279) and the screen row; DR SD-681; OQ-302",
+"exp": "Exact match with the catalogue grant; scope STATE. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-022",
+"title": "Treasury objection reaches the DDO and the bill is re-forwarded",
+"ev": "SAL p.4; SRS-ESS ESS-FR-093 (L438); MENU TRY.bill.return (L288), TRY.reports.objections (L298)",
+"exp": "Step 2: status \"Treasury objected\". Step 3: the bill is listed under Objected Bills. Step 5: status returns to \"Pending at Treasury\". The objection memo view for the DDO (TRY.reports.objections) is interim (SD-681). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-023",
+"title": "DDO recalls a bill from treasury",
+"ev": "MENU TRY.bill.recall (L291); DR SD-681",
+"exp": "Recall instance created by DDO (C), withdrawable by DDO (Wd); TRY read only; when recall is allowed (before/after token) is not stated. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-024",
+"title": "Out-of-turn passing (FIFO overrule) approve and reject",
+"ev": "MENU TRY.bill.fifo (L290); DR SD-681",
+"exp": "2) bill 3 may be passed before bills 1-2. 3) order unchanged. Only DDO creates, only TRY decides. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-025",
+"title": "Twice-objected bill referred to Finance",
+"ev": "MENU TRY.bill.fd-referral (L289); DR SD-681",
+"exp": "Referral reaches SAD (STATE scope); TRY read only; SAD decision recorded. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-026",
+"title": "Failed payment re-issued after DDO corrects bank details",
+"ev": "SRS-ESS ESS-FR-094 (L439); MENU TRY.pay.failed (L293)",
+"exp": "1) DDO can update (R U). 2) payment re-issued; DDO status shows Payment Status. 3) Apr not available to DDO. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-027",
+"title": "PD account opened by treasury maker and approved by TRY",
+"ev": "MENU TRY.setup.pd-account (L284); DR SD-681",
+"exp": "2) account open. 3) SAD read only. 4) Apr not available to MAK. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-028",
+"title": "Treasury SoD: treasury maker cannot pass a bill",
+"ev": "MENU L286-287; DR SD-681",
+"exp": "1) refused (Pass bill grants only TRY). 2) passed and signed. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-029",
+"title": "Receipt register for DDO, TRY, HOO, DAD",
+"ev": "MENU RMS.reports.register (L244)",
+"exp": "Read-only report of DEPT scope; content TO BE VERIFIED (RECOMMENDATION). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-TRY-030",
+"title": "DDO signs the salary bill with OTP and forwards it to Treasury",
+"ev": "SAL p.3-4 text",
+"exp": "Step 5: the bill report is signed and forwarded to Treasury. Step 6: status \"Pending at Treasury\". Wrong OTP behaviour: not in the manual.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-001",
+"title": "Declare heads of office and DDOs: provisional effect, AD confirmation (SD-575)",
+"ev": "SAL p.1; SRS-ESS 3.3 (L251-256), ESS-FR-014..ESS-FR-019; DR SD-575 (L686), SD-566; MENU ADM.setup.office-heads (L308)",
+"exp": "Step 2: message \"Successful - Authorities for office-<office>(<code>) has been successfully declared.\" (EMP p.27); declaration PROVISIONAL; audit entry; notice to treasury and AD. Step 3: treasury sees a PROVISIONAL DDO flag on the bill. Step 4: CONFIRMED, flag removed. Step 5: declaration reverts automatically; alerts to HOD, AD and treasury; bills already signed stay valid and are listed for AD review. Window length 3 working days is ASSUMED (SD-575). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-002",
+"title": "HO may only assign people and add check levels",
+"ev": "DR SD-565 (L676), SD-573; SRS-ESS ESS-FR-020..ESS-FR-026 (L275-281)",
+"exp": "Steps 1-2: refused (state minimum and amount bands cannot be removed or changed by HO). Step 3: accepted as pending HOD approval. Step 4: overlay active from the effective date, audited. Step 5: new case shows the extra step; in-flight case keeps the old version. Refusal message text: TO BE VERIFIED. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-003",
+"title": "Only State cell activates templates",
+"ev": "DR SD-568 (L679); MENU ADM.setup.forms (L312)",
+"exp": "Step 1: no Apr action for DAD (API call returns 403). Step 2: item in SAD inbox. Step 3: activation refused until simulation passes. Step 4: template active, versioned, effective-dated, audit row. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-004",
+"title": "Monitoring visibility by jurisdiction",
+"ev": "DR SD-569 (L680)",
+"exp": "Step 1: row shows office, seat, days pending and history. Step 2: no action available (read-only). Step 3: account masked. Step 4: not listed. Monitoring screen name: TO BE VERIFIED. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-005",
+"title": "One HoO per office for all modules",
+"ev": "OQ OQ-289 (L293), OQ-296 (L307)",
+"exp": "TO BE VERIFIED: depends on OQ-289. Per OQ-296 (v0.2 recommendation) PEN keeps its own Request head of office screen plus an ADM shortcut. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-006",
+"title": "Screen 'Declare heads of office and DDOs' - permission per verb, menu visibility, direct URL",
+"ev": "DR SD-575; MENU ADM.setup.office-heads (L308); SAL p.1",
+"exp": "HOD: C R U Fwd (no Apr on own declaration). AD: R, confirm (Apr), Rej. TRY: R (plus verify only if the owner keeps the SAL p.1 step). HOO and DDO: no menu entry, 403. HOD of another department: 403 (DEPT scope). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-007",
+"title": "Screen 'Staff and seats' - permission per verb, menu visibility, direct URL",
+"ev": "M-WAM-STAFF p.2-5; MENU ADM.setup.seats (L309)",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-008",
+"title": "Screen 'Assign roles and tasks' - permission per verb, menu visibility, direct URL",
+"ev": "M-WAM-STAFF p.6-11; SRS-ESS ESS-FR-020..ESS-FR-026; DR SD-565, SD-567; MENU L310",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-009",
+"title": "Screen 'Menu and permissions' - permission per verb, menu visibility, direct URL",
+"ev": "M-WAM text L88-89 (TOC 6.1, 6.2); MENU ADM.setup.menu (L313)",
+"exp": "Enabled verbs per role exactly: SAD: C R U Apr; DAD: R U. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u092e\u0947\u0928\u0942 \u090f\u0935\u0902 \u0905\u0928\u0941\u092e\u0924\u093f\u092f\u093e\u0901\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-010",
+"title": "Screen 'Installed modules' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L314",
+"exp": "Enabled verbs per role exactly: SAD: C R U. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u0938\u094d\u0925\u093e\u092a\u093f\u0924 \u092e\u0949\u0921\u094d\u092f\u0942\u0932\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-011",
+"title": "Screen 'Departments and offices' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L315",
+"exp": "Enabled verbs per role exactly: SAD: C R U Apr; DAD: C R U. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u0935\u093f\u092d\u093e\u0917 \u090f\u0935\u0902 \u0915\u093e\u0930\u094d\u092f\u093e\u0932\u092f\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-012",
+"title": "Screen 'Numbering formats' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L316",
+"exp": "Enabled verbs per role exactly: SAD: C R U Apr. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u0915\u094d\u0930\u092e\u093e\u0902\u0915\u0928 \u092a\u094d\u0930\u093e\u0930\u0942\u092a\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-013",
+"title": "Screen 'Delegation-of-power tables' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L317",
+"exp": "Enabled verbs per role exactly: SAD: C R U Apr; DAD: R. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u0936\u0915\u094d\u0924\u093f \u092a\u094d\u0930\u0924\u094d\u092f\u093e\u092f\u094b\u091c\u0928 \u0924\u093e\u0932\u093f\u0915\u093e\u090f\u0901\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-014",
+"title": "Screen 'Business calendar' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L318",
+"exp": "Enabled verbs per role exactly: SAD: C R U Apr. HOD, HOO: no menu entry, HTTP 403, empty body. Scope STATE: state-wide records of the tenant (no office filter applies). Hindi label shows \"\u0915\u093e\u0930\u094d\u092f \u0926\u093f\u0935\u0938 \u0915\u0948\u0932\u0947\u0902\u0921\u0930\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-015",
+"title": "Screen Audit and history - permission and scope",
+"ev": "MENU L319",
+"exp": "Per step as stated; scope DEPT. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-016",
+"title": "Role grant goes through audit chain",
+"ev": "SRS-ESS ESS-FR-027 (L282); M-P2 L602",
+"exp": "Audit row with granter, grantee, seat, time (R-9, G-11). Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-ADM-017",
+"title": "HOD creates or changes a department process: both candidate answers of OQ-290",
+"ev": "OQ OQ-290 (L295)",
+"exp": "Open question: OQ-290 'May a HOD create/change a department process or only propose it to State Finance?' is still Open. The test is written for both answers; the expected result of the chosen variant is To be verified until the owner answers. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-001",
+"title": "Today tiles per seat",
+"ev": "MENU P-1 (L26), SHELL.shell.today (L50, L82); M-SNA page notes p008, p020",
+"exp": "Two tiles, one per seat, labelled with seat and office; pending count per tile 2 and 1. Count shown on tile: INFERRED from \"replaces ... per-card pending counts\". Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-002",
+"title": "Sign-in then acting-as selection",
+"ev": "M-SNA p.6-7; MENU P-1 (L32), SHELL.shell.actas (L54, L86); SHELL.shell.signin (L87)",
+"exp": "Step 2: welcome page for about 3 seconds; no Select Space or Select Desk and Role page follows. Step 4: the audit entry of the forward carries the DDO seat (assignment A-1). Step 5: the next audit entry carries the Approver seat (assignment A-2). Step 6: single-seat behaviour (auto-selected or not): owner question Q-097. Audit: each action leaves an audit entry with seat, action and time.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-003",
+"title": "Screen 'Today' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L82; M-SNA p.8-9",
+"exp": "Enabled verbs per role exactly: HOD: R; HOO: R; DDO: R; MAK: R; CHK: R; APR: R; TRY: R; EMP: R; DAD: R; SAD: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0906\u091c\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-004",
+"title": "Screen 'Notifications' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p009; SRS-ESS ESS-FR-007 (L238); MENU L85",
+"exp": "Enabled verbs per role exactly: HOD: R; HOO: R; DDO: R; MAK: R; CHK: R; APR: R; TRY: R; EMP: R; DAD: R; SAD: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0938\u0942\u091a\u0928\u093e\u090f\u0901\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-005",
+"title": "Screen 'Acting as (choose seat)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L54, L86; M-SNA p.8, p.20",
+"exp": "Enabled verbs per role exactly: HOD: R U; HOO: R U; DDO: R U; MAK: R U; CHK: R U; APR: R U; TRY: R U; EMP: R; DAD: R U; SAD: R U. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0907\u0938 \u0930\u0942\u092a \u092e\u0947\u0902 \u0915\u093e\u0930\u094d\u092f (\u0938\u0940\u091f \u091a\u0941\u0928\u0947\u0902)\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-006",
+"title": "Screen 'Sign in' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.6 text; MENU L87",
+"exp": "Step 1: page loads without a session (scope PUBLIC). Step 2: every role reaches sign-in (verb R); no role is refused. Step 3: label \"\u0938\u093e\u0907\u0928 \u0907\u0928\" (DRAFT, SD-682). Failure / captcha messages: TO BE VERIFIED. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-007",
+"title": "Screen 'Public portal home' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.6; SRS-ESS ESS-FR-001 (L232); MENU L88",
+"exp": "Step 1: page loads with the sign-in entry and citizen services (PUBLIC). Step 2: CIT and EMP see it (R, no other verb). Step 3: label \"\u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u092a\u094b\u0930\u094d\u091f\u0932 \u092e\u0941\u0916 \u092a\u0943\u0937\u094d\u0920\". Whether workspace-only roles see a menu entry: TO BE VERIFIED. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-008",
+"title": "Screen 'Help and feedback' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L90; SRS-ESS ESS-FR-165",
+"exp": "Every role sees the entry with R only; no role is refused. Label \"\u0938\u0939\u093e\u092f\u0924\u093e \u090f\u0935\u0902 \u092a\u094d\u0930\u0924\u093f\u0915\u094d\u0930\u093f\u092f\u093e\". Content of help / feedback: TO BE VERIFIED (RECOMMENDATION row). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-009",
+"title": "Screen 'Administration (entry)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L91",
+"exp": "Exact match with the catalogue grant; no data leak on denial; records of another office are not listed and cannot be opened (catalogue line 71: OFFICE = own office). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-010",
+"title": "Screen 'My profile' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.7; MENU L97 (EMP p.18)",
+"exp": "Enabled verbs per role exactly: EMP: R U. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u0940 \u092a\u094d\u0930\u094b\u092b\u093c\u093e\u0907\u0932\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-011",
+"title": "Screen 'Register my DSC' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA page note p009; SRS-ESS ESS-FR-007; MENU L98",
+"exp": "Enabled verbs per role exactly: EMP: C R U; HOD: C R U; HOO: C R U; DDO: C R U; APR: C R U; TRY: C R U. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u093e DSC \u092a\u0902\u091c\u0940\u0915\u0943\u0924 \u0915\u0930\u0947\u0902\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-012",
+"title": "Screen 'Delegate my inbox (out of office)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L100",
+"exp": "Enabled verbs per role exactly: HOD: C R U; HOO: C R U; DDO: C R U; MAK: C R U; CHK: C R U; APR: C R U; TRY: C R U. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u093e \u0907\u0928\u092c\u0949\u0915\u094d\u0938 \u0938\u094c\u0902\u092a\u0947\u0902 (\u0905\u0928\u0941\u092a\u0938\u094d\u0925\u093f\u0924\u093f)\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-013",
+"title": "Screen 'Raise a request' - permission per verb, menu visibility, direct URL",
+"ev": "M-SNA p.7; MENU L101",
+"exp": "Enabled verbs per role exactly: EMP: C R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0905\u0928\u0941\u0930\u094b\u0927 \u0915\u0930\u0947\u0902\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-014",
+"title": "Screen 'Claim TA (tour / training)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L102; M-TA text",
+"exp": "Enabled verbs per role exactly: EMP: C R U D Wd Sig. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092f\u093e\u0924\u094d\u0930\u093e \u092d\u0924\u094d\u0924\u093e \u0926\u093e\u0935\u093e (\u0926\u094c\u0930\u093e / \u092a\u094d\u0930\u0936\u093f\u0915\u094d\u0937\u0923)\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-015",
+"title": "Screen 'Claim transfer TA' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L103; SRS-ESS ESS-FR-161 (L577)",
+"exp": "Enabled verbs per role exactly: EMP: C R U D Wd Sig. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0938\u094d\u0925\u093e\u0928\u093e\u0902\u0924\u0930\u0923 \u092f\u093e\u0924\u094d\u0930\u093e \u092d\u0924\u094d\u0924\u093e \u0926\u093e\u0935\u093e\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-016",
+"title": "Screen 'Request deduction change (before 10th)' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L104; SRS-ESS L180",
+"exp": "Enabled verbs per role exactly: EMP: C R Wd. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u0915\u091f\u094c\u0924\u0940 \u092a\u0930\u093f\u0935\u0930\u094d\u0924\u0928 \u0905\u0928\u0941\u0930\u094b\u0927 (10 \u0924\u093e\u0930\u0940\u0916 \u0938\u0947 \u092a\u0939\u0932\u0947)\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-017",
+"title": "Screen 'My leave encashment' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L105",
+"exp": "Enabled verbs per role exactly: EMP: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u093e \u0905\u0935\u0915\u093e\u0936 \u0928\u0915\u0926\u0940\u0915\u0930\u0923\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-018",
+"title": "Screen 'My requests' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L106; SRS-ESS ESS-FR-162 (L582)",
+"exp": "Enabled verbs per role exactly: EMP: R Wd. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u0947 \u0905\u0928\u0941\u0930\u094b\u0927\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-019",
+"title": "Screen 'My payslip' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L107; SRS-ESS ESS-FR-162 (L582)",
+"exp": "Enabled verbs per role exactly: EMP: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u0940 \u0935\u0947\u0924\u0928 \u092a\u0930\u094d\u091a\u0940\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-020",
+"title": "Screen 'My GA-55 / Form 16' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L108; SRS-ESS ESS-FR-162 (L582)",
+"exp": "Enabled verbs per role exactly: EMP: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u093e GA-55 / \u092b\u093c\u0949\u0930\u094d\u092e 16\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-021",
+"title": "Screen 'My salary structure' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L109; SRS-ESS ESS-FR-162 (L582)",
+"exp": "Enabled verbs per role exactly: EMP: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u0940 \u0935\u0947\u0924\u0928 \u0938\u0902\u0930\u091a\u0928\u093e\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-022",
+"title": "Screen 'My pension papers' - permission per verb, menu visibility, direct URL",
+"ev": "MENU L110",
+"exp": "Enabled verbs per role exactly: EMP: R. CIT: no menu entry, HTTP 403, empty body. Scope SELF: only the signed-in person own records (another employee record id in the URL returns 403). Hindi label shows \"\u092e\u0947\u0930\u0947 \u092a\u0947\u0902\u0936\u0928 \u0915\u093e\u0917\u091c\u093c\u093e\u0924\" (status DRAFT per SD-682). Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-023",
+"title": "Screen Request a new role - permission",
+"ev": "M-SNA page notes p008, p020; MENU L99",
+"exp": "EMP C R Wd only (no U); CIT refused. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-024",
+"title": "Screen Inbox - workflow verbs per role",
+"ev": "MENU P-1 (L27), L83; M-SNA p.8",
+"exp": "Enabled actions equal row 83 per role at its own stage only. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-025",
+"title": "Screen Search by reference number - permission",
+"ev": "MENU L52, L84",
+"exp": "R for 10 roles; CIT refused; results limited to own scope. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-026",
+"title": "Screen Sign (e-Sign / DSC / OTP) - only signing roles",
+"ev": "SAL p.4; MENU L89",
+"exp": "Sig only for the 6 granted roles. Audit: denied attempts are logged.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+},
+{
+"id": "TS-SHL-027",
+"title": "Accessibility utility strip on every page",
+"ev": "M-SNA page note p009; SRS-SNA FR-009 (L93); SRS-ESS ESS-FR-007 (L238)",
+"exp": "Step 2: focus moves to the main content. Step 3: text size changes. Step 4: language list shows English (others per settings pack). Step 5: navigation works on every page.",
+"verdict": "?",
+"conf": -1,
+"reason": ""
+}
+]
