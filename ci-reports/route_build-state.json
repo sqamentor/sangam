@@ -1,0 +1,6 @@
+{"lane": "ui-seat-ff", "branch": "ci/ui-seat-ff-0fe7114b-888cfe", "commit": "888cfe86f127f39b8aa31dbd4648d4c404ab0df4", "head": "0fe7114b4f1b6dec31b81e0843fe61bb1d5dec5d", "at": "2026-11-19T08:55:36.274843+00:00"}
+{"lane": "ui-seat-ff", "branch": "ci/ui-seat-ff-0fe7114b-888cfe", "commit": "888cfe86f127f39b8aa31dbd4648d4c404ab0df4", "run_id": "44491777236", "at": "2026-11-19T08:55:42.861206+00:00"}
+{"run_id": "44491777236", "conclusion": "failure", "reports": "D:\\sgw\\ui-seat\\ci-reports\\gh-44491777236", "at": "2026-11-19T09:38:54.302949+00:00"}
+{"lane": "ui-seat", "branch": "ci/ui-seat-489eb3e3-bc7dda", "commit": "bc7dda681bacde189b7177a37c4a66e4acd952f9", "head": "489eb3e3cecc2e8f25d4d39bdc7c10a04afe10fa", "at": "2026-11-19T09:40:36.752533+00:00"}
+{"lane": "ui-seat", "branch": "ci/ui-seat-489eb3e3-bc7dda", "commit": "bc7dda681bacde189b7177a37c4a66e4acd952f9", "run_id": "44498608303", "at": "2026-11-19T09:40:47.621664+00:00"}
+{"run_id": "44498608303", "conclusion": "success", "reports": "D:\\sgw\\ui-seat\\ci-reports\\gh-44498608303", "at": "2026-11-19T10:11:40.865207+00:00"}
