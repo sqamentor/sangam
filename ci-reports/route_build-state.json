@@ -1,0 +1,24 @@
+{"lane": "up-l6", "branch": "ci/up-l6-f30bccaf-64e2af", "commit": "64e2af65ad659a7b2fbd4b8fca7eb2898c14b264", "head": "f30bccaf922376e47ffaee72ce841a918d21eeec", "at": "2026-11-18T06:35:05.036065+00:00"}
+{"lane": "up-l6", "branch": "ci/up-l6-f30bccaf-64e2af", "commit": "64e2af65ad659a7b2fbd4b8fca7eb2898c14b264", "run_id": "44252417163", "at": "2026-11-18T06:35:13.644735+00:00"}
+{"run_id": "44252417163", "conclusion": "success", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44252417163", "at": "2026-11-18T07:03:53.597134+00:00"}
+{"lane": "up-l6", "branch": "ci/up-l6-0c873704-8eb976", "commit": "8eb976f55e279064445b882b21b4fd540a83d117", "head": "0c873704602fbe8b6adb178e7a034f6f1248bf26", "at": "2026-11-18T07:39:27.491903+00:00"}
+{"lane": "up-l6", "branch": "ci/up-l6-0c873704-8eb976", "commit": "8eb976f55e279064445b882b21b4fd540a83d117", "run_id": "44260589998", "at": "2026-11-18T07:39:35.935720+00:00"}
+{"run_id": "44260589998", "conclusion": "failure", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44260589998", "at": "2026-11-18T08:09:24.347981+00:00"}
+{"lane": "up-l6", "branch": "ci/up-l6-d1c5e2f0-13d05d", "commit": "13d05d1130057f347ee983be6014fae645f965a7", "head": "d1c5e2f01df3eb351f1de067a6e6bdfc22bbac1d", "at": "2026-11-18T08:46:27.238724+00:00"}
+{"lane": "up-l6", "branch": "ci/up-l6-d1c5e2f0-13d05d", "commit": "13d05d1130057f347ee983be6014fae645f965a7", "run_id": "44269879384", "at": "2026-11-18T08:46:36.799437+00:00"}
+{"run_id": "44269879384", "conclusion": "success", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44269879384", "at": "2026-11-18T09:08:21.350574+00:00"}
+{"lane": "up-l6b-react", "branch": "ci/up-l6b-react-5bdb2806-58c55d", "commit": "58c55d0d173274105ca11215f7157c9741a78f82", "head": "5bdb2806f8ea54abf5e1f82b97f831328cc49bc5", "at": "2026-11-18T10:08:17.004216+00:00"}
+{"lane": "up-l6b-react", "branch": "ci/up-l6b-react-5bdb2806-58c55d", "commit": "58c55d0d173274105ca11215f7157c9741a78f82", "run_id": "44282509110", "at": "2026-11-18T10:08:30.928881+00:00"}
+{"run_id": "44282509110", "conclusion": "failure", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44282509110", "at": "2026-11-18T10:37:44.526153+00:00"}
+{"lane": "up-l6b-bpmn", "branch": "ci/up-l6b-bpmn-a747e16a-b03243", "commit": "b032438ef2f9d7283a51d59ab5e63fd232bd8531", "head": "a747e16a25d772630c01e6ec193f262bf93d8005", "at": "2026-11-18T10:58:03.378397+00:00"}
+{"lane": "up-l6b-bpmn", "branch": "ci/up-l6b-bpmn-a747e16a-b03243", "commit": "b032438ef2f9d7283a51d59ab5e63fd232bd8531", "run_id": "44290305499", "at": "2026-11-18T10:58:15.454169+00:00"}
+{"run_id": "44290305499", "conclusion": "failure", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44290305499", "at": "2026-11-18T11:06:01.561534+00:00"}
+{"lane": "up-l6b-bpmn2", "branch": "ci/up-l6b-bpmn2-e7846c4e-0346ce", "commit": "0346ce42103cd39826dbfa9575d5e7abb80e7929", "head": "e7846c4e864c2cade5ff2db9087653f32bac02ff", "at": "2026-11-18T11:45:09.300584+00:00"}
+{"lane": "up-l6b-bpmn2", "branch": "ci/up-l6b-bpmn2-e7846c4e-0346ce", "commit": "0346ce42103cd39826dbfa9575d5e7abb80e7929", "run_id": "44297518574", "at": "2026-11-18T11:45:14.519514+00:00"}
+{"run_id": "44297518574", "conclusion": "success", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44297518574", "at": "2026-11-18T12:15:43.900425+00:00"}
+{"lane": "up-l6b-tip3", "branch": "ci/up-l6b-tip3-9c613e2e-aa3dc2", "commit": "aa3dc21a4dbf7484422d1624a3c692dd97ca8cd4", "head": "9c613e2e2ebc16a9794e9114a209e2d6b1d889b7", "at": "2026-11-18T12:48:12.417509+00:00"}
+{"lane": "up-l6b-tip3", "branch": "ci/up-l6b-tip3-9c613e2e-aa3dc2", "commit": "aa3dc21a4dbf7484422d1624a3c692dd97ca8cd4", "run_id": "44307406929", "at": "2026-11-18T12:48:20.891698+00:00"}
+{"run_id": "44307406929", "conclusion": "success", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44307406929", "at": "2026-11-18T13:17:32.555269+00:00"}
+{"lane": "up-l6b-tip4", "branch": "ci/up-l6b-tip4-caca04b0-76a595", "commit": "76a59550cb7043cb3a4328a4858d8a06d62be0ea", "head": "caca04b0cf6a01b75d271d06cce4f04fc8d55834", "at": "2026-11-18T13:45:43.262778+00:00"}
+{"lane": "up-l6b-tip4", "branch": "ci/up-l6b-tip4-caca04b0-76a595", "commit": "76a59550cb7043cb3a4328a4858d8a06d62be0ea", "run_id": "44317006059", "at": "2026-11-18T13:45:51.724970+00:00"}
+{"run_id": "44317006059", "conclusion": "success", "reports": "D:\\sgw\\up-l6\\ci-reports\\gh-44317006059", "at": "2026-11-18T14:08:32.218311+00:00"}
