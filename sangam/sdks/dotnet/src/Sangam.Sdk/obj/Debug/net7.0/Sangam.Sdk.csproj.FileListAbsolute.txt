@@ -1,0 +1,13 @@
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Debug\net7.0\Sangam.Sdk.deps.json
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Debug\net7.0\Sangam.Sdk.dll
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Debug\net7.0\Sangam.Sdk.pdb
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Debug\net7.0\Sangam.Sdk.xml
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.GeneratedMSBuildEditorConfig.editorconfig
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.AssemblyInfoInputs.cache
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.AssemblyInfo.cs
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.csproj.CoreCompileInputs.cache
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.dll
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\refint\Sangam.Sdk.dll
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.xml
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\Sangam.Sdk.pdb
+D:\GITHUB  Project\Custom WorkFlow\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Debug\net7.0\ref\Sangam.Sdk.dll

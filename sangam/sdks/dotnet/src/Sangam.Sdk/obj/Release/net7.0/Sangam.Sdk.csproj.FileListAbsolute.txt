@@ -1,0 +1,13 @@
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Release\net7.0\Sangam.Sdk.deps.json
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Release\net7.0\Sangam.Sdk.dll
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Release\net7.0\Sangam.Sdk.pdb
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\bin\Release\net7.0\Sangam.Sdk.xml
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.GeneratedMSBuildEditorConfig.editorconfig
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.AssemblyInfoInputs.cache
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.AssemblyInfo.cs
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.csproj.CoreCompileInputs.cache
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.dll
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\refint\Sangam.Sdk.dll
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.xml
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\Sangam.Sdk.pdb
+D:\sangam-wt-ci\sangam\sdks\dotnet\src\Sangam.Sdk\obj\Release\net7.0\ref\Sangam.Sdk.dll
