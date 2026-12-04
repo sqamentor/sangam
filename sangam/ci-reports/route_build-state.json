@@ -1,0 +1,6 @@
+{"lane": "dmn-money", "branch": "ci/dmn-money-c7278a53-57a763", "commit": "57a7632fc662af1a4d85afaa1092160fc1d5907d", "head": "c7278a539f5775fa2146feb4c950161da88e17f0", "at": "2026-11-18T03:57:12.671828+00:00"}
+{"lane": "dmn-money", "branch": "ci/dmn-money-c7278a53-57a763", "commit": "57a7632fc662af1a4d85afaa1092160fc1d5907d", "run_id": "44233945798", "at": "2026-11-18T03:57:26.427641+00:00"}
+{"run_id": "44233945798", "conclusion": "failure", "reports": "D:\\sgw\\dmn-money\\sangam\\ci-reports\\gh-44233945798", "at": "2026-11-18T04:18:44.663168+00:00"}
+{"lane": "dmn-money", "branch": "ci/dmn-money-2d95c480-f8b3ca", "commit": "f8b3cab0d79d7348fcd2ca389db3a156b0e4a323", "head": "2d95c4803a5e3bf0528357285044078b4d6f6552", "at": "2026-11-18T04:36:36.332923+00:00"}
+{"lane": "dmn-money", "branch": "ci/dmn-money-2d95c480-f8b3ca", "commit": "f8b3cab0d79d7348fcd2ca389db3a156b0e4a323", "run_id": "44238516489", "at": "2026-11-18T04:36:48.956115+00:00"}
+{"run_id": "44238516489", "conclusion": "success", "reports": "D:\\sgw\\dmn-money\\sangam\\ci-reports\\gh-44238516489", "at": "2026-11-18T04:56:47.772617+00:00"}
