@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.sangam.packs.PackParserFuzzTest" time="3.264" tests="15" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/codebuild/output/src1887291134/src/sangam/sangam-packs/target/test-classes:/codebuild/output/src1887291134/src/sangam/sangam-packs/target/classes:/codebuild/output/src1887291134/src/sangam/sangam-core/target/sangam-core-0.1.0-SNAPSHOT.jar:/codebuild/output/src1887291134/src/sangam/sangam-feel/target/sangam-feel-0.1.0-SNAPSHOT.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-dmn/2.2.0/operaton-engine-dmn-2.2.0.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-utils/2.2.0/operaton-commons-utils-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-dmn-model/2.2.0/operaton-dmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-api/2.2.0/operaton-engine-feel-api-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-juel/2.2.0/operaton-engine-feel-juel-2.2.0.jar:/root/.m2/repository/org/camunda/feel/feel-engine/1.22.1/feel-engine-1.22.1.jar:/root/.m2/repository/com/lihaoyi/fastparse_2.13/3.1.1/fastparse_2.13-3.1.1.jar:/root/.m2/repository/com/lihaoyi/sourcecode_2.13/0.4.0/sourcecode_2.13-0.4.0.jar:/root/.m2/repository/com/lihaoyi/geny_2.13/1.1.0/geny_2.13-1.1.0.jar:/root/.m2/repository/com/fasterxml/uuid/java-uuid-generator/5.2.0/java-uuid-generator-5.2.0.jar:/root/.m2/repository/com/fasterxml/jackson/module/jackson-module-scala_2.13/2.22.3/jackson-module-scala_2.13-2.22.3.jar:/root/.m2/repository/com/thoughtworks/paranamer/paranamer/2.8.3/paranamer-2.8.3.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-scala/2.2.0/operaton-engine-feel-scala-2.2.0.jar:/root/.m2/repository/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar:/root/.m2/repository/org/operaton/bpm/operaton-engine/2.2.0/operaton-engine-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-bpmn-model/2.2.0/operaton-bpmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-xml-model/2.2.0/operaton-xml-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-cmmn-model/2.2.0/operaton-cmmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/juel/operaton-juel/2.2.0/operaton-juel-2.2.0.jar:/root/.m2/repository/jakarta/el/jakarta.el-api/6.0.1/jakarta.el-api-6.0.1.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-logging/2.2.0/operaton-commons-logging-2.2.0.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-typed-values/2.2.0/operaton-commons-typed-values-2.2.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/mybatis/mybatis/3.5.19/mybatis-3.5.19.jar:/root/.m2/repository/org/springframework/spring-beans/7.0.10/spring-beans-7.0.10.jar:/root/.m2/repository/org/springframework/spring-core/7.0.10/spring-core-7.0.10.jar:/root/.m2/repository/commons-logging/commons-logging/1.3.6/commons-logging-1.3.6.jar:/root/.m2/repository/joda-time/joda-time/2.15.0/joda-time-2.15.0.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.0.3/junit-jupiter-6.0.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.0.3/junit-jupiter-api-6.0.3.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.0.3/junit-jupiter-params-6.0.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.0.3/junit-jupiter-engine-6.0.3.jar:/root/.m2/repository/com/h2database/h2/2.3.232/h2-2.3.232.jar:/root/.m2/repository/net/jqwik/jqwik/1.10.2/jqwik-1.10.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/net/jqwik/jqwik-api/1.10.2/jqwik-api-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-web/1.10.2/jqwik-web-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-time/1.10.2/jqwik-time-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-engine/1.10.2/jqwik-engine-1.10.2.jar:/root/.m2/repository/com/code-intelligence/jazzer-junit/0.30.0/jazzer-junit-0.30.0.jar:/root/.m2/repository/com/code-intelligence/jazzer-api/0.30.0/jazzer-api-0.30.0.jar:/root/.m2/repository/com/code-intelligence/jazzer/0.30.0/jazzer-0.30.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.0.3/junit-platform-commons-6.0.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.0.3/junit-platform-launcher-6.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/8.0.4/cucumber-java-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-core/8.0.4/cucumber-core-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/8.0.4/cucumber-gherkin-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.0.4/cucumber-gherkin-messages-8.0.4.jar:/root/.m2/repository/io/cucumber/gherkin/42.0.1/gherkin-42.0.1.jar:/root/.m2/repository/io/cucumber/messages/34.2.1/messages-34.2.1.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.5.2/messages-ndjson-0.5.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/4.1.0/pretty-formatter-4.1.0.jar:/root/.m2/repository/io/cucumber/query/16.1.1/query-16.1.1.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.3.1/teamcity-formatter-0.3.1.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.9.0/testng-xml-formatter-0.9.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.2.1/usage-formatter-0.2.1.jar:/root/.m2/repository/io/cucumber/tag-expressions/11.0.1/tag-expressions-11.0.1.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/20.1.0/cucumber-expressions-20.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.4.2/cucumber-json-formatter-0.4.2.jar:/root/.m2/repository/io/cucumber/datatable/8.0.4/datatable-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/8.0.4/cucumber-plugin-8.0.4.jar:/root/.m2/repository/io/cucumber/docstring/8.0.4/docstring-8.0.4.jar:/root/.m2/repository/io/cucumber/html-formatter/24.2.0/html-formatter-24.2.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.15.0/junit-xml-formatter-0.15.0.jar:/root/.m2/repository/io/cucumber/ci-environment/15.0.0/ci-environment-15.0.0.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/8.0.4/cucumber-junit-platform-engine-8.0.4.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.0.3/junit-platform-engine-6.0.3.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="/opt/jdk25/lib"/>
+    <property name="sun.java.command" value="/codebuild/output/src1887291134/src/sangam/sangam-packs/target/surefire/surefirebooter-20261117144751576_64.jar /codebuild/output/src1887291134/src/sangam/sangam-packs/target/surefire 2026-11-17T14-47-11_830-jvmRun1 surefire-20261117144751576_62tmp surefire_3-20261117144751576_63tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/codebuild/output/src1887291134/src/sangam/sangam-packs/target/test-classes:/codebuild/output/src1887291134/src/sangam/sangam-packs/target/classes:/codebuild/output/src1887291134/src/sangam/sangam-core/target/sangam-core-0.1.0-SNAPSHOT.jar:/codebuild/output/src1887291134/src/sangam/sangam-feel/target/sangam-feel-0.1.0-SNAPSHOT.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-dmn/2.2.0/operaton-engine-dmn-2.2.0.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-utils/2.2.0/operaton-commons-utils-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-dmn-model/2.2.0/operaton-dmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-api/2.2.0/operaton-engine-feel-api-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-juel/2.2.0/operaton-engine-feel-juel-2.2.0.jar:/root/.m2/repository/org/camunda/feel/feel-engine/1.22.1/feel-engine-1.22.1.jar:/root/.m2/repository/com/lihaoyi/fastparse_2.13/3.1.1/fastparse_2.13-3.1.1.jar:/root/.m2/repository/com/lihaoyi/sourcecode_2.13/0.4.0/sourcecode_2.13-0.4.0.jar:/root/.m2/repository/com/lihaoyi/geny_2.13/1.1.0/geny_2.13-1.1.0.jar:/root/.m2/repository/com/fasterxml/uuid/java-uuid-generator/5.2.0/java-uuid-generator-5.2.0.jar:/root/.m2/repository/com/fasterxml/jackson/module/jackson-module-scala_2.13/2.22.3/jackson-module-scala_2.13-2.22.3.jar:/root/.m2/repository/com/thoughtworks/paranamer/paranamer/2.8.3/paranamer-2.8.3.jar:/root/.m2/repository/org/operaton/bpm/dmn/operaton-engine-feel-scala/2.2.0/operaton-engine-feel-scala-2.2.0.jar:/root/.m2/repository/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar:/root/.m2/repository/org/operaton/bpm/operaton-engine/2.2.0/operaton-engine-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-bpmn-model/2.2.0/operaton-bpmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-xml-model/2.2.0/operaton-xml-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/model/operaton-cmmn-model/2.2.0/operaton-cmmn-model-2.2.0.jar:/root/.m2/repository/org/operaton/bpm/juel/operaton-juel/2.2.0/operaton-juel-2.2.0.jar:/root/.m2/repository/jakarta/el/jakarta.el-api/6.0.1/jakarta.el-api-6.0.1.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-logging/2.2.0/operaton-commons-logging-2.2.0.jar:/root/.m2/repository/org/operaton/commons/operaton-commons-typed-values/2.2.0/operaton-commons-typed-values-2.2.0.jar:/root/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/root/.m2/repository/org/mybatis/mybatis/3.5.19/mybatis-3.5.19.jar:/root/.m2/repository/org/springframework/spring-beans/7.0.10/spring-beans-7.0.10.jar:/root/.m2/repository/org/springframework/spring-core/7.0.10/spring-core-7.0.10.jar:/root/.m2/repository/commons-logging/commons-logging/1.3.6/commons-logging-1.3.6.jar:/root/.m2/repository/joda-time/joda-time/2.15.0/joda-time-2.15.0.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/6.0.3/junit-jupiter-6.0.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.0.3/junit-jupiter-api-6.0.3.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.0.3/junit-jupiter-params-6.0.3.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.0.3/junit-jupiter-engine-6.0.3.jar:/root/.m2/repository/com/h2database/h2/2.3.232/h2-2.3.232.jar:/root/.m2/repository/net/jqwik/jqwik/1.10.2/jqwik-1.10.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/net/jqwik/jqwik-api/1.10.2/jqwik-api-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-web/1.10.2/jqwik-web-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-time/1.10.2/jqwik-time-1.10.2.jar:/root/.m2/repository/net/jqwik/jqwik-engine/1.10.2/jqwik-engine-1.10.2.jar:/root/.m2/repository/com/code-intelligence/jazzer-junit/0.30.0/jazzer-junit-0.30.0.jar:/root/.m2/repository/com/code-intelligence/jazzer-api/0.30.0/jazzer-api-0.30.0.jar:/root/.m2/repository/com/code-intelligence/jazzer/0.30.0/jazzer-0.30.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/6.0.3/junit-platform-commons-6.0.3.jar:/root/.m2/repository/org/junit/platform/junit-platform-launcher/6.0.3/junit-platform-launcher-6.0.3.jar:/root/.m2/repository/io/cucumber/cucumber-java/8.0.4/cucumber-java-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-core/8.0.4/cucumber-core-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin/8.0.4/cucumber-gherkin-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.0.4/cucumber-gherkin-messages-8.0.4.jar:/root/.m2/repository/io/cucumber/gherkin/42.0.1/gherkin-42.0.1.jar:/root/.m2/repository/io/cucumber/messages/34.2.1/messages-34.2.1.jar:/root/.m2/repository/io/cucumber/messages-ndjson/0.5.2/messages-ndjson-0.5.2.jar:/root/.m2/repository/io/cucumber/pretty-formatter/4.1.0/pretty-formatter-4.1.0.jar:/root/.m2/repository/io/cucumber/query/16.1.1/query-16.1.1.jar:/root/.m2/repository/io/cucumber/teamcity-formatter/0.3.1/teamcity-formatter-0.3.1.jar:/root/.m2/repository/io/cucumber/testng-xml-formatter/0.9.0/testng-xml-formatter-0.9.0.jar:/root/.m2/repository/io/cucumber/usage-formatter/0.2.1/usage-formatter-0.2.1.jar:/root/.m2/repository/io/cucumber/tag-expressions/11.0.1/tag-expressions-11.0.1.jar:/root/.m2/repository/io/cucumber/cucumber-expressions/20.1.0/cucumber-expressions-20.1.0.jar:/root/.m2/repository/io/cucumber/cucumber-json-formatter/0.4.2/cucumber-json-formatter-0.4.2.jar:/root/.m2/repository/io/cucumber/datatable/8.0.4/datatable-8.0.4.jar:/root/.m2/repository/io/cucumber/cucumber-plugin/8.0.4/cucumber-plugin-8.0.4.jar:/root/.m2/repository/io/cucumber/docstring/8.0.4/docstring-8.0.4.jar:/root/.m2/repository/io/cucumber/html-formatter/24.2.0/html-formatter-24.2.0.jar:/root/.m2/repository/io/cucumber/junit-xml-formatter/0.15.0/junit-xml-formatter-0.15.0.jar:/root/.m2/repository/io/cucumber/ci-environment/15.0.0/ci-environment-15.0.0.jar:/root/.m2/repository/io/cucumber/cucumber-junit-platform-engine/8.0.4/cucumber-junit-platform-engine-8.0.4.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/6.0.3/junit-platform-engine-6.0.3.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/jdk25"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/codebuild/output/src1887291134/src/sangam/sangam-packs"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="/codebuild/output/src1887291134/src/sangam/sangam-packs/target/surefire/surefirebooter-20261117144751576_64.jar"/>
+    <property name="api.version" value="1.44"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="jdk.net.unixdomain.tmpdir" value="/codebuild/output/src1887291134/src/sangam/sangam-packs/target"/>
+    <property name="java.runtime.version" value="25.0.1+8-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="4.14.355-287.758.amzn2.x86_64"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.1+8"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="user.dir" value="/codebuild/output/src1887291134/src/sangam/sangam-packs"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.1+8-LTS"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="dmnModel(byte[])[1]" classname="org.sangam.packs.PackParserFuzzTest" time="0.007">
+    <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/tmp/byteBuddyAgent6751491328485451382.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+INFO: Loaded 1190 hooks from com.code_intelligence.jazzer.runtime.TraceCmpHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.TraceDivHooks
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.runtime.TraceIndirHooks
+INFO: Loaded 4 hooks from com.code_intelligence.jazzer.runtime.NativeLibHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.runtime.JazzerApiHooks
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.BigDecimal
+INFO: Loaded 2 hooks from com.code_intelligence.jazzer.sanitizers.ClojureLangHooks
+INFO: Loaded 5 hooks from com.code_intelligence.jazzer.sanitizers.Deserialization
+INFO: Loaded 26 hooks from com.code_intelligence.jazzer.sanitizers.ExpressionLanguageInjection
+INFO: Loaded 36 hooks from com.code_intelligence.jazzer.sanitizers.FilePathTraversal
+INFO: Loaded 70 hooks from com.code_intelligence.jazzer.sanitizers.LdapInjection
+INFO: Loaded 46 hooks from com.code_intelligence.jazzer.sanitizers.NamingContextLookup
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.OsCommandInjection
+INFO: Loaded 84 hooks from com.code_intelligence.jazzer.sanitizers.ReflectiveCall
+INFO: Loaded 8 hooks from com.code_intelligence.jazzer.sanitizers.RegexInjection
+INFO: Loaded 16 hooks from com.code_intelligence.jazzer.sanitizers.RegexRoadblocks
+INFO: Loaded 36 hooks from com.code_intelligence.jazzer.sanitizers.ScriptEngineInjection
+INFO: Loaded 3 hooks from com.code_intelligence.jazzer.sanitizers.ServerSideRequestForgery
+INFO: Loaded 37 hooks from com.code_intelligence.jazzer.sanitizers.SqlInjection
+INFO: Loaded 1 hooks from com.code_intelligence.jazzer.sanitizers.TemplateInjection
+INFO: Loaded 63 hooks from com.code_intelligence.jazzer.sanitizers.UnsafeSanitizer
+INFO: Loaded 6 hooks from com.code_intelligence.jazzer.sanitizers.XPathInjection
+INFO: Loaded 20 hooks from com.code_intelligence.jazzer.sanitizers.XmlParserSsrfGuidance
+INFO: Instrumented org.sangam.packs.PackOperationLockTest$1 with custom hooks only (took 18 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer$Uninstalled with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackVersionRewriter with custom hooks only (took 19 ms, size +7%)
+INFO: Instrumented org.sangam.packs.PackLifecycleTest$1 with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.gov.WaitlistDelegate with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.sangam.packs.gov.MeritListDelegate with custom hooks only (took 7 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.BatchLedger$BatchSummary with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.ReconciliationRequest with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.LinkedInstanceDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.VerifiedPayeeLookup$NotVerified with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.VerifiedPayeeLookup$Verified with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.VerifiedPayees with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PayeeResolutionDelegate with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.EmbeddedWorkerRunner with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.RecommendationLevelDelegate with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DocumentSlotReadyListener with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ActorRecorderListener with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ApprovalBindingListener with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PackPowers$Manifest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PackPowers$Caller with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PackPowers$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PackPowers with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.PowerLimitGuardListener with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SodGuardListener$EarlierActor with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.TaskActor with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SodGuardListener with custom hooks only (took 1 ms, size +7%)
+INFO: Instrumented org.sangam.packs.core.CommitteeDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.CorrelationDelegate with custom hooks only (took 1 ms, size +7%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$Num with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.BatchJoinListener with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SignatureDelegate$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SignatureDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.LedgerStore$Posting with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.LedgerDelegate with custom hooks only (took 1 ms, size +-1%)
+INFO: Instrumented org.sangam.packs.core.AssignmentStrategyDelegate with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ProfileValueDelegate$Answer with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ProfileValueDelegate with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$Bin with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$Var with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$Node with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$Parser with custom hooks only (took 1 ms, size +15%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula$FormulaException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormula with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.RowEvidence with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateValueType$LocalDateValue with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateText with custom hooks only (took 1 ms, size +8%)
+INFO: Instrumented org.sangam.packs.core.MoneyCalculationDelegate with custom hooks only (took 8 ms, size +2%)
+INFO: Instrumented org.sangam.packs.core.ExternalOperationDelegate$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ExternalOperationDelegate with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DscSignatureGuardListener with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SeatResolutionDelegate with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.LifecycleStateDelegate with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.Decisions$Evaluation with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.Decisions with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecisionDelegate with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.BatchItemOutcomeListener with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.NotifyDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DocumentDelegate with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.CaseRecordDelegate with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.TenantWorkingDays$Days with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SlaDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.InMemoryBatchLedger$Outcome with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.BatchDelegate with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.SimulatorConnectorGateway$Stored with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.SetVariablesDelegate with custom hooks only (took 1 ms, size +26%)
+INFO: Instrumented org.sangam.packs.core.CaseState with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.OperationStatus with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.ProfileBindings$Binder with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.ProfileBindings with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.Vars$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.Vars$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.Vars with custom hooks only (took 5 ms, size +2%)
+INFO: Instrumented org.sangam.packs.core.PackStartListener with custom hooks only (took 1 ms, size +5%)
+INFO: Instrumented org.sangam.packs.engine.DecimalValueType$DecimalValue with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.DecimalText with custom hooks only (took 1 ms, size +15%)
+INFO: Instrumented org.sangam.packs.sim.DemoAnswersGateway with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.SeatHolding$Basis with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.SeatHolding with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.InMemorySeatDirectory$Seat with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.ModelGuard$Declared with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.ModelGuard with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer$Result with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackOperationLock$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer$PackLifecycleException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer$PackRejectedException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.DocumentSlotBindings$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.InMemoryLedgerStore with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.InMemoryBatchLedger with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.LoggingAuditSink with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.TenantWorkingDays with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.calendar.WorkingDayCalendar with custom hooks only (took 3 ms, size +3%)
+INFO: Instrumented org.sangam.packs.sim.InMemorySeatDirectory with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.PackRuntime$Ports with custom hooks only (took 14 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.SeatDirectory with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.PackRuntime with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.AcceptanceSteps$Step with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$Placeholder with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.PackWorkers$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.PackWorker$WorkerBpmnError with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.PackWorkers$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.PackWorkers with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$DocumentSlot with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$AcceptanceScenario with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$SimulatorBinding with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$SeedSeat with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$SeedRole with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$PackResource$Kind with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$PackResource with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.ManifestPack with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDriver$SimulatedDscSignatures with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDriver$EngineClock with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.DecimalValueType with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.DecimalText$DecimalFormatException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.DecimalValueSerializer with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateValueType with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateText$LocalDateFormatException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateValueSerializer with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackTestEngines with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.LocalDateTextTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.engine.DecimalTextTest with custom hooks only (took 3 ms, size +19%)
+INFO: Instrumented org.sangam.packs.core.VarsExactDecimalTest with custom hooks only (took 2 ms, size +14%)
+INFO: Instrumented org.sangam.packs.core.StatutoryEvidenceDecisionsTest with custom hooks only (took 3 ms, size +4%)
+INFO: Instrumented org.sangam.packs.core.SignatureDelegateDscEvidenceTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ProfileValueDelegateTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.NotificationChannelListTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.NotificationAndCaseAuditTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.AverageDailyWage with custom hooks only (took 1 ms, size +9%)
+INFO: Instrumented org.sangam.packs.core.MoneyWagePeriodTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.MoneyWagePeriodTest with custom hooks only (took 9 ms, size +3%)
+INFO: Instrumented org.sangam.packs.core.MoneyEachOperationTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.MoneyEachOperationTest with custom hooks only (took 2 ms, size +3%)
+INFO: Instrumented org.sangam.packs.core.MoneyCalculationDelegate$Policy with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.MoneyCalculationDelegateTest with custom hooks only (took 3 ms, size +2%)
+INFO: Instrumented org.sangam.packs.core.EarlierActorsTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DynamicVariableNamesTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.SignatureVerifications$Status with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.SignatureVerifications with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DscSignatureGuardListenerTest with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.DocumentSlotBindings with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DocumentSlotReadyListenerTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.DecimalFormulaTest with custom hooks only (took 1 ms, size +18%)
+INFO: Instrumented org.sangam.packs.core.ContributionCoverage with custom hooks only (took 2 ms, size +5%)
+INFO: Instrumented org.sangam.packs.core.ContributionCoverageTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ConnectorOutcomeReservedTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ConnectorCallInvalidAnswerTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.UnknownOutcomeLookupTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.StartDurationFieldsTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.StartCatalogueStartFormTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.SimulatorDemoAnswersTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.SimulatorBusinessDateTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.SimDirectiveSelectorTest with custom hooks only (took 1 ms, size +7%)
+INFO: Instrumented org.sangam.packs.SimDirectiveMoneyTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.SimDirectiveListTest with custom hooks only (took 1 ms, size +6%)
+INFO: Instrumented org.sangam.packs.SectorConformanceTest$Run with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.SectorConformanceTest with custom hooks only (took 5 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ScenarioDriverPropertiesTest$Segment with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ScenarioDriverPropertiesTest$StepSpec with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ScenarioDriverPropertiesTest with custom hooks only (took 3 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RuleCaseTypeListenerTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RuleAdoptionPrecedenceTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RoundingPolicyPacksTest with custom hooks only (took 1 ms, size +9%)
+INFO: Instrumented org.sangam.packs.RejectionReasonCoverageTest$Proc with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RejectionReasonCoverageTest$State with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RejectionReasonCoverageTest$End with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.RejectionReasonCoverageTest$Analyzer with custom hooks only (took 1 ms, size +3%)
+INFO: Instrumented org.sangam.packs.RejectionReasonCoverageTest with custom hooks only (took 2 ms, size +4%)
+INFO: Instrumented org.sangam.packs.RecordsCatalogueEventsTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ReasonCodeCatalogueTest$Catalogue with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ReasonCodeCatalogueTest with custom hooks only (took 1 ms, size +11%)
+INFO: Instrumented org.sangam.packs.spi.ProfileTableDeployer$Result with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.ProfileTableDeployer with custom hooks only (took 1 ms, size +3%)
+INFO: Instrumented org.sangam.packs.spi.ProfileTableDeployer$ProfileTableException with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ProfileTableDeployerTest with custom hooks only (took 1 ms, size +2%)
+INFO: Instrumented org.sangam.packs.PilotScenarioTest with custom hooks only (took 4 ms, size +2%)
+INFO: Instrumented org.sangam.packs.PayrollPerEmployeePackTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PayrollPerEmployeePackTest with custom hooks only (took 2 ms, size +9%)
+INFO: Instrumented org.sangam.packs.port.VerifiedPayeeLookup with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PaymentLoopTest$NotFoundGateway with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.sim.SimulatorConnectorGateway with custom hooks only (took 3 ms, size +7%)
+INFO: Instrumented org.sangam.packs.port.VerifiedPayeeLookup$Result with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PaymentLoopTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PayerApiPacksTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PatientAccessPackTest with custom hooks only (took 3 ms, size +2%)
+INFO: Instrumented org.sangam.packs.PackVersionRewriterTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackVersionImmutabilityTest$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackVersionImmutabilityTest with custom hooks only (took 4 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackVersionConsistencyTest with custom hooks only (took 0 ms, size +12%)
+INFO: Instrumented org.sangam.packs.PackTenantZoneTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.core.ConnectorCallDelegate with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackTenantSourceTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackPowersManifestTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackPowersManifestTest$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackPowersManifestTest with custom hooks only (took 2 ms, size +6%)
+INFO: Instrumented org.sangam.packs.PackParserFuzzTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackParserFuzzTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackOperationLockTest$RecordingLock with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackOperationLock with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackOperationLockTest$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackOperationLockTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackMoneyGuardTest with custom hooks only (took 18 ms, size +9%)
+INFO: Instrumented org.sangam.packs.PackModelLintTest with custom hooks only (took 0 ms, size +16%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer$Installed with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDeployer with custom hooks only (took 3 ms, size +1%)
+INFO: Instrumented org.sangam.packs.spi.PackRegistry with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackLifecycleTest$2 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackLifecycleTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDriver with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDriverWorkersTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDocumentSlotsTest$1 with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDocumentSlotsTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDeploymentTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$ConnectorUse with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.worker.PackWorker with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor$WorkerUse with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.spi.PackDescriptor with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackDataBindingsTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.BusinessCalendar with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackBusinessCalendarTest with custom hooks only (took 1 ms, size +4%)
+INFO: Instrumented org.sangam.packs.P3LandHoldingNotStatedTest with custom hooks only (took 1 ms, size +8%)
+INFO: Instrumented org.sangam.packs.P3DuplicateSeatTest with custom hooks only (took 1 ms, size +4%)
+INFO: Instrumented org.sangam.packs.OperationIdAndSeedsTest with custom hooks only (took 0 ms, size +11%)
+INFO: Instrumented org.sangam.packs.ModelGuardCardinalityTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ManualJourneysCucumberTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackAcceptanceTest$Scenario with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.PackAcceptanceTest with custom hooks only (took 3 ms, size +3%)
+INFO: Instrumented org.sangam.packs.JsonDocumentVariablesTest with custom hooks only (took 0 ms, size +15%)
+INFO: Instrumented org.sangam.packs.JointApprovalSeatsTest$Step with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.JointApprovalSeatsTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.IntlPfmOrderPacksTest with custom hooks only (took 2 ms, size +5%)
+INFO: Instrumented org.sangam.packs.IntlPfmCasePacksTest with custom hooks only (took 1 ms, size +4%)
+INFO: Instrumented org.sangam.packs.IfmsPackScenariosTest$Script with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.BatchLedger with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.LedgerStore with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.PackAuditSink with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.IfmsPackScenariosTest with custom hooks only (took 5 ms, size +3%)
+INFO: Instrumented org.sangam.packs.GateRoundSlotTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.FundsCheckFailClosedTest with custom hooks only (took 2 ms, size +6%)
+INFO: Instrumented org.sangam.packs.DepartmentClassLookupTest$ProfileGateway with custom hooks only (took 0 ms, size +11%)
+INFO: Instrumented org.sangam.packs.port.ConnectorResult with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.ConnectorGateway with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.DepartmentClassLookupTest with custom hooks only (took 2 ms, size +0%)
+INFO: Instrumented org.sangam.packs.CrossPackCallBindingTest with custom hooks only (took 0 ms, size +19%)
+INFO: Instrumented org.sangam.packs.CorePowersControllingLeaveTest with custom hooks only (took 0 ms, size +7%)
+INFO: Instrumented org.sangam.packs.ConnectorInputRenameTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.CheckResultGuardTest$Proc with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.CheckResultGuardTest with custom hooks only (took 2 ms, size +8%)
+INFO: Instrumented org.sangam.packs.CheckFailClosedTest with custom hooks only (took 3 ms, size +3%)
+INFO: Instrumented org.sangam.packs.spi.SangamPack with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.ChangeAdoptionTest with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.BillProfileBindingHoldTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.BatchFanOutDirectiveTest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.ConnectorRequest with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.BankPaymentConcurrenceTest$Step with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.port.PackAuditEvent with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.FormAnswers with custom hooks only (took 1 ms, size +7%)
+INFO: Instrumented org.sangam.packs.BankPaymentConcurrenceTest with custom hooks only (took 2 ms, size +5%)
+INFO: Instrumented org.sangam.packs.AllPacksSmokeTest with custom hooks only (took 1 ms, size +4%)
+INFO: Instrumented org.sangam.packs.PackDriver$Answer with custom hooks only (took 0 ms, size +0%)
+INFO: Instrumented org.sangam.packs.AcceptanceSteps with custom hooks only (took 1 ms, size +0%)
+INFO: Instrumented org.sangam.packs.AcceptanceStepsTest with custom hooks only (took 2 ms, size +0%)
+[Fatal Error] :1:1: Premature end of file.
+]]></system-err>
+  </testcase>
+  <testcase name="dmnModel(byte[])[2]" classname="org.sangam.packs.PackParserFuzzTest" time="0.013"/>
+  <testcase name="packManifest(byte[])[1]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="packManifest(byte[])[2]" classname="org.sangam.packs.PackParserFuzzTest" time="0.002"/>
+  <testcase name="packManifest(byte[])[3]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="packManifest(byte[])[4]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="acceptanceSteps(byte[])[1]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="acceptanceSteps(byte[])[2]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="acceptanceSteps(byte[])[3]" classname="org.sangam.packs.PackParserFuzzTest" time="0.0"/>
+  <testcase name="acceptanceSteps(byte[])[4]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="acceptanceSteps(byte[])[5]" classname="org.sangam.packs.PackParserFuzzTest" time="0.002"/>
+  <testcase name="bpmnModel(byte[])[1]" classname="org.sangam.packs.PackParserFuzzTest" time="0.001"/>
+  <testcase name="bpmnModel(byte[])[2]" classname="org.sangam.packs.PackParserFuzzTest" time="0.003"/>
+  <testcase name="bpmnModel(byte[])[3]" classname="org.sangam.packs.PackParserFuzzTest" time="0.002"/>
+  <testcase name="bpmnModel(byte[])[4]" classname="org.sangam.packs.PackParserFuzzTest" time="0.003"/>
+</testsuite>

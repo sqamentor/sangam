@@ -1,0 +1,3 @@
+{"lane": "r9-statics", "branch": "ci/r9-statics-3fbea5fe-bb3383", "commit": "bb33837185c0f224b4dc35c58a184fa11c2ac697", "head": "3fbea5fe003c1e5b574cc382510a4a5d79dec2ad", "at": "2026-11-17T14:23:57.821486+00:00"}
+{"lane": "r9-statics", "branch": "ci/r9-statics-3fbea5fe-bb3383", "commit": "bb33837185c0f224b4dc35c58a184fa11c2ac697", "run_id": "44102669814", "at": "2026-11-17T14:24:08.190304+00:00"}
+{"run_id": "44102669814", "conclusion": "success", "reports": "D:\\sgw\\r9-statics\\ci-reports\\gh-44102669814", "at": "2026-11-17T14:46:03.177593+00:00"}
