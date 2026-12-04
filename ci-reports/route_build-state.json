@@ -1,0 +1,6 @@
+{"lane": "e7-2-oracle", "branch": "ci/e7-2-oracle-a110eb51-7f6a08", "commit": "7f6a08443418a984b6c06f78bd486b327c5e51df", "head": "a110eb5131921aa5b44de34a036b2015af68a5fc", "at": "2026-11-19T13:08:31.490389+00:00"}
+{"lane": "e7-2-oracle", "branch": "ci/e7-2-oracle-a110eb51-7f6a08", "commit": "7f6a08443418a984b6c06f78bd486b327c5e51df", "run_id": "44530520851", "at": "2026-11-19T13:08:41.825969+00:00"}
+{"run_id": "44530520851", "conclusion": "failure", "reports": "D:\\sgw\\e7-2-oracle\\ci-reports\\gh-44530520851", "at": "2026-11-19T13:44:26.427427+00:00"}
+{"lane": "e7-2-oracle", "branch": "ci/e7-2-oracle-44c6d70f-498765", "commit": "498765f5c839eeb758fb798ac9cb681cce982013", "head": "44c6d70fabce53e6a85a8e5293417cdbbc707283", "at": "2026-11-19T13:45:07.075705+00:00"}
+{"lane": "e7-2-oracle", "branch": "ci/e7-2-oracle-44c6d70f-498765", "commit": "498765f5c839eeb758fb798ac9cb681cce982013", "run_id": "44536564721", "at": "2026-11-19T13:45:16.546680+00:00"}
+{"run_id": "44536564721", "conclusion": "success", "reports": "D:\\sgw\\e7-2-oracle\\ci-reports\\gh-44536564721", "at": "2026-11-19T14:20:22.736984+00:00"}
