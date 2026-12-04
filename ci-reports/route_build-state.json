@@ -1,0 +1,6 @@
+{"lane": "sandbox", "branch": "ci/sandbox-78fbcdbf-20254f", "commit": "20254fefa33c21883246c825e3bc1f80ae8d0763", "head": "78fbcdbf6fde627e16cc857a1474df5035f5d886", "at": "2026-11-19T09:45:46.327409+00:00"}
+{"lane": "sandbox", "branch": "ci/sandbox-78fbcdbf-20254f", "commit": "20254fefa33c21883246c825e3bc1f80ae8d0763", "run_id": "44499383886", "at": "2026-11-19T09:46:06.727710+00:00"}
+{"run_id": "44499383886", "conclusion": "failure", "reports": "D:\\sgw\\sandbox\\ci-reports\\gh-44499383886", "at": "2026-11-19T10:01:18.676250+00:00"}
+{"lane": "sandbox", "branch": "ci/sandbox-9a2d680c-0c372f", "commit": "0c372f1ce10375a1994eaff772c31d22e3d6067c", "head": "9a2d680c66c91b090bc8dd2c1ed92d9837af8da2", "at": "2026-11-19T10:58:22.042288+00:00"}
+{"lane": "sandbox", "branch": "ci/sandbox-9a2d680c-0c372f", "commit": "0c372f1ce10375a1994eaff772c31d22e3d6067c", "run_id": "44510535897", "at": "2026-11-19T10:58:34.176051+00:00"}
+{"run_id": "44510535897", "conclusion": "success", "reports": "D:\\sgw\\sandbox\\ci-reports\\gh-44510535897", "at": "2026-11-19T11:39:42.213549+00:00"}
