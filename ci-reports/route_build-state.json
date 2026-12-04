@@ -1,0 +1,3 @@
+{"lane": "demo-loader-ff", "branch": "ci/demo-loader-ff-2f5bda4e-b7b97a", "commit": "b7b97a325d778e39ae6f80a3132ef25cee917d56", "head": "2f5bda4ee9504fa46f31dce3914394bd9b20bb30", "at": "2026-11-19T18:14:33.425861+00:00"}
+{"lane": "demo-loader-ff", "branch": "ci/demo-loader-ff-2f5bda4e-b7b97a", "commit": "b7b97a325d778e39ae6f80a3132ef25cee917d56", "run_id": "44585706552", "at": "2026-11-19T18:14:44.926201+00:00"}
+{"run_id": "44585706552", "conclusion": "failure", "reports": "D:\\sgw\\demo-loader-ff\\ci-reports\\gh-44585706552", "at": "2026-11-19T19:04:04.101099+00:00"}
