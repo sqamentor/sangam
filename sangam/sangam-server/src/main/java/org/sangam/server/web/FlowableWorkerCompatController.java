@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package org.sangam.server.web;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -8,7 +9,8 @@ import java.util.Map;
 import java.util.function.LongFunction;
 
 import org.sangam.core.api.EngineAdapter;
-import org.sangam.core.api.LeaseTable;
+import org.sangam.engine.db.EngineDialect;
+import org.sangam.engine.lease.SangamLeaseTable;
 import org.sangam.ports.support.PortsProblem;
 import org.sangam.ports.worker.FlowableWorkerCompat;
 import org.sangam.rest.port.ApiProblem;
@@ -150,8 +152,10 @@ public class FlowableWorkerCompatController {
         }
         String worker = worker(m);
         tx.runInTx(() -> {
-            LeaseTable.Row row = LeaseTable.lock(tx.connection(), jobId);
-            if (row == null || !worker.equals(row.workerId())) {
+            // the server's lease table (SANGAM_LEASE, sangam-engine), not the Stage B spike table of core LeaseTable
+            SangamLeaseTable leases = new SangamLeaseTable(EngineDialect.detect(tx.connection()), Duration.ofSeconds(5));
+            SangamLeaseTable.Row row = leases.lock(tx.connection(), jobId);
+            if (row == null || !row.held() || !worker.equals(row.workerId())) {
                 throw ApiProblem.staleLease(jobId, "NOT_OWNER", "no lease of worker " + worker + " on " + jobId);
             }
             if (!attemptId.equals(row.attemptId())) {
