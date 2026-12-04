@@ -1,0 +1,9 @@
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-3a905e15-129fec", "commit": "129fec8afa51e43310958b30f13681bb3394d5d9", "head": "3a905e157815c8820214bfd29fca233311b5efe9", "at": "2026-11-17T19:14:08.129365+00:00"}
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-3a905e15-129fec", "commit": "129fec8afa51e43310958b30f13681bb3394d5d9", "run_id": "44156385823", "at": "2026-11-17T19:14:21.962555+00:00"}
+{"run_id": "44156385823", "conclusion": "failure", "reports": "D:\\sgw\\r10-bpmn\\ci-reports\\gh-44156385823", "at": "2026-11-17T19:23:19.162569+00:00"}
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-0c067b6e-e93dcf", "commit": "e93dcf9f55db1f3d436d0446649563363a52b73e", "head": "0c067b6ee3110221a6d357a3ec944d93d920602a", "at": "2026-11-17T19:28:22.921035+00:00"}
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-0c067b6e-e93dcf", "commit": "e93dcf9f55db1f3d436d0446649563363a52b73e", "run_id": "44158940545", "at": "2026-11-17T19:28:30.512256+00:00"}
+{"run_id": "44158940545", "conclusion": "success", "reports": "D:\\sgw\\r10-bpmn\\ci-reports\\gh-44158940545", "at": "2026-11-17T19:51:10.406929+00:00"}
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-d9d4f4c6-de995b", "commit": "de995b6073c915d4b7bc13c3ba0b06c6f478a7a4", "head": "d9d4f4c676d4a2c0e723184dce03d8734993fb72", "at": "2026-11-18T00:28:20.843985+00:00"}
+{"lane": "r10-bpmn", "branch": "ci/r10-bpmn-d9d4f4c6-de995b", "commit": "de995b6073c915d4b7bc13c3ba0b06c6f478a7a4", "run_id": "44208083006", "at": "2026-11-18T00:28:26.598206+00:00"}
+{"run_id": "44208083006", "conclusion": "success", "reports": "D:\\sgw\\r10-bpmn\\ci-reports\\gh-44208083006", "at": "2026-11-18T01:02:18.490714+00:00"}
