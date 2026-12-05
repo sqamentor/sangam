@@ -254,25 +254,101 @@ public final class TenantScopedCreation {
                 + target) + "; an identity of one tenant creates only in its own tenant");
     }
 
-    /** Creation of a deployment: only into the caller's own tenant. */
+    // ------------------------------------------------------------------ EV-M-1502: provisioning identity
+
+    /**
+     * One use of a provisioning grant: {@code identity} created {@code element} in {@code tenant}, the tenant being
+     * provisioned, while the command acted for {@code callerTenants} (EV-M-1502). Handed to the grant's audit before the
+     * creation goes ahead.
+     */
+    public record ProvisioningUse(String identity, String tenant, String element, List<String> callerTenants) {
+    }
+
+    /** The grant open on this thread: who provisions which tenant, and where each use is audited. */
+    private record ProvisioningGrant(String identity, String tenant,
+                                     java.util.function.Consumer<ProvisioningUse> audit) {
+    }
+
+    private static final ThreadLocal<ProvisioningGrant> PROVISIONING = new ThreadLocal<>();
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(TenantScopedCreation.class);
+
+    /**
+     * EV-M-1502 (owner decision, W-08): runs {@code work} as the audited provisioning identity {@code identity}, which may
+     * create <b>deployments</b> in exactly {@code tenant}, the tenant being provisioned, while {@code work} runs on this
+     * thread. Onboarding's deploy step runs in a job of the onboarding operator's tenant, so the shared packs it deploys
+     * into the new tenant were refused by SL-13 ({@link Deployments}, {@link Resources}); the grant lets exactly those
+     * creations through and nothing else:
+     * <ul>
+     *   <li>only a deployment (and its duplicate-filter lookup) whose tenant is {@code tenant}: another tenant, or no
+     *       tenant (a shared definition), is refused as before;</li>
+     *   <li>only on this thread and only until {@code work} returns or throws; nested grants are refused, so the scope
+     *       is exactly the deploy step;</li>
+     *   <li>batches, standalone tasks and suspension by key keep SL-13 / SL-45 / SL-73 unchanged, also inside the
+     *       grant;</li>
+     *   <li>every use is handed to {@code audit} (and logged) before the creation; a failing audit refuses the creation
+     *       (fail closed).</li>
+     * </ul>
+     * Callers without a grant, and {@link #requireCallersTenant}, are unchanged.
+     */
+    public static <T> T provisioning(String identity, String tenant,
+                                     java.util.function.Consumer<ProvisioningUse> audit,
+                                     java.util.function.Supplier<T> work) {
+        if (identity == null || identity.isBlank() || tenant == null || tenant.isBlank() || audit == null
+                || work == null) {
+            throw new IllegalArgumentException("a provisioning grant needs an identity, a tenant, an audit and work");
+        }
+        if (PROVISIONING.get() != null) {
+            throw new IllegalStateException("a provisioning grant is already open on this thread (for tenant "
+                    + PROVISIONING.get().tenant() + "); grants do not nest");
+        }
+        PROVISIONING.set(new ProvisioningGrant(identity, tenant, audit));
+        try {
+            return work.get();
+        } finally {
+            PROVISIONING.remove();
+        }
+    }
+
+    /**
+     * Creation of a deployment in {@code target}: what {@link #requireCallersTenant} allows, plus a deployment into the
+     * tenant of an open provisioning grant (EV-M-1502), audited.
+     */
+    static void requireCallersTenantOrProvisioning(String element, String target) {
+        List<String> caller = callerTenants();
+        if (caller == null || (target != null && caller.contains(target))) {
+            return;
+        }
+        ProvisioningGrant g = PROVISIONING.get();
+        if (g != null && target != null && target.equals(g.tenant())) {
+            g.audit().accept(new ProvisioningUse(g.identity(), target, element, List.copyOf(caller)));
+            LOG.info("EV-M-1502 provisioning identity {} creates {} in tenant {} (command acts for {})", g.identity(),
+                    element, target, caller);
+            return;
+        }
+        requireCallersTenant(element, target);
+    }
+
+    /** Creation of a deployment: only into the caller's own tenant, or the tenant a provisioning grant provisions. */
     static final class Deployments extends DeploymentManager {
         @Override
         public void insertDeployment(DeploymentEntity deployment) {
-            requireCallersTenant("deployment '" + deployment.getName() + "'", deployment.getTenantId());
+            requireCallersTenantOrProvisioning("deployment '" + deployment.getName() + "'", deployment.getTenantId());
             super.insertDeployment(deployment);
         }
     }
 
     /**
      * Duplicate filtering looks up the latest deployment of the name in the deployment's tenant, and a duplicate returns
-     * that deployment: refused for another tenant before the lookup, so nothing of it is read or returned.
+     * that deployment: refused for another tenant before the lookup, so nothing of it is read or returned (the tenant
+     * a provisioning grant provisions excepted, EV-M-1502).
      */
     static final class Resources extends ResourceManager {
         @Override
         public Map<String, ResourceEntity> findLatestResourcesByDeploymentName(String deploymentName,
                                                                                Set<String> resourcesToFind,
                                                                                String source, String tenantId) {
-            requireCallersTenant("deployment '" + deploymentName + "'", tenantId);
+            requireCallersTenantOrProvisioning("deployment '" + deploymentName + "'", tenantId);
             return super.findLatestResourcesByDeploymentName(deploymentName, resourcesToFind, source, tenantId);
         }
     }

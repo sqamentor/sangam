@@ -1,6 +1,6 @@
 {
   "key": "pension/payable-retirementGratuity",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "pack": "gov.pension",
   "title": {
     "en": "Payable retirementGratuity: exact value held, rounding rule not configured",

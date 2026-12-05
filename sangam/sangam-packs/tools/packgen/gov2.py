@@ -187,6 +187,7 @@ def pension():
                           ('pfms.payment', 'c', 'G-PFMS', 'Monthly pension payment')])
     p = pk.proc('sangam-pension-sanction', 'Pension sanction and PPO', '',
                 start={'materialFields': 'employeeId,qualifyingService,lastPay,pensionAmount'})
+    p.office_from_posting = True  # EV-M-1501: the retiring employee's papers take his posting's office
     s = p.root
     st = s.start('ps_start', 'Pension papers initiated', form='pension/papers')
     p.forms.append(dict(key='pension/papers', name='Pension papers | पेंशन कागज़ात', decision=None,

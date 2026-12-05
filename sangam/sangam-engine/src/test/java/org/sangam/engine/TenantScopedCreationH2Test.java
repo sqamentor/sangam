@@ -201,6 +201,142 @@ class TenantScopedCreationH2Test {
         });
     }
 
+    // ------------------------------------------------------------------ EV-M-1502: the provisioning identity
+
+    static final String PROVISIONER = "system:test-provisioning";
+
+    /** Deploys the model into {@code tenant} under the duplicate filter (as PackDeployer does). */
+    private static Deployment deployInto(Tenants t, String tenant, String name) {
+        var b = t.repo().createDeployment().name(name).enableDuplicateFiltering(true).addString("iso.bpmn", BPMN);
+        return (tenant == null ? b : b.tenantId(tenant)).deploy();
+    }
+
+    @Test
+    void theProvisioningIdentityDeploysIntoTheTenantBeingProvisionedAndEveryUseIsAudited() {
+        withTenants(false, t -> {
+            List<org.sangam.engine.deploy.TenantScopedCreation.ProvisioningUse> uses = new java.util.ArrayList<>();
+            Deployment d = t.as(A, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B,
+                    uses::add, () -> deployInto(t, B, "pack:iso@2")));
+            assertEquals(B, d.getTenantId());
+            assertEquals(2, t.deployments(B));
+            assertEquals(2, uses.size(), "the duplicate lookup and the creation, each audited: " + uses);
+            for (var u : uses) {
+                assertEquals(PROVISIONER, u.identity());
+                assertEquals(B, u.tenant());
+                assertEquals(List.of(A), u.callerTenants());
+                assertEquals("deployment 'pack:iso@2'", u.element());
+            }
+        });
+    }
+
+    @Test
+    void theProvisioningIdentityIsRefusedForAnotherTenantAndForSharedDefinitions() {
+        withTenants(false, t -> {
+            List<Object> uses = new java.util.ArrayList<>();
+            long shared = t.deployments(null);
+            // the grant provisions B; a deployment into C or into no tenant inside the same grant is refused
+            RuntimeException other = assertThrows(RuntimeException.class, () -> t.as(A,
+                    () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, uses::add,
+                            () -> deployInto(t, "tenant-c", "pack:iso@3"))));
+            assertIsolation(other, "tenant-c");
+            RuntimeException none = assertThrows(RuntimeException.class, () -> t.as(A,
+                    () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, uses::add,
+                            () -> deployInto(t, null, "pack:iso@3"))));
+            assertIsolation(none, null);
+            assertEquals(0, t.deployments("tenant-c"));
+            assertEquals(shared, t.deployments(null));
+            assertEquals(List.of(), uses, "a refused creation is no use of the grant");
+        });
+    }
+
+    @Test
+    void theProvisioningIdentityIsRefusedOutsideTheDeployStep() {
+        withTenants(false, t -> {
+            List<Object> uses = new java.util.ArrayList<>();
+            t.as(A, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, uses::add,
+                    () -> deployInto(t, B, "pack:iso@4")));
+            // after the step: the same identity and call are refused again
+            RuntimeException after = assertThrows(RuntimeException.class,
+                    () -> t.as(A, () -> deployInto(t, B, "pack:iso@5")));
+            assertIsolation(after, B);
+            // a grant ended by a failure is closed too
+            assertThrows(IllegalStateException.class, () -> t.as(A,
+                    () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, uses::add, () -> {
+                        throw new IllegalStateException("deploy step failed");
+                    })));
+            assertIsolation(assertThrows(RuntimeException.class, () -> t.as(A, () -> deployInto(t, B, "pack:iso@6"))), B);
+            // another thread never sees this thread's grant
+            RuntimeException[] onOther = new RuntimeException[1];
+            t.as(A, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, uses::add, () -> {
+                Thread th = new Thread(() -> {
+                    try {
+                        t.as(A, () -> deployInto(t, B, "pack:iso@7"));
+                    } catch (RuntimeException e) {
+                        onOther[0] = e;
+                    }
+                });
+                th.start();
+                try {
+                    th.join();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(e);
+                }
+                return null;
+            }));
+            assertNotNull(onOther[0], "a deployment on another thread was not refused");
+            assertIsolation(onOther[0], B);
+            assertEquals(2, t.deployments(B), "only the deploy step's deployment reached tenant B");
+            // grants do not nest
+            assertThrows(IllegalStateException.class, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(
+                    PROVISIONER, B, uses::add, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(
+                            PROVISIONER, "tenant-c", uses::add, () -> null)));
+        });
+    }
+
+    @Test
+    void ordinaryCallersAreStillRefusedAndTheGrantOpensNothingButDeployments() {
+        withTenants(false, t -> {
+            // an ordinary identity of tenant A, no grant: refused exactly as before (SL-13)
+            assertIsolation(assertThrows(RuntimeException.class, () -> t.as(A, () -> deployInto(t, B, "pack:iso@8"))), B);
+            // inside the grant, a standalone task naming tenant B is still refused (Operaton's own tenant check and
+            // SL-73 unchanged); the grant is never used for it
+            List<Object> taskUses = new java.util.ArrayList<>();
+            long tasksOfB = t.tasks().createTaskQuery().tenantIdIn(B).count();
+            RuntimeException task = assertThrows(RuntimeException.class, () -> t.as(A,
+                    () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, taskUses::add,
+                            () -> {
+                                var tk = t.tasks().newTask();
+                                tk.setTenantId(B);
+                                t.tasks().saveTask(tk);
+                                return null;
+                            })));
+            assertTrue(messages(task).contains("ENGINE-13034") || TenantIsolationException.find(task) != null,
+                    messages(task));
+            assertEquals(tasksOfB, t.tasks().createTaskQuery().tenantIdIn(B).count(), "no task reached tenant B");
+            assertEquals(List.of(), taskUses);
+            // a batch inside the grant still belongs to the caller's tenant, never to the provisioned one (SL-45)
+            Batch batch = t.as(A, () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B,
+                    taskUses::add, () -> t.runtime().deleteProcessInstancesAsync(List.of(t.piA()), "EV-M-1502")));
+            assertEquals(A, batch.getTenantId());
+            assertEquals(List.of(), taskUses);
+            // a failing audit refuses the creation (fail closed)
+            RuntimeException audit = assertThrows(RuntimeException.class, () -> t.as(A,
+                    () -> org.sangam.engine.deploy.TenantScopedCreation.provisioning(PROVISIONER, B, u -> {
+                        throw new IllegalStateException("audit store down");
+                    }, () -> deployInto(t, B, "pack:iso@9"))));
+            assertTrue(messages(audit).contains("audit store down"), messages(audit));
+            assertEquals(1, t.deployments(B), "nothing reached tenant B");
+            // a grant needs an identity, a tenant and an audit
+            assertThrows(IllegalArgumentException.class, () -> org.sangam.engine.deploy.TenantScopedCreation
+                    .provisioning(" ", B, u -> { }, () -> null));
+            assertThrows(IllegalArgumentException.class, () -> org.sangam.engine.deploy.TenantScopedCreation
+                    .provisioning(PROVISIONER, null, u -> { }, () -> null));
+            assertThrows(IllegalArgumentException.class, () -> org.sangam.engine.deploy.TenantScopedCreation
+                    .provisioning(PROVISIONER, B, null, () -> null));
+        });
+    }
+
     // ------------------------------------------------------------------ batches
 
     @Test

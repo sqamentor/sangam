@@ -487,6 +487,16 @@ EV_M_1429 = {
 }
 
 
+# EV-M-1501 (owner decision, W-09): the self-service starts of GPF, leave and pension take the office of the
+# starter's current posting (PostingOfficeListener). A model change of a version that may be deployed ships under a
+# new version (decision 390 (4)).
+EV_M_1501 = {
+    'gov.ifms.gpf': ('1.0.7', '1.0.8'),
+    'gov.leave': ('1.0.4', '1.0.5'),
+    'gov.pension': ('1.0.4', '1.0.5'),
+}
+
+
 def version_of(pack_id, declared):
     """The version a pack ships as: NEXT for a BUMPED pack still declaring the RELEASED version, then the SHIPS bump of
     a pack still at its HELD_AT version; else as declared."""
@@ -506,6 +516,9 @@ def version_of(pack_id, declared):
     if v == frm:
         v = to
     frm, to = EV_M_1429.get(pack_id, (None, None))
+    if v == frm:
+        v = to
+    frm, to = EV_M_1501.get(pack_id, (None, None))
     return to if v == frm else v
 
 

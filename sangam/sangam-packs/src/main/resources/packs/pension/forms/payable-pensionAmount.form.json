@@ -1,6 +1,6 @@
 {
   "key": "pension/payable-pensionAmount",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "pack": "gov.pension",
   "title": {
     "en": "Payable pensionAmount: exact value held, rounding rule not configured",

@@ -13,7 +13,7 @@ sys.setrecursionlimit(10000)
 
 P = 'org.sangam.packs.core.'
 C = dict(
-    LIFE=P + 'LifecycleStateDelegate', START=P + 'PackStartListener', ACTOR=P + 'ActorRecorderListener',
+    LIFE=P + 'LifecycleStateDelegate', START=P + 'PackStartListener', POSTING_OFFICE=P + 'PostingOfficeListener', ACTOR=P + 'ActorRecorderListener',
     SOD=P + 'SodGuardListener', POWER=P + 'PowerLimitGuardListener', BIND=P + 'ApprovalBindingListener',
     DSC=P + 'DscSignatureGuardListener', SLOT_READY=P + 'DocumentSlotReadyListener',
     REC=P + 'RecommendationLevelDelegate', SLA=P + 'SlaDelegate', OP=P + 'ExternalOperationDelegate',
@@ -529,6 +529,9 @@ class Proc:
         # PackStartListener fields; written with the process (decision 394: durationFields comes from the start form)
         self.start = start
         self.duration_fields = ()
+        # EV-M-1501: a self-service request (a person starts it for himself, on no seat) takes the office of the
+        # starter's current posting; PostingOfficeListener runs before PackStartListener so the profile binds with it
+        self.office_from_posting = False
 
     def fid(self, k):
         self.n += 1
@@ -604,6 +607,8 @@ class Proc:
             if self.duration_fields:
                 start['durationFields'] = ','.join(self.duration_fields)
             listeners.insert(0, xlistener('start', C['START'], start))
+        if self.office_from_posting:
+            listeners.insert(0, xlistener('start', C['POSTING_OFFICE']))
         if listeners:
             out.append('    <extensionElements>' + ''.join(listeners) + '</extensionElements>')
         self._scope_xml(self.root, out, '    ')
