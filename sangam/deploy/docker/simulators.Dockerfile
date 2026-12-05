@@ -22,7 +22,7 @@
 # Base images are pinned by index digest in the FROM lines (decisions 253, 261; lookup in DOWNLOADS-WAVE4.md).
 ARG JAR_SOURCE=build
 
-FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+FROM maven:3.10.0-eclipse-temurin-27@sha256:a83dca2f65c72ace081f55a63231adbd6d88741caa4fdc68f7d5c9e450d1070c AS build
 ARG MAVEN_ARGS="-B -ntp"
 WORKDIR /src
 COPY . .
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && test -n "$jar" \
  && cp "$jar" /out/simulators.jar
 
-FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS prebuilt
+FROM maven:3.10.0-eclipse-temurin-27@sha256:a83dca2f65c72ace081f55a63231adbd6d88741caa4fdc68f7d5c9e450d1070c AS prebuilt
 ARG PREBUILT_JAR=sangam-integration/target/sangam-integration-simulators.jar
 COPY ${PREBUILT_JAR} /out/simulators.jar
 

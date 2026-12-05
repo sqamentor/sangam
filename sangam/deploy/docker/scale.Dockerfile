@@ -8,7 +8,7 @@
 # Licence rules as server.Dockerfile: no Oracle/Db2/Connector-J driver; MariaDB only via /opt/sangam/lib-ext.
 # Base images are pinned by index digest in the FROM lines (decisions 253, 261; lookup in DOWNLOADS-WAVE4.md).
 
-FROM maven:3.9-eclipse-temurin-26@sha256:b2c1ad85954592f9928e84327c65201f308ad9b5d8ed7d5b823717c97bf23fbb AS build
+FROM maven:3.10.0-eclipse-temurin-27@sha256:a83dca2f65c72ace081f55a63231adbd6d88741caa4fdc68f7d5c9e450d1070c AS build
 ARG MODULE
 ARG MAVEN_ARGS="-B -ntp"
 WORKDIR /src
