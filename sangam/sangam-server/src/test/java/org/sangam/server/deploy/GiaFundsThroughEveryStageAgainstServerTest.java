@@ -69,6 +69,7 @@ class GiaFundsThroughEveryStageAgainstServerTest {
         try (ConfigurableApplicationContext ctx = DemoComposeFragmentStartupTest.start(keys, bootstrap, settings, "h2", "oidc")) {
             DemoLoaderSequenceAgainstServerTest.sequence(ctx, "L-2: seed and funds", List.of("2c seed", "3a funds"));
             ProcessEngine engine = ctx.getBean(ProcessEngine.class);
+            List<String> held = holdEverythingAfterTheFundsQuery(engine);
 
             JsonNode gia = caseOf("GIA-0001");
             Map<String, Object> funded = variables(gia);
@@ -97,6 +98,7 @@ class GiaFundsThroughEveryStageAgainstServerTest {
             Outcome contingent = fundsStep(engine, "LOADER-WALK/L-2/BILL-0001", bill);
             System.out.println("LOADER-WALK | L-2 | INFO BILL-0001 head " + bill.get("headOfAccount") + " holder " + bill.get("ddoCode")
                     + " amount " + bill.get("amount") + " | " + contingent);
+            release(engine, held);
         } finally {
             org.sangam.packs.sim.DemoSandbox.install(java.util.Set.of());
         }
@@ -149,40 +151,42 @@ class GiaFundsThroughEveryStageAgainstServerTest {
         }
         Outcome out = new Outcome(String.valueOf(variable(engine, pi.getId(), "fundsStatus")), variable(engine, pi.getId(), "fundsAvailable"),
                 variable(engine, pi.getId(), "fundsReasonCode"), decided, new TreeSet<>(reached), List.copyOf(incidents));
+        // nothing of the case runs any more: every job after the funds query was created suspended (see
+        // holdEverythingAfterTheFundsQuery), so no executor thread writes to the case while it is removed
         if (engine.getRuntimeService().createProcessInstanceQuery().processInstanceId(pi.getId()).count() > 0) {
-            // the job executor may still hold one of the case's jobs (an async continuation after the funds point);
-            // deleting under it races that job's commit (OptimisticLockingException). Suspend first, so no further job
-            // of the case is acquired, then wait until the one in flight is released, then delete.
-            engine.getRuntimeService().suspendProcessInstanceById(pi.getId());
-            awaitNoLockedJob(engine, pi.getId());
             engine.getRuntimeService().deleteProcessInstance(pi.getId(), "L-2 funds check of the test", true, true);
         }
         return out;
     }
 
-    /** Waits (at most 60 s) until no job of the instance is locked by the job executor; fails naming the locked jobs. */
-    private static void awaitNoLockedJob(ProcessEngine engine, String instance) throws InterruptedException {
-        long until = System.currentTimeMillis() + 60_000;
-        List<String> locked = lockedJobs(engine, instance);
-        while (!locked.isEmpty() && System.currentTimeMillis() < until) {
-            Thread.sleep(200);
-            locked = lockedJobs(engine, instance);
-        }
-        if (!locked.isEmpty()) {
-            throw new AssertionError("jobs of the suspended instance " + instance + " still locked by the job executor after 60 s, "
-                    + "so it is not deleted: " + locked);
-        }
-    }
-
-    private static List<String> lockedJobs(ProcessEngine engine, String instance) {
-        List<String> out = new ArrayList<>();
-        for (org.operaton.bpm.engine.runtime.Job j : engine.getManagementService().createJobQuery().processInstanceId(instance).list()) {
-            if (j instanceof org.operaton.bpm.engine.impl.persistence.entity.JobEntity e && e.getLockOwner() != null
-                    && e.getLockExpirationTime() != null && e.getLockExpirationTime().getTime() > System.currentTimeMillis()) {
-                out.add(j.getId() + " (owner " + e.getLockOwner() + ", until " + e.getLockExpirationTime() + ")");
+    /**
+     * Register W-24: the steps after the funds gateway are not this test's subject, but they are asynchronous jobs of
+     * the shipped bill ({@code bl_encumber}, then {@code bl_rail} and on), and the server's job executor ran them, and
+     * retried their failures, while the test removed the case: the delete then failed with ENGINE-03005 (the job's
+     * transaction had updated the same execution). The test therefore holds, before it starts any case, every job
+     * definition of the bill except the funds query's own: a job created under a suspended job definition is created
+     * suspended and is never acquired, so each case stops at the first asynchronous point after the gateway and stands
+     * there until the test removes it. Returns the held definitions, which {@link #release} activates again.
+     */
+    private static List<String> holdEverythingAfterTheFundsQuery(ProcessEngine engine) {
+        String definition = engine.getRepositoryService().createProcessDefinitionQuery().processDefinitionKey("sangam-ifms-bill")
+                .tenantIdIn(TENANT).latestVersion().singleResult().getId();
+        List<String> held = new ArrayList<>();
+        for (org.operaton.bpm.engine.management.JobDefinition d : engine.getManagementService().createJobDefinitionQuery()
+                .processDefinitionId(definition).active().list()) {
+            if (!"bl_funds".equals(d.getActivityId())) {
+                engine.getManagementService().suspendJobDefinitionById(d.getId(), true);
+                held.add(d.getId());
             }
         }
-        return out;
+        assertFalse(held.isEmpty(), "the bill has asynchronous steps after the funds query to hold");
+        return held;
+    }
+
+    private static void release(ProcessEngine engine, List<String> held) {
+        for (String d : held) {
+            engine.getManagementService().activateJobDefinitionById(d, true);
+        }
     }
 
     private static Object variable(ProcessEngine engine, String instance, String name) {

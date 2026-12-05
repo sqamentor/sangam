@@ -142,7 +142,17 @@ public final class InboxService implements AutoCloseable {
         int processed = 0;
         for (Inbox.Message m : inbox.claim(settings.batchSize())) {
             Inbox.Handler raw = sourceHandler(m.source());
-            InboxHandler.Envelope env = raw == null ? decode(m) : null;
+            InboxHandler.Envelope env;
+            try {
+                env = raw == null ? decode(m) : null;
+            } catch (RuntimeException e) {
+                // W-12: a row no source handler of this node claims and whose payload is not the envelope (a raw core
+                // Inbox.receive, e.g. a source whose handler is not registered here) can never be decoded. It used to
+                // throw out of the whole cycle, leaving this and every later row of the batch CLAIMED until the claim
+                // TTL, then failing again on every cycle: one such row stopped the node's inbox. Park it alone.
+                park(m, m.source(), "MALFORMED_ENVELOPE", e);
+                continue;
+            }
             InboxHandler h = raw == null ? handlers.getOrDefault(env.eventType(), defaultHandler) : null;
             String label = raw == null ? env.eventType() : m.source();
             try {

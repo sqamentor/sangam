@@ -132,6 +132,26 @@ class InboxServiceBusinessRefusalTest {
                 rs -> rs.getString(1), T, "sec:" + T));
     }
 
+    /**
+     * W-12: a row written by the core inbox primitive with a payload that is not the service's envelope, for a source
+     * no handler of this node claims (E5OutboxInboxIT's raw rows in a later server context), is parked alone; the other
+     * rows of the same batch are still processed in the same cycle instead of staying CLAIMED behind it.
+     */
+    @Test
+    void aRowThatIsNotAnEnvelopeIsParkedAndDoesNotStopTheBatch() {
+        AtomicInteger calls = new AtomicInteger();
+        InboxService s = service(calls, () -> null);
+        Inbox raw = new Inbox(D, tx(), "raw-writer", Duration.ofMinutes(1), Duration.ofMillis(1), new AuditChain(D));
+        assertEquals(Inbox.ReceiveResult.ACCEPTED, raw.receive(T, "raw-source", "m-raw", "ck", "documents attached", Duration.ofHours(1)));
+        receive(s, "m-good");
+
+        s.processOnce();
+        assertEquals(Inbox.State.EXPIRED, tx().inTransaction(c -> Inbox.state(c, T, "raw-source", "m-raw")));
+        assertEquals(1, calls.get(), "the envelope row behind it reached its handler in the same cycle");
+        assertTrue(deadLetterErrors().stream().anyMatch(e -> e.startsWith("PERMANENT MALFORMED_ENVELOPE")), deadLetterErrors().toString());
+        assertTrue(securityAudit().contains("INBOX_MESSAGE_PARKED"), securityAudit().toString());
+    }
+
     @Test
     void aPoisonMessageWithABusinessRefusalIsParkedOnceAndNeverRetried() {
         AtomicInteger calls = new AtomicInteger();
