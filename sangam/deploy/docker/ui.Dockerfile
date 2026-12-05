@@ -18,7 +18,7 @@
 # build | prebuilt
 ARG DIST_SOURCE=build
 
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
 WORKDIR /src
 COPY sangam-ui/package.json sangam-ui/package-lock.json* ./
 # npm ci honours an offline mirror through NPM_CONFIG_REGISTRY / .npmrc (see deploy/README.md "Offline builds").
@@ -40,7 +40,7 @@ COPY deploy/fonts/*.ttf deploy/fonts/OFL-*.txt deploy/fonts/README.md /deploy/fo
 COPY sangam-compliance/src/main/resources/compliance/jurisdictions/IN/pack.json /sangam-compliance/src/main/resources/compliance/jurisdictions/IN/pack.json
 RUN npm run build && test -f dist/index.html && mkdir -p /out && cp -r dist/. /out/
 
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS prebuilt
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS prebuilt
 COPY sangam-ui/dist/ /out/
 
 FROM ${DIST_SOURCE} AS dist
