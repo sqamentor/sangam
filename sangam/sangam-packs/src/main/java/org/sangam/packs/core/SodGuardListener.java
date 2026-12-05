@@ -105,13 +105,19 @@ public class SodGuardListener implements TaskListener {
         if (conflict == null) {
             return;
         }
-        if (exception != null) {
+        // F-1018: the variable is only a reference; the server must hold the exception approved, unexpired, for this
+        // tenant, person, case and duty, and it is consumed here (fail closed without an installed lookup)
+        if (exception != null && org.sangam.packs.port.SodExceptions.consume(new org.sangam.packs.port.SodExceptions.Claim(
+                Vars.tenant(t), exception, a.person(), t.getExecution() == null ? null
+                : t.getExecution().getProcessBusinessKey(), t.getProcessInstanceId(), current,
+                t.getTaskDefinitionKey()))) {
             Vars.auditTask(t, "SOD_EXCEPTION_GRANTED", a.person(), a.seat(), null, exception,
                     Vars.map("task", t.getTaskDefinitionKey(), "conflictsWith", conflict));
             return;
         }
-        Vars.auditTask(t, "SOD_VIOLATION_BLOCKED", a.person(), a.seat(), null, a.authorityBasis(),
-                Vars.map("task", t.getTaskDefinitionKey(), "conflictsWith", conflict));
+        Vars.auditTask(t, "SOD_VIOLATION_BLOCKED", a.person(), a.seat(), null, a.authorityBasis(), exception == null
+                ? Vars.map("task", t.getTaskDefinitionKey(), "conflictsWith", conflict)
+                : Vars.map("task", t.getTaskDefinitionKey(), "conflictsWith", conflict, "unverifiedException", exception));
         throw new ProcessEngineException("422 SOD_VIOLATION: " + a.person() + " / " + a.seat()
                 + " already acted on this case as " + conflict + " (IX.5 rule 5)");
     }
