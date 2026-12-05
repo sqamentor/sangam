@@ -546,7 +546,7 @@ services:
   # ------------------------------------------------------------------------------------------------ identity
   # Development mode (embedded H2 store). Production: external Keycloak (or Parichay/SAML via brokering, R50).
   keycloak:
-    image: quay.io/keycloak/keycloak:26.3.3@sha256:6a7217a100bd3e5de4063a27a538ef999a3c5a88c4b4ec0ffc0a642aee7b2597
+    image: quay.io/keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
     restart: unless-stopped
     command: ["start-dev", "--import-realm", "--http-port=8180", "--hostname-strict=false", "--health-enabled=true"]
     environment:
@@ -567,7 +567,7 @@ services:
   # Admin password: dev falls back to KEYCLOAK_ADMIN_PASSWORD exactly like the keycloak service; for anything else add
   # -f docker-compose.keycloak-secret.yml, which supplies KEYCLOAK_ADMIN_PASSWORD_FILE from a compose secret file.
   keycloak-broker-otp:
-    image: quay.io/keycloak/keycloak:26.3.3@sha256:6a7217a100bd3e5de4063a27a538ef999a3c5a88c4b4ec0ffc0a642aee7b2597
+    image: quay.io/keycloak/keycloak:26.8.2-3@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
     entrypoint: ["sh"]
     command: ["/opt/sangam/keycloak/configure-broker-otp.sh"]
     restart: on-failure
