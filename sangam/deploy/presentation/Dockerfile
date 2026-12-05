@@ -17,7 +17,7 @@
 # download: the owner approves it first. At run time nothing is fetched from the internet (all assets are bundled,
 # R56); the only outbound connections are to SANGAM_API_UPSTREAM (and the browser's to the OIDC issuer).
 
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
 WORKDIR /src
 COPY sangam-ui/package.json sangam-ui/package-lock.json* ./
 ARG NPM_CONFIG_REGISTRY
