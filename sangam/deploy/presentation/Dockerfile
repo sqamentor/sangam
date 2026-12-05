@@ -33,7 +33,7 @@ ENV SANGAM_UI_BASE=${SANGAM_UI_BASE}
 RUN npm run build && test -f dist/index.html && grep -q "${SANGAM_UI_BASE}assets/" dist/index.html \
  && mkdir -p /out && cp -r dist/. /out/
 
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS runtime
 LABEL org.opencontainers.image.title="sangam-front" \
       org.opencontainers.image.description="Sangam web UI and API proxy under /sangam/" \
       org.opencontainers.image.licenses="Apache-2.0" \
