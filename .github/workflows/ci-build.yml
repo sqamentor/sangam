@@ -237,7 +237,7 @@ jobs:
         run: |
           $RL record --check image-scan-trivy --ledger-dir "$LEDGER" --status NOT-RUN \
             --reason "report-only on pull requests (decision 133): trivy step outcome ${{ steps.trivy.outcome }}"
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v2.5.2
       - name: grype 0.122.1 (vendor cosign signature of the checksum file, then SHA-256 pin; CR-11, decision 179)
@@ -316,7 +316,7 @@ jobs:
           render server-deployment.yaml | grep -q -- "name: sangam-server-env$" || { echo "::error::server pods do not load the server-env ConfigMap"; exit 1; }
           render server-configmap.yaml | grep -q -- 'SANGAM_SECURITY_PRODUCTION: "true"$' || { echo "::error::chart default is not production"; exit 1; }
           echo "server-env ConfigMap: SANGAM_SECURITY_PRODUCTION=true: OK"
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v2.5.2
       - name: kubeconform 0.8.0 (SHA-256 pin only, no vendor signature; decision 191 extended to 0.8.0) and kubescape 4.0.21 (cosign signature, decision 179)
