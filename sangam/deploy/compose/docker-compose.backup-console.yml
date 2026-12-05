@@ -35,7 +35,7 @@ x-backup-console-client: &backup-console-client
 services:
   # One-shot: the shared history directory, owned by the server user (uid 10001, gid 0), mode 0770.
   backup-console-init:
-    image: postgres:17.12@sha256:0d938e975177bef9f1f61f3f9dbcf2e0aa0a139568f66d3415ed8892eb97f6ac
+    image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
     user: "0:0"
     restart: "no"
     entrypoint: ["sh", "-c", "mkdir -p /backup/console-history && chown 10001:0 /backup/console-history && chmod 0770 /backup/console-history"]
